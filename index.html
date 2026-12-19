@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14121F">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Flipp — Juego de fiesta</title>
+<meta name="author" content="@abelpzz">
+<meta name="apple-mobile-web-app-title" content="Flipp">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></symbol>
+  <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 15v2"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="spark" viewBox="0 0 100 100"><path d="M50 0C53 34 66 47 100 50 66 53 53 66 50 100 47 66 34 53 0 50 34 47 47 34 50 0Z"/></symbol>
+</svg>
+<main id="app" inert>
+  <section id="lobby" class="pantalla" aria-label="Configuración de partida">
+    <header class="fila">
+      <h1 class="marca" aria-label="Flipp">
+        <svg viewBox="0 0 52 52" aria-hidden="true">
+          <rect x="5" y="9" width="32" height="39" rx="8" fill="#a88aff" transform="rotate(-12 21 28)"/>
+          <g transform="rotate(10 30 24)" stroke="#171525" stroke-width="3" stroke-linecap="round" fill="none">
+            <rect x="14" y="4" width="33" height="40" rx="8" fill="#d0fa54"/>
+            <path fill="#171525" stroke="none" transform="translate(-1.5 0)" d="M22 36 25 12H43L42 18H31L30.5 21.5H40L39 27H30L29 36Z"/>
+          </g>
+        </svg>
+        <span>flipp<b>.</b></span>
+      </h1>
+      <span class="autor" aria-label="Autor @abelpzz, versión 1.0">@abelpzz · v1.0</span>
+      <div class="modo"><svg class="icono" aria-hidden="true"><use href="#phone"/></svg>Un solo móvil</div>
+    </header>
+    <div class="columnas">
+      <section class="panel">
+        <div class="fila"><h2>Jugadores</h2><span id="contadorJugadores" class="contador">0</span></div>
+        <form id="formJugador" class="fila" autocomplete="off">
+          <input id="nombreJugador" placeholder="Nombre del jugador" aria-label="Nombre del jugador" maxlength="24" enterkeyhint="done" autocapitalize="words" spellcheck="false">
+          <button id="btnAnadir" type="submit" aria-label="Añadir jugador">+</button>
+        </form>
+        <p id="mensajeJugadores" role="status">Cargando cartas…</p>
+        <ul id="listaJugadores" class="scroll" aria-label="Jugadores añadidos"></ul>
+        <button id="btnEmpezar" disabled>Empezar partida <svg class="icono" aria-hidden="true"><use href="#arrow"/></svg></button>
+      </section>
+      <section class="panel">
+        <div class="fila"><h2>Categorías</h2><span id="contadorCategorias" class="contador valido"></span></div>
+        <div id="listaCategorias" class="scroll"></div>
+      </section>
+    </div>
+  </section>
+  <section id="partida" class="pantalla" aria-label="Partida en curso" hidden>
+    <div id="progreso" aria-hidden="true" hidden><div id="barraProgreso"></div></div>
+    <svg class="estrella" viewBox="0 0 100 100" aria-hidden="true"><use href="#spark"/></svg>
+    <svg class="estrella" viewBox="0 0 100 100" aria-hidden="true"><use href="#spark"/></svg>
+    <header>
+      <button id="btnVolver"><svg class="icono" style="transform:rotate(180deg)" aria-hidden="true"><use href="#arrow"/></svg>Lobby</button>
+      <span class="mini" aria-hidden="true">flipp.</span>
+      <button id="btnSiguiente" hidden>Siguiente <svg class="icono" aria-hidden="true"><use href="#arrow"/></svg></button>
+    </header>
+    <div id="zonaCarta">
+      <article id="carta" aria-live="polite" aria-atomic="true">
+        <div id="etiquetaCarta" hidden></div>
+        <p id="textoCarta"></p>
+        <button id="btnPista" aria-haspopup="dialog" hidden>Ver pista en privado</button>
+        <div id="relojTabu" role="timer" hidden></div>
+        <div id="minijuego" hidden></div>
+        <select id="decision" aria-label="Decisión de la carta" hidden></select>
+      </article>
+    </div>
+    <footer class="fila">
+      <span id="numeroTurno"></span>
+      <span id="firma">@abelpzz</span>
+      <span id="policia" hidden></span>
+    </footer>
+  </section>
+</main>
+<dialog id="dialogoPista" aria-labelledby="tituloPista">
+  <h2 id="tituloPista">Solo para quien actúa</h2>
+  <p id="textoPista"></p>
+  <form method="dialog" class="acciones">
+    <button id="ocultarPista" value="jugar" autofocus>Ocultar y jugar</button>
+  </form>
+</dialog>
+<dialog id="dialogoSalir" aria-labelledby="tituloDialogo">
+  <h2 id="tituloDialogo">¿Volver al lobby?</h2>
+  <p>La partida actual terminará. Tus jugadores y categorías seguirán guardados.</p>
+  <div class="acciones">
+    <button id="btnCancelarSalir" autofocus>Seguir jugando</button>
+    <button id="btnConfirmarSalir">Salir</button>
+  </div>
+</dialog>
+<aside id="avisoOrientacion" role="status">
+  <svg class="icono" aria-hidden="true"><use href="#phone"/></svg>
+  <h2>Gira el móvil</h2>
+  <p>Flipp se juega en horizontal. Gira tu dispositivo para empezar.</p>
+</aside>
+<script type="module" src="./js/app.js"></script>
+</body>
+</html>

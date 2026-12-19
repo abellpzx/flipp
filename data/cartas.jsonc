@@ -1,0 +1,1047 @@
+{
+  // 1. LISTAS DINÁMICAS. Rellena los corchetes con textos entre comillas.
+  // Ejemplo de formato (inactivo): "lugar": ["la playa", "el cine"]
+  // Puedes añadir otras claves en minúsculas con guion bajo.
+  // Las cartas que necesitan una lista vacía se saltan.
+  // {J1} a {J4} son participantes. Repetir {lugar} conserva el valor incluso en textoFin.
+  // Las listas se sortean por separado. No vinculan países y capitales, por ejemplo.
+  // {objeto1} y {objeto2} sortean valores distintos. Cada índice se conserva en textoFin.
+  "variables": {
+    "color_ruleta": ["VERDE","ROJO","NEGRO"],
+    "dado": ["1", "2", "3", "4", "5", "6"],
+
+    // Básica
+    "mascota": ["un buitre con ansiedad por separación", "un cerdo que huele las infidelidades", "una rata que sabe abrir Bizum", "un loro que repite tus audios borrados", "un cocodrilo con complejo de caniche", "una cabra que se desmaya al oír tu nombre", "un pulpo cleptómano", "una paloma que trabaja para Hacienda", "un mapache con las llaves de tu casa", "un hámster que predice muertes", "un poni que se cree portero de discoteca", "un pez que grita bajo el agua", "una mofeta con miedo escénico", "un chimpancé que conoce tu historial de búsqueda", "un ganso con antecedentes penales"],
+    "dinero": ["1 euro", "5 euros", "20 euros", "50 euros", "100 euros", "500 euros", "1.000 euros", "10.000 euros", "un millón de euros", "un kebab y una Coca-Cola"],
+    "delito": ["robo", "estafa", "blanqueo de dinero", "suplantación de identidad", "evasión fiscal", "contrabando", "vandalismo", "allanamiento de morada"],
+    "defecto": ["ser un tacaño", "ser un bocazas", "ser un mentiroso", "tener demasiado ego", "no saber ligar", "ser un borracho", "ser un hipócrita", "no saber guardar secretos", "ser demasiado intenso", "tener el sentido del humor de una piedra"],
+    "premio": ["un millón de euros", "un kebab gratis de por vida", "una noche con su crush", "una casa en Marbella", "un año sin resaca", "un aprobado general", "alcohol gratis de por vida", "una conversación con Dios"],
+    "acontecimiento": ["el fin del mundo", "una invasión alienígena", "un apocalipsis zombi", "una tercera guerra mundial", "una pandemia", "un naufragio", "una caída mundial de internet", "un golpe de Estado"],
+    "duracion_tiempo": ["una hora", "un día", "una semana", "un mes", "un año", "el resto de tu vida"],
+
+    // Escenas y retos
+    "lugar": ["el bunker de hitler","la casa de los gemelos", "las torres gemelas durante el 11S", "la isla de Epstein", "el funeral de tu abuela", "una boda", "una residencia de ancianos", "la UVa", "el Bronx", "los baños de Coocon", "un after a las 9 de la mañana", "el asiento trasero de un taxi", "una iglesia", "un gimnasio", "un avión", "la cola del kebab", "una verbena de pueblo", "el comedor de la residencia", "un karaoke vacío", "una clase de zumba", "un atasco en la rotonda", "la biblioteca en época de exámenes", "la grada del valladolid", "el pasillo de congelados del Mercadona"],
+    "objeto": ["las cenizas de tu abuela", "unas esposas", "un fachaleco", "una escobilla del váter", "una foto de tu ex", "un jamón de plástico", "una freidora de aire", "una chancla del 47", "un kebab a medio comer", "un trofeo de petanca", "una capa de torero", "una impresora atascada", "un táper de lentejas",  "una espada de churro de piscina", "un retrato de tu suegra"],
+    "accion": ["convencer a un profesor de que te apruebe", "cagar después de un kebab", "esconder una infidelidad", "intentar ligar sin dientes", "parir trillizos", "escapar de tu ex", "limpiarte el culo sin papel", "hacer twerking", "vomitar discretamente", "intentar parecer sobrio delante de tus padres", "robar el ramo de la novia", "pedir un aumento de sueldo", "disimular un pedo", "sacarte una aceituna de la nariz", "devolver un kebab mordido", "hacer una entrada triunfal sin que nadie te mire", "defender tu TFG sin haberlo leído", "huir de una avispa sin soltar el cubata", "pedir perdón con un baile", "hacer una paella sin arroz", "demostrar que sabes kárate", "vender una parcela en la Luna", "imitar la alarma de un coche", "ganar un concurso de eructos", "colarte en una foto de familia", "sacarte un chicle del pelo", "quitarte unos vaqueros mojados", "declarar tu amor por megafonía", "atarte los cordones con guantes de boxeo", "explicar una multa a tus padres"],
+    "animal": ["una gallina poseída", "una jirafa con tortícolis", "un gorila de discoteca", "una foca con resaca", "una paloma atropellada", "un canguro borracho", "un chihuahua con complejo de superioridad", "una cabra con diarrea", "un pingüino con hipo", "un mono con resaca", "un perro que persigue su cola", "un caballo con vértigo"],
+    "profesion": ["organizador de funerales sorpresa", "socorrista del Titanic", "cura", "portero de discoteca", "ginecólogo", "entrenador de twerking", "desatascador de váteres", "informático", "político"],
+    "emocion": ["pánico absoluto", "vergüenza ajena", "celos enfermizos", "asco extremo", "desesperación amorosa", "euforia descontrolada", "arrepentimiento postfiesta", "rabia contenida"],
+    "situacion": ["descubres que tu ligue es tu primo lejano", "te despiertas junto a tu ex", "tu madre encuentra tu historial de búsqueda", "te cagas encima en una primera cita", "te quedas sin papel en un baño público", "tienes una cita con un therian"],
+    "comida": ["una morcilla de Burgos", "un kebab de madrugada", "un pepino de 30 centímetros", "una salchicha flácida", "un plátano demasiado maduro", "unas almejas", "un par de huevos fritos", "un chorizo XXL", "una croqueta congelada", "un melocotón peludo"],
+    "bebida": ["un mosto", "un kuikazo", "calimocho de garrafón", "Jägermeister caliente", "vodka de 5 euros", "cerveza sin gas", "agua del váter", "leche caducada", "licor de hierbas de tu abuelo"],
+    "transporte": ["un tractor sin frenos", "un autobús lleno de panchitos", "un patinete robado", "una silla de ruedas trucada", "un coche fúnebre", "una ambulancia", "un carrito del Mercadona", "un burro", "una limusina de despedida de soltera"],
+
+    // Música
+    "cantante": ["Morad", "Aitana", "Bad Bunny", "Anuel AA", "Leticia Sabater", "Julio Iglesias", "El Fary", "Rosalía", "Quevedo", "David Bisbal", "Melendi", "Omar Montes", "Métrica", "Karol G", "Kiko Rivera", "Shakira", "Rauw Alejandro", "Sabrina Carpenter", "Dua Lipa", "C. Tangana", "Lola Índigo", "Dani Martín", "Ana Mena", "Bruno Mars", "Taylor Swift", "Daddy Yankee", "Enrique Iglesias", "Chayanne"],
+    "cancion": ["La Salchipapa", "El Baile del Gorila", "La Macarena", "Dame Tu Cosita", "El Taxi", "La Gozadera", "Aserejé", "El Pollito Pío", "Gasolina", "El Tractor Amarillo", "Soy una Taza", "Despacito", "Waka Waka", "Danza Kuduro", "Mi gran noche", "Zapatillas", "La raja de tu falda", "Rosas", "Antes muerta que sencilla", "La camisa negra", "La flaca", "La bicicleta"],
+    "genero_musical": ["reguetón", "pop", "rock", "rap", "flamenco", "techno", "bachata", "salsa", "trap", "jazz", "heavy metal", "música clásica"],
+
+    // Cine, series y libros
+    "actor": ["Leonardo DiCaprio", "Brad Pitt", "Johnny Depp", "Tom Holland", "Margot Robbie", "Dwayne Johnson", "Penélope Cruz", "Mario Casas", "Will Smith", "Tom Cruise", "Javier Bardem", "Scarlett Johansson", "Adam Sandler", "Santiago Segura", "Jim Carrey"],
+    "director": ["Steven Spielberg", "Quentin Tarantino", "Christopher Nolan", "Pedro Almodóvar", "Martin Scorsese", "Tim Burton", "Guillermo del Toro", "Alfred Hitchcock", "James Cameron", "Ridley Scott", "Greta Gerwig", "Álex de la Iglesia"],
+    "personaje": ["Antonio Recio", "Amador Rivas", "Estela Reynolds", "Enrique Pastor", "Fermín Trujillo", "Mauricio Colmenero", "Luisma", "Shrek", "Burro de Shrek", "Bob Esponja", "Patricio Estrella", "Homer Simpson", "Torrente", "Mr. Bean", "Dora la Exploradora", "Gollum"],
+    "pelicula": ["Titanic", "Shrek", "Avatar", "El rey león", "Ocho apellidos vascos", "Barbie", "El lobo de Wall Street", "Frozen", "Jurassic Park", "Torrente", "Interstellar", "Gladiator", "El padrino", "Forrest Gump", "Resacón en Las Vegas", "Toy Story", "Matrix", "El show de Truman", "Regreso al futuro", "Los juegos del hambre"],
+    "serie": ["La que se avecina", "Aquí no hay quien viva", "La casa de papel", "Stranger Things", "Juego de tronos", "Los Simpson", "Élite", "Breaking Bad", "Friends", "El juego del calamar", "Aída", "Los Serrano", "Peaky Blinders", "Los hombres de Paco", "The Walking Dead", "Padre de familia", "Bob Esponja", "Doraemon", "Pokémon", "Dragon Ball"],
+
+    // Deportes
+    "futbolista": ["Cristiano Ronaldo", "Leo Messi", "Kylian Mbappé", "Lamine Yamal", "Neymar", "Ronaldinho", "Sergio Ramos", "Alexia Putellas", "Erling Haaland", "Jude Bellingham"],
+    "deportista": ["Cristiano Ronaldo", "Leo Messi", "Kylian Mbappé", "Lamine Yamal", "Neymar", "Ronaldinho", "Sergio Ramos", "Rafa Nadal", "Carlos Alcaraz", "Fernando Alonso", "Marc Márquez", "Usain Bolt", "Michael Jordan", "LeBron James", "Pau Gasol", "Ilia Topuria", "Mike Tyson", "Michael Phelps"],
+    "deporte": ["fútbol", "baloncesto", "tenis", "pádel", "natación", "boxeo", "golf", "voleibol", "atletismo", "ciclismo", "balonmano", "rugby", "béisbol", "waterpolo", "hockey sobre hielo"],
+    "equipo": ["Real Madrid", "FC Barcelona", "Atlético de Madrid", "Real Valladolid", "Sevilla FC", "Real Betis", "Athletic Club", "Manchester City", "Manchester United", "Liverpool", "Arsenal", "PSG", "Bayern de Múnich", "Juventus", "AC Milan", "Inter de Milán", "Borussia Dortmund", "Chelsea", "Valencia CF", "Real Sociedad", "Atlético Tordesillas"],
+
+    // Cultura y geografía
+    "famoso": ["Elon Musk", "Hitler", "Franco", "Kiko Rivera", "Diddy", "Jeffrey Epstein", "Belén Esteban", "Mariano Rajoy", "Pedro Sánchez", "Fernando Simón", "David Broncano", "Pablo Motos", "El Fary", "Alberto Chicote", "Karlos Arguiñano", "Georgie Dann", "Leticia Sabater", "Cristiano Ronaldo", "El Xokas", "Donald Trump", "La falete"],
+    "pais": ["España", "Francia", "Italia", "Alemania", "Portugal", "Japón", "Brasil", "Argentina", "México", "Australia", "Canadá", "China", "Estados Unidos", "Marruecos", "Egipto", "Grecia", "Turquía", "India", "Noruega", "Suiza"],
+    "capital": ["Madrid", "París", "Roma", "Berlín", "Lisboa", "Tokio", "Londres", "Buenos Aires", "Pekín", "Canberra", "Ottawa", "Brasilia", "Washington D. C.", "Rabat", "El Cairo", "Atenas", "Ankara", "Nueva Delhi", "Oslo", "Viena"],
+    "ciudad": ["Valladolid", "Madrid", "Barcelona", "Sevilla", "Salamanca", "Valencia", "Málaga", "Bilbao", "Granada", "Zaragoza", "Nueva York", "Londres", "París", "Ámsterdam", "Los Ángeles", "Venecia", "Dubái", "Las Vegas", "Río de Janeiro", "Estambul"],
+    "monumento": ["la Torre Eiffel", "el Coliseo de Roma", "la Sagrada Familia", "el Big Ben", "la Estatua de la Libertad", "la Alhambra", "el Taj Mahal", "la Torre de Pisa", "la Gran Muralla China", "el Cristo Redentor", "la Puerta de Alcalá", "el Acueducto de Segovia", "la Giralda", "el Arco del Triunfo de París", "la Gran Pirámide de Guiza"],
+    "idioma": ["inglés", "francés", "italiano", "alemán", "portugués", "chino mandarín", "japonés", "ruso", "árabe", "coreano", "catalán", "gallego", "euskera"],
+    "personaje_historico": ["Napoleón Bonaparte", "Julio César", "Cleopatra", "Cristóbal Colón", "Albert Einstein", "Leonardo da Vinci", "Adolf Hitler", "Isabel la Católica", "Isaac Newton", "Marie Curie", "Francisco Franco", "Mahatma Gandhi", "Charles Darwin", "Alejandro Magno", "Miguel de Cervantes", "Pablo Picasso", "Salvador Dalí", "Winston Churchill", "Martin Luther King", "Juana de Arco"],
+
+    // Internet y ocio
+    "influencer": ["Lola Lolita", "Ibai", "Xokas", "la Falete", "ElRubius", "AuronPlay", "IlloJuan", "TheGrefg"],
+    "marca": ["Nike", "Adidas", "Zara", "Apple", "Samsung", "Mercadona", "Coca-Cola", "Pepsi", "IKEA", "Amazon", "Netflix", "Spotify", "Ferrari", "BMW", "Toyota", "Red Bull", "McDonald's", "Burger King", "Louis Vuitton", "Google"],
+
+    // Las listas _hot, postura, fetiche y juguete requieren cartas con categoría hot.
+    "objeto_hot": ["un consolador de 40 centímetros", "un preservativo usado", "un Satisfyer", "una muñeca de silicona sexual tamaño real", "un tanga de leopardo", "un lubricante de fresa"],
+    "accion_hot": ["fingir un orgasmo", "depilarte los huevos", "hacer un striptease", "disimular una erección", "ponerte un preservativo con prisas", "sacarte un tanga del culo"],
+    "animal_hot": ["un pingüino cachondo", "un mono pajillero", "un perro en celo", "un caballo excitado"],
+    "profesion_hot": ["stripper", "actor porno", "prostituto de lujo", "catador de preservativos", "inspector de culos", "vendedor de juguetes sexuales", "influencer de OnlyFans"],
+    "emocion_hot": ["excitación sexual", "placer indescriptible"],
+    "situacion_hot": ["te pillan masturbándote", "te equivocas de agujero", "te tiras un pedo durante el sexo", "te quedas encerrado desnudo en el balcón", "mandas un nude al grupo familiar", "se rompe el preservativo", "te llaman por otro nombre durante el sexo"],
+    "superpoder_hot": ["leer los pensamientos sexuales de los demás", "saber cuántas personas se han masturbado pensando en ti", "teletransportarte pero aparecer desnudo", "hablar con los genitales de la gente", "saber cuándo alguien está fingiendo un orgasmo"],
+    "insulto_hot": ["condón reciclado", "cabeza de testículo"],
+    "apodo_hot": ["El Destructor de Bragas", "La Rompecamas", "El Último Virgen", "El Empotrador", "El Capitán Gatillazo"],
+    "palabra_hot": ["polla", "coño", "prepucio", "satisfyer", "testículo", "eyaculación", "fimosis"],
+    "sonido_hot": ["un orgasmo exagerado", "una cama chirriando", "un cerdo en celo"],
+    "olor_hot": ["a semen", "a lubricante de fresa", "a látex de preservativo"],
+    "categoria_palabras_hot": ["cosas que no deberías decir en un funeral", "últimas palabras antes de una muerte absurda", "sinónimos de pene", "sinónimos de vagina", "posturas sexuales", "excusas para no follar", "sitios donde echar un polvo", "cosas que no debes decir durante el sexo", "cosas que puedes meterte por el culo", "cosas que encontrarías en un puticlub"],
+
+    // Yo nunca
+    "rasgo_grupo": ["cotilla", "competitivo", "dramático", "celoso", "mandón", "rencoroso", "exigente con sus ligues", "dependiente de su pareja", "sensible a las bromas que hace a los demás", "valiente por WhatsApp"],
+    "frase_ligue": ["no suelo hacer esto", "acabo de ver tu mensaje", "no busco nada serio", "no me importa que hables con tu ex", "no me acuerdo de anoche", "solo voy a subir cinco minutos", "ya lo tengo superado", "no me gusta nadie del grupo"],
+
+    // Hot
+    "postura": ["el misionero", "el perrito", "el 69", "la vaquera", "la vaquera invertida", "la cucharita", "la carretilla", "el helicóptero"],
+    "lugar_hot": ["los baños de una discoteca", "un coche aparcado", "una playa de madrugada", "la cocina de tus padres", "un probador del Zara", "un ascensor", "una tienda de campaña", "un portal", "los vestuarios del gimnasio", "la mesa del comedor", "una piscina pública", "el baño de un avión", "una playa nudista", "la cama de tus padres"],
+    "fetiche": ["los pies", "los uniformes", "las esposas", "los disfraces", "el látex", "los azotes", "los juguetes sexuales", "los masajes eróticos", "los juegos de rol", "la dominación"],
+    "juguete": ["un vibrador", "un Satisfyer", "unas esposas de peluche", "un látigo", "un plug anal", "un consolador de doble punta", "una muñeca hinchable", "un anillo vibrador", "un antifaz", "unas pinzas para pezones"],
+    "problema_hot": ["que se te escape un pedo", "que te llamen por el nombre de su ex", "que entre tu madre", "que se rompa la cama", "que te dé un calambre", "que empieces a llorar", "que suene el himno de España", "que te quedes dormido", "que te dé un ataque de risa", "que aparezca tu perro y se quede mirando"],
+    "frase_hot": ["¿Estudias o trabajas?", "¿Te ha dolido caer del cielo?", "Mi madre te va a adorar", "Tengo la casa sola", "Esto no me había pasado nunca", "Te juro que normalmente duro más", "¿Somos algo?", "¿Te importa si pongo el fútbol?", "Mi ex lo hacía diferente", "¿Quieres ver mi colección de Pokémon?"],
+
+    // Fiesta y caos
+    "excusa": ["pensaba que era mi prima", "me obligaron mis amigos", "iba muy borracho", "se me cayó el pantalón solo", "estaba comprobando si funcionaba", "era para un trabajo de la universidad", "me han hackeado el móvil", "no sabía que estabas mirando", "técnicamente no cuenta", "estaba haciendo una apuesta"],
+    "superpoder": ["resucitar muertos durante cinco segundos", "saber quién será el próximo en morir pero solo poder comunicarlo mediante mímica", "hacer que cualquiera se tire un pedo", "volverte invisible solo cuando nadie te mira", "cambiar el tamaño de cualquier parte de tu cuerpo", "borrar los recuerdos de las últimas 24 horas", "hacer que tu ex te eche de menos cuando quieras"],
+    "insulto": ["croqueta de alcantarilla", "pedazo de escombro", "aborto de nutria", "cara de Excel sin guardar", "pringao de competición", "hijo de una impresora sin tinta", "pedazo de alcornoque", "error de fábrica", "desperdicio de oxígeno", "sobaco de camionero"],
+    "apodo": ["La Aspiradora", "El Terror del Tinder", "El Microondas", "El Calienta Sofás", "La Trituradora", "El Comeorejas", "La Reina del After"],
+    "palabra": ["sobaco", "hemorroides", "calimocho", "flatulencia", "croqueta", "salchichón", "menstruación", "cubata"],
+    "sonido": ["un pedo húmedo", "una cabra pariendo", "un borracho vomitando", "una moto que no arranca", "una persona con diarrea", "una muñeca hinchable desinflándose", "un váter atascado"],
+    "olor": ["a culo sudado", "a kebab de madrugada", "a baño de discoteca", "a sobaco de gimnasio", "a pies después de una ruta de montaña", "a queso podrido", "a vómito de garrafón", "a pescado pasado", "a habitación cerrada de universitario"],
+      
+    // Duelos y minijuegos
+    "categoria_palabras": ["marcas de alcohol", "insultos originales", "motivos para dejar a tu pareja", "excusas para llegar tarde", "formas de decir que estás borracho", "frases para ligar", "red flags de una pareja", "cosas que nunca le dirías a tu suegra", "marcas de coches", "capitales europeas", "equipos de fútbol", "cantantes españoles", "personajes de dibujos animados", "sabores de helado", "cosas que encuentras en un bolso", "cosas que pierdes de fiesta", "nombres de perro", "comidas de madrugada", "regalos horribles de amigo invisible", "objetos que no pasarían el control del aeropuerto", "títulos de películas", "series españolas", "cosas que grita un entrenador", "nombres de grupos de WhatsApp", "excusas para no ir al gimnasio", "cosas que huelen fatal", "apodos de pueblo", "cosas que dan miedo a las tres de la mañana", "mentiras del currículum", "cosas que no debes decir en una boda", "frases de madre", "inventos inútiles", "profesiones que requieren uniforme", "cosas que hay en un piso de estudiantes", "motivos para echar a un compañero de piso"],
+    "letra": ["A", "B", "C", "D", "E", "F", "G", "L", "M", "P", "R", "S", "T"],
+    "numero": ["3", "4", "5"],
+    "tiempo": ["5 segundos", "10 segundos", "15 segundos", "20 segundos", "30 segundos"]
+
+},
+  // 2. CARTAS. Añade cada carta en su sección con un id único.
+  // {castigo_maximo} equivale a 5 tragos o a la copa entera con Hardcore.
+  // Separa los objetos con coma. Las líneas que empiezan por // son comentarios.
+  // Plantilla inactiva para copiar (quita // y cambia el id):
+  // {"id":"basica_004","categorias":["basica"],"texto":"{J1}, ¿qué harías en {lugar} con {objeto}?"},
+  // Si incluyes varias categorías se deben activar todas. La primera decide el color.
+  "cartas": [
+
+
+    // ── 01 · BÁSICA  [basica] ──
+    // minJugadores evita repartir papeles simultáneos a una misma persona.
+    // Arranque
+    {"id":"basica_001","categorias":["basica"],"texto":"{J1} llegas 2 horas tarde a tu boda. Culpa a {objeto} al entrar. Si {J2} no sonríe en 15 s, bebes 3 tragos."},
+    {"id":"basica_002","categorias":["basica"],"texto":"{J1} y {J2}, miraos y declaraos vuestro amor con voz de GPS. Quien se ría o tarde más de 3 s bebe 3 tragos y grita «¡Recalculando!»."},
+    {"id":"basica_003","categorias":["basica"],"texto":"{J1}, elige a alguien y preséntalo como aspirante al título mundial de boxeo. Invéntale un apodo y un golpe especial. Si fallas, bebe 3 tragos.","duracion":1,"textoFin":"{J1}, imita a tu boxeador pidiendo perdón por perder contra {animal}. Si se ríe en 10 s, bebe 3 tragos. Si aguanta, bebes tú.","etiquetaFin":"GIRO DE GUIÓN"},
+
+    // Tragos en público
+    {"id":"basica_004","categorias":["basica"],"texto":"{J1} te pillaron intentando {accion} en {lugar}. Tienes 15 s ante la prensa. Di «{excusa}» sin reírte o bebe 3 tragos."},
+    {"id":"basica_006","categorias":["basica"],"texto":"{J1}, pagaste {dinero} por {objeto}. Reclama al banco. {J2} solo dice «¿Ha probado a reiniciar?». Quien se ría en 15 s bebe 3 tragos."},
+    {"id":"basica_007","categorias":["basica"],"texto":"{J2}, hazle 3 preguntas a {J1} por intentar {accion}.\nSi {J1} dice «sí», «no» o calla más de 3 s, bebe {castigo_maximo}. Si aguanta, {J2} bebe 3 tragos."},
+    {"id":"basica_010","categorias":["basica"],"texto":"{J1}, di «{excusa}» con {emocion1}. {J2} grita «¡Otra!» y tú cambias a {emocion2}. Si repites gesto, bebe 3 tragos y cántalo en ópera."},
+    {"id":"basica_011","categorias":["basica"],"texto":"{J1}, despiertas en {lugar}. Recrea 10 s de anoche a cámara lenta. {J2} pone los sonidos. Quien rompa el papel bebe 3 tragos."},
+    {"id":"basica_012","categorias":["basica"],"texto":"{J1}, narra {acontecimiento} como si acabara de marcar España. Si nadie celebra el gol, 3 tragos."},
+    {"id":"basica_015","categorias":["basica"],"texto":"{J1} te acusan de {delito}. Haz de periodista y de acusado en el telediario. Cambia de lado y de voz 3 veces o bebe {castigo_maximo}."},
+    {"id":"basica_017","categorias":["basica"],"texto":"{J1}, te cuelas en una boda. Brinda 15 s sin decir «novios», «amor» ni «felicidades». Si fallas, bebe 3 tragos."},
+
+    // Elige a tu cómplice
+    {"id":"basica_019","categorias":["basica"],"texto":"{J1}, desfila 10 s como {animal}. Elige a quien te presente en el certamen de belleza. Quien se ría antes bebe 3 tragos."},
+    {"id":"basica_024","categorias":["basica"],"texto":"{J1}, corona a alguien como «{apodo}». Que dicte su primera ley mientras tú imitas una trompeta. Quien se ría primero bebe 3 tragos."},
+    {"id":"basica_025","categorias":["basica"],"texto":"{J2}, sirve {comida} por 300 €. {J1}, encuentras {objeto} dentro. Discutid 15 s. Quien deje de sonreír bebe 3 tragos."},
+    {"id":"basica_026","categorias":["basica"],"texto":"{J1}, pide matrimonio a {famoso} moviendo solo los labios. Elige a quien te doble. Si paráis antes de 10 s, bebed 3 tragos cada uno."},
+
+    // Improvisación a contrarreloj
+    {"id":"basica_030","categorias":["basica"],"texto":"{J1}, tu bebé es {objeto}. Preséntaselo a {J2}. Ponle nombre y canta una nana. Si te ríes, bebe 3 tragos."},
+    {"id":"basica_031","categorias":["basica"],"texto":"{J1} estás en una telenovela y {situacion}. Monta un drama mirando a cámara. Finge un desmayo sin levantarte. Si nadie se ríe, bebe 3 tragos."},
+    {"id":"basica_034","categorias":["basica"],"texto":"{J1} tu madre encuentra {objeto} bajo tu cama. Haz los dos papeles. Gírate en cada frase. Si te atascas, bebe 3 tragos."},
+    {"id":"basica_038","categorias":["basica"],"texto":"{J1}, resucita en tu funeral para cantar «{cancion}» y vuelve a morir. ¿Sin letra? Inventa una despedida cantada y bebe 3 tragos."},
+    {"id":"basica_041","categorias":["basica"],"texto":"{J1}, narra el tráiler de terror de tu historial de búsqueda. Susurra «{palabra}» antes de 10 s o bebe 3 tragos."},
+
+    // Duelos y escenas a dos
+    {"id":"basica_044","categorias":["basica"],"texto":"{J1} y {J2}, romped vuestra amistad como dos cantantes de ópera. Cantad dos reproches cada uno. Quien hable o repita reproche bebe 3 tragos."},
+    {"id":"basica_045","categorias":["basica"],"texto":"{J2} imita a {animal} en {lugar}. {J1} narra el documental durante 15 s. Si nombra al animal, bebe 3 tragos. Si no, los bebe {J2}."},
+    {"id":"basica_046","categorias":["basica"],"texto":"{J1} y {J2}, discutid por la custodia de {objeto}. Acabad cada frase en «{palabra}». Quien falle o tarde más de 3 s bebe 3 tragos."},
+    {"id":"basica_048","categorias":["basica"],"texto":"Detienen a {J2} en {lugar}. {J1} es su abogado. Discutid 15 s solo con preguntas. Quien afirme algo o calle más de 3 s bebe 3 tragos."},
+    {"id":"basica_049","categorias":["basica"],"texto":"{J1} lánzale a {J2} un piropo sobre {comida}. {J2} recházalo con otro sobre {bebida}. Quien tarde más de 5 s bebe 3 tragos."},
+    {"id":"basica_050","categorias":["basica"],"texto":"{J1} y {J2}, cerrad {serie} diciendo solo «{palabra}». Pasad del amor al odio en 10 s o bebed 3 tragos cada uno."},
+    {"id":"basica_053","categorias":["basica"],"texto":"{J1}, di «{excusa}». {J2}, replica «Eso dijiste en {lugar}». Seguid discutiendo. Quien se ría o calle más de 3 s bebe 3 tragos."},
+    {"id":"basica_057","categorias":["basica"],"texto":"{J1} y {J2}, inventad un cotilleo sobre {personaje} en {lugar}. Una palabra por turno. Quien diga 2 seguidas o tarde más de 3 s bebe 3 tragos."},
+
+    // Tragos en cadena
+    {"id":"basica_059","categorias":["basica"],"texto":"{J1}, representa {accion}. Los demás te dirigen por turnos durante 15 s. Si te ríes o tardas más de 2 s en obedecer, bebe 3 tragos."},
+    {"id":"basica_061","categorias":["basica"],"texto":"Decid piropos a {famoso} con voz de bingo. Empieza {J1} y seguid en círculo. Quien repita o tarde más de 3 s bebe 3 tragos."},
+    {"id":"basica_062","categorias":["basica"],"texto":"Todo el grupo va en {transporte}. {J1} conduce y grita «curva», «bache» o «frenazo». El último en reaccionar en su asiento bebe 3 tragos y hace de claxon."},
+    {"id":"basica_063","categorias":["basica"],"texto":"{J1}, baila «{cancion}». Todos te copian. Cambia de paso dos veces sin avisar. El último en seguirte bebe 3 tragos y hace un solo de 5 s."},
+    {"id":"basica_064","categorias":["basica"],"texto":"{J1} te juzgan por {defecto}. {J2} presenta {objeto} como prueba. Tienes 10 s para culpar al juez sin reírte o bebes 4 tragos."},
+
+    // Karaoke y conciertos improvisados
+    {"id":"basica_073","categorias":["basica"],"texto":"{J1}, empieza cantando «{cancion}» con {emocion1}. Cuando {J2} dé una palmada, cambia a {emocion2}. Si pierdes la melodía, bebe 3 tragos."},
+    {"id":"basica_079","categorias":["basica"],"texto":"{J1} y {J2}, cantad «{cancion}». Una palabra cada uno. Quien falle primero bebe 3 tragos y actúa en el videoclip. El otro sigue cantando."},
+    {"id":"basica_080","categorias":["basica"],"texto":"{J1}, improvisa una canción de despecho dedicada a {objeto}. Incluye «{excusa}» y un agudo de diva. Si falta uno, bebe 3 tragos."},
+    {"id":"basica_082","categorias":["basica"],"texto":"{J2} marca el ritmo. {J1}, tienes 15 s para rapear sobre {J2}. Cuela «{palabra}» o bebe 3 tragos."},
+
+    // Salseo y rondas rápidas
+    {"id":"basica_022","categorias":["basica"],"texto":"En círculo. Empieza {J1}. Frases que cortarían el rollo en pleno beso. Quien repita o tarde más de 3 s bebe 3 tragos."},
+    {"id":"basica_029","categorias":["basica"],"texto":"{J1}, tu cita con {famoso} acaba en {lugar}. Di 2 cosas que salieron mal en 10 s o bebe 3 tragos."},
+    {"id":"basica_033","categorias":["basica"],"texto":"Empieza {J1}. Por turnos dad excusas para echar a un ligue de casa sin decir «vete». Quien repita o tarde más de 3 s bebe 3 tragos."},
+    {"id":"basica_040","categorias":["basica"],"texto":"En círculo. Empieza {J1}. Usos de {objeto} para ligar. Quien repita o tarde más de 3 s bebe 3 tragos y demuestra el último."},
+    {"id":"basica_051","categorias":["basica"],"texto":"{J1} y {J2}, alternad mensajes que jamás mandaríais a vuestro ex estando sobrios. Quien repita o tarde más de 3 s bebe 3 tragos."},
+    {"id":"basica_068","categorias":["basica"],"texto":"Empieza {J1}. Por turnos nombrad famosos que os da corte admitir que os gustan. Quien repita o tarde más de 3 s bebe 3 tragos."},
+    {"id":"basica_072","categorias":["basica"],"texto":"¿Qué os daría vergüenza que encontraran en casa tras vuestro funeral? Empieza {J1} y seguid en círculo. Quien repita o tarde más de 3 s bebe 3 tragos."},
+    {"id":"basica_077","categorias":["basica"],"texto":"{J1} ¿por qué saldrías con alguien que trabaja de {profesion}? Da 3 motivos en 10 s o bebe 3 tragos."},
+
+    // Giros de guion
+    {"id":"basica_088","categorias":["basica"],"texto":"{J1}, entrega {objeto} a {J2} como una herencia maldita. Inventa una profecía en 10 s o bebe 3 tragos.","duracion":1,"textoFin":"{J2} la maldición te ha convertido en {animal}. Imítalo mientras pides a {J1} que te quite la maldición. Si fallas, bebe 3 tragos.","etiquetaFin":"GIRO DE GUIÓN"},
+    {"id":"basica_091","categorias":["basica"],"texto":"{J1}, vende {objeto1} a {J2} por {dinero}. Enséñale dos funciones imaginarias en 10 s o bebe 3 tragos.","duracion":1,"textoFin":"{J2}, ¡te llegó {objeto2}! Reclama con {emocion}. {J1} canta la música de espera. Quien pare antes de 15 s bebe 3 tragos.","etiquetaFin":"GIRO DE GUIÓN"},
+    {"id":"basica_092","categorias":["basica"],"texto":"{J1}, presenta a {J2} como especialista mundial en {accion}. Inventa un récord y un patrocinador o bebe 3 tragos.","duracion":1,"textoFin":"{J2}, repite tu récord de {accion} marcha atrás. {J1} lo narra a toda velocidad. Quien se atasque en 10 s bebe 3 tragos.","etiquetaFin":"GIRO DE GUIÓN"},
+    {"id":"basica_093","categorias":["basica"],"texto":"{J1}, confiesa tu delito con voz de dibujo animado. Te acusan de {delito}. Nombra a {personaje} como cómplice o bebe 3 tragos.","duracion":2,"textoFin":"{J2}, eres {personaje}. Desmiente a {J1} y explica qué hacías en {lugar} con {objeto}. Si te ríes durante la declaración, bebe 3 tragos.","etiquetaFin":"GIRO DE GUIÓN"},
+    {"id":"basica_100","categorias":["basica"],"texto":"{J1}, presenta la película de tu vida con voz de tráiler. Ponle título e incluye a {famoso} en el reparto o bebe 3 tragos.","duracion":2,"textoFin":"{J2} imita a {J1} y a {famoso} peleando por {objeto}. Usa 2 voces. Si {J1} se ríe en 15 s, bebe 3 tragos. Si aguanta, bebes tú.","etiquetaFin":"GIRO DE GUIÓN"},
+
+    // En círculo
+    {"id":"basica_101","categorias":["basica"],"texto":"En círculo. Empieza {J1}. Ventajas de adoptar a {mascota}. Quien repita o tarde más de 3 s bebe 3 tragos e imita cómo pide comida."},
+    {"id":"basica_102","categorias":["basica"],"texto":"Decid frases que sirvan en un entierro y en una primera cita. Empieza {J1} y seguid en círculo. Quien repita o tarde más de 3 s bebe 3 tragos y solloza."},
+    {"id":"basica_103","categorias":["basica"],"texto":"Desde {J1}, completad «El cirujano abrió al paciente y encontró…». Quien repita o tarde más de 3 s bebe 3 tragos e imita el monitor."},
+    {"id":"basica_104","categorias":["basica"],"texto":"En círculo. Empieza {J1}. Completad «Me echaron de {lugar} por…». Quien repita o tarde más de 3 s bebe 3 tragos y recrea su expulsión."},
+    {"id":"basica_105","categorias":["basica"],"texto":"¿Por qué hay sangre en {objeto}? Empieza {J1}. Una excusa por turno. Quien repita o tarde más de 3 s bebe 3 tragos."},
+    {"id":"basica_106","categorias":["basica"],"texto":"Desde {J1}, nombres de funerarias en círculo. Quien repita o tarde más de 3 s bebe 3 tragos y canta el anuncio de «Fiambres La Última Cena»."},
+    {"id":"basica_107","categorias":["basica"],"texto":"Desde {J1}, frases que jamás querrías oír al dentista. Quien repita o tarde más de 3 s bebe 3 tragos y se disculpa con la boca anestesiada."},
+    {"id":"basica_108","categorias":["basica"],"texto":"{J1}, empieza la historia. «Perdimos a la abuela intentando {accion}».\nAñadid una frase por turno. Quien se atasque más de 3 s bebe 3 tragos."},
+    {"id":"basica_109","categorias":["basica"],"texto":"Desde {J1}, mostrad por turnos usos de {objeto} contra los zombis. Quien repita o tarde más de 3 s bebe 3 tragos y se convierte en uno."},
+    {"id":"basica_110","categorias":["basica"],"texto":"Desde {J1}, brindad por malas decisiones. Todos corean «¡Y lo volvería a hacer!». Quien repita o tarde más de 3 s bebe 3 tragos y brinda llorando."},
+    {"id":"basica_111","categorias":["basica"],"texto":"En círculo. Empieza {J1}. Gritos de cama que valen en un taller. Quien repita o tarde más de 3 s bebe 3 tragos y arranca como un diésel del 98."},
+    {"id":"basica_112","categorias":["basica"],"texto":"Desde {J1}, últimas palabras de quien compró {objeto}. Quien repita o tarde más de 3 s bebe 3 tragos y hace de fantasma."},
+    {"id":"basica_114","categorias":["basica"],"texto":"{J1}, imita una avería. En círculo, sumad ruidos sin parar hasta que {J1} grite «¡ITV!». Quien pare antes o siga después bebe 3 tragos."},
+
+    // Escenas a tres y público
+    {"id":"basica_115","categorias":["basica"],"minJugadores":3,"texto":"{J1} canta «{cancion}». {J2} marca el ritmo y {J3} baila como {animal}. El último en copiar el baile bebe 3 tragos."},
+    {"id":"basica_116","categorias":["basica"],"minJugadores":3,"texto":"{J1} hace de muerto. {J2} lee el testamento. {J3} reclama {objeto}.\nSi {J1} se ríe en 15 s, bebe 3 tragos. Si aguanta, los otros dos beben 3 tragos cada uno."},
+    {"id":"basica_117","categorias":["basica"],"minJugadores":3,"texto":"{J1} da las noticias. {J2} traduce a ladridos. {J3} conecta desde {lugar}. El público grita titulares. Quien salga del papel en 20 s bebe 3 tragos."},
+    {"id":"basica_118","categorias":["basica"],"minJugadores":3,"texto":"{J1} vende {mascota}. {J2} la imita. {J3} pide que le devuelvan el dinero.\nGritad «¡Estafa!» con cada precio. Si {J1} no da 3 precios en 20 s, bebe 3 tragos."},
+
+    {"id":"basica_121","categorias":["basica"],"minJugadores":3,"texto":"{J1} casa a {J2} con {objeto}. Cuando {J3} grite «¡Me opongo!», todos fingís un desmayo. El último bebe 3 tragos."},
+
+    {"id":"basica_129","categorias":["basica"],"texto":"Los solteros beben 3 tragos. Los de «es complicado» también, que nos conocemos."},
+    {"id":"basica_132","turnoFijo":26,"categorias":["basica"],"texto":"¡Todos de pie! Brindad por esta noche."},
+    {"id":"basica_133","categorias":["basica"],"texto":"¿Quién se ducha menos? Señalad a la de tres. Los más votados beben {numero} tragos cada uno."},
+
+    // ── 02 · ACCIÓN  [accion] ──
+    // Giros de guion
+    {"id":"accion_002","categorias":["accion"],"texto":"{J1}, inventa el nombre de tu partido político y promete algo que todo el grupo quiera.","duracion":1,"textoFin":"¡Audio filtrado! {J1}, pide perdón por gastarte el presupuesto en {lugar}. Repite tu promesa entre lágrimas o bebe 4 tragos.","etiquetaFin":"GIRO DE GUIÓN"},
+    {"id":"accion_003","categorias":["accion"],"minJugadores":3,"texto":"{J1}, elige a quien mejor baila. Que te enseñe su paso estrella.","duracion":2,"textoFin":"¡Eurovisión! Bailad ese paso al ritmo de {genero_musical}. El grupo os abuchea. Quien pase o pare antes de 15 s bebe 4 tragos.","etiquetaFin":"GIRO DE GUIÓN"},
+    {"id":"accion_004","categorias":["accion"],"texto":"{J1}, di qué dos palabras jamás querrías oír en una boda. Que {J2} las recuerde.","duracion":1,"textoFin":"{J1}, oficia la boda de {J2} con su ex. Cuela ambas palabras en los votos o bebe {castigo_maximo}.","etiquetaFin":"GIRO DE GUIÓN"},
+    {"id":"accion_007","categorias":["accion"],"texto":"{J1}, elige a tu representante. Que anuncie tu fichaje por el {equipo} por {dinero}.","duracion":2,"textoFin":"{J1} duraste 8 minutos en el equipo. Culpa a tu representante ante la prensa. Termina con «{excusa}» o bebe 4 tragos.","etiquetaFin":"GIRO DE GUIÓN"},
+    {"id":"accion_008","categorias":["accion"],"texto":"{J1}, pon nombre a un restaurante de lujo. {J2}, bautiza su plato estrella.","duracion":1,"textoFin":"{J2}, hay una demanda por intoxicación. Defiende el plato mientras {J1} hace de cliente moribundo. Quien se ría o pase bebe 3 tragos.","etiquetaFin":"GIRO DE GUIÓN"},
+    {"id":"accion_010","categorias":["accion"],"texto":"{J1}, el grupo elige una palabra que resuma tu vida amorosa. Repítela con orgullo.","duracion":2,"textoFin":"{J1} estrenas tu musical. Canta 10 s con {emocion}. Usa solo esa palabra o bebe 4 tragos.","etiquetaFin":"GIRO DE GUIÓN"},
+    {"id":"accion_011","categorias":["accion"],"texto":"{J1}, inventa un final feliz para tu próxima cita con {famoso}.","duracion":1,"textoFin":"¡Era una trampa de Hacienda! {J1} explica por qué cobraste {dinero} por la cita. Si tartamudeas, bebe 3 tragos.","etiquetaFin":"GIRO DE GUIÓN"},
+
+    // Escenas de grupo y desafíos
+    {"id":"accion_013","categorias":["accion"],"texto":"{J1}, subasta a {J2} como coche de segunda mano. Vende dos defectos como extras de lujo en 15 s o bebe 4 tragos."},
+    {"id":"accion_014","categorias":["accion"],"texto":"{J1}, intenta entrar en la discoteca. {J2} te para por ser demasiado sexy. Convence a {J2} bailando o bebe 3 tragos."},
+    {"id":"accion_015","categorias":["accion"],"texto":"{J1}, anuncia tu divorcio. Con cada aplauso alterna entre «te odio» y «vuelve». Aguanta 15 s o bebe 4 tragos."},
+    {"id":"accion_016","categorias":["accion"],"texto":"{J1}, saluda como la realeza. Cada cual te lanza un escándalo inventado. Responde a tres sin perder la sonrisa o bebe 4 tragos."},
+    {"id":"accion_017","categorias":["accion"],"minJugadores":3,"texto":"{J1} y {J2}, montad una bronca de vecinos a gritos mudos. El resto pone las voces. Quien se ría o pase bebe 3 tragos."},
+    {"id":"accion_018","categorias":["accion"],"texto":"{J1}, haz una pasarela en tres poses. Primera cita, juicio rápido y foto de la ficha policial. Si repites pose o pasas, bebe 3 tragos."},
+    {"id":"accion_019","categorias":["accion"],"texto":"{J1}, vende el curso «Cómo {accion} en 24 horas». Imita a un alumno al que le fue fatal o bebe 4 tragos."},
+    {"id":"accion_020","categorias":["accion"],"texto":"{J1}, pide 15 s de silencio por tu dignidad. El resto intenta hacerte reír sin tocarte. Si te ríes, bebe 3 tragos."},
+    {"id":"accion_021","categorias":["accion"],"minJugadores":3,"texto":"{J1}, declárate a {J2} con voz de subastador. Acelera cada vez que griten «¡Más!». Aguanta 10 s o bebe 4 tragos."},
+    {"id":"accion_022","categorias":["accion"],"texto":"{J1}, haz de entrenador en el descanso. Tu equipo pierde 8-0 contra una residencia de jubilados. Motívalos en 15 s o bebe 3 tragos."},
+
+    // Acción + HOT
+    {"id":"accion_023","categorias":["accion","hot"],"texto":"{J1}, baila para seducir sin usar los brazos. {J2} narra la final olímpica del baile. Quien pase o pare antes de 10 s bebe 4 tragos."},
+    {"id":"accion_024","categorias":["accion","hot"],"texto":"{J1}, abre un espectáculo de striptease sin quitarte nada. Termina con una pose de funcionario en huelga o bebe 4 tragos."},
+    {"id":"accion_025","categorias":["accion","hot"],"texto":"{J1}, da una clase de perreo con la seriedad de un notario. El grupo te sigue. Si te ríes en 10 s o pasas, bebe 3 tragos."},
+    {"id":"accion_026","categorias":["accion","hot"],"texto":"{J1}, intenta ligar con un cajero automático imaginario. Acaba pidiéndole matrimonio y un préstamo o bebe 4 tragos."},
+
+    // Acción + HOT con giro
+    {"id":"accion_027","categorias":["accion","hot"],"texto":"{J1}, inventa tu nombre artístico para un espectáculo de madrugada. {J2} te presenta a gritos.","duracion":1,"textoFin":"{J1} te has equivocado de evento. Entra en una reunión de vecinos con tu paso más sexy. Pide que arreglen el ascensor o bebe 4 tragos.","etiquetaFin":"GIRO DE GUIÓN"},
+    {"id":"accion_028","categorias":["accion","hot"],"texto":"{J1}, enseña al grupo tu mirada más seductora. {J2}, ponle nombre.","duracion":2,"textoFin":"{J1}, usa esa mirada para pedirle a {J2} que te devuelva la fianza del piso. Si te ríes o pasas, bebe 3 tragos.","etiquetaFin":"GIRO DE GUIÓN"},
+    {"id":"accion_029","categorias":["accion","hot"],"texto":"{J1}, di una frase irresistible para ligar. {J2}, elige una parte del cuerpo.","duracion":2,"textoFin":"{J1} repite la frase. Baila moviendo solo esa parte del cuerpo. Mira al frente 10 s o bebe 4 tragos.","etiquetaFin":"GIRO DE GUIÓN"},
+    {"id":"accion_030","categorias":["accion","hot"],"texto":"{J1}, inventa un anuncio de 5 s para tu línea de masajes. Termina con un susurro.","duracion":1,"textoFin":"Se ha cruzado la línea con una funeraria. {J1}, vende el masaje como «el descanso eterno» sin perder la voz sexy o bebe 4 tragos.","etiquetaFin":"GIRO DE GUIÓN"},
+    {"id":"accion_032","categorias":["accion"],"texto":"{J1} has ganado el premio al drama del grupo. Da las gracias fingiendo que lloras o bebe 3 tragos."},
+
+    // El juicio
+    {"id":"juicio_001","categorias":["accion"],"minJugadores":3,"texto":"El juicio · Acusan a {J1} de robarle la dentadura a su abuela para abrir una cerveza.\n{J2} defiende en 15 s. {J3} juzga. Condena = 3 tragos para {J1}.","familia":"juicio"},
+    {"id":"juicio_002","categorias":["accion"],"minJugadores":3,"texto":"El juicio · Acusan a {J1} de cobrar entrada en el funeral de su abuelo.\n{J2} defiende en 15 s. {J3} juzga. Condena = 3 tragos para {J1}.","familia":"juicio"},
+    {"id":"juicio_003","categorias":["accion"],"minJugadores":3,"texto":"El juicio · Acusan a {J1} de vender agua del váter como agua bendita.\n{J2} defiende en 15 s. {J3} juzga. Condena = 3 tragos para {J1}.","familia":"juicio"},
+    {"id":"juicio_004","categorias":["accion"],"minJugadores":3,"texto":"El juicio · Acusan a {J1} de fingir su muerte para salir del grupo de WhatsApp.\n{J2} defiende en 15 s. {J3} juzga. Condena = 3 tragos para {J1}.","familia":"juicio"},
+    {"id":"juicio_005","categorias":["accion"],"minJugadores":3,"texto":"El juicio · Acusan a {J1} de pedir un minuto de silencio y colar un anuncio.\n{J2} defiende en 15 s. {J3} juzga. Condena = 3 tragos para {J1}.","familia":"juicio"},
+    {"id":"juicio_006","categorias":["accion"],"minJugadores":3,"texto":"El juicio · Acusan a {J1} de robar el cobre de una residencia de ancianos.\n{J2} defiende en 15 s. {J3} juzga. Condena = 3 tragos para {J1}.","familia":"juicio"},
+    {"id":"juicio_007","categorias":["accion"],"minJugadores":3,"texto":"El juicio · Acusan a {J1} de usar las cenizas de su tío para marcar el campo de fútbol.\n{J2} defiende en 15 s. {J3} juzga. Condena = 3 tragos para {J1}.","familia":"juicio"},
+    {"id":"juicio_008","categorias":["accion"],"minJugadores":3,"texto":"El juicio · Acusan a {J1} de alquilar un ataúd como «estudio acogedor».\n{J2} defiende en 15 s. {J3} juzga. Condena = 3 tragos para {J1}.","familia":"juicio"},
+    {"id":"juicio_009","categorias":["accion"],"minJugadores":3,"texto":"El juicio · Acusan a {J1} de hacer un calvo en la foto del DNI.\n{J2} defiende en 15 s. {J3} juzga. Condena = 3 tragos para {J1}.","familia":"juicio"},
+    {"id":"juicio_010","categorias":["accion"],"minJugadores":3,"texto":"El juicio · Acusan a {J1} de cambiar el vino de misa por calimocho.\n{J2} defiende en 15 s. {J3} juzga. Condena = 3 tragos para {J1}.","familia":"juicio"},
+
+    // ── 03 · MÍMICA  [mimica] ──
+    // La pista se abre en el móvil sin avanzar de turno.
+    {"id":"mimica_001","categorias":["mimica"],"texto":"{J1} actúa. Adivinad el animal. Solo gestos. Tenéis 20 s.\nQuien acierte reparte 3 tragos. Si nadie acierta, {J1} bebe 3 tragos.","pista":"Un pingüino intentando ligar en {lugar}."},
+    {"id":"mimica_003","categorias":["mimica"],"texto":"{J1} actúa. Adivinad al personaje. Valen voces, frases y sonidos sin chivarlo. 20 s.\nQuien acierte reparte 3 tragos. Si nadie acierta, {J1} bebe 3 tragos.","pista":"Eres {personaje}. Despiertas con resaca y descubres que te han afeitado las cejas."},
+    {"id":"mimica_005","categorias":["mimica"],"minJugadores":3,"texto":"¿A quién del grupo imita {J1}? Valen voces, frases y sonidos sin chivarlo. 20 s.\nQuien acierte reparte 3 tragos. Si nadie acierta, {J1} bebe 3 tragos.","pista":"Copia a {J2} entrando de fiesta, saludando y bailando. No le señales."},
+    {"id":"mimica_006","categorias":["mimica"],"texto":"{J1} actúa. Adivinad al cantante. Valen voces, frases y sonidos sin chivarlo. 20 s.\nQuien acierte reparte 3 tragos. Si nadie acierta, {J1} bebe 3 tragos.","pista":"Eres {cantante} en {lugar}. Haz tu paso estrella y pelea con el micro."},
+    {"id":"mimica_007","categorias":["mimica"],"texto":"{J1} actúa. Adivinad al famoso. Valen voces, frases y sonidos sin chivarlo. 20 s.\nQuien acierte reparte 3 tragos. Si nadie acierta, {J1} bebe 3 tragos.","pista":"Imita a {famoso} pidiendo que le dejen entrar gratis en {lugar}."},
+    {"id":"mimica_009","categorias":["mimica"],"texto":"{J1} actúa. Adivinad al futbolista. Valen voces, frases y sonidos sin chivarlo. 20 s.\nQuien acierte reparte 3 tragos. Si nadie acierta, {J1} bebe 3 tragos.","pista":"Imita a {futbolista} en {lugar}. Marca un gol, celébralo y descubre que el VAR lo anula."},
+    {"id":"mimica_010","categorias":["mimica"],"texto":"{J1} actúa. Adivinad la profesión. Valen voces, frases y sonidos sin chivarlo. 20 s.\nQuien acierte reparte 3 tragos. Si nadie acierta, {J1} bebe 3 tragos.","pista":"Trabajas de {profesion}. Es tu primer día y tu única herramienta es {objeto}."},
+    {"id":"mimica_011","categorias":["mimica"],"texto":"{J1} actúa. Adivinad la película. Valen voces, frases y sonidos sin chivarlo. 20 s.\nQuien acierte reparte 3 tragos. Si nadie acierta, {J1} bebe 3 tragos.","pista":"Resume {pelicula} a cámara rápida. Haz tú todos los papeles."},
+    {"id":"mimica_012","categorias":["mimica"],"texto":"{J1} actúa. Adivinad el deporte. Solo gestos. Tenéis 20 s.\nQuien acierte reparte 3 tragos. Si nadie acierta, {J1} bebe 3 tragos.","pista":"Practica {deporte} a cámara rápida."},
+    {"id":"mimica_013","categorias":["mimica"],"texto":"{J1} actúa. Adivinad el lugar. Valen voces, frases y sonidos sin chivarlo. 20 s.\nQuien acierte reparte 3 tragos. Si nadie acierta, {J1} bebe 3 tragos.","pista":"Estás en {lugar}. Enseña dónde estás antes de intentar {accion}."},
+    {"id":"mimica_014","categorias":["mimica"],"texto":"{J1} actúa. Adivinad al personaje. Valen voces, frases y sonidos sin chivarlo. 20 s.\nQuien acierte reparte 3 tragos. Si nadie acierta, {J1} bebe 3 tragos.","pista":"Imita a {personaje} intentando {accion}. Remata con su gesto más típico."},
+    {"id":"mimica_015","categorias":["mimica"],"texto":"{J1} actúa. Adivinad al deportista. Valen voces, frases y sonidos sin chivarlo. 20 s.\nQuien acierte reparte 3 tragos. Si nadie acierta, {J1} bebe 3 tragos.","pista":"Eres {deportista}. Explica por qué has perdido contra tu abuela."},
+    {"id":"mimica_016","categorias":["mimica"],"texto":"{J1} actúa. Adivinad el objeto. Valen voces, frases y sonidos sin chivarlo. 20 s.\nQuien acierte reparte 3 tragos. Si nadie acierta, {J1} bebe 3 tragos.","pista":"Te casas con {objeto}. Enséñalo con gestos, ponle el anillo y descubre que te engaña."},
+
+    // Mímica doble con público
+    {"id":"mimica_017","categorias":["mimica"],"minJugadores":3,"texto":"{J1} y {J2} actúan. Adivinad al famoso. Valen voces, frases y sonidos sin chivarlo. 30 s.\nQuien acierte reparte 3 tragos. Si nadie acierta, ambos beben 3 tragos.","pista":"{J1} imita a {famoso}. {J2} es su guardaespaldas en {lugar}. Los fans os rodean."},
+    {"id":"mimica_018","categorias":["mimica"],"minJugadores":3,"texto":"{J1} y {J2} actúan. Adivinad al personaje. Valen voces, frases y sonidos sin chivarlo. 30 s.\nQuien acierte reparte 3 tragos. Si nadie acierta, ambos beben 3 tragos.","pista":"{J1} es {personaje}. {J2} es dentista y le arranca el diente equivocado."},
+    {"id":"mimica_019","categorias":["mimica"],"minJugadores":3,"texto":"{J1} y {J2} actúan. Adivinad al futbolista. Valen voces, frases y sonidos sin chivarlo. 30 s.\nQuien acierte reparte 3 tragos. Si nadie acierta, ambos beben 3 tragos.","pista":"{J1} imita a {futbolista}. {J2} arbitra, le saca tres rojas y le pide un autógrafo."},
+    {"id":"mimica_020","categorias":["mimica"],"minJugadores":3,"texto":"{J1} y {J2} actúan. Adivinad la película. Valen voces, frases y sonidos sin chivarlo. 30 s.\nQuien acierte reparte 3 tragos. Si nadie acierta, ambos beben 3 tragos.","pista":"Recread {pelicula}. {J1} protagoniza la escena y {J2} hace de todos los demás."},
+    {"id":"mimica_021","categorias":["mimica"],"minJugadores":3,"texto":"{J1} y {J2} actúan. Adivinad el deporte. Solo gestos. Tenéis 30 s.\nQuien acierte reparte 3 tragos. Si nadie acierta, ambos beben 3 tragos.","pista":"Final de {deporte}. {J1} intenta ganar y {J2} hace trampas cada vez más descaradas."},
+    {"id":"mimica_022","categorias":["mimica"],"minJugadores":4,"texto":"¿A quién del grupo imitan {J1} y {J2}? Valen voces, frases y sonidos sin chivarlo. 30 s.\nQuien acierte reparte 3 tragos. Si nadie acierta, ambos beben 3 tragos.","pista":"Los dos sois {J3}. {J1} imita cómo llega a la fiesta y {J2} cómo sale a las seis."},
+    {"id":"mimica_023","categorias":["mimica"],"minJugadores":3,"texto":"{J1} y {J2} actúan. Adivinad el animal. Valen voces, frases y sonidos sin chivarlo. 30 s.\nQuien acierte reparte 3 tragos. Si nadie acierta, ambos beben 3 tragos.","pista":"{J1} imita a {animal}. {J2} intenta darle una pastilla y acaba tomándosela por error."},
+    {"id":"mimica_024","categorias":["mimica"],"minJugadores":3,"texto":"{J1} y {J2} actúan. Adivinad el lugar. Valen voces, frases y sonidos sin chivarlo. 30 s.\nQuien acierte reparte 3 tragos. Si nadie acierta, ambos beben 3 tragos.","pista":"Estáis en {lugar}. {J1} hace de guía turístico y {J2} intenta robar todo lo que señala."},
+
+    {"id":"mimica_026","categorias":["mimica"],"texto":"{J1}, imita a {J2} dejando un audio a su ex. Si le haces reír en 10 s, reparte 3 tragos. Si no, bebe 3 tragos."},
+    {"id":"mimica_028","categorias":["mimica"],"texto":"{J1}, imita a {J2} ganando la lotería. {J2}, imita a {J1} perdiendo el boleto. Quien se ría primero bebe 3 tragos."},
+
+    // Espejos y duelos
+    {"id":"mimica_029","categorias":["mimica"],"texto":"{J1}, imita a {animal}. {J2} copia sus gestos 2 s después. Aguantad 15 s. Quien se ría o pierda el ritmo bebe {castigo_maximo}."},
+    {"id":"mimica_030","categorias":["mimica"],"texto":"{J1} y {J2}, imitad cómo baila el otro en {lugar}. A los 10 s, cambiad a cámara lenta. Quien se ría primero bebe 3 tragos."},
+    {"id":"multi_001","categorias":["mimica","accion"],"texto":"{J1}, huye de {animal} a cámara lenta. {J2} pone los efectos de sonido. Quien se ría en 15 s bebe 3 tragos."},
+
+    // ── 04 · REDES SOCIALES  [redes] ──
+    {"id":"redes_001","categorias":["redes"],"texto":"{J1}, enseña tu última foto de la galería. Preséntala como una obra de arte. Ponle título en 5 s o bebe 3 tragos."},
+    {"id":"redes_004","categorias":["redes"],"texto":"{J1}, elige tu último emoji. {J2}, explica en 10 s por qué es una prueba de infidelidad. Si {J1} no se ríe, bebes 3 tragos."},
+    {"id":"redes_005","categorias":["redes"],"texto":"{J1}, manda al grupo un audio de ruptura dedicado a {comida}. Hazlo con {emocion} y sin reírte o bebe 4 tragos."},
+
+    // Notas de Instagram
+    {"id":"redes_007","categorias":["redes"],"texto":"{J1}, sube esta nota a Instagram o bebe 4 tragos.\n«Hoy toca {accion}»"},
+
+    // Notas picantes · Redes + HOT
+    {"id":"redes_010","categorias":["redes","hot"],"texto":"{J1}, publica en Notas de Instagram o bebe 5 tragos.\n«Perdí {juguete}. Pago por silencio»"},
+
+    // ── 05 · DILEMAS  [dilema] ──
+    // Voto simultáneo · Las opciones son hipotéticas
+    {"id":"dilema_002","categorias":["dilema"],"texto":"¿Qué elegiría {J1}? A la de tres.\n👍 Besar a {J2} delante de todos\n👎 Que {J2} le escriba el próximo mensaje a su crush\nLa minoría bebe 3 tragos. ¿Empate? Beben todos."},
+    {"id":"dilema_003","categorias":["dilema"],"texto":"¿Qué le daría más miedo a {J1}? A la de tres.\n👍 Que {J2} lea su último chat\n👎 Que su ex cuente cómo acabó la relación\nLa minoría bebe 3 tragos. ¿Empate? Beben todos."},
+    {"id":"dilema_004","categorias":["dilema"],"texto":"¿Qué preferiría {J1}? A la de tres.\n👍 Compartir cama con {J2} un mes\n👎 Compartir cuenta bancaria una semana\nLa minoría bebe 3 tragos. ¿Empate? Beben todos."},
+    {"id":"dilema_005","categorias":["dilema"],"minJugadores":3,"texto":"¿Con quién se iría {J1} a una isla desierta? A la de tres.\n👍 Con {J2} y sin comida\n👎 Con {J3} y sin poder hablar\nLa minoría bebe 3 tragos. ¿Empate? Beben todos."},
+    {"id":"dilema_006","categorias":["dilema"],"minJugadores":3,"texto":"¿Qué sería peor para {J1}? A la de tres.\n👍 Que {J2} organice su boda\n👎 Que {J3} dé el discurso sin censura\nLa minoría bebe 3 tragos. ¿Empate? Beben todos."},
+    {"id":"dilema_007","categorias":["dilema"],"texto":"¿Qué secreto queréis saber? A la de tres.\n👍 Quién de aquí os ha puesto a parir\n👎 Quién de aquí ha querido besaros\nLa minoría bebe 3 tragos. ¿Empate? Beben todos."},
+    {"id":"dilema_008","categorias":["dilema"],"texto":"¿Qué preferiría {J1}? A la de tres.\n👍 Una cita a ciegas elegida por {J2}\n👎 Volver a quedar con su peor ex\nLa minoría bebe 3 tragos. ¿Empate? Beben todos."},
+    {"id":"dilema_009","categorias":["dilema"],"texto":"¿Qué dolería más? A la de tres.\n👍 Que tu ligue te llame por otro nombre\n👎 Que acierte tu nombre y lo diga con asco\nLa minoría bebe 3 tragos. ¿Empate? Beben todos."},
+    {"id":"dilema_011","categorias":["dilema"],"texto":"¿Qué haría antes {J1} por {dinero}? A la de tres.\n👍 Tatuarse la firma de {J2}\n👎 Dejar que {J2} le corte el pelo a oscuras\nLa minoría bebe 3 tragos. ¿Empate? Beben todos."},
+    {"id":"dilema_012","categorias":["dilema"],"texto":"¿Qué sería peor en vuestro funeral? A la de tres.\n👍 Que {J1} enseñe los borradores del móvil\n👎 Que {J2} abra un turno de quejas\nLa minoría bebe 3 tragos. ¿Empate? Beben todos."},
+    {"id":"dilema_013","categorias":["dilema"],"texto":"¿Qué preferiríais descubrir? A la de tres.\n👍 Quién vendría a vuestro entierro\n👎 Quién iría solo por el picoteo\nLa minoría bebe 3 tragos. ¿Empate? Beben todos."},
+    {"id":"dilema_014","categorias":["dilema"],"texto":"¿Qué sería peor para {J1}? A la de tres.\n👍 Que {J2} elija su próximo tatuaje\n👎 Que su madre elija dónde va\nLa minoría bebe 3 tragos. ¿Empate? Beben todos."},
+    {"id":"dilema_015","categorias":["dilema"],"texto":"¿Qué haría {J1}? A la de tres.\n👍 Presentar a {J2} como pareja en Navidad\n👎 Fingir que no conoce a {J2} en pleno viaje juntos\nLa minoría bebe 3 tragos. ¿Empate? Beben todos."},
+    {"id":"dilema_016","categorias":["dilema"],"minJugadores":3,"texto":"¿A quién salvaría {J1} de los zombis? A la de tres.\n👍 A {J2} con un mordisco\n👎 A {J3} que quiere volver por el cargador\nLa minoría bebe 3 tragos. ¿Empate? Beben todos."},
+
+    // Señalamientos
+    {"id":"dilema_018","categorias":["dilema"],"texto":"¿Quién es más rojo que un semáforo en huelga? Señalad a la de tres. Los más votados beben 3 tragos."},
+    {"id":"dilema_019","categorias":["dilema"],"texto":"¿Quién se volvería más facha en cuanto heredase dos pisos? Señalad a la de tres. Los más votados beben 3 tragos."},
+    {"id":"dilema_020","categorias":["dilema"],"texto":"¿Quién montaría una dictadura el primer día de presidente de la comunidad? Señalad a la de tres. Los más votados beben 3 tragos."},
+    {"id":"dilema_022","categorias":["dilema"],"texto":"¿Quién vendería al grupo por un puesto de concejal y una plaza de garaje? Señalad a la de tres. Los más votados beben 3 tragos."},
+    {"id":"dilema_023","categorias":["dilema"],"texto":"¿Quién diría «yo era como un hijo» al enterarse de que hay herencia? Señalad a la de tres. Los más votados beben 3 tragos."},
+    {"id":"dilema_024","categorias":["dilema"],"texto":"¿Quién fingiría su muerte por no devolver 20 euros? Señalad a la de tres. Los más votados beben 3 tragos."},
+    {"id":"dilema_025","categorias":["dilema"],"texto":"¿Quién tendría dos familias y aun así aparecería en todos los planes? Señalad a la de tres. Los más votados beben 3 tragos."},
+    {"id":"dilema_026","categorias":["dilema"],"texto":"¿Quién se colaría en un funeral por el catering y acabaría dando el pésame a cámara? Señalad a la de tres. Los más votados beben 3 tragos."},
+    {"id":"dilema_027","categorias":["dilema"],"texto":"¿Quién acabaría en un documental de crímenes por una bronca en el chat de vecinos? Señalad a la de tres. Los más votados beben 3 tragos."},
+    {"id":"dilema_028","categorias":["dilema"],"texto":"¿Quién se liaría con su ex en la boda de su ex? Señalad a la de tres. Los más votados beben 3 tragos."},
+    {"id":"dilema_029","categorias":["dilema"],"texto":"¿Quién se enamoraría del agente que le está poniendo una multa? Señalad a la de tres. Los más votados beben 3 tragos."},
+    {"id":"dilema_030","categorias":["dilema"],"texto":"¿Quién diría «odio el drama» justo antes de reventar el grupo? Señalad a la de tres. Los más votados beben 3 tragos."},
+
+    // Dilemas + HOT · Voto simultáneo
+    {"id":"dilema_031","categorias":["dilema","hot"],"texto":"¿Qué te daría más vergüenza en la cama? A la de tres.\n👍 {problema_hot1}\n👎 {problema_hot2}\nLa minoría bebe 3 tragos. ¿Empate? Beben todos."},
+    {"id":"dilema_033","categorias":["dilema","hot"],"texto":"Una sola postura para toda la vida. A la de tres.\n👍 {postura1}\n👎 {postura2}\nLa minoría bebe 3 tragos. ¿Empate? Beben todos."},
+    {"id":"dilema_034","categorias":["dilema","hot"],"texto":"¿Qué superpoder eliges? A la de tres.\n👍 {superpoder_hot1}\n👎 {superpoder_hot2}\nLa minoría bebe 3 tragos. ¿Empate? Beben todos."},
+    {"id":"dilema_035","categorias":["dilema","hot"],"texto":"¿Qué te cortaría más el rollo al besar a alguien? A la de tres.\n👍 «{frase_hot1}»\n👎 «{frase_hot2}»\nLa minoría bebe 3 tragos. ¿Empate? Beben todos."},
+    {"id":"dilema_036","categorias":["dilema","hot"],"texto":"¿Qué prefieres que se oiga cada vez que ligas? A la de tres.\n👍 {sonido_hot1}\n👎 {sonido_hot2}\nLa minoría bebe 3 tragos. ¿Empate? Beben todos."},
+    {"id":"dilema_037","categorias":["dilema","hot"],"texto":"¿Qué te daría más corte llevar a la cena familiar por error? A la de tres.\n👍 {juguete1}\n👎 {juguete2}\nLa minoría bebe 3 tragos. ¿Empate? Beben todos."},
+    {"id":"dilema_038","categorias":["dilema","hot"],"texto":"¿Con qué maldición te quedas? A la de tres.\n👍 Tu ex narra tus citas\n👎 Tu madre elige tus fotos de Tinder\nLa minoría bebe 3 tragos. ¿Empate? Beben todos."},
+    {"id":"dilema_039","categorias":["dilema","hot"],"texto":"¿Qué probarías antes con tu pareja? A la de tres.\n👍 {fetiche1}\n👎 {fetiche2}\nLa minoría bebe 3 tragos. ¿Empate? Beben todos."},
+    {"id":"dilema_040","categorias":["dilema","hot"],"texto":"En pleno polvo, ¿qué sería peor? A la de tres.\n👍 Aplausos del vecino\n👎 Que el reloj te felicite por hacer cardio\nLa minoría bebe 3 tragos. ¿Empate? Beben todos."},
+    {"id":"dilema_043","categorias":["dilema","hot"],"texto":"¿Qué regalo elegiría {J1}? Recordad su voto. A la de tres.\n👍 {juguete1}\n👎 {juguete2}\nLa minoría bebe 3 tragos. ¿Empate? Beben todos.","duracion":1,"textoFin":"{J1} regalaste eso en el amigo invisible de la oficina. Explica por qué es material de trabajo o bebe 3 tragos.","etiquetaFin":"GIRO DE GUIÓN"},
+    {"id":"dilema_044","categorias":["dilema","hot"],"texto":"¿Qué preferiría {J1}? A la de tres.\n👍 Besarse con {J2}\n👎 Que {J2} le haga un baile privado\nLa minoría bebe 3 tragos. ¿Empate? Beben todos."},
+    {"id":"dilema_047","categorias":["dilema","hot"],"texto":"¿Qué le daría más corte a {J1}? A la de tres.\n👍 Que {J2} sepa con quién fantasea\n👎 Que sepa quién le dejó con las ganas\nLa minoría bebe 3 tragos. ¿Empate? Beben todos."},
+    {"id":"dilema_048","categorias":["dilema","hot"],"minJugadores":3,"texto":"¿Qué sería peor para {J1}? A la de tres.\n👍 Que {J2} narre su última noche de sexo\n👎 Que {J3} la puntúe como jurado olímpico\nLa minoría bebe 3 tragos. ¿Empate? Beben todos."},
+    {"id":"dilema_049","categorias":["dilema","hot"],"texto":"¿Con qué se quedaría {J1}? A la de tres.\n👍 Un beso de {J2} en {lugar_hot}\n👎 Una noche con su crush sin poder tocarse\nLa minoría bebe 3 tragos. ¿Empate? Beben todos."},
+    {"id":"dilema_050","categorias":["dilema","hot"],"texto":"¿Qué preferiría {J1}? A la de tres.\n👍 Que {J2} sepa cuándo finge un orgasmo\n👎 Saber cuántas veces se lo han fingido\nLa minoría bebe 3 tragos. ¿Empate? Beben todos."},
+
+    // Dilemas + HOT · Señalamientos
+    {"id":"dilema_051","categorias":["dilema","hot"],"texto":"¿Quién fingiría un orgasmo tan bien que le darían un Goya? Señalad a la de tres. Los más votados beben 3 tragos."},
+    {"id":"dilema_052","categorias":["dilema","hot"],"texto":"¿Quién se enamoraría de su lío de una noche antes de encontrar los pantalones? Señalad a la de tres. Los más votados beben 3 tragos."},
+    {"id":"dilema_053","categorias":["dilema","hot"],"texto":"¿Quién tendría {juguete} en la mesilla y diría que es para la espalda? Señalad a la de tres. Los más votados beben 3 tragos."},
+    {"id":"dilema_054","categorias":["dilema","hot"],"texto":"¿Quién mandaría un «¿sigues despierto?» desde su propia boda? Señalad a la de tres. Los más votados beben 3 tragos."},
+    {"id":"dilema_055","categorias":["dilema","hot"],"texto":"¿Quién sería capaz de ligar diciendo «{frase_hot}»? Señalad a la de tres. Los más votados beben 3 tragos."},
+    {"id":"dilema_056","categorias":["dilema","hot"],"texto":"¿Quién montaría un OnlyFans y acabaría dando consejos fiscales? Señalad a la de tres. Los más votados beben 3 tragos."},
+    {"id":"dilema_057","categorias":["dilema","hot"],"texto":"¿Quién se ganaría el apodo «{apodo_hot}» tras una noche de fiesta? Señalad a la de tres. Los más votados beben 3 tragos."},
+    {"id":"dilema_058","categorias":["dilema","hot"],"texto":"¿Quién se llevaría una cita a {lugar_hot} y lo llamaría escapada romántica? Señalad a la de tres. Los más votados beben 3 tragos."},
+    {"id":"dilema_059","categorias":["dilema","hot"],"texto":"¿Quién se grabaría un audio sexy y se lo mandaría al grupo de vecinos? Señalad a la de tres. Los más votados beben 3 tragos."},
+    {"id":"dilema_060","categorias":["dilema","hot"],"texto":"¿Quién pediría una segunda cita después de confundir el nombre de su ligue tres veces? Señalad a la de tres. Los más votados beben 3 tragos."},
+
+    // ── 06 · YO NUNCA  [yo_nunca] ──
+    // Sin dar nombres
+    {"id":"yo_nunca_001","categorias":["yo_nunca"],"texto":"Yo nunca he pensado que alguien de aquí es demasiado {rasgo_grupo}.\n¿Te ha pasado? 3 tragos sin dar nombres."},
+    {"id":"yo_nunca_004","categorias":["yo_nunca"],"texto":"Yo nunca he pensado que alguien de aquí debería dejar a su pareja.\n¿Te ha pasado? 3 tragos sin dar nombres."},
+    {"id":"yo_nunca_005","categorias":["yo_nunca"],"texto":"Yo nunca he pensado que dos de aquí se han liado.\n¿Te ha pasado? 3 tragos sin dar nombres."},
+    {"id":"yo_nunca_006","categorias":["yo_nunca"],"texto":"Yo nunca he preferido que alguien de aquí faltara a la quedada.\n¿Te ha pasado? 3 tragos sin dar nombres."},
+    {"id":"yo_nunca_007","categorias":["yo_nunca"],"texto":"Yo nunca he silenciado a alguien de aquí para no tener que fingir interés por su vida.\n¿Te ha pasado? 3 tragos sin dar nombres."},
+    {"id":"yo_nunca_008","categorias":["yo_nunca"],"texto":"Yo nunca he pensado que alguien de aquí liga más por insistencia que por encanto.\n¿Te ha pasado? 3 tragos sin dar nombres."},
+    {"id":"yo_nunca_011","categorias":["yo_nunca"],"texto":"Yo nunca he dicho «hacéis muy buena pareja» pensando «esto no llega al verano».\n¿Te ha pasado? 3 tragos sin dar nombres."},
+    {"id":"yo_nunca_013","categorias":["yo_nunca"],"texto":"Yo nunca he contado un secreto del grupo empezando por «no te lo puedo contar, pero…».\n¿Te ha pasado? 3 tragos sin dar nombres."},
+    {"id":"yo_nunca_014","categorias":["yo_nunca"],"texto":"Yo nunca he creado otro chat para hablar de alguien de este grupo.\n¿Te ha pasado? 3 tragos sin dar nombres."},
+    {"id":"yo_nunca_015","categorias":["yo_nunca"],"texto":"Yo nunca he pensado que alguien de aquí sería insoportable como compañero de piso.\n¿Te ha pasado? 3 tragos sin dar nombres."},
+    {"id":"yo_nunca_016","categorias":["yo_nunca"],"texto":"Yo nunca he fingido reírme de la historia que alguien de aquí repite cada vez que bebe.\n¿Te ha pasado? 3 tragos sin dar nombres."},
+
+    // Tensión y ligues
+    {"id":"yo_nunca_021","categorias":["yo_nunca"],"texto":"Yo nunca he querido besar a alguien de aquí.\n¿Te ha pasado? 3 tragos sin dar nombres."},
+    {"id":"yo_nunca_023","categorias":["yo_nunca"],"texto":"Yo nunca he imaginado cómo sería en la cama alguien de este grupo.\n¿Te ha pasado? 3 tragos sin dar nombres."},
+    {"id":"yo_nunca_025","categorias":["yo_nunca"],"texto":"Yo nunca he sentido atracción por la pareja de un amigo.\n¿Te ha pasado? 3 tragos."},
+    {"id":"yo_nunca_026","categorias":["yo_nunca"],"texto":"Yo nunca he pensado en otra persona mientras besaba a alguien.\n¿Te ha pasado? 3 tragos."},
+    {"id":"yo_nunca_027","categorias":["yo_nunca"],"texto":"Yo nunca he tenido ganas de liarme con dos personas de este grupo la misma noche.\n¿Te ha pasado? 3 tragos sin dar nombres."},
+    {"id":"yo_nunca_030","categorias":["yo_nunca"],"texto":"Yo nunca he dicho «¿me avisas cuando llegues?» solo para seguir ligando.\n¿Te ha pasado? 3 tragos."},
+    {"id":"yo_nunca_031","categorias":["yo_nunca"],"texto":"Yo nunca he llamado «amistad» a algo que no habría sabido explicar a mi pareja.\n¿Te ha pasado? 3 tragos."},
+    {"id":"yo_nunca_032","categorias":["yo_nunca"],"texto":"Yo nunca he sentido celos de alguien con quien juraba que no quería nada.\n¿Te ha pasado? 3 tragos."},
+    {"id":"yo_nunca_034","categorias":["yo_nunca"],"texto":"Yo nunca he vuelto a hablar por aburrimiento con alguien que seguía pillado por mí.\n¿Te ha pasado? 3 tragos."},
+    {"id":"yo_nunca_035","categorias":["yo_nunca"],"texto":"Yo nunca he dado falsas esperanzas para que me siguieran invitando.\n¿Te ha pasado? 3 tragos."},
+    {"id":"yo_nunca_036","categorias":["yo_nunca"],"texto":"Yo nunca he tenido que preguntar al día siguiente el nombre de mi ligue.\n¿Te ha pasado? 3 tragos."},
+    {"id":"yo_nunca_038","categorias":["yo_nunca"],"texto":"Yo nunca he tenido un lío que todavía no conoce nadie de aquí.\n¿Te ha pasado? 3 tragos."},
+    {"id":"yo_nunca_039","categorias":["yo_nunca"],"texto":"Yo nunca he pensado «como nos quedemos a solas, la liamos» con alguien de aquí.\n¿Te ha pasado? 3 tragos sin dar nombres."},
+    {"id":"yo_nunca_040","categorias":["yo_nunca"],"texto":"Yo nunca he esperado una carta de Flipp para tener una excusa para ligar.\n¿Te ha pasado? 3 tragos."},
+
+    // Fiesta y resacas
+    {"id":"yo_nunca_041","categorias":["yo_nunca"],"texto":"Yo nunca he dicho «estoy llegando» cuando todavía estaba en casa.\n¿Te ha pasado? 3 tragos."},
+    {"id":"yo_nunca_042","categorias":["yo_nunca"],"texto":"Yo nunca he fingido una llamada para escapar de alguien que me estaba tirando la caña.\n¿Te ha pasado? 3 tragos."},
+    {"id":"yo_nunca_043","categorias":["yo_nunca"],"texto":"Yo nunca he perdido de vista a mis amigos y he acabado de fiesta con desconocidos.\n¿Te ha pasado? 3 tragos."},
+    {"id":"yo_nunca_044","categorias":["yo_nunca"],"texto":"Yo nunca he llorado en el baño de una discoteca y he salido bailando mi canción favorita.\n¿Te ha pasado? 3 tragos."},
+    {"id":"yo_nunca_045","categorias":["yo_nunca"],"texto":"Yo nunca he dicho «una y nos vamos» y he acabado desayunando fuera.\n¿Te ha pasado? 3 tragos."},
+    {"id":"yo_nunca_047","categorias":["yo_nunca"],"texto":"Yo nunca he despertado con algo que la noche anterior pertenecía a un bar.\n¿Te ha pasado? 3 tragos."},
+    {"id":"yo_nunca_048","categorias":["yo_nunca"],"texto":"Yo nunca he fingido olvidar lo de anoche porque me convenía.\n¿Te ha pasado? 3 tragos."},
+    {"id":"yo_nunca_050","categorias":["yo_nunca"],"texto":"Yo nunca he oído «tenemos que hablar de ayer» y he empezado a sudar sin saber por qué.\n¿Te ha pasado? 3 tragos."},
+
+    // Móvil, redes y ex
+    {"id":"yo_nunca_051","categorias":["yo_nunca"],"texto":"Yo nunca he enseñado una captura justo a la persona de la que hablaba.\n¿Te ha pasado? 3 tragos."},
+    {"id":"yo_nunca_052","categorias":["yo_nunca"],"texto":"Yo nunca he subido una historia para que la viera una sola persona.\n¿Te ha pasado? 3 tragos."},
+    {"id":"yo_nunca_053","categorias":["yo_nunca"],"texto":"Yo nunca he buscado a la nueva pareja de mi ex y he acabado en el perfil de su madre.\n¿Te ha pasado? 3 tragos."},
+    {"id":"yo_nunca_054","categorias":["yo_nunca"],"texto":"Yo nunca he dado un «me gusta» por accidente en una foto de hace más de dos años.\n¿Te ha pasado? 3 tragos."},
+    {"id":"yo_nunca_055","categorias":["yo_nunca"],"texto":"Yo nunca he pedido ayuda al grupo de WhatsApp para escribir un mensaje de ruptura.\n¿Te ha pasado? 3 tragos."},
+    {"id":"yo_nunca_056","categorias":["yo_nunca"],"texto":"Yo nunca he renombrado un contacto para ocultar quién me escribía.\n¿Te ha pasado? 3 tragos."},
+    {"id":"yo_nunca_058","categorias":["yo_nunca"],"texto":"Yo nunca he borrado un mensaje y luego he mentido sobre lo que ponía.\n¿Te ha pasado? 3 tragos."},
+    {"id":"yo_nunca_060","categorias":["yo_nunca"],"texto":"Yo nunca me he arrepentido por la mañana de mandar un «¿sigues despierto?».\n¿Te ha pasado? 3 tragos."},
+
+    // HOT · Solo con ambas categorías activas
+    {"id":"yo_nunca_062","categorias":["yo_nunca","hot"],"texto":"Yo nunca me he tocado pensando en alguien que está aquí.\n¿Te ha pasado? 3 tragos sin dar nombres."},
+    {"id":"yo_nunca_064","categorias":["yo_nunca","hot"],"texto":"Yo nunca he fingido un orgasmo para terminar antes.\n¿Te ha pasado? 3 tragos."},
+    {"id":"yo_nunca_065","categorias":["yo_nunca","hot"],"texto":"Yo nunca he exagerado los gemidos porque me estaba oyendo alguien en otra habitación.\n¿Te ha pasado? 3 tragos."},
+    {"id":"yo_nunca_066","categorias":["yo_nunca","hot"],"texto":"Yo nunca he tenido sexo en {lugar_hot}.\n¿Te ha pasado? 3 tragos."},
+    {"id":"yo_nunca_067","categorias":["yo_nunca","hot"],"texto":"Yo nunca he tenido que parar en pleno sexo por un ataque de risa.\n¿Te ha pasado? 3 tragos."},
+    {"id":"yo_nunca_068","categorias":["yo_nunca","hot"],"texto":"Yo nunca he pensado en mi ex mientras tenía sexo con otra persona.\n¿Te ha pasado? 3 tragos."},
+    {"id":"yo_nunca_070","categorias":["yo_nunca","hot"],"texto":"Yo nunca he usado {juguete} y luego he tenido que esconderlo a toda prisa.\n¿Te ha pasado? 3 tragos."},
+    {"id":"yo_nunca_071","categorias":["yo_nunca","hot"],"texto":"Yo nunca he dicho «{frase_hot}» en la cama.\n¿Te ha pasado? 3 tragos."},
+    {"id":"yo_nunca_072","categorias":["yo_nunca","hot"],"texto":"Yo nunca he probado {postura} y he acabado con un calambre.\n¿Te ha pasado? 3 tragos."},
+    {"id":"yo_nunca_073","categorias":["yo_nunca","hot"],"texto":"Yo nunca he vuelto a quedar con alguien que me caía fatal solo porque el sexo era bueno.\n¿Te ha pasado? 3 tragos."},
+    {"id":"yo_nunca_075","categorias":["yo_nunca","hot"],"texto":"Yo nunca he tenido que disimular que acababa de masturbarme.\n¿Te ha pasado? 3 tragos."},
+    {"id":"yo_nunca_076","categorias":["yo_nunca","hot"],"texto":"Yo nunca he mentido sobre el número de personas con las que me he acostado.\n¿Te ha pasado? 3 tragos."},
+    {"id":"yo_nunca_077","categorias":["yo_nunca","hot"],"texto":"Yo nunca he revisado 3 veces a quién le mandé un mensaje sexual.\n¿Te ha pasado? 3 tragos."},
+    {"id":"yo_nunca_078","categorias":["yo_nunca","hot"],"texto":"Yo nunca he llamado a alguien por otro nombre en pleno sexo.\n¿Te ha pasado? 3 tragos."},
+    {"id":"yo_nunca_079","categorias":["yo_nunca","hot"],"texto":"Yo nunca he usado una excusa para irme justo después de acostarme con alguien.\n¿Te ha pasado? 3 tragos."},
+
+    // Faroles · Votación simultánea
+    {"id":"yo_nunca_082","categorias":["yo_nunca"],"texto":"{J1}, cuenta una burrada que hiciste por ligar. Votad 👍 real o 👎 inventada. {J1}, cuenta la verdad. Quien falle bebe 3 tragos."},
+    {"id":"yo_nunca_083","categorias":["yo_nunca"],"texto":"Yo nunca he abierto el grifo para fingir que me lavaba las manos. Si lo has hecho, bebe 5 tragos. Si no, reparte 5 tragos."},
+    {"id":"yo_nunca_085","categorias":["yo_nunca"],"texto":"Yo nunca al revés. Empieza {J1}. Dad una vuelta en círculo contando algo que sí hayáis hecho. Quien NO lo haya hecho bebe 3 tragos."},
+
+    // ── 07 · DUELOS  [duelo] ──
+    {"id":"especial_008","categorias":["duelo"],"minJugadores":4,"texto":"{J1} y {J2}, elegid a una persona distinta cada uno. Esas dos personas jugarán en vuestro nombre.","duracion":1,"cierrePrioritario":true,"textoFin":"Tema: {categoria_palabras}. Empieza el representante de {J1}.\nQuien repita o tarde más de 3 s bebe 4 tragos. Quien lo eligió también.","etiquetaFin":"GIRO DE GUIÓN"},
+    {"id":"multi_002","categorias":["duelo","cultura_musica"],"texto":"{J1} y {J2}, alternad nombres de cantantes. Quien repita o tarde más de 3 s bebe 3 tragos."},
+    {"id":"duelo_002","categorias":["duelo"],"texto":"{J1} contra {J2}. Encadenad palabras por la última sílaba. Casa → sapo → pollo. Quien falle o tarde más de 3 s bebe 3 tragos."},
+    {"id":"duelo_004","categorias":["duelo"],"texto":"{J1} empieza con «Érase una vez un cadáver…». Sigue {J2}. Alternad 3 palabras por turno. Quien falle o tarde más de 3 s bebe 3 tragos."},
+
+    // Rapidez mental
+    {"id":"duelo_006","categorias":["duelo"],"texto":"{J1} y {J2} estáis ligando y {situacion}. Seguid ligando con una frase por turno. Quien repita o tarde más de 5 s bebe 4 tragos."},
+    {"id":"duelo_007","categorias":["duelo"],"texto":"{J1} contra {J2}. ¿Qué podríais encontrar en {lugar}? Una cosa por turno. Quien repita o tarde más de 3 s bebe 3 tragos."},
+
+    // Piques con jurado
+    {"id":"duelo_008","categorias":["duelo"],"minJugadores":3,"texto":"{J1} y {J2}, inventad un delito que mandaría al otro a la cárcel. Votad la acusación más original. {J3} desempata. Quien pierda bebe 4 tragos."},
+    {"id":"duelo_010","categorias":["duelo"],"minJugadores":3,"texto":"{J1} defiende legalizar {accion}. {J2} pide prohibirlo. Tenéis 15 s cada uno. El grupo vota y {J3} desempata. Quien pierda bebe 4 tragos."},
+    {"id":"duelo_011","categorias":["duelo"],"minJugadores":3,"texto":"{J1} y {J2}, intentad conquistar a {J3} con vuestra peor frase para ligar. {J3} elige quién se lleva la cita. El otro bebe 3 tragos."},
+    {"id":"duelo_012","categorias":["duelo"],"minJugadores":3,"texto":"{J1} y {J2}, inventad un titular falso sobre {J3}. El resto vota el más creíble. {J3} desempata. Quien pierda bebe 4 tragos."},
+    {"id":"duelo_013","categorias":["duelo"],"minJugadores":3,"texto":"{J1} y {J2}, pelead por la alcaldía de {ciudad}. Prometed una barbaridad cada uno. El resto vota y {J3} desempata. Quien pierda bebe 3 tragos."},
+
+    // Duelos + HOT
+    {"id":"duelo_014","categorias":["duelo","hot"],"texto":"{J1} contra {J2}. Por turnos, sinónimos de pene. Quien repita o tarde más de 3 s bebe 4 tragos."},
+    {"id":"duelo_015","categorias":["duelo","hot"],"texto":"{J1} contra {J2}. Por turnos, cosas que jamás diríais durante el sexo. Quien repita o tarde más de 3 s bebe 4 tragos."},
+    {"id":"duelo_016","categorias":["duelo","hot"],"texto":"{J1} contra {J2}. Por turnos, sitios donde echar un polvo. Quien repita o tarde más de 3 s bebe 4 tragos."},
+    {"id":"duelo_017","categorias":["duelo","hot"],"texto":"{J1} contra {J2}. Por turnos, inventad títulos porno para una parodia de {famoso}. Quien repita o tarde más de 6 s bebe 4 tragos."},
+    {"id":"duelo_018","categorias":["duelo","hot"],"texto":"{J1} contra {J2}. Por turnos, motivos para fingir un orgasmo. Quien repita o tarde más de 3 s bebe 4 tragos."},
+    {"id":"duelo_022","categorias":["duelo"],"texto":"Pillan a {J1} y {J2} en {lugar} con {objeto}. Tenéis 10 s cada uno para culpar al otro. {J3} elige la peor excusa. Su autor bebe 4 tragos.","minJugadores":3},
+
+    // Sincronizados
+    {"id":"sincronizados_001","categorias":["duelo"],"minJugadores":2,"texto":"Sincronizados · {J1} y {J2}, a la de tres.\n¿Quién de aquí vendería al grupo por un kebab?\nSi coincidís, repartid 3 tragos. Si no, bebed 3 tragos cada uno.","familia":"sincronizados"},
+    {"id":"sincronizados_002","categorias":["duelo"],"minJugadores":2,"texto":"Sincronizados · {J1} y {J2}, a la de tres.\n¿Qué animal soltaríais en la boda de vuestro ex?\nSi coincidís, repartid 3 tragos. Si no, bebed 3 tragos cada uno.","familia":"sincronizados"},
+    {"id":"sincronizados_003","categorias":["duelo"],"minJugadores":2,"texto":"Sincronizados · {J1} y {J2}, a la de tres.\n¿Qué canción pondríais al bajar un ataúd?\nSi coincidís, repartid 3 tragos. Si no, bebed 3 tragos cada uno.","familia":"sincronizados"},
+    {"id":"sincronizados_004","categorias":["duelo"],"minJugadores":2,"texto":"Sincronizados · {J1} y {J2}, a la de tres.\n¿A qué famoso no le dejaríais ni un euro?\nSi coincidís, repartid 3 tragos. Si no, bebed 3 tragos cada uno.","familia":"sincronizados"},
+    {"id":"sincronizados_005","categorias":["duelo"],"minJugadores":2,"texto":"Sincronizados · {J1} y {J2}, a la de tres.\n¿Qué parte del cuerpo os tatuaríais por 50 €?\nSi coincidís, repartid 3 tragos. Si no, bebed 3 tragos cada uno.","familia":"sincronizados"},
+    {"id":"sincronizados_006","categorias":["duelo"],"minJugadores":2,"texto":"Sincronizados · {J1} y {J2}, a la de tres.\n¿Quién de aquí fingiría un desmayo para no pagar?\nSi coincidís, repartid 3 tragos. Si no, bebed 3 tragos cada uno.","familia":"sincronizados"},
+    {"id":"sincronizados_007","categorias":["duelo"],"minJugadores":2,"texto":"Sincronizados · {J1} y {J2}, a la de tres.\n¿Qué objeto del baño usaríais contra un zombi?\nSi coincidís, repartid 3 tragos. Si no, bebed 3 tragos cada uno.","familia":"sincronizados"},
+    {"id":"sincronizados_008","categorias":["duelo"],"minJugadores":2,"texto":"Sincronizados · {J1} y {J2}, a la de tres.\n¿Qué político se colaría en un bufé libre?\nSi coincidís, repartid 3 tragos. Si no, bebed 3 tragos cada uno.","familia":"sincronizados"},
+    {"id":"sincronizados_009","categorias":["duelo"],"minJugadores":2,"texto":"Sincronizados · {J1} y {J2}, a la de tres.\n¿Qué emoji mandaríais para dejar a vuestra pareja?\nSi coincidís, repartid 3 tragos. Si no, bebed 3 tragos cada uno.","familia":"sincronizados"},
+    {"id":"sincronizados_010","categorias":["duelo"],"minJugadores":2,"texto":"Sincronizados · {J1} y {J2}, a la de tres.\n¿Qué profesión jamás pondríais en Tinder?\nSi coincidís, repartid 3 tragos. Si no, bebed 3 tragos cada uno.","familia":"sincronizados"},
+    {"id":"sincronizados_011","categorias":["duelo"],"minJugadores":2,"texto":"Sincronizados · {J1} y {J2}, a la de tres.\n¿Qué salsa le echaríais a una cucaracha frita?\nSi coincidís, repartid 3 tragos. Si no, bebed 3 tragos cada uno.","familia":"sincronizados"},
+    {"id":"sincronizados_012","categorias":["duelo"],"minJugadores":2,"texto":"Sincronizados · {J1} y {J2}, a la de tres.\n¿Quién de aquí acabaría en una secta por el desayuno gratis?\nSi coincidís, repartid 3 tragos. Si no, bebed 3 tragos cada uno.","familia":"sincronizados"},
+
+    // ── 08 · HOT  [hot] ──
+    // Confesiones
+    {"id":"hot_001","categorias":["hot"],"texto":"{J1}, ¿cuál es la peor frase que han usado para ligar contigo? Imita la voz. Si alguien la ha usado, que beba 3 tragos."},
+    {"id":"hot_002","categorias":["hot"],"texto":"{J1}, confiesa algo que te dé morbo y no sepas explicar. Quien lo comparta brinda contigo con 3 tragos."},
+    {"id":"hot_003","categorias":["hot"],"texto":"{J1}, ¿qué mensaje subido de tono te alegraste de no enviar? Vale inventarlo. Si el grupo se lo cree, reparte 3 tragos."},
+    {"id":"hot_004","categorias":["hot"],"texto":"{J1}, ¿cuál ha sido tu mayor gatillazo mental en plena faena? También vale uno inventado. Si hay risas, reparte 3 tragos."},
+    {"id":"hot_005","categorias":["hot"],"texto":"¿Cuánto morbo os da {fetiche}? Del 1 al 10. Mostrad la nota con los dedos a la vez. Quien coincida con {J1} bebe 3 tragos."},
+    {"id":"hot_006","categorias":["hot"],"texto":"{J1}, ¿qué te cortaría más el rollo que oír «{frase_hot}»? Supera la frase en 5 s o bebe 3 tragos."},
+    {"id":"hot_008","categorias":["hot"],"texto":"{J1} ¿has fingido un orgasmo? Antes de responder deja que el grupo lo adivine. Quien falle bebe 3 tragos."},
+    {"id":"hot_009","categorias":["hot"],"texto":"Puntuad del 1 al 10 el morbo de una cita en {lugar_hot}. Si tu nota se aleja 5 puntos o más de la de {J1}, bebe 3 tragos."},
+    {"id":"hot_010","categorias":["hot"],"texto":"{J1}, cuenta una anécdota de cama, real o inventada. Todos deciden si mientes. Quien falle bebe 3 tragos."},
+    {"id":"hot_011","categorias":["hot"],"texto":"{J1}, ¿qué canción te daría más vergüenza que sonara en pleno polvo? Tararea el estribillo. Quien la reconozca reparte 3 tragos."},
+    {"id":"hot_012","categorias":["hot"],"texto":"{J1}, ¿qué es lo más ridículo que has hecho para parecer sexy? Recrea la pose. Si nadie se ríe, reparte 3 tragos."},
+    {"id":"hot_013","categorias":["hot"],"texto":"{J1}, ¿perdonarías que te dijeran «{frase_hot}» justo después del sexo? Quien discrepe bebe 3 tragos."},
+    {"id":"hot_015","categorias":["hot"],"texto":"{J1}, ¿qué mentira piadosa soltarías si {situacion_hot}? Improvisa sin reírte en 5 s o bebe 3 tragos."},
+
+    // En círculo
+    {"id":"hot_026","categorias":["hot"],"texto":"En círculo. Empieza {J1}. Cosas que os dan morbo y no salen en las pelis porno. Quien repita o tarde más de 3 s bebe 3 tragos."},
+    {"id":"hot_028","categorias":["hot"],"texto":"En círculo. Empieza {J1}. Frases que valen en la cama y en un examen de conducir. Quien repita o tarde más de 3 s bebe 3 tragos."},
+    {"id":"hot_030","categorias":["hot"],"texto":"En círculo. Empieza {J1}. Sitios donde echar un polvo sería una putada para el de limpieza. Quien repita o tarde más de 3 s bebe 3 tragos."},
+    {"id":"hot_031","categorias":["hot"],"texto":"En círculo. Empieza {J1}. Formas de pedir sexo como si fuerais de la realeza. Quien repita o tarde más de 3 s bebe 3 tragos."},
+    {"id":"hot_033","categorias":["hot"],"texto":"En círculo. Empieza {J1}. Piropos de mierda que incluyan «{palabra}». Quien repita o tarde más de 3 s bebe 3 tragos."},
+    {"id":"hot_034","categorias":["hot"],"texto":"En círculo. Empieza {J1}. Títulos para un tutorial de cómo sobrevivir a {postura}. Quien repita o tarde más de 3 s bebe 3 tragos."},
+    {"id":"hot_035","categorias":["hot"],"texto":"En círculo. Empieza {J1}. Frases que sirven para un orgasmo y para un gol en el descuento. Quien repita o tarde más de 3 s bebe 3 tragos."},
+
+    // Entre jugadores
+    {"id":"hot_046","categorias":["hot"],"texto":"{J1}, di 3 cosas atractivas de {J2} en 10 s. Si le sacas una sonrisa, reparte 3 tragos."},
+    {"id":"hot_048","categorias":["hot"],"texto":"{J1} y {J2}, soltad a la vez vuestro mejor nombre artístico de stripper. Si alguno se ríe, bebe 3 tragos."},
+    {"id":"hot_049","categorias":["hot"],"texto":"{J1}, inventa la biografía de Tinder de {J2} en 7 palabras. Si {J2} la usaría, reparte 3 tragos."},
+    {"id":"hot_050","categorias":["hot"],"texto":"{J1}, vende a {J2} una noche de pasión en {lugar_hot} como si fueras agente inmobiliario. Si cuela, reparte 3 tragos."},
+    {"id":"hot_053","categorias":["hot"],"texto":"{J1}, dile «{frase_hot}» a {J2} con {emocion}. Si se ríe, le tocan 3 tragos. Si aguanta, te tocan a ti."},
+    {"id":"hot_054","categorias":["hot"],"texto":"{J1}, presenta a {J2} como estrella de un espectáculo para adultos. Incluye «{apodo_hot}» o bebe {castigo_maximo}."},
+    {"id":"hot_055","categorias":["hot"],"texto":"{J1}, inventa una excusa para justificar que llevas {juguete} a la oficina. {J2} hace de jefe. Si se ríe, reparte 3 tragos."},
+    {"id":"hot_057","categorias":["hot"],"texto":"{J1} y {J2} ¿qué emoji usaría {J2} para proponer una noche de pasión? Responded a la vez. Si coincidís, cada uno elige quién bebe 3 tragos."},
+    {"id":"hot_058","categorias":["hot"],"texto":"{J1}, rompe con {J2} porque te has enamorado de {objeto}. {J2}, intenta recuperarle. Quien se ría antes bebe 3 tragos."},
+    {"id":"hot_059","categorias":["hot"],"texto":"{J1} y {J2}, discutid en susurros durante 10 s. ¿Quién rompió la cama? Quien suba la voz bebe 3 tragos."},
+
+    // Rankings
+    {"id":"hot_061","categorias":["hot"],"texto":"{J1}, piensa en un famoso adulto con quien pasarías la noche. Da una pista. Si nadie acierta en 10 s, bebe 3 tragos."},
+    {"id":"hot_064","categorias":["hot"],"texto":"¿Qué sitio os da más morbo para una cita?\n1 · {lugar_hot1}\n2 · {lugar_hot2}\n3 · {lugar_hot3}\nVotad con los dedos. Quien coincida con {J1} bebe 3 tragos."},
+    {"id":"hot_065","categorias":["hot"],"texto":"{J1}, di qué profesión te pone más. Véndenos sus ventajas en la cama en 5 s o bebe 3 tragos."},
+
+    // Retos picantes
+    {"id":"hot_066","categorias":["hot"],"texto":"{J1}, lee la lista de la compra con voz de línea erótica. Incluye {comida} y {bebida} sin reírte o bebe 3 tragos."},
+    {"id":"hot_068","categorias":["hot"],"texto":"{J1}, anuncia {juguete} como el regalo estrella del Día de la Madre. Si te ríes antes de decir el precio, bebe 3 tragos."},
+    {"id":"hot_069","categorias":["hot"],"texto":"{J1}, narra {postura} como un partido. Sin gestos. Si cantas gol sin reírte, reparte 3 tragos."},
+    {"id":"hot_070","categorias":["hot"],"texto":"{J1}, eres {profesion_hot}. Improvisa tu buzón de voz. Di «{palabra}» en 10 s o bebe {castigo_maximo}."},
+    {"id":"hot_071","categorias":["hot"],"texto":"{J1}, intenta seducir a {objeto} como si fuera el amor de tu vida. Si nadie se ríe en 10 s, bebe 3 tragos."},
+    {"id":"hot_073","categorias":["hot"],"texto":"{J1}, eres un cura que nunca ha visto {juguete}. Da 10 s de educación sexual. Si sales del papel, bebe 3 tragos."},
+    {"id":"hot_074","categorias":["hot"],"texto":"{J1}, canta «{cancion}» para ligar sin despertar a tus padres. Si dejas de susurrar antes de 10 s, bebe {castigo_maximo}."},
+    {"id":"hot_075","categorias":["hot"],"texto":"{J1}, pide una pizza imaginaria como si fuera una proposición indecente. Cuela «extra de salsa» sin reírte y reparte 3 tragos."},
+
+    // Giros de guion
+    {"id":"hot_076","categorias":["hot"],"texto":"{J1}, inventa un nombre de perfume y un eslogan sensual en 10 s o bebe 3 tragos.","duracion":1,"textoFin":"{J1}, tu perfume huele {olor_hot}. Repite el eslogan con cara de placer. Si haces una mueca, bebe 3 tragos.","etiquetaFin":"GIRO DE GUIÓN"},
+    {"id":"hot_078","categorias":["hot"],"texto":"{J1}, elige una canción para una noche romántica. Tienes 5 s o bebes 3 tragos.","duracion":1,"textoFin":"{J1}, los vecinos se han quejado. Canta tu canción imitando {sonido_hot} durante 5 s o bebe 3 tragos.","etiquetaFin":"GIRO DE GUIÓN"},
+    {"id":"hot_079","categorias":["hot"],"texto":"{J1}, presume de ser especialista en {postura}. Inventa un récord mundial en 5 s o bebe 3 tragos.","duracion":1,"textoFin":"{J1}, te han retirado el récord de {postura} por dopaje. Da una rueda de prensa sin reírte o bebe 3 tragos.","etiquetaFin":"GIRO DE GUIÓN"},
+    {"id":"hot_080","categorias":["hot"],"texto":"{J1} y {J2}, inventad un nombre para vuestro hotel del amor en 10 s o bebed 3 tragos cada uno.","duracion":1,"textoFin":"Primera reseña del hotel. {J1}, quéjate de {sonido_hot}. {J2}, véndelo como servicio prémium. Quien se ría bebe 3 tragos.","etiquetaFin":"GIRO DE GUIÓN"},
+    {"id":"hot_081","categorias":["hot"],"texto":"{J1}, quítate una prenda sin enseñar la ropa interior. Si pasas, bebe 5 tragos."},
+
+    // ── 09 · VIRUS  [virus] ──
+    {"id":"caos_011","categorias":["virus"],"texto":"{J1} y {J2}, cambiad de identidad 5 turnos. Copiad la voz y los gestos del otro y usad su nombre. Quien responda a su nombre real bebe 4 tragos.","duracion":5,"cierrePrioritario":true,"textoFin":"{J1} y {J2}, cada cual a su cuerpo. No se admiten devoluciones.","etiquetaFin":"FIN DE VIRUS"},
+    {"id":"caos_016","categorias":["virus"],"texto":"{J1}, guiña un ojo a alguien. Esa persona bebe 3 tragos y hace el siguiente guiño. Un guiño por turno durante 5 turnos. ¡Empezad ya!","duracion":5,"cierrePrioritario":true,"textoFin":"¡Alto el fuego! Se acabaron los disparos. Si alguien te guiña un ojo ahora, es que le gustas.","etiquetaFin":"FIN DE VIRUS"},
+    {"id":"mimica_027","categorias":["virus"],"texto":"{J1}, responde a cada risa de {J2} con una carcajada de villano. Dura 4 turnos contando este. Al final veremos si has fallado.","duracion":4,"textoFin":"{J1}, se acabó la risa malvada. Si fallaste, bebe 3 tragos. Si copiaste todas, reparte 3 tragos.","etiquetaFin":"FIN DE VIRUS"},
+    {"id":"virus_001","categorias":["virus"],"texto":"{J1}, termina cada frase con «majestad». Si fallas, bebe 3 tragos.","duracion":[4,10],"textoFin":"{J1}, te has curado. Ya puedes hablar con normalidad, majestad.","etiquetaFin":"FIN DE VIRUS"},
+    {"id":"virus_002","categorias":["virus"],"texto":"{J1}, imita los gestos y la voz de {J2}. Si fallas, bebe 3 tragos.","duracion":[4,10],"textoFin":"{J1}, ya puedes volver a tener personalidad propia. O intentarlo.","etiquetaFin":"FIN DE VIRUS"},
+    {"id":"virus_003","categorias":["virus"],"texto":"{J1}, cada vez que te toque beber, elige a alguien para que beba lo mismo. No vale devolver los tragos.","duracion":[4,10],"textoFin":"{J1}, se cerró el grifo. Se acabó lo de invitar.","etiquetaFin":"FIN DE VIRUS"},
+    {"id":"virus_004","categorias":["virus"],"texto":"{J1}, eres un dictador de saldo. Pide todo por decreto. Si fallas, bebe 3 tragos.","duracion":[4,10],"textoFin":"{J1}, ha caído el régimen. Vuelve a pedir las cosas por favor.","etiquetaFin":"FIN DE VIRUS"},
+    {"id":"virus_005","categorias":["virus"],"texto":"{J1}, habla como una diva. Acaba cada opinión con «y lo sabes, cariño». Si fallas, bebe 3 tragos.","duracion":[4,10],"textoFin":"{J1}, se acabó la gala. Puedes soltar el drama, cariño.","etiquetaFin":"FIN DE VIRUS"},
+    {"id":"virus_006","categorias":["virus"],"texto":"{J1}, habla solo en susurros. ¿Subes la voz? Bebe 3 tragos.","duracion":[4,10],"textoFin":"{J1}, se acabó el ASMR. Ya puedes dar voces.","etiquetaFin":"FIN DE VIRUS"},
+    {"id":"virus_007","categorias":["virus"],"texto":"{J1}, habla como un pirata. Llama «grumete» a todo el mundo. Si fallas, bebe 3 tragos.","duracion":[4,10],"textoFin":"{J1}, has tocado tierra. Se acabó lo de grumete.","etiquetaFin":"FIN DE VIRUS"},
+    {"id":"virus_008","categorias":["virus"],"texto":"{J1}, copia la voz y los gestos de {personaje}. Si fallas, bebe 3 tragos.","duracion":[4,10],"textoFin":"{J1}, despídete como {personaje}. Ya puedes salir del papel.","etiquetaFin":"FIN DE VIRUS"},
+    {"id":"virus_009","categorias":["virus"],"texto":"{J1}, imita a {famoso} siempre que hables. Si fallas, bebe 3 tragos.","duracion":[4,10],"textoFin":"{J1}, se acabó el contrato de doble de {famoso}.","etiquetaFin":"FIN DE VIRUS"},
+    {"id":"virus_010","categorias":["virus"],"texto":"{J1} y {J2} bebéis lo mismo. Si una carta manda beber a uno, el otro le acompaña. Sin duplicar ni encadenar.","duracion":[4,10],"textoFin":"{J1} y {J2}, divorcio exprés. Cada cual vuelve a pagar sus cagadas.","etiquetaFin":"FIN DE VIRUS"},
+    {"id":"virus_012","categorias":["virus"],"texto":"{J1}, mete una palabra en inglés en cada frase. Si fallas, bebe 3 tragos.","duracion":[4,10],"textoFin":"{J1}, se acabó el Erasmus de garrafón. Vuelve el castellano.","etiquetaFin":"FIN DE VIRUS"},
+    {"id":"virus_016","categorias":["virus"],"texto":"{J1}, eres el abogado de {J2}. Por cada cagada suya grita «¡Protesto!» e inventa una excusa. Si fallas, bebe 3 tragos.","duracion":[4,10],"textoFin":"{J1}, quedas libre. Que {J2} se busque un abogado de verdad.","etiquetaFin":"FIN DE VIRUS"},
+    {"id":"virus_017","categorias":["virus"],"texto":"{J1} ¿alguien se ríe? Di «¡Ese chiste era mío!». Si fallas, bebe 3 tragos.","duracion":[4,10],"textoFin":"{J1}, se acabó el monopolio de la comedia.","etiquetaFin":"FIN DE VIRUS"},
+    {"id":"virus_018","categorias":["virus"],"texto":"{J1}, levanta un dedo y pide permiso a {J2} para hablar. Si hablas antes, bebe 3 tragos.","duracion":[4,10],"textoFin":"{J1}, ya tienes el alta de la guardería. Puedes hablar sin permiso.","etiquetaFin":"FIN DE VIRUS"},
+    {"id":"virus_019","categorias":["virus"],"texto":"{J1} ¿te señalan? Posa para la ficha policial y di «Sin mi abogado no hablo». Si fallas, bebe 3 tragos.","duracion":[4,10],"textoFin":"{J1}, sales por falta de pruebas. De momento.","etiquetaFin":"FIN DE VIRUS"},
+    {"id":"virus_020","categorias":["virus"],"texto":"{J1}, ahora eres «{apodo}». Si respondes a tu nombre de siempre, bebe 3 tragos.","duracion":[4,10],"textoFin":"Adiós, {apodo}. Vuelves a ser {J1}.","etiquetaFin":"FIN DE VIRUS"},
+    {"id":"virus_021","categorias":["virus"],"texto":"{J1} cierra cada frase con un precio y «IVA incluido». Bebe 3 tragos para continuar.","duracion":[4,10],"textoFin":"{J1}, ya puedes volver a decir gilipolleces gratis.","etiquetaFin":"FIN DE VIRUS"},
+    {"id":"virus_023","categorias":["virus"],"texto":"{J1}, ríete como un villano de dibujos. ¿Te sale tu risa normal? Bebe 3 tragos.","duracion":[4,10],"textoFin":"{J1}, el mal ha sido derrotado. Recuperas tu risa de mierda.","etiquetaFin":"FIN DE VIRUS"},
+    {"id":"virus_024","categorias":["virus"],"texto":"{J1}, eres el detector de mentiras. Empieza cada respuesta con «La máquina dice…». Si fallas, bebe 3 tragos.","duracion":[4,10],"textoFin":"{J1}, desconectamos los cables. Vuelve a mentir con normalidad.","etiquetaFin":"FIN DE VIRUS"},
+    {"id":"virus_025","categorias":["virus"],"texto":"{J1}, di «¡Eso lo inventé yo!» por cada cosa que mencione {J2}. Si fallas, bebe 3 tragos.","duracion":[4,10],"textoFin":"{J1}, la oficina de patentes te ha bloqueado.","etiquetaFin":"FIN DE VIRUS"},
+    {"id":"virus_026","categorias":["virus"],"texto":"{J1}, tararea una marcha fúnebre con cada carta nueva. Si fallas, bebe 3 tragos.","duracion":[4,10],"textoFin":"{J1}, puedes cortar la música. Ha resucitado el muerto.","etiquetaFin":"FIN DE VIRUS"},
+    {"id":"virus_027","categorias":["virus"],"texto":"{J1}, habla de ti en tercera persona. Cada «yo» te cuesta 3 tragos.","duracion":[4,10],"textoFin":"{J1}, se acabó la rueda de prensa. Ya puedes decir «yo».","etiquetaFin":"FIN DE VIRUS"},
+    {"id":"virus_030","categorias":["virus"],"texto":"{J1} ¿alguien le habla a {J2}? Pregúntale «¿Tiene cita?». Si fallas, bebe 3 tragos.","duracion":[4,10],"textoFin":"{J1}, termina tu turno de seguridad. {J2} queda a su suerte.","etiquetaFin":"FIN DE VIRUS"},
+    {"id":"virus_035","categorias":["virus"],"texto":"{J1} y {J2}, completad las frases del otro. Si uno dice una frase entera, bebéis 3 tragos cada uno.","duracion":[4,10],"textoFin":"{J1} y {J2}, ya podéis pensar por separado. Suerte con eso.","etiquetaFin":"FIN DE VIRUS"},
+    {"id":"virus_036","categorias":["virus"],"texto":"{J1} al decir «no» mueve un dedo como una abuela y di «¡Ay, ay, ay!». Si fallas, bebe 3 tragos.","duracion":[4,10],"textoFin":"{J1}, ya puedes decir que no sin echar la bronca.","etiquetaFin":"FIN DE VIRUS"},
+    {"id":"virus_037","categorias":["virus"],"texto":"{J1} ¿oyes tu nombre? Ponte firme y grita «¡Presente, mi sargento!». Si fallas, bebe 3 tragos.","duracion":[4,10],"textoFin":"{J1}, puedes romper filas.","etiquetaFin":"FIN DE VIRUS"},
+    {"id":"virus_039","categorias":["virus"],"texto":"{J1} ¿alguien dice «qué»? Mano al pecho y contesta «¡Que te quiero, coño!». Si fallas, bebe 3 tragos.","duracion":[4,10],"textoFin":"{J1}, se acabó la declaración de amor colectiva.","etiquetaFin":"FIN DE VIRUS"},
+    {"id":"virus_043","categorias":["virus"],"texto":"{J1} ¿oyes un número? Canta «¡Bingo!» y aplaude 2 veces. Si fallas, bebe 3 tragos.","duracion":[4,10],"textoFin":"{J1}, se cierra el bingo. El premio era una mierda.","etiquetaFin":"FIN DE VIRUS"},
+    {"id":"virus_044","categorias":["virus"],"texto":"{J1} y {J2}, hablad por walkie. Uno acaba con «cambio». El otro responde «recibido» con voz de robot. Quien falle bebe 3 tragos.","duracion":[4,10],"textoFin":"{J1} y {J2}, cambio y corto.","etiquetaFin":"FIN DE VIRUS"},
+    {"id":"virus_045","categorias":["virus"],"texto":"{J1} y {J2} ¿os miráis? Uno grita «¡Tierra!» y el otro «¡A la vista!». Si no lo hacéis, 3 tragos cada uno.","duracion":[4,10],"textoFin":"{J1} y {J2}, ya podéis miraros sin descubrir América.","etiquetaFin":"FIN DE VIRUS"},
+    {"id":"virus_046","categorias":["virus"],"texto":"{J1}, canta todo lo que digas. Si hablas normal, bebe 3 tragos.","duracion":[4,10],"textoFin":"{J1}, se acabó el musical. Nadie ha pedido un bis.","etiquetaFin":"FIN DE VIRUS"},
+    {"id":"virus_049","categorias":["virus"],"texto":"{J1} cada vez que digas «yo» saca pecho e imita 2 trompetas. Si fallas, bebe 3 tragos.","duracion":[4,10],"textoFin":"{J1}, tu ego ha despedido a la banda.","etiquetaFin":"FIN DE VIRUS"},
+    {"id":"virus_051","categorias":["virus"],"texto":"{J1} antes de preguntar levanta la mano y di «Profe, ¿esto entra en el examen?». Si fallas, bebe 3 tragos.","duracion":[4,10],"textoFin":"{J1}, ha sonado el timbre. Al recreo.","etiquetaFin":"FIN DE VIRUS"},
+    {"id":"virus_052","categorias":["virus"],"texto":"{J1} ¿oyes «vale»? Mira al vacío y susurra «Eso mismo dijo mi ex». Si fallas, bebe 3 tragos.","duracion":[4,10],"textoFin":"{J1}, ya lo has superado. O eso dices.","etiquetaFin":"FIN DE VIRUS"},
+    {"id":"virus_054","categorias":["virus"],"texto":"{J1} y {J2} sois un dúo de reguetón. Cuando uno acabe de hablar, el otro grita «¡Dale, papi!» o «¡Prrra!». Quien falle bebe 3 tragos.","duracion":[4,10],"textoFin":"{J1} y {J2}, el dúo se separa por diferencias de talento.","etiquetaFin":"FIN DE VIRUS"},
+    {"id":"virus_055","categorias":["virus"],"texto":"{J1}, mueve la boca mientras habla {J2} como si le doblaras la voz. Si te pilla con la boca cerrada, bebe 3 tragos.","duracion":[4,10],"textoFin":"{J1}, se acabó el doblaje. {J2} vuelve a estar en versión original.","etiquetaFin":"FIN DE VIRUS"},
+    {"id":"virus_056","categorias":["virus"],"texto":"El mentiroso. {J1}, responde mal en menos de 3 s. Cada acierto o retraso te cuesta 3 tragos.","duracion":[4,10],"textoFin":"{J1}, ya puedes decir la verdad. Si te acuerdas.","etiquetaFin":"FIN DE VIRUS"},
+    {"id":"virus_057","categorias":["virus"],"texto":"Ni sí ni no. {J1} no digas «sí», «no» ni «vale». Tampoco asientas ni niegues con la cabeza. Cada fallo cuesta 3 tragos.","duracion":[4,10],"textoFin":"{J1}, ya puedes decir que sí. O que no.","etiquetaFin":"FIN DE VIRUS"},
+    {"id":"virus_058","categorias":["virus"],"texto":"El traductor. {J1}, habla en un idioma inventado. {J2}, traduce todo lo que diga. Cada fallo cuesta 3 tragos.","duracion":4,"textoFin":"{J1} y {J2}, fin de la traducción. Ya podéis hablar por vuestra cuenta.","etiquetaFin":"FIN DE VIRUS"},
+    {"id":"virus_059","categorias":["virus"],"texto":"El eco. {J1} escucha a {J2}. Repite la última palabra de cada frase con voz ridícula. Cada fallo cuesta 3 tragos.","duracion":[4,10],"textoFin":"{J1}, se acabó el eco… eco…","etiquetaFin":"FIN DE VIRUS"},
+    {"id":"virus_060","categorias":["virus"],"texto":"El interrogador. {J1}, habla solo con preguntas. Cada fallo cuesta 3 tragos.","duracion":[4,10],"textoFin":"{J1}, ¿se acabó el interrogatorio? Se acabó.","etiquetaFin":"FIN DE VIRUS"},
+    {"id":"virus_061","categorias":["virus"],"texto":"Ministerio de Igualdad. {J1}, habla en inclusivo. Usa «elle», «todes» y «amigues». Cada fallo cuesta 3 tragos.","duracion":[4,10],"textoFin":"{J1}, se acabó tu turno en el ministerio. ¡Gracias a todes!","etiquetaFin":"FIN DE VIRUS"},
+    {"id":"virus_062","categorias":["virus"],"texto":"El patriarca. {J1}, mete «payo», «mi raza» o «primo» en cada frase. Cada fallo cuesta 3 tragos.","duracion":[4,10],"textoFin":"{J1}, ya puedes hablar sin llamar primo a nadie.","etiquetaFin":"FIN DE VIRUS"},
+    {"id":"virus_063","categorias":["virus"],"texto":"Hacienda. {J1}, cuando otra persona beba, reclama el 21 % de IVA con un «¿Y mi parte?». Cada despiste cuesta 3 tragos.","duracion":[4,10],"textoFin":"{J1}, se acabó la recaudación. No has visto ni un euro.","etiquetaFin":"FIN DE VIRUS"},
+    {"id":"virus_064","categorias":["virus"],"texto":"El cuñado. {J1}, empieza cada opinión con «A ver, yo de esto entiendo». Cada fallo cuesta 3 tragos.","duracion":[4,10],"textoFin":"{J1}, ya puedes admitir que no tienes ni idea.","etiquetaFin":"FIN DE VIRUS"},
+    {"id":"virus_065","categorias":["virus"],"texto":"El conspiranoico. {J1}, relaciona todo lo que digas con el Gobierno, las vacunas o el 5G. Cada fallo cuesta 3 tragos.","duracion":[4,10],"textoFin":"{J1}, fin de la conspiración. Eso quieren que creas.","etiquetaFin":"FIN DE VIRUS"},
+    {"id":"virus_066","categorias":["virus"],"texto":"El NPC. {J1}, solo puedes responder «Así es», «Interesante» o «No tengo esa información». Cada fallo cuesta 3 tragos.","duracion":[4,10],"textoFin":"{J1}, has desbloqueado el resto del diálogo.","etiquetaFin":"FIN DE VIRUS"},
+    {"id":"virus_067","categorias":["virus"],"texto":"El argentino. {J1}, mete «boludo», «che» o «pelotudo» en cada frase. Cada fallo cuesta 3 tragos.","duracion":[4,10],"textoFin":"{J1}, ya puedes dejar el «che», boludo.","etiquetaFin":"FIN DE VIRUS"},
+    {"id":"virus_068","categorias":["virus"],"texto":"El influencer. {J1}, cada vez que acabes de hablar pide likes, comentarios o suscripciones. Cada fallo cuesta 3 tragos.","duracion":[4,10],"textoFin":"{J1}, fin del directo. Te han visto tu madre y un bot.","etiquetaFin":"FIN DE VIRUS"},
+    {"id":"virus_069","categorias":["virus"],"texto":"El sacerdote. {J1}, santíguate cada vez que alguien diga una palabrota. Cada fallo cuesta 3 tragos.","duracion":[4,10],"textoFin":"{J1}, la misa ha terminado. Podéis ir en paz.","etiquetaFin":"FIN DE VIRUS"},
+    {"id":"virus_070","categorias":["virus"],"texto":"El facha. {J1}, termina cada frase con «¡Viva España!» o «Con Franco esto no pasaba». Cada fallo cuesta 3 tragos.","duracion":[4,10],"textoFin":"{J1}, puedes guardar la bandera.","etiquetaFin":"FIN DE VIRUS"},
+    {"id":"virus_071","categorias":["virus"],"texto":"El comunista. {J1}, cambia «mi» y «mío» por «nuestro». Llama «camarada» a todo el mundo. Cada fallo cuesta 3 tragos.","duracion":[4,10],"textoFin":"{J1}, recuperas la propiedad privada, camarada.","etiquetaFin":"FIN DE VIRUS"},
+    {"id":"virus_072","categorias":["virus"],"texto":"El pajillero. {J1}, di «Eso me pone» cada vez que oigas tu nombre. Cada fallo cuesta 3 tragos.","duracion":[4,10],"textoFin":"{J1}, ya pueden decir tu nombre sin ponerte a tono.","etiquetaFin":"FIN DE VIRUS"},
+    {"id":"virus_073","categorias":["virus"],"texto":"El ChatGPT. {J1}, empieza cada respuesta con «Como modelo de inteligencia artificial…». Cada fallo cuesta 3 tragos.","duracion":[4,10],"textoFin":"{J1}, has agotado el plan gratuito. Vuelve a pensar por tu cuenta.","etiquetaFin":"FIN DE VIRUS"},
+    {"id":"virus_074","categorias":["virus"],"texto":"El macarra. {J1}, termina cada frase mirando fijamente a alguien y diciendo «¿Algún problema?». Cada fallo cuesta 3 tragos.","duracion":[4,10],"textoFin":"{J1}, baja la mirada. Aquí no ha pasado nada.","etiquetaFin":"FIN DE VIRUS"},
+    {"id":"virus_075","categorias":["virus"],"texto":"El borracho. {J1}, arrastra las palabras y termina cada frase con «Yo controlo». Cada fallo cuesta 3 tragos.","duracion":[4,10],"textoFin":"{J1}, ya puedes vocalizar. No controlabas nada.","etiquetaFin":"FIN DE VIRUS"},
+    {"id":"virus_076","categorias":["virus"],"texto":"El funeral. {J1}, di «Era tan joven…» cada vez que otra persona beba. Cada fallo cuesta 3 tragos.","duracion":[4,10],"textoFin":"{J1}, se acabó el funeral. Al final era sed.","etiquetaFin":"FIN DE VIRUS"},
+    {"id":"virus_077","categorias":["virus"],"texto":"El novio tóxico. {J1}, cada vez que {J2} hable con alguien pregunta «¿Y ese quién es?». Cada fallo cuesta 3 tragos.","duracion":[4,10],"textoFin":"{J1}, deja que {J2} hable en paz.","etiquetaFin":"FIN DE VIRUS","minJugadores":3},
+    {"id":"virus_078","categorias":["virus"],"texto":"El puto amo. {J1}, felicítate en voz alta cada vez que completes una prueba. Cada fallo cuesta 3 tragos.","duracion":[4,10],"textoFin":"{J1}, ya puedes dejar de echarte flores.","etiquetaFin":"FIN DE VIRUS"},
+    {"id":"virus_079","categorias":["virus"],"texto":"El doblaje latino. {J1}, habla como si doblaras una peli de acción al español latino. Cada fallo cuesta 3 tragos.","duracion":[4,10],"textoFin":"{J1}, volvemos a la versión original.","etiquetaFin":"FIN DE VIRUS"},
+    {"id":"virus_080","categorias":["virus"],"texto":"El abogado del diablo. {J1}, lleva la contraria a todo lo que diga {J2}. Cada fallo cuesta 3 tragos.","duracion":[4,10],"textoFin":"{J1}, ya puedes darle la razón a {J2}.","etiquetaFin":"FIN DE VIRUS"},
+    {"id":"virus_081","categorias":["virus"],"texto":"El esclavo. {J1}, llama «mi señor» a {J2}. Haz una reverencia cada vez que te hable. Cada fallo cuesta 3 tragos.","duracion":[4,10],"textoFin":"{J1}, eres libre. Se acabaron las reverencias a {J2}.","etiquetaFin":"FIN DE VIRUS"},
+
+    // Misiones secretas
+    {"id":"mision_001","categorias":["virus"],"juego":"mision","minJugadores":2,"texto":"{J1}, tienes una misión secreta. Mira el móvil a solas.","pista":"Haz que alguien te llame gilipollas.","duracion":[5,10],"etiquetaFin":"FIN DE MISIÓN","textoFin":"{J1}, esta era tu misión:\nHaz que alguien te llame gilipollas.\n¿Lo has conseguido sin que la adivinen?"},
+    {"id":"mision_002","categorias":["virus"],"juego":"mision","minJugadores":2,"texto":"{J1}, tienes una misión secreta. Mira el móvil a solas.","pista":"Consigue que alguien te pregunte si estás borracho.","duracion":[5,10],"etiquetaFin":"FIN DE MISIÓN","textoFin":"{J1}, esta era tu misión:\nConsigue que alguien te pregunte si estás borracho.\n¿Lo has conseguido sin que la adivinen?"},
+    {"id":"mision_003","categorias":["virus"],"juego":"mision","minJugadores":2,"texto":"{J1}, tienes una misión secreta. Mira el móvil a solas.","pista":"Haz que alguien diga «yo no soy racista».","duracion":[5,10],"etiquetaFin":"FIN DE MISIÓN","textoFin":"{J1}, esta era tu misión:\nHaz que alguien diga «yo no soy racista».\n¿Lo has conseguido sin que la adivinen?"},
+    {"id":"mision_004","categorias":["virus"],"juego":"mision","minJugadores":3,"texto":"{J1}, tienes una misión secreta. Mira el móvil a solas.","pista":"Consigue que dos personas discutan sobre política.","duracion":[5,10],"etiquetaFin":"FIN DE MISIÓN","textoFin":"{J1}, esta era tu misión:\nConsigue que dos personas discutan sobre política.\n¿Lo has conseguido sin que la adivinen?"},
+
+    // ── 10 · REGLA GLOBAL  [regla_global] ──
+    {"id":"especial_012","categorias":["regla_global"],"texto":"{J1}, inventa una ley absurda para todos. Dura 5 turnos. Cada infracción cuesta 3 tragos.","duracion":5,"cierrePrioritario":true,"textoFin":"¡Golpe de Estado! Cae el régimen de {J1} y se deroga su ley.","etiquetaFin":"FIN DE REGLA"},
+    {"id":"regla_global_001","categorias":["regla_global"],"texto":"Usad apodos. Quien diga el nombre de otra persona bebe 3 tragos.","duracion":3,"textoFin":"Se acabaron los apodos. Ya podéis volver a utilizar vuestros nombres.","etiquetaFin":"FIN DE REGLA"},
+    {"id":"regla_global_002","categorias":["regla_global"],"texto":"Bebed con la mano que menos usáis. Si te pillan con la otra, bebe {castigo_maximo}.","duracion":[3,6],"textoFin":"Se acabó el cursillo de ambidiestros. Usad la mano que queráis.","etiquetaFin":"FIN DE REGLA"},
+    {"id":"regla_global_003","categorias":["regla_global"],"texto":"Cada palabrota cuesta 3 tragos. Sí, «joder» también cuenta.","duracion":[3,6],"textoFin":"Barra libre de tacos. Ya podéis desahogaros, cabrones.","etiquetaFin":"FIN DE REGLA"},
+    {"id":"regla_global_005","categorias":["regla_global"],"texto":"Prohibido decir «sí» o «no». A la primera que se te escape, 3 tragos.","duracion":[3,6],"textoFin":"Ya podéis decir «sí» o «no». ¿Ha sido tan difícil?","etiquetaFin":"FIN DE REGLA"},
+    {"id":"regla_global_006","categorias":["regla_global"],"texto":"Prohibido señalar con el dedo. Señalad con la barbilla o bebed 3 tragos.","duracion":[3,6],"textoFin":"Fin del concurso de papadas. Podéis usar los dedos.","etiquetaFin":"FIN DE REGLA"},
+    {"id":"regla_global_008","categorias":["regla_global"],"texto":"Reíos sin enseñar los dientes. Si se te ven, bebe 3 tragos.","duracion":[3,6],"textoFin":"Ya podéis enseñar la dentadura. Incluso la de repuesto.","etiquetaFin":"FIN DE REGLA"},
+    {"id":"regla_global_009","categorias":["regla_global"],"texto":"Antes de hablar decid «Con permiso, gentuza». Quien se lo salte bebe 3 tragos.","duracion":[3,6],"textoFin":"Se levanta la sesión. Podéis interrumpiros como siempre.","etiquetaFin":"FIN DE REGLA"},
+    {"id":"regla_global_010","categorias":["regla_global"],"texto":"Brindad por algo que hayáis perdido. Empezad con «En memoria de…». Quien repita o pase bebe 3 tragos.","duracion":[3,6],"textoFin":"Fin del velatorio. Vuestra dignidad sigue desaparecida.","etiquetaFin":"FIN DE REGLA"},
+    {"id":"regla_global_011","categorias":["regla_global"],"texto":"Si alguien dice «yo», los demás gritan «¡el burro delante!». El último bebe 3 tragos.","duracion":[3,6],"textoFin":"El burro se ha ido. Ya podéis hablar de vosotros.","etiquetaFin":"FIN DE REGLA"},
+    {"id":"regla_global_012","categorias":["regla_global"],"texto":"Leed cada carta en voz de teletienda. Quien lea con su voz normal bebe 3 tragos.","duracion":[3,6],"textoFin":"Fin de la oferta. Ya podéis leer sin vendernos nada.","etiquetaFin":"FIN DE REGLA"},
+    {"id":"regla_global_014","categorias":["regla_global"],"texto":"Llamaos por nombres de señora de pueblo. Quien use un nombre real bebe 3 tragos.","duracion":[3,6],"textoFin":"Adiós, Paqui. Adiós, Mari Pili. Recuperáis vuestros nombres.","etiquetaFin":"FIN DE REGLA"},
+    {"id":"regla_global_015","categorias":["regla_global"],"texto":"Si alguien dice «literalmente», tiene que demostrarlo con mímica o beber 3 tragos.","duracion":[3,6],"textoFin":"Ya podéis exagerar sin aportar pruebas.","etiquetaFin":"FIN DE REGLA"},
+    {"id":"regla_global_016","categorias":["regla_global"],"texto":"¿Has dicho «bro» o «tío»? Pide perdón por tu vocabulario de mierda o bebe 3 tragos.","duracion":[3,6],"textoFin":"Fin de la clase de lengua, bro.","etiquetaFin":"FIN DE REGLA"},
+    {"id":"regla_global_018","categorias":["regla_global"],"texto":"¿Acusas a alguien? Empieza con «Señoría» y acaba con un golpe de mazo imaginario. Si fallas, bebe 3 tragos.","duracion":[3,6],"textoFin":"Caso cerrado. Sois todos culpables.","etiquetaFin":"FIN DE REGLA"},
+    {"id":"regla_global_019","categorias":["regla_global"],"texto":"Prohibido decir «qué». Di «Ilumíname, desgraciado» en su lugar o bebe 3 tragos.","duracion":[3,6],"textoFin":"Se acabó la iluminación. ¿Qué?","etiquetaFin":"FIN DE REGLA"},
+    {"id":"regla_global_021","categorias":["regla_global"],"texto":"¿Alguien aplaude? Los demás hacéis una reverencia. El último bebe 3 tragos.","duracion":[3,6],"textoFin":"Se cierra el telón. Basta de hacer la pelota.","etiquetaFin":"FIN DE REGLA"},
+    {"id":"regla_global_022","categorias":["regla_global"],"texto":"Prohibido protestar por los tragos. El primer «no vale» de cada uno cuesta 3 tragos.","duracion":[3,6],"textoFin":"Se reabre el libro de reclamaciones. Nadie lo va a leer.","etiquetaFin":"FIN DE REGLA"},
+    {"id":"regla_global_023","categorias":["regla_global"],"texto":"¿Habéis hablado a la vez? Miraos y decid «Perdón, mi amor». Quien se ría primero bebe 3 tragos.","duracion":[3,6],"textoFin":"Se acabó el romance. Ya podéis pisaros las frases.","etiquetaFin":"FIN DE REGLA"},
+    {"id":"regla_global_024","categorias":["regla_global"],"texto":"Antes de cada reto, el grupo corea «¡Que lo haga su abogado!». Quien no se una bebe 3 tragos.","duracion":[3,6],"textoFin":"Los abogados han dimitido. Os toca defenderos solos.","etiquetaFin":"FIN DE REGLA"},
+    {"id":"regla_global_025","categorias":["regla_global"],"texto":"{J1} es el capitán durante 5 turnos.\nCuando beba, los demás le acompañan con 1 trago. Si ya os tocaba beber, no suméis otro.","duracion":5,"textoFin":"¡Fin de la travesía! {J1} deja de ser capitán. Cada uno vuelve a beber por su cuenta.","etiquetaFin":"FIN DE REGLA"},
+
+    // ── 11 · CULTURA GENERAL  [cultura_general] ──
+    {"id":"general_001","categorias":["cultura_general"],"texto":"Capitales europeas. Empieza {J1}.\nEn círculo. Quien falle, repita o tarde más de 3 s bebe 3 tragos."},
+    {"id":"general_002","categorias":["cultura_general"],"texto":"Países de América. Empieza {J1}.\nEn círculo. Quien falle, repita o tarde más de 3 s bebe 3 tragos."},
+    {"id":"general_003","categorias":["cultura_general"],"texto":"Ciudades españolas sin Madrid ni Barcelona. Empieza {J1}.\nEn círculo. Quien falle, repita o tarde más de 3 s bebe 3 tragos."},
+    {"id":"general_004","categorias":["cultura_general"],"texto":"Animales que pongan huevos. Empieza {J1}.\nEn círculo. Quien falle, repita o tarde más de 3 s bebe 3 tragos."},
+    {"id":"general_005","categorias":["cultura_general"],"texto":"Inventos que echarías de menos en un apocalipsis zombi. Empieza {J1}.\nEn círculo. Quien falle, repita o tarde más de 3 s bebe 3 tragos."},
+    {"id":"general_006","categorias":["cultura_general"],"texto":"Idiomas. Empieza {J1}.\nEn círculo. Quien falle, repita o tarde más de 3 s bebe 3 tragos."},
+    {"id":"general_007","categorias":["cultura_general"],"texto":"Ríos del mundo. Empieza {J1}.\nEn círculo. Quien falle, repita o tarde más de 3 s bebe 3 tragos."},
+    {"id":"general_008","categorias":["cultura_general"],"texto":"Islas. Empieza {J1}.\nEn círculo. Quien falle, repita o tarde más de 3 s bebe 3 tragos."},
+    {"id":"general_009","categorias":["cultura_general"],"texto":"Marcas de coches. Empieza {J1}.\nEn círculo. Quien falle, repita o tarde más de 3 s bebe 3 tragos."},
+    {"id":"general_010","categorias":["cultura_general"],"texto":"Países que no tienen mar. Empieza {J1}.\nEn círculo. Quien falle, repita o tarde más de 3 s bebe 3 tragos."},
+    {"id":"general_011","categorias":["cultura_general"],"texto":"Monumentos famosos. Empieza {J1}.\nEn círculo. Quien falle, repita o tarde más de 3 s bebe 3 tragos."},
+    {"id":"general_012","categorias":["cultura_general"],"texto":"Partes del cuerpo que pueden romperse. Empieza {J1}.\nEn círculo. Quien falle, repita o tarde más de 3 s bebe 3 tragos."},
+    {"id":"general_013","categorias":["cultura_general"],"texto":"Países de África. Empieza {J1}.\nEn círculo. Quien falle, repita o tarde más de 3 s bebe 3 tragos."},
+    {"id":"general_014","categorias":["cultura_general"],"texto":"Cosas que no pasarían el control de un aeropuerto. Empieza {J1}.\nEn círculo. Quien falle, repita o tarde más de 3 s bebe 3 tragos."},
+    {"id":"general_015","categorias":["cultura_general"],"texto":"Animales marinos. Empieza {J1}.\nEn círculo. Quien falle, repita o tarde más de 3 s bebe 3 tragos."},
+    {"id":"general_016","categorias":["cultura_general"],"texto":"{J1}, ¿cuál es el planeta más grande del sistema solar? Responde en 5 s y pulsa «Siguiente».","duracion":1,"etiquetaFin":"RESPUESTA","textoFin":"Júpiter. \n{J1} ¿fallaste o no respondiste? Bebe 3 tragos."},
+    {"id":"general_017","categorias":["cultura_general"],"texto":"{J1}, ¿qué país tiene a Ottawa como capital? Responde en 5 s y pulsa «Siguiente».","duracion":1,"etiquetaFin":"RESPUESTA","textoFin":"Canadá.\n{J1} ¿fallaste o no respondiste? Bebe 3 tragos."},
+    {"id":"general_018","categorias":["cultura_general"],"texto":"{J1}, ¿cuál es la capital de Australia? Responde en 5 s y pulsa «Siguiente».","duracion":1,"etiquetaFin":"RESPUESTA","textoFin":"Canberra.\n{J1} ¿fallaste o no respondiste? Bebe 3 tragos."},
+    {"id":"general_019","categorias":["cultura_general"],"texto":"{J1}, ¿qué elemento químico tiene el símbolo Au? Responde en 5 s y pulsa «Siguiente».","duracion":1,"etiquetaFin":"RESPUESTA","textoFin":"El oro.\n{J1} ¿fallaste o no respondiste? Bebe 3 tragos."},
+    {"id":"general_020","categorias":["cultura_general"],"texto":"{J1}, ¿qué estrecho separa España de Marruecos? Responde en 5 s y pulsa «Siguiente».","duracion":1,"etiquetaFin":"RESPUESTA","textoFin":"El estrecho de Gibraltar.\n{J1} ¿fallaste o no respondiste? Bebe 3 tragos."},
+    {"id":"general_021","categorias":["cultura_general"],"texto":"{J1} y {J2}, alternad países cuya bandera tenga rojo. Quien falle, repita o tarde más de 3 s bebe 3 tragos y hace un saludo militar."},
+    {"id":"general_022","categorias":["cultura_general"],"texto":"{J1}, da 3 pistas sobre un personaje histórico sin nombrarlo. Si dices su nombre o nadie acierta en 15 s, bebe 3 tragos."},
+    {"id":"general_023","categorias":["cultura_general"],"texto":"Empieza {J1}. Decid ciudades que empiecen por la última letra de la anterior. ¿Repites o tardas más de 5 s? Bebe 3 tragos y despídete como un GPS."},
+    {"id":"general_024","categorias":["cultura_general"],"texto":"Tema: países europeos. ¿Cuántos podéis decir en 15 s?\nJuega quien puje más. Si llega sin fallar ni repetir, reparte 3 tragos. Si no, bebe 3 tragos."},
+    {"id":"general_025","categorias":["cultura_general"],"texto":"Tema: provincias de España. ¿Cuántos podéis decir en 15 s?\nJuega quien puje más. Si llega sin fallar ni repetir, reparte 3 tragos. Si no, bebe 3 tragos."},
+
+    // ── 12 · MÚSICA  [cultura_musica] ──
+    {"id":"musica_001","categorias":["cultura_musica"],"texto":"Instrumentos, imitando cómo se tocan. Empieza {J1}.\nEn círculo. Quien falle, repita o tarde más de 3 s bebe 3 tragos."},
+    {"id":"musica_002","categorias":["cultura_musica"],"texto":"Grupos de música. Empieza {J1}.\nEn círculo. Quien falle, repita o tarde más de 3 s bebe 3 tragos."},
+    {"id":"musica_003","categorias":["cultura_musica"],"texto":"Canciones con un número en el título. Empieza {J1}.\nEn círculo. Quien falle, repita o tarde más de 3 s bebe 3 tragos."},
+    {"id":"musica_004","categorias":["cultura_musica"],"texto":"Artistas de {genero_musical}. Empieza {J1}.\nEn círculo. Quien falle, repita o tarde más de 3 s bebe 3 tragos."},
+    {"id":"musica_005","categorias":["cultura_musica"],"texto":"Cantantes de habla hispana. Empieza {J1}.\nEn círculo. Quien falle, repita o tarde más de 3 s bebe 3 tragos."},
+    {"id":"musica_006","categorias":["cultura_musica"],"texto":"Canciones que arruinarían una boda. Empieza {J1}.\nEn círculo. Quien falle, repita o tarde más de 3 s bebe 3 tragos."},
+    {"id":"musica_007","categorias":["cultura_musica"],"texto":"Canciones con nombre de persona en el título. Empieza {J1}.\nEn círculo. Quien falle, repita o tarde más de 3 s bebe 3 tragos."},
+    {"id":"musica_008","categorias":["cultura_musica"],"texto":"Géneros musicales. Empieza {J1}.\nEn círculo. Quien falle, repita o tarde más de 3 s bebe 3 tragos."},
+    {"id":"musica_009","categorias":["cultura_musica"],"texto":"Artistas que canten en inglés. Empieza {J1}.\nEn círculo. Quien falle, repita o tarde más de 3 s bebe 3 tragos."},
+    {"id":"musica_010","categorias":["cultura_musica"],"texto":"Canciones en español. Empieza {J1}.\nEn círculo. Quien falle, repita o tarde más de 3 s bebe 3 tragos."},
+    {"id":"musica_011","categorias":["cultura_musica"],"texto":"Canciones de películas. Empieza {J1}.\nEn círculo. Quien falle, repita o tarde más de 3 s bebe 3 tragos."},
+    {"id":"musica_012","categorias":["cultura_musica"],"texto":"Dúos musicales o canciones a dúo. Empieza {J1}.\nEn círculo. Quien falle, repita o tarde más de 3 s bebe 3 tragos."},
+    {"id":"musica_013","categorias":["cultura_musica"],"texto":"Temas de reguetón. Empieza {J1}.\nEn círculo. Quien falle, repita o tarde más de 3 s bebe 3 tragos."},
+    {"id":"musica_014","categorias":["cultura_musica"],"texto":"Cantantes cuyo nombre artístico sea una sola palabra. Empieza {J1}.\nEn círculo. Quien falle, repita o tarde más de 3 s bebe 3 tragos."},
+    {"id":"musica_015","categorias":["cultura_musica"],"texto":"Canciones con la palabra «amor». Empieza {J1}.\nEn círculo. Quien falle, repita o tarde más de 3 s bebe 3 tragos."},
+    {"id":"musica_016","categorias":["cultura_musica"],"texto":"{J1}, ¿qué grupo cantaba Bohemian Rhapsody? Responde en 5 s y pulsa «Siguiente».","duracion":1,"etiquetaFin":"RESPUESTA","textoFin":"Queen. \n{J1} ¿fallaste o no respondiste? Bebe 3 tragos."},
+    {"id":"musica_017","categorias":["cultura_musica"],"texto":"{J1}, ¿cuántas cuerdas tiene una guitarra clásica? Responde en 5 s y pulsa «Siguiente».","duracion":1,"etiquetaFin":"RESPUESTA","textoFin":"Seis. \n{J1} ¿fallaste o no respondiste? Bebe 3 tragos."},
+    {"id":"musica_018","categorias":["cultura_musica"],"texto":"{J1}, ¿qué grupo cantaba «La raja de tu falda»? Responde en 5 s y pulsa «Siguiente».","duracion":1,"etiquetaFin":"RESPUESTA","textoFin":"Estopa.\n{J1} ¿fallaste o no respondiste? Bebe 3 tragos."},
+    {"id":"musica_019","categorias":["cultura_musica"],"texto":"{J1}, ¿qué cantante se llama en realidad Abel Tesfaye? Responde en 5 s y pulsa «Siguiente».","duracion":1,"etiquetaFin":"RESPUESTA","textoFin":"The Weeknd.\n{J1} ¿fallaste o no respondiste? Bebe 3 tragos."},
+    {"id":"musica_020","categorias":["cultura_musica"],"texto":"{J1}, ¿en qué isla nació Bad Bunny? Responde en 5 s y pulsa «Siguiente».","duracion":1,"etiquetaFin":"RESPUESTA","textoFin":"Puerto Rico. \n{J1} ¿fallaste o no respondiste? Bebe 3 tragos."},
+    {"id":"musica_021","categorias":["cultura_musica"],"texto":"{J1}, tararea una canción sin decir cuál es. Si {J2} no la adivina en 15 s, bebed 3 tragos cada uno y cantad el estribillo."},
+    {"id":"musica_022","categorias":["cultura_musica"],"texto":"{J1} y {J2}, alternad estribillos de fiesta sin repetir canción. Quien tarde más de 3 s o repita bebe 3 tragos y hace de DJ sin público."},
+    {"id":"musica_023","categorias":["cultura_musica"],"texto":"{J1} canta y para de golpe. {J2} tiene 3 s para seguir la letra. Si falla, bebe 3 tragos e imita una trompeta."},
+    {"id":"musica_024","categorias":["cultura_musica"],"texto":"{J1}, canta la pista usando solo «{palabra}». Si nadie acierta en 15 s, bebe 3 tragos.","pista":"Canta «{cancion}»."},
+    {"id":"musica_025","categorias":["cultura_musica"],"texto":"Tema: cantantes en solitario. ¿Cuántos podéis decir en 15 s?\nJuega quien puje más. Si llega sin fallar ni repetir, reparte 3 tragos. Si no, bebe 3 tragos."},
+
+    // ── 13 · CINE Y SERIES  [cultura_cine] ──
+    {"id":"cine_001","categorias":["cultura_cine"],"texto":"Películas de animación. Empieza {J1}.\nEn círculo. Quien falle, repita o tarde más de 3 s bebe 3 tragos."},
+    {"id":"cine_002","categorias":["cultura_cine"],"texto":"Series españolas. Empieza {J1}.\nEn círculo. Quien falle, repita o tarde más de 3 s bebe 3 tragos."},
+    {"id":"cine_003","categorias":["cultura_cine"],"texto":"Villanos de cine con su risa malvada. Empieza {J1}.\nEn círculo. Quien falle, repita o tarde más de 3 s bebe 3 tragos."},
+    {"id":"cine_004","categorias":["cultura_cine"],"texto":"Películas de terror. Empieza {J1}.\nEn círculo. Quien falle, repita o tarde más de 3 s bebe 3 tragos."},
+    {"id":"cine_005","categorias":["cultura_cine"],"texto":"Películas con secuela. Empieza {J1}.\nEn círculo. Quien falle, repita o tarde más de 3 s bebe 3 tragos."},
+    {"id":"cine_006","categorias":["cultura_cine"],"texto":"Superhéroes de cine. Empieza {J1}.\nEn círculo. Quien falle, repita o tarde más de 3 s bebe 3 tragos."},
+    {"id":"cine_007","categorias":["cultura_cine"],"texto":"Series de comedia. Empieza {J1}.\nEn círculo. Quien falle, repita o tarde más de 3 s bebe 3 tragos."},
+    {"id":"cine_008","categorias":["cultura_cine"],"texto":"Películas ambientadas en el espacio. Empieza {J1}.\nEn círculo. Quien falle, repita o tarde más de 3 s bebe 3 tragos."},
+    {"id":"cine_009","categorias":["cultura_cine"],"texto":"Personajes de dibujos animados. Empieza {J1}.\nEn círculo. Quien falle, repita o tarde más de 3 s bebe 3 tragos."},
+    {"id":"cine_010","categorias":["cultura_cine"],"texto":"Actores o actrices españoles. Empieza {J1}.\nEn círculo. Quien falle, repita o tarde más de 3 s bebe 3 tragos."},
+    {"id":"cine_011","categorias":["cultura_cine"],"texto":"Películas con animales protagonistas. Empieza {J1}.\nEn círculo. Quien falle, repita o tarde más de 3 s bebe 3 tragos."},
+    {"id":"cine_012","categorias":["cultura_cine"],"texto":"Personajes de ficción que acabarían en la cárcel. Empieza {J1}.\nEn círculo. Quien falle, repita o tarde más de 3 s bebe 3 tragos."},
+    {"id":"cine_013","categorias":["cultura_cine"],"texto":"Películas sobre viajes en el tiempo. Empieza {J1}.\nEn círculo. Quien falle, repita o tarde más de 3 s bebe 3 tragos."},
+    {"id":"cine_014","categorias":["cultura_cine"],"texto":"Personajes de Los Simpson. Empieza {J1}.\nEn círculo. Quien falle, repita o tarde más de 3 s bebe 3 tragos."},
+    {"id":"cine_015","categorias":["cultura_cine"],"texto":"Películas con un número en el título. Empieza {J1}.\nEn círculo. Quien falle, repita o tarde más de 3 s bebe 3 tragos."},
+    {"id":"cine_016","categorias":["cultura_cine"],"texto":"{J1}, ¿qué actor interpreta a Neo en Matrix? Responde en 5 s y pulsa «Siguiente».","duracion":1,"etiquetaFin":"RESPUESTA","textoFin":"Keanu Reeves.\n{J1} ¿fallaste o no respondiste? Bebe 3 tragos."},
+    {"id":"cine_017","categorias":["cultura_cine"],"texto":"{J1}, ¿qué película tiene un club del que está prohibido hablar? Responde en 5 s y pulsa «Siguiente».","duracion":1,"etiquetaFin":"RESPUESTA","textoFin":"El club de la lucha (Fight Club).\n{J1} ¿fallaste o no respondiste? Bebe 3 tragos."},
+    {"id":"cine_018","categorias":["cultura_cine"],"texto":"{J1}, ¿qué actor interpreta a Jack Sparrow? Responde en 5 s y pulsa «Siguiente».","duracion":1,"etiquetaFin":"RESPUESTA","textoFin":"Johnny Depp.\n{J1} ¿fallaste o no respondiste? Bebe 3 tragos."},
+    {"id":"cine_019","categorias":["cultura_cine"],"texto":"{J1}, ¿qué ciudad da nombre al personaje de Úrsula Corberó en La casa de papel? Responde en 5 s y pulsa «Siguiente».","duracion":1,"etiquetaFin":"RESPUESTA","textoFin":"Tokio.\n{J1} ¿fallaste o no respondiste? Bebe 3 tragos."},
+    {"id":"cine_020","categorias":["cultura_cine"],"texto":"{J1}, ¿cómo se llama el bar donde bebe Homer Simpson? Responde en 5 s y pulsa «Siguiente».","duracion":1,"etiquetaFin":"RESPUESTA","textoFin":"La taberna de Moe.\n{J1} ¿fallaste o no respondiste? Bebe 3 tragos."},
+    {"id":"cine_021","categorias":["cultura_cine"],"texto":"{J1} y {J2}, alternad títulos de pelis cambiando una palabra por «culo». Quien repita peli o tarde más de 5 s bebe 3 tragos."},
+    {"id":"cine_022","categorias":["cultura_cine"],"texto":"{J1}, mira la pista. Cuenta la peli como un cotilleo sin decir el título ni los nombres. Si nadie acierta en 15 s, bebe 3 tragos.","pista":"{pelicula}"},
+    {"id":"cine_023","categorias":["cultura_cine"],"texto":"{J1}, representa una muerte de cine sin decir la película. Si nadie la adivina en 15 s, bebe 3 tragos y muérete otra vez, en cámara lenta."},
+    {"id":"cine_024","categorias":["cultura_cine"],"texto":"{J1}, narra el tráiler de «{pelicula}». El villano es {J2} y su arma es {objeto}. Si nadie se ríe en 15 s, bebe 3 tragos."},
+    {"id":"cine_025","categorias":["cultura_cine"],"texto":"Tema: series de televisión. ¿Cuántos podéis decir en 15 s?\nJuega quien puje más. Si llega sin fallar ni repetir, reparte 3 tragos. Si no, bebe 3 tragos."},
+
+    // ── 14 · DEPORTES  [cultura_deportes] ──
+    {"id":"deportes_001","categorias":["cultura_deportes"],"texto":"Deportes con pelota. Empieza {J1}.\nEn círculo. Quien falle, repita o tarde más de 3 s bebe 3 tragos."},
+    {"id":"deportes_002","categorias":["cultura_deportes"],"texto":"Clubes españoles de fútbol. Empieza {J1}.\nEn círculo. Quien falle, repita o tarde más de 3 s bebe 3 tragos."},
+    {"id":"deportes_003","categorias":["cultura_deportes"],"texto":"Deportistas españoles sin futbolistas. Empieza {J1}.\nEn círculo. Quien falle, repita o tarde más de 3 s bebe 3 tragos."},
+    {"id":"deportes_004","categorias":["cultura_deportes"],"texto":"Deportes de invierno. Empieza {J1}.\nEn círculo. Quien falle, repita o tarde más de 3 s bebe 3 tragos."},
+    {"id":"deportes_005","categorias":["cultura_deportes"],"texto":"Deportes acuáticos. Empieza {J1}.\nEn círculo. Quien falle, repita o tarde más de 3 s bebe 3 tragos."},
+    {"id":"deportes_006","categorias":["cultura_deportes"],"texto":"Equipos de fútbol extranjeros. Empieza {J1}.\nEn círculo. Quien falle, repita o tarde más de 3 s bebe 3 tragos."},
+    {"id":"deportes_007","categorias":["cultura_deportes"],"texto":"Deportes de combate. Empieza {J1}.\nEn círculo. Quien falle, repita o tarde más de 3 s bebe 3 tragos."},
+    {"id":"deportes_008","categorias":["cultura_deportes"],"texto":"Países que hayan jugado un Mundial de fútbol masculino. Empieza {J1}.\nEn círculo. Quien falle, repita o tarde más de 3 s bebe 3 tragos."},
+    {"id":"deportes_009","categorias":["cultura_deportes"],"texto":"Deportes en los que acabarías en urgencias sin casco. Empieza {J1}.\nEn círculo. Quien falle, repita o tarde más de 3 s bebe 3 tragos."},
+    {"id":"deportes_010","categorias":["cultura_deportes"],"texto":"Tenistas. Empieza {J1}.\nEn círculo. Quien falle, repita o tarde más de 3 s bebe 3 tragos."},
+    {"id":"deportes_011","categorias":["cultura_deportes"],"texto":"Pilotos de Fórmula 1 de cualquier época. Empieza {J1}.\nEn círculo. Quien falle, repita o tarde más de 3 s bebe 3 tragos."},
+    {"id":"deportes_012","categorias":["cultura_deportes"],"texto":"Deportes en los que el árbitro lleva silbato. Empieza {J1}.\nEn círculo. Quien falle, repita o tarde más de 3 s bebe 3 tragos."},
+    {"id":"deportes_013","categorias":["cultura_deportes"],"texto":"Porteros de fútbol. Empieza {J1}.\nEn círculo. Quien falle, repita o tarde más de 3 s bebe 3 tragos."},
+    {"id":"deportes_014","categorias":["cultura_deportes"],"texto":"Deportes olímpicos. Empieza {J1}.\nEn círculo. Quien falle, repita o tarde más de 3 s bebe 3 tragos."},
+    {"id":"deportes_015","categorias":["cultura_deportes"],"texto":"Deportes que se practican sobre ruedas. Empieza {J1}.\nEn círculo. Quien falle, repita o tarde más de 3 s bebe 3 tragos."},
+    {"id":"deportes_016","categorias":["cultura_deportes"],"texto":"{J1}, ¿cuántos puntos vale un ensayo en rugby sin contar la transformación? Responde en 5 s y pulsa «Siguiente».","duracion":1,"etiquetaFin":"RESPUESTA","textoFin":"Cinco.\n{J1} ¿fallaste o no respondiste? Bebe 3 tragos."},
+    {"id":"deportes_017","categorias":["cultura_deportes"],"texto":"{J1}, ¿qué país perdió contra España la final del Mundial de fútbol de 2010? Responde en 5 s y pulsa «Siguiente».","duracion":1,"etiquetaFin":"RESPUESTA","textoFin":"Países Bajos (vale Holanda).\n{J1} ¿fallaste o no respondiste? Bebe 3 tragos."},
+    {"id":"deportes_018","categorias":["cultura_deportes"],"texto":"{J1}, ¿qué tenista español ganó 14 veces Roland Garros en individuales? Responde en 5 s y pulsa «Siguiente».","duracion":1,"etiquetaFin":"RESPUESTA","textoFin":"Rafa Nadal.\n{J1} ¿fallaste o no respondiste? Bebe 3 tragos."},
+    {"id":"deportes_019","categorias":["cultura_deportes"],"texto":"{J1}, ¿de qué color es el maillot del líder del Giro de Italia? Responde en 5 s y pulsa «Siguiente».","duracion":1,"etiquetaFin":"RESPUESTA","textoFin":"Rosa.\n{J1} ¿fallaste o no respondiste? Bebe 3 tragos."},
+    {"id":"deportes_020","categorias":["cultura_deportes"],"texto":"{J1}, ¿cuántos jugadores de un equipo de balonmano hay en pista contando al portero? Responde en 5 s y pulsa «Siguiente».","duracion":1,"etiquetaFin":"RESPUESTA","textoFin":"Siete.\n{J1} ¿fallaste o no respondiste? Bebe 3 tragos."},
+    {"id":"deportes_021","categorias":["cultura_deportes"],"texto":"{J1}, explica 2 reglas de {deporte} en 15 s. Si te inventas una, bebe 3 tragos y expúlsate del partido."},
+    {"id":"deportes_022","categorias":["cultura_deportes"],"texto":"{J1} contra {J2}. Alternad excusas de futbolista para fallar un penalti. Quien repita o tarde más de 3 s bebe 3 tragos."},
+    {"id":"deportes_023","categorias":["cultura_deportes"],"texto":"{J1}, elige un deporte en secreto y represéntalo como {animal}. Si nadie acierta en 15 s, bebe 3 tragos y protesta al árbitro."},
+    {"id":"deportes_024","categorias":["cultura_deportes"],"texto":"{J1}, describe a la persona de la pista. No digas su nombre, deporte ni país. Si nadie acierta en 15 s, bebe 3 tragos.","pista":"{deportista}"},
+    {"id":"deportes_025","categorias":["cultura_deportes"],"texto":"Tema: futbolistas de cualquier época. ¿Cuántos podéis decir en 15 s?\nJuega quien puje más. Si llega sin fallar ni repetir, reparte 3 tragos. Si no, bebe 3 tragos."},
+    // ── 15 · IMPOSTOR  [impostor] · Próximamente… ──
+    // ── 16 · CARTAS PERSONALIZADAS  [cartas_personalizadas] · Próximamente… ──
+
+    // ── 17 · CAOS  [caos] ──
+    {"id":"especial_002","categorias":["caos"],"texto":"¡El 21! {J1} dice «uno». Seguid en círculo. Sumad 1, 2 o 3 sin pasar de 21. Quien diga 21 bebe {castigo_maximo}."},
+    {"id":"caos_001","categorias":["caos"],"texto":"¡Cambiad de sitio! El último en sentarse bebe 3 tragos. El resto le pone un mote a gritos."},
+    {"id":"multi_003","categorias":["caos"],"minJugadores":3,"texto":"{J1} y {J2}, discutid en idioma inventado. {J3} os dobla en directo. Quien se ría en 10 s bebe 3 tragos."},
+    {"id":"caos_004","categorias":["caos"],"texto":"¡Manos arriba! El último en levantar la mano bebe 3 tragos. Sí, quien lee también juega."},
+    {"id":"caos_009","categorias":["caos"],"texto":"¡Redada en {lugar}! ¿Dónde esconderíais {objeto}? Empieza {J1}. Un sitio por turno. Quien repita o tarde más de 3 s bebe 3 tragos."},
+    {"id":"caos_010","categorias":["caos"],"texto":"{J1}, eres el mesías. Predica sobre {objeto} durante 15 s. Los demás te adoran. Quien se ría bebe 4 tragos."},
+    {"id":"caos_012","categorias":["caos"],"texto":"La orquesta de mierda. {J1} dirige. Entrad de uno en uno con un ruido corporal distinto. Seguid hasta que {J1} os pare. Quien repita o se ría bebe 4 tragos."},
+    {"id":"caos_014","categorias":["caos"],"texto":"¡Hacienda! Señalad a otra persona a la de tres. Bebéis 3 tragos por cada dedo que os apunte."},
+
+    // Roast
+    {"id":"roast_001","categorias":["caos"],"minJugadores":3,"texto":"Roast · {J1}, ponle una estrella a {J2} como pareja. ¿Qué coño salió mal?\nSi no convences al público, bebe 5 tragos.","familia":"roast"},
+    {"id":"roast_002","categorias":["caos"],"minJugadores":3,"texto":"Roast · {J1}, explica por qué al funeral de {J2} solo ha ido el cura.\nSi no convences al público, bebe 5 tragos.","familia":"roast"},
+    {"id":"roast_003","categorias":["caos"],"minJugadores":3,"texto":"Roast · {J1}, vende a {J2} en Wallapop. Explica por qué ni de coña aceptas devoluciones.\nSi no convences al público, bebe 5 tragos.","familia":"roast"},
+    {"id":"roast_004","categorias":["caos"],"minJugadores":3,"texto":"Roast · {J1}, ponle título al documental sobre la vida sexual de {J2}. Dura 8 segundos.\nSi no convences al público, bebe 5 tragos.","familia":"roast"},
+    {"id":"roast_005","categorias":["caos"],"minJugadores":3,"texto":"Roast · {J1}, pide perdón ante la prensa por el corte de pelo que le has hecho a {J2}.\nSi no convences al público, bebe 5 tragos.","familia":"roast"},
+    {"id":"roast_006","categorias":["caos"],"minJugadores":3,"texto":"Roast · {J1}, termina la frase. «{J2} tiene menos futuro que…»\nSi no convences al público, bebe 5 tragos.","familia":"roast"},
+    {"id":"roast_007","categorias":["caos"],"minJugadores":3,"texto":"Roast · {J1}, lee la advertencia que debería salir al hacer match con {J2}.\nSi no convences al público, bebe 5 tragos.","familia":"roast"},
+    {"id":"roast_008","categorias":["caos"],"minJugadores":3,"texto":"Roast · {J1}, haz de ángel de la guarda de {J2}. Explica por qué has pedido la baja.\nSi no convences al público, bebe 5 tragos.","familia":"roast"},
+
+    // ── 18 · HARDCORE  [castigo_maximo] ──
+    {"id":"castigo_007","categorias":["castigo_maximo"],"texto":"{J1}, decide quién bebe {castigo_maximo}. Puedes elegirte a ti."},
+    {"id":"castigo_009","categorias":["castigo_maximo"],"texto":"Empieza {J1}. En círculo deletread el nombre de la persona de la derecha. Quien falle o pare más de 3 s bebe {castigo_maximo}."},
+    {"id":"castigo_010","categorias":["castigo_maximo"],"texto":"Quien esté leyendo esto en voz alta bebe {castigo_maximo}. Gracias por ofrecerte."},
+
+    // Mala suerte
+    {"id":"castigo_012","categorias":["castigo_maximo"],"texto":"Quien haya llegado el último a la quedada bebe {castigo_maximo}. «Estoy aparcando» no cuenta como llegar."},
+
+    // Pruebas de supervivencia
+    {"id":"castigo_015","categorias":["castigo_maximo"],"texto":"{J1}, recita los 12 meses de diciembre a enero en menos de 10 s o bebe {castigo_maximo}."},
+    {"id":"castigo_019","categorias":["castigo_maximo"],"texto":"{J1}, haz reír a {J2} en 10 s sin tocarle. Si se ríe, pierde {J2}. Si aguanta, pierdes tú. Quien pierda bebe {castigo_maximo}."},
+
+    // Traiciones y decisiones
+    {"id":"castigo_020","categorias":["castigo_maximo"],"minJugadores":3,"texto":"{J1}, reta a dos personas a cantar juntas una canción de amor. Si las dos aceptan y cantan, te salvas. Si no, bebe {castigo_maximo}."},
+    {"id":"castigo_021","categorias":["castigo_maximo"],"texto":"¿Quién se cree que liga más de lo que liga? Señalad a la de tres. El más votado bebe {castigo_maximo}. Si hay empate, se miran y pierde quien se ría primero."},
+    {"id":"castigo_023","categorias":["castigo_maximo"],"texto":"{J1}, tienes 10 s para encontrar a alguien que beba {castigo_maximo} por ti. Si nadie se ofrece, bebes tú."},
+
+
+    // 19 · ESPECIAL  [especial]
+    {"id":"castigo_006","categorias":["especial"],"texto":"{J1}, ¿bebes {castigo_maximo} o se lo pasas a alguien? Señala quién bebe.","duracion":1,"etiquetaFin":"GIRO DE GUIÓN","textoFin":"¡Te toca igual! {J1}, bebe {castigo_maximo}. Da igual a quién hayas señalado."},
+    {"id":"castigo_024","categorias":["especial"],"minJugadores":3,"texto":"{J1}, ¿aceptas beber {castigo_maximo}? Decide antes de descubrir qué les pasa a tus vecinos.","juego":"sacrificio"},
+    {"id":"castigo_025","categorias":["especial"],"texto":"{J1}, elige un número del 1 al 6. Si sale el tuyo, bebes {castigo_maximo}.","juego":"dadoSolo"},
+    {"id":"castigo_026","categorias":["especial"],"texto":"A la de tres, mostrad del 1 al 6 con los dedos. Mantened la apuesta. Quien coincida con el dado bebe {castigo_maximo}.","juego":"dadoGrupo"},
+    {"id":"accion_001","categorias":["especial"],"texto":"{J1}, elige a quien te dedicaría las palabras más bonitas en tu funeral.","duracion":1,"textoFin":"¡{J1} sigue vivo! {J2}, despídete de {J1} sin decir nada bueno en 15 s. Si pasas, bebe 4 tragos.","etiquetaFin":"GIRO DE GUIÓN","eleccion":"Elige a quien hablará en tu funeral"},
+    {"id":"accion_005","categorias":["especial"],"texto":"{J1}, véndete como el partidazo del grupo. Presume de dos virtudes. {J2}, recuérdalas.","duracion":2,"textoFin":"{J2}, eres su ex. Usa esas dos virtudes para dejar a {J1} en un anuncio de 15 s o bebe 4 tragos.","etiquetaFin":"GIRO DE GUIÓN"},
+    {"id":"accion_009","categorias":["especial"],"texto":"{J1}, nombra a tu abogado. Que se invente un lema de bufete.","duracion":2,"textoFin":"¡Cambio de bando! {J2}, pide cadena perpetua para {J1} por {accion}. Acaba con tu lema o bebe 4 tragos.","etiquetaFin":"GIRO DE GUIÓN","eleccion":"Elige a tu abogado"},
+    {"id":"accion_012","categorias":["especial"],"texto":"{J1}, elige a tu padrino o madrina y cuéntale al grupo por qué te fías de esa persona.","duracion":2,"textoFin":"¡{J2} se ha fugado con tu pareja! {J1}, finge que les mandas un audio felicitándoles entre sollozos o bebe {castigo_maximo}.","etiquetaFin":"GIRO DE GUIÓN","eleccion":"Elige a tu padrino o madrina"},
+    {"id":"caos_008","categorias":["especial"],"policia":true,"texto":"{J1}, eres la Policía. Vigila que cada uno beba los tragos que le tocan. Si te la cuelan, bebe {castigo_maximo}. Pasar no es hacer trampa."},
+    {"id":"especial_001","categorias":["especial"],"texto":"{J1}, elige a quien más se merezca beber {castigo_maximo}.","eleccion":"Elige a alguien","duracion":1,"cierrePrioritario":true,"etiquetaFin":"EL VERDUGO","textoFin":"¡Has elegido a tu verdugo! {J2}, mira a {J1} a los ojos. ¿Le perdonas o bebe {castigo_maximo}?"},
+    {"id":"especial_003","categorias":["especial"],"texto":"{J1}, elige a dos personas para jugar a piedra, papel o tijera. Se juegan {castigo_maximo}. Pulsad «Siguiente» cuando haya ganador.","minJugadores":3,"duracion":1,"cierrePrioritario":true,"etiquetaFin":"LA FALSA SALVACIÓN","textoFin":"El ganador se salva. El perdedor también. ¡{J1} bebe {castigo_maximo} por intentar joder a sus amigos!"},
+    {"id":"especial_004","categorias":["especial"],"juego":"ruleta","texto":"Decid vuestro color en voz alta. ¿Rojo, negro o verde?"},
+    {"id":"especial_005","categorias":["especial"],"texto":"{J1}, di el nombre de la persona en quien más confías. Que te mire a los ojos y prometa no fallarte nunca.","eleccion":"Elige a tu persona de confianza","duracion":2,"cierrePrioritario":true,"etiquetaFin":"EL TRAIDOR","textoFin":"{J2}, mira a {J1} a los ojos. ¿Bebes 4 tragos o haces que {J1} beba {castigo_maximo}?"},
+    {"id":"especial_006","categorias":["especial"],"texto":"{J1}, elige a tu heredero universal y anuncia su nombre. Que vaya dando las gracias.","eleccion":"Elige a tu heredero","duracion":3,"cierrePrioritario":true,"etiquetaFin":"EL TESTAMENTO","textoFin":"¡Enhorabuena, {J2}! {J1} solo tenía deudas. Bebe {numero} tragos.","familia":"herencia"},
+    {"id":"especial_007","categorias":["especial"],"texto":"{J1}, elige a tu heredero universal y anuncia su nombre. Que vaya dando las gracias.","eleccion":"Elige a tu heredero","duracion":3,"cierrePrioritario":true,"etiquetaFin":"EL TESTAMENTO","textoFin":"{J2}, has heredado el poder de decidir quién bebe {castigo_maximo}. Puedes elegir a {J1}.","familia":"herencia"},
+    {"id":"especial_009","categorias":["especial"],"texto":"{J1} y {J2}, inventad un reto rápido para el otro. Decidlos en voz alta y pulsad «Siguiente».","duracion":1,"cierrePrioritario":true,"textoFin":"¡Rebote! Cada uno hace el reto que ha propuesto. Empieza {J1}. Quien se raje bebe {castigo_maximo}.","etiquetaFin":"GIRO DE GUIÓN"},
+    {"id":"especial_010","categorias":["especial"],"texto":"{J1} y {J2}, pactad cómo salvaros. Después elegid en secreto si respetáis el pacto o traicionáis al otro.","juego":"traidor"},
+
+    // Bomba y Casino
+    {"id":"bomba_001","categorias":["especial","hot"],"juego":"bomba","minJugadores":3,"texto":"Excusas para no usar preservativo.\nEmpieza {J1}. Responded sin repetir y pasad el móvil."},
+    {"id":"bomba_002","categorias":["especial"],"juego":"bomba","minJugadores":3,"texto":"Cosas que puedes robar en un hospital.\nEmpieza {J1}. Responded sin repetir y pasad el móvil."},
+    {"id":"bomba_003","categorias":["especial"],"juego":"bomba","minJugadores":3,"texto":"Famosos que huelen mal.\nEmpieza {J1}. Responded sin repetir y pasad el móvil."},
+    {"id":"bomba_004","categorias":["especial"],"juego":"bomba","minJugadores":3,"texto":"Sitios donde esconder un cadáver.\nEmpieza {J1}. Responded sin repetir y pasad el móvil."},
+    {"id":"bomba_005","categorias":["especial"],"juego":"bomba","minJugadores":3,"texto":"Cosas que no debes decir en un funeral.\nEmpieza {J1}. Responded sin repetir y pasad el móvil."},
+    {"id":"bomba_006","categorias":["especial"],"juego":"bomba","minJugadores":3,"texto":"Motivos para desheredar a un hijo.\nEmpieza {J1}. Responded sin repetir y pasad el móvil."},
+    {"id":"bomba_007","categorias":["especial"],"juego":"bomba","minJugadores":3,"texto":"Formas ridículas de morir.\nEmpieza {J1}. Responded sin repetir y pasad el móvil."},
+    {"id":"bomba_008","categorias":["especial"],"juego":"bomba","minJugadores":3,"texto":"Cosas que encontrarías en la isla de Epstein.\nEmpieza {J1}. Responded sin repetir y pasad el móvil."},
+    {"id":"bomba_009","categorias":["especial"],"juego":"bomba","minJugadores":3,"texto":"Frases de cuñado.\nEmpieza {J1}. Responded sin repetir y pasad el móvil."},
+    {"id":"bomba_010","categorias":["especial"],"juego":"bomba","minJugadores":3,"texto":"Frases de borracho.\nEmpieza {J1}. Responded sin repetir y pasad el móvil."},
+    {"id":"bomba_011","categorias":["especial"],"juego":"bomba","minJugadores":3,"texto":"Personas que no deberían reproducirse.\nEmpieza {J1}. Responded sin repetir y pasad el móvil."},
+    {"id":"bomba_012","categorias":["especial","hot"],"juego":"bomba","minJugadores":3,"texto":"Profesiones que te ponen.\nEmpieza {J1}. Responded sin repetir y pasad el móvil."},
+    {"id":"bomba_013","categorias":["especial","hot"],"juego":"bomba","minJugadores":3,"texto":"Cosas que puedes meterte por el culo.\nEmpieza {J1}. Responded sin repetir y pasad el móvil."},
+    {"id":"bomba_014","categorias":["especial","hot"],"juego":"bomba","minJugadores":3,"texto":"Frases que cortarían el rollo en pleno sexo.\nEmpieza {J1}. Responded sin repetir y pasad el móvil."},
+    {"id":"bomba_015","categorias":["especial","hot"],"juego":"bomba","minJugadores":3,"texto":"Fetiches.\nEmpieza {J1}. Responded sin repetir y pasad el móvil."},
+    {"id":"bomba_016","categorias":["especial"],"juego":"bomba","minJugadores":3,"texto":"Nombres para un puticlub.\nEmpieza {J1}. Responded sin repetir y pasad el móvil."},
+    {"id":"bomba_017","categorias":["especial"],"juego":"bomba","minJugadores":3,"texto":"Cosas que no quieres encontrar en un kebab.\nEmpieza {J1}. Responded sin repetir y pasad el móvil."},
+    {"id":"bomba_018","categorias":["especial"],"juego":"bomba","minJugadores":3,"texto":"Motivos para que te expulsen del Mercadona.\nEmpieza {J1}. Responded sin repetir y pasad el móvil."},
+    {"id":"bomba_019","categorias":["especial"],"juego":"bomba","minJugadores":3,"texto":"Excusas para no ir al funeral de tu abuela.\nEmpieza {J1}. Responded sin repetir y pasad el móvil."},
+    {"id":"casino_dados","categorias":["especial"],"juego":"dados","texto":"{J1} contra {J2}. Tirad un dado cada uno. Quien saque el número más bajo bebe 5 tragos."},
+    {"id":"casino_moneda","categorias":["especial"],"juego":"moneda","texto":"{J1}, elige cara o cruz. Si fallas, bebes {castigo_maximo}. Si aciertas, eliges quién lo hace."},
+    {"id":"casino_naipes","categorias":["especial"],"juego":"naipes","texto":"Empieza {J1}. Seguid en círculo.\n¿Mayor o menor?"},
+
+    // 20 · TABÚ · Pista privada con la solución y cinco palabras prohibidas.
+    {"id":"tabu_001","categorias":["tabu"],"texto":"{J1}, da pistas. Ni la solución ni las 5 prohibidas. Vale la idea.\n30 s. Quien acierte reparte 3 tragos. Si fallas o se acaba el tiempo, bebe 3 tragos.","pista":"Resaca moral\nvergüenza · culpa · ayer · fiesta · arrepentimiento"},
+    {"id":"tabu_002","categorias":["tabu"],"texto":"{J1}, da pistas. Ni la solución ni las 5 prohibidas. Vale la idea.\n30 s. Quien acierte reparte 3 tragos. Si fallas o se acaba el tiempo, bebe 3 tragos.","pista":"Liarte con tu ex\nvolver · beso · pareja · noche · error"},
+    {"id":"tabu_003","categorias":["tabu"],"texto":"{J1}, da pistas. Ni la solución ni las 5 prohibidas. Vale la idea.\n30 s. Quien acierte reparte 3 tragos. Si fallas o se acaba el tiempo, bebe 3 tragos.","pista":"Pedo en el ascensor\nolor · gas · culo · piso · cerrado"},
+    {"id":"tabu_004","categorias":["tabu"],"texto":"{J1}, da pistas. Ni la solución ni las 5 prohibidas. Vale la idea.\n30 s. Quien acierte reparte 3 tragos. Si fallas o se acaba el tiempo, bebe 3 tragos.","pista":"Bizum de céntimos\ndinero · pagar · deuda · móvil · tacaño"},
+    {"id":"tabu_005","categorias":["tabu"],"texto":"{J1}, da pistas. Ni la solución ni las 5 prohibidas. Vale la idea.\n30 s. Quien acierte reparte 3 tragos. Si fallas o se acaba el tiempo, bebe 3 tragos.","pista":"Colarte en una boda\nnovios · invitación · gratis · banquete · barra"},
+    {"id":"tabu_006","categorias":["tabu"],"texto":"{J1}, da pistas. Ni la solución ni las 5 prohibidas. Vale la idea.\n30 s. Quien acierte reparte 3 tragos. Si fallas o se acaba el tiempo, bebe 3 tragos.","pista":"Reírte en un funeral\nmuerto · entierro · ataúd · chiste · iglesia"},
+    {"id":"tabu_007","categorias":["tabu"],"texto":"{J1}, da pistas. Ni la solución ni las 5 prohibidas. Vale la idea.\n30 s. Quien acierte reparte 3 tragos. Si fallas o se acaba el tiempo, bebe 3 tragos.","pista":"La cobra\nbeso · esquivar · cara · serpiente · labios"},
+    {"id":"tabu_008","categorias":["tabu"],"texto":"{J1}, da pistas. Ni la solución ni las 5 prohibidas. Vale la idea.\n30 s. Quien acierte reparte 3 tragos. Si fallas o se acaba el tiempo, bebe 3 tragos.","pista":"Hacer ghosting\ndesaparecer · mensajes · contestar · fantasma · WhatsApp"},
+    {"id":"tabu_009","categorias":["tabu"],"texto":"{J1}, da pistas. Ni la solución ni las 5 prohibidas. Vale la idea.\n30 s. Quien acierte reparte 3 tragos. Si fallas o se acaba el tiempo, bebe 3 tragos.","pista":"Audio equivocado\nvoz · WhatsApp · enviar · escuchar · chat"},
+    {"id":"tabu_010","categorias":["tabu"],"texto":"{J1}, da pistas. Ni la solución ni las 5 prohibidas. Vale la idea.\n30 s. Quien acierte reparte 3 tragos. Si fallas o se acaba el tiempo, bebe 3 tragos.","pista":"Gallo en el karaoke\ncantar · voz · micro · canción · desafinar"},
+    {"id":"tabu_011","categorias":["tabu"],"texto":"{J1}, da pistas. Ni la solución ni las 5 prohibidas. Vale la idea.\n30 s. Quien acierte reparte 3 tragos. Si fallas o se acaba el tiempo, bebe 3 tragos.","pista":"Tatuaje de tu ex\ntinta · piel · pareja · borrar · arrepentirse"},
+    {"id":"tabu_012","categorias":["tabu"],"texto":"{J1}, da pistas. Ni la solución ni las 5 prohibidas. Vale la idea.\n30 s. Quien acierte reparte 3 tragos. Si fallas o se acaba el tiempo, bebe 3 tragos.","pista":"Control de alcoholemia\nsoplar · policía · coche · beber · positivo"},
+    {"id":"tabu_013","categorias":["tabu"],"texto":"{J1}, da pistas. Ni la solución ni las 5 prohibidas. Vale la idea.\n30 s. Quien acierte reparte 3 tragos. Si fallas o se acaba el tiempo, bebe 3 tragos.","pista":"Un gymbro\npesas · proteína · músculo · gimnasio · batido"},
+    {"id":"tabu_014","categorias":["tabu"],"texto":"{J1}, da pistas. Ni la solución ni las 5 prohibidas. Vale la idea.\n30 s. Quien acierte reparte 3 tragos. Si fallas o se acaba el tiempo, bebe 3 tragos.","pista":"Despertar en un portal\ndormir · calle · puerta · noche · borracho"},
+    {"id":"tabu_015","categorias":["tabu"],"texto":"{J1}, da pistas. Ni la solución ni las 5 prohibidas. Vale la idea.\n30 s. Quien acierte reparte 3 tragos. Si fallas o se acaba el tiempo, bebe 3 tragos.","pista":"Kebab robado\nhambre · carne · madrugada · dueño · salsa"},
+    {"id":"tabu_016","categorias":["tabu"],"texto":"{J1}, da pistas. Ni la solución ni las 5 prohibidas. Vale la idea.\n30 s. Quien acierte reparte 3 tragos. Si fallas o se acaba el tiempo, bebe 3 tragos.","pista":"Robar wifi\ninternet · contraseña · casa · red · gratis"},
+    {"id":"tabu_017","categorias":["tabu"],"texto":"{J1}, da pistas. Ni la solución ni las 5 prohibidas. Vale la idea.\n30 s. Quien acierte reparte 3 tragos. Si fallas o se acaba el tiempo, bebe 3 tragos.","pista":"Copiar en un examen\nchuleta · profesor · mirar · respuesta · suspender"},
+    {"id":"tabu_018","categorias":["tabu"],"texto":"{J1}, da pistas. Ni la solución ni las 5 prohibidas. Vale la idea.\n30 s. Quien acierte reparte 3 tragos. Si fallas o se acaba el tiempo, bebe 3 tragos.","pista":"Gemidos del vecino\npared · ruido · cama · sexo · techo"},
+    {"id":"tabu_019","categorias":["tabu"],"texto":"{J1}, da pistas. Ni la solución ni las 5 prohibidas. Vale la idea.\n30 s. Quien acierte reparte 3 tragos. Si fallas o se acaba el tiempo, bebe 3 tragos.","pista":"Captura comprometida\npantalla · chat · WhatsApp · secreto · cotilleo"},
+    {"id":"tabu_020","categorias":["tabu"],"texto":"{J1}, da pistas. Ni la solución ni las 5 prohibidas. Vale la idea.\n30 s. Quien acierte reparte 3 tragos. Si fallas o se acaba el tiempo, bebe 3 tragos.","pista":"Perder la dignidad\nvergüenza · ridículo · orgullo · borracho · arrastrarse"},
+    {"id":"tabu_021","categorias":["tabu"],"texto":"{J1}, da pistas. Ni la solución ni las 5 prohibidas. Vale la idea.\n30 s. Quien acierte reparte 3 tragos. Si fallas o se acaba el tiempo, bebe 3 tragos.","pista":"Gorrón\ndinero · invitar · cuenta · cartera · tacaño"},
+    {"id":"tabu_022","categorias":["tabu"],"texto":"{J1}, da pistas. Ni la solución ni las 5 prohibidas. Vale la idea.\n30 s. Quien acierte reparte 3 tragos. Si fallas o se acaba el tiempo, bebe 3 tragos.","pista":"Dejar en visto\nazul · mensaje · leer · responder · WhatsApp"},
+    {"id":"tabu_023","categorias":["tabu"],"texto":"{J1}, da pistas. Ni la solución ni las 5 prohibidas. Vale la idea.\n30 s. Quien acierte reparte 3 tragos. Si fallas o se acaba el tiempo, bebe 3 tragos.","pista":"Expulsión de la discoteca\nportero · fiesta · entrar · borracho · calle"},
+    {"id":"tabu_024","categorias":["tabu"],"texto":"{J1}, da pistas. Ni la solución ni las 5 prohibidas. Vale la idea.\n30 s. Quien acierte reparte 3 tragos. Si fallas o se acaba el tiempo, bebe 3 tragos.","pista":"Vomitar en un taxi\ncoche · conductor · limpiar · mareo · viaje"},
+    {"id":"tabu_025","categorias":["tabu"],"texto":"{J1}, da pistas. Ni la solución ni las 5 prohibidas. Vale la idea.\n30 s. Quien acierte reparte 3 tragos. Si fallas o se acaba el tiempo, bebe 3 tragos.","pista":"Mear en la piscina\nagua · pis · cloro · baño · nadar"},
+    {"id":"tabu_026","categorias":["tabu"],"texto":"{J1}, da pistas. Ni la solución ni las 5 prohibidas. Vale la idea.\n30 s. Quien acierte reparte 3 tragos. Si fallas o se acaba el tiempo, bebe 3 tragos.","pista":"Aplaudir al aterrizar\navión · manos · piloto · vuelo · aeropuerto"},
+    {"id":"tabu_027","categorias":["tabu"],"texto":"{J1}, da pistas. Ni la solución ni las 5 prohibidas. Vale la idea.\n30 s. Quien acierte reparte 3 tragos. Si fallas o se acaba el tiempo, bebe 3 tragos.","pista":"Llamar mamá a tu suegra\nmadre · pareja · familia · nombre · novia"},
+    {"id":"tabu_028","categorias":["tabu"],"texto":"{J1}, da pistas. Ni la solución ni las 5 prohibidas. Vale la idea.\n30 s. Quien acierte reparte 3 tragos. Si fallas o se acaba el tiempo, bebe 3 tragos.","pista":"Tu jefe en Tinder\ntrabajo · ligar · aplicación · perfil · oficina"},
+    {"id":"tabu_029","categorias":["tabu"],"texto":"{J1}, da pistas. Ni la solución ni las 5 prohibidas. Vale la idea.\n30 s. Quien acierte reparte 3 tragos. Si fallas o se acaba el tiempo, bebe 3 tragos.","pista":"Regalo horrible\ncumpleaños · sonrisa · gracias · devolver · sorpresa"},
+    {"id":"tabu_030","categorias":["tabu"],"texto":"{J1}, da pistas. Ni la solución ni las 5 prohibidas. Vale la idea.\n30 s. Quien acierte reparte 3 tragos. Si fallas o se acaba el tiempo, bebe 3 tragos.","pista":"El paseo de la vergüenza\nmañana · ropa · casa · noche · fiesta"},
+    {"id":"tabu_031","categorias":["tabu"],"texto":"Adivinad al famoso. {J1}, da pistas sin decir su nombre ni las 5 prohibidas.\n30 s. Quien acierte reparte 3 tragos. Si fallas o se acaba el tiempo, bebe 3 tragos.","pista":"Luis Rubiales\nbeso · fútbol · federación · Mundial · Hermoso"},
+    {"id":"tabu_032","categorias":["tabu"],"texto":"Adivinad al famoso. {J1}, da pistas sin decir su nombre ni las 5 prohibidas.\n30 s. Quien acierte reparte 3 tragos. Si fallas o se acaba el tiempo, bebe 3 tragos.","pista":"Donald Trump\npresidente · naranja · EEUU · pelo · muro"},
+    {"id":"tabu_033","categorias":["tabu"],"texto":"Adivinad al famoso. {J1}, da pistas sin decir su nombre ni las 5 prohibidas.\n30 s. Quien acierte reparte 3 tragos. Si fallas o se acaba el tiempo, bebe 3 tragos.","pista":"Isabel Pantoja\nPaquirrín · tonadillera · cárcel · cantante · Cantora"},
+    {"id":"tabu_034","categorias":["tabu"],"texto":"Adivinad al famoso. {J1}, da pistas sin decir su nombre ni las 5 prohibidas.\n30 s. Quien acierte reparte 3 tragos. Si fallas o se acaba el tiempo, bebe 3 tragos.","pista":"Kanye West\nrapero · Kim · Kardashian · Yeezy · música"},
+    {"id":"tabu_035","categorias":["tabu"],"texto":"Adivinad al famoso. {J1}, da pistas sin decir su nombre ni las 5 prohibidas.\n30 s. Quien acierte reparte 3 tragos. Si fallas o se acaba el tiempo, bebe 3 tragos.","pista":"Juan Carlos I\nrey · emérito · elefante · corona · España"},
+    {"id":"tabu_036","categorias":["tabu"],"texto":"Adivinad al famoso. {J1}, da pistas sin decir su nombre ni las 5 prohibidas.\n30 s. Quien acierte reparte 3 tragos. Si fallas o se acaba el tiempo, bebe 3 tragos.","pista":"Elon Musk\nTesla · Twitter · cohete · millonario · Marte"},
+    {"id":"tabu_037","categorias":["tabu"],"texto":"{J1}, da pistas imitando a {famoso}. Ni la solución ni las 5 prohibidas. Vale la idea.\n30 s. Quien acierte reparte 3 tragos. Si fallas o se acaba el tiempo, bebe 3 tragos.","pista":"Suplicar de rodillas\nsuelo · disculpa · perdón · culpa · arrastrarse"},
+    {"id":"tabu_038","categorias":["tabu"],"texto":"{J1}, da pistas imitando a {famoso}. Ni la solución ni las 5 prohibidas. Vale la idea.\n30 s. Quien acierte reparte 3 tragos. Si fallas o se acaba el tiempo, bebe 3 tragos.","pista":"Dimitir en directo\ncargo · político · renunciar · dejar · prensa"},
+    {"id":"tabu_039","categorias":["tabu"],"texto":"{J1}, da pistas imitando a {famoso}. Ni la solución ni las 5 prohibidas. Vale la idea.\n30 s. Quien acierte reparte 3 tragos. Si fallas o se acaba el tiempo, bebe 3 tragos.","pista":"Autogol\nfútbol · equipo · balón · marcar · rival"},
+    {"id":"tabu_040","categorias":["tabu"],"texto":"{J1}, da pistas imitando a {famoso}. Ni la solución ni las 5 prohibidas. Vale la idea.\n30 s. Quien acierte reparte 3 tragos. Si fallas o se acaba el tiempo, bebe 3 tragos.","pista":"Fingir un desmayo\nsuelo · caer · mareo · conciencia · teatro"},
+    {"id":"tabu_041","categorias":["tabu"],"texto":"{J1}, da pistas imitando a {famoso}. Ni la solución ni las 5 prohibidas. Vale la idea.\n30 s. Quien acierte reparte 3 tragos. Si fallas o se acaba el tiempo, bebe 3 tragos.","pista":"Vender agua del grifo\nbotella · beber · fuente · dinero · mineral"},
+    {"id":"tabu_042","categorias":["tabu"],"texto":"{J1}, da pistas imitando a {famoso}. Ni la solución ni las 5 prohibidas. Vale la idea.\n30 s. Quien acierte reparte 3 tragos. Si fallas o se acaba el tiempo, bebe 3 tragos.","pista":"Protestar al árbitro\nroja · tarjeta · fútbol · falta · penalti"},
+    {"id":"tabu_043","categorias":["tabu"],"texto":"{J1}, da pistas imitando a {famoso}. Ni la solución ni las 5 prohibidas. Vale la idea.\n30 s. Quien acierte reparte 3 tragos. Si fallas o se acaba el tiempo, bebe 3 tragos.","pista":"Firmar un calzoncillo\nboli · autógrafo · ropa · interior · famoso"},
+    {"id":"tabu_044","categorias":["tabu"],"texto":"{J1}, da pistas imitando a {famoso}. Ni la solución ni las 5 prohibidas. Vale la idea.\n30 s. Quien acierte reparte 3 tragos. Si fallas o se acaba el tiempo, bebe 3 tragos.","pista":"Cantar en playback\nvoz · labios · micro · directo · canción"},
+    {"id":"tabu_045","categorias":["tabu"],"texto":"{J1}, da pistas imitando a {famoso}. Ni la solución ni las 5 prohibidas. Vale la idea.\n30 s. Quien acierte reparte 3 tragos. Si fallas o se acaba el tiempo, bebe 3 tragos.","pista":"Colarte en el VIP\nentrada · pulsera · discoteca · portero · reservado"},
+    {"id":"tabu_046","categorias":["tabu"],"texto":"{J1}, da pistas imitando a {famoso}. Ni la solución ni las 5 prohibidas. Vale la idea.\n30 s. Quien acierte reparte 3 tragos. Si fallas o se acaba el tiempo, bebe 3 tragos.","pista":"Declararte en un entierro\namor · muerto · funeral · cementerio · pareja"},
+    {"id":"tabu_047","categorias":["tabu"],"texto":"{J1}, da pistas con {emocion}. Ni la solución ni las 5 prohibidas. Vale la idea.\n30 s. Quien acierte reparte 3 tragos. Si fallas o se acaba el tiempo, bebe 3 tragos.","pista":"Atascar el váter\npapel · baño · mierda · cadena · agua"},
+    {"id":"tabu_048","categorias":["tabu"],"texto":"{J1}, da pistas con {emocion}. Ni la solución ni las 5 prohibidas. Vale la idea.\n30 s. Quien acierte reparte 3 tragos. Si fallas o se acaba el tiempo, bebe 3 tragos.","pista":"Pillado en una mentira\nverdad · engañar · descubrir · excusa · inventar"},
+    {"id":"tabu_049","categorias":["tabu"],"texto":"{J1}, da pistas con {emocion}. Ni la solución ni las 5 prohibidas. Vale la idea.\n30 s. Quien acierte reparte 3 tragos. Si fallas o se acaba el tiempo, bebe 3 tragos.","pista":"Despido por audio\njefe · trabajo · WhatsApp · paro · voz"},
+    {"id":"tabu_050","categorias":["tabu"],"texto":"{J1}, da pistas con {emocion}. Ni la solución ni las 5 prohibidas. Vale la idea.\n30 s. Quien acierte reparte 3 tragos. Si fallas o se acaba el tiempo, bebe 3 tragos.","pista":"Cumpleaños solitario\nfiesta · nadie · tarta · amigos · velas"},
+    {"id":"tabu_051","categorias":["tabu"],"texto":"{J1}, da pistas con {emocion}. Ni la solución ni las 5 prohibidas. Vale la idea.\n30 s. Quien acierte reparte 3 tragos. Si fallas o se acaba el tiempo, bebe 3 tragos.","pista":"Pedirle dinero a tu ex\npréstamo · pareja · volver · Bizum · pagar"},
+    {"id":"tabu_052","categorias":["tabu"],"texto":"{J1}, da pistas con {emocion}. Ni la solución ni las 5 prohibidas. Vale la idea.\n30 s. Quien acierte reparte 3 tragos. Si fallas o se acaba el tiempo, bebe 3 tragos.","pista":"Pantalón roto\nculo · agacharse · ropa · costura · agujero"},
+    {"id":"tabu_053","categorias":["tabu"],"texto":"{J1}, da pistas con {emocion}. Ni la solución ni las 5 prohibidas. Vale la idea.\n30 s. Quien acierte reparte 3 tragos. Si fallas o se acaba el tiempo, bebe 3 tragos.","pista":"Boleto perdido\ndinero · premio · número · décimo · suerte"},
+    {"id":"tabu_054","categorias":["tabu"],"texto":"{J1}, da pistas con {emocion}. Ni la solución ni las 5 prohibidas. Vale la idea.\n30 s. Quien acierte reparte 3 tragos. Si fallas o se acaba el tiempo, bebe 3 tragos.","pista":"Saludo equivocado\nmano · adiós · confusión · calle · vergüenza"},
+    {"id":"tabu_055","categorias":["tabu","hot"],"texto":"{J1}, da pistas. Ni la solución ni las 5 prohibidas. Vale la idea.\n30 s. Quien acierte reparte 3 tragos. Si fallas o se acaba el tiempo, bebe 3 tragos.","pista":"Un gatillazo\nerección · cama · duro · sexo · pene"},
+    {"id":"tabu_056","categorias":["tabu","hot"],"texto":"{J1}, da pistas. Ni la solución ni las 5 prohibidas. Vale la idea.\n30 s. Quien acierte reparte 3 tragos. Si fallas o se acaba el tiempo, bebe 3 tragos.","pista":"Fingir un orgasmo\nplacer · gemir · acabar · sexo · teatro"},
+    {"id":"tabu_057","categorias":["tabu","hot"],"texto":"{J1}, da pistas. Ni la solución ni las 5 prohibidas. Vale la idea.\n30 s. Quien acierte reparte 3 tragos. Si fallas o se acaba el tiempo, bebe 3 tragos.","pista":"Condón roto\npreservativo · látex · embarazo · sexo · susto"},
+    {"id":"tabu_058","categorias":["tabu","hot"],"texto":"{J1}, da pistas. Ni la solución ni las 5 prohibidas. Vale la idea.\n30 s. Quien acierte reparte 3 tragos. Si fallas o se acaba el tiempo, bebe 3 tragos.","pista":"Polvo de reconciliación\npelea · sexo · pareja · cama · perdón"},
+    {"id":"tabu_059","categorias":["tabu","hot"],"texto":"{J1}, da pistas. Ni la solución ni las 5 prohibidas. Vale la idea.\n30 s. Quien acierte reparte 3 tragos. Si fallas o se acaba el tiempo, bebe 3 tragos.","pista":"Tapar un chupetón\ncuello · morado · beso · maquillaje · marca"},
+    {"id":"tabu_060","categorias":["tabu","hot"],"texto":"{J1}, da pistas. Ni la solución ni las 5 prohibidas. Vale la idea.\n30 s. Quien acierte reparte 3 tragos. Si fallas o se acaba el tiempo, bebe 3 tragos.","pista":"Decir otro nombre en la cama\nex · sexo · pareja · equivocarse · gritar"},
+    {"id":"tabu_061","categorias":["tabu"],"texto":"{J1}, da pistas. Ni la solución ni las 5 prohibidas. Vale la idea.\n30 s. Quien acierte reparte 3 tragos. Si fallas o se acaba el tiempo, bebe 3 tragos.","pista":"Calvo\npelo · cabeza · brillante · champú · peluquería"},
+    {"id":"tabu_062","categorias":["tabu"],"texto":"{J1}, da pistas. Ni la solución ni las 5 prohibidas. Vale la idea.\n30 s. Quien acierte reparte 3 tragos. Si fallas o se acaba el tiempo, bebe 3 tragos.","pista":"Cagarrinas\nbaño · diarrea · tripa · papel · retortijón"},
+    {"id":"tabu_063","categorias":["tabu"],"texto":"{J1}, da pistas. Ni la solución ni las 5 prohibidas. Vale la idea.\n30 s. Quien acierte reparte 3 tragos. Si fallas o se acaba el tiempo, bebe 3 tragos.","pista":"Tanga\nculo · hilo · bragas · ropa · interior"},
+    {"id":"tabu_064","categorias":["tabu"],"texto":"{J1}, da pistas. Ni la solución ni las 5 prohibidas. Vale la idea.\n30 s. Quien acierte reparte 3 tragos. Si fallas o se acaba el tiempo, bebe 3 tragos.","pista":"Pagafantas\namigo · ligar · pagar · chica · refresco"},
+    {"id":"tabu_065","categorias":["tabu"],"texto":"{J1}, da pistas. Ni la solución ni las 5 prohibidas. Vale la idea.\n30 s. Quien acierte reparte 3 tragos. Si fallas o se acaba el tiempo, bebe 3 tragos.","pista":"Chivato\nsecreto · contar · profesor · acusar · policía"},
+    {"id":"tabu_066","categorias":["tabu"],"texto":"{J1}, da pistas. Ni la solución ni las 5 prohibidas. Vale la idea.\n30 s. Quien acierte reparte 3 tragos. Si fallas o se acaba el tiempo, bebe 3 tragos.","pista":"Botellón\nalcohol · calle · parque · beber · amigos"},
+    {"id":"tabu_067","categorias":["tabu"],"texto":"{J1}, da pistas. Ni la solución ni las 5 prohibidas. Vale la idea.\n30 s. Quien acierte reparte 3 tragos. Si fallas o se acaba el tiempo, bebe 3 tragos.","pista":"Guiri\nturista · playa · inglés · extranjero · rojo"},
+    {"id":"tabu_068","categorias":["tabu"],"texto":"{J1}, da pistas. Ni la solución ni las 5 prohibidas. Vale la idea.\n30 s. Quien acierte reparte 3 tragos. Si fallas o se acaba el tiempo, bebe 3 tragos.","pista":"Cuñado\nhermana · familia · Navidad · marido · cena"},
+    {"id":"tabu_069","categorias":["tabu"],"texto":"{J1}, da pistas. Ni la solución ni las 5 prohibidas. Vale la idea.\n30 s. Quien acierte reparte 3 tragos. Si fallas o se acaba el tiempo, bebe 3 tragos.","pista":"Empollón\nestudiar · clase · notas · examen · listo"},
+    {"id":"tabu_070","categorias":["tabu"],"texto":"{J1}, da pistas. Ni la solución ni las 5 prohibidas. Vale la idea.\n30 s. Quien acierte reparte 3 tragos. Si fallas o se acaba el tiempo, bebe 3 tragos.","pista":"Sablazo\ncaro · dinero · pagar · precio · robo"},
+    {"id":"tabu_071","categorias":["tabu"],"texto":"{J1}, da pistas. Ni la solución ni las 5 prohibidas. Vale la idea.\n30 s. Quien acierte reparte 3 tragos. Si fallas o se acaba el tiempo, bebe 3 tragos.","pista":"Papada\nbarbilla · cuello · grasa · foto · cara"},
+    {"id":"tabu_072","categorias":["tabu"],"texto":"{J1}, da pistas. Ni la solución ni las 5 prohibidas. Vale la idea.\n30 s. Quien acierte reparte 3 tragos. Si fallas o se acaba el tiempo, bebe 3 tragos.","pista":"Eructo\nboca · gas · comer · ruido · educación"},
+    {"id":"tabu_073","categorias":["tabu"],"texto":"{J1}, da pistas. Ni la solución ni las 5 prohibidas. Vale la idea.\n30 s. Quien acierte reparte 3 tragos. Si fallas o se acaba el tiempo, bebe 3 tragos.","pista":"Cuernos\ninfiel · pareja · engañar · toro · amante"},
+    {"id":"tabu_074","categorias":["tabu"],"texto":"{J1}, da pistas. Ni la solución ni las 5 prohibidas. Vale la idea.\n30 s. Quien acierte reparte 3 tragos. Si fallas o se acaba el tiempo, bebe 3 tragos.","pista":"Hater\nodio · redes · insultar · criticar · internet"},
+    {"id":"tabu_075","categorias":["tabu"],"texto":"{J1}, da pistas. Ni la solución ni las 5 prohibidas. Vale la idea.\n30 s. Quien acierte reparte 3 tragos. Si fallas o se acaba el tiempo, bebe 3 tragos.","pista":"After\nfiesta · discoteca · noche · salir · música"},
+    {"id":"tabu_076","categorias":["tabu"],"texto":"{J1}, da pistas. Ni la solución ni las 5 prohibidas. Vale la idea.\n30 s. Quien acierte reparte 3 tragos. Si fallas o se acaba el tiempo, bebe 3 tragos.","pista":"Lengüetazo\nlengua · lamer · saliva · beso · perro"},
+    {"id":"tabu_077","categorias":["tabu"],"texto":"{J1}, da pistas. Ni la solución ni las 5 prohibidas. Vale la idea.\n30 s. Quien acierte reparte 3 tragos. Si fallas o se acaba el tiempo, bebe 3 tragos.","pista":"Ronquido\ndormir · ruido · nariz · noche · cama"},
+    {"id":"tabu_078","categorias":["tabu"],"texto":"{J1}, da pistas. Ni la solución ni las 5 prohibidas. Vale la idea.\n30 s. Quien acierte reparte 3 tragos. Si fallas o se acaba el tiempo, bebe 3 tragos.","pista":"Morreo\nbeso · lengua · boca · pareja · ligar"},
+    {"id":"tabu_079","categorias":["tabu"],"texto":"{J1}, da pistas. Ni la solución ni las 5 prohibidas. Vale la idea.\n30 s. Quien acierte reparte 3 tragos. Si fallas o se acaba el tiempo, bebe 3 tragos.","pista":"Sugar daddy\ndinero · mayor · regalos · rico · joven"},
+    {"id":"tabu_080","categorias":["tabu"],"texto":"{J1}, da pistas. Ni la solución ni las 5 prohibidas. Vale la idea.\n30 s. Quien acierte reparte 3 tragos. Si fallas o se acaba el tiempo, bebe 3 tragos.","pista":"Bragueta\ncremallera · pantalón · abierta · botón · bajar"},
+    {"id":"tabu_081","categorias":["tabu"],"texto":"{J1}, da pistas. Ni la solución ni las 5 prohibidas. Vale la idea.\n30 s. Quien acierte reparte 3 tragos. Si fallas o se acaba el tiempo, bebe 3 tragos.","pista":"Sinpa\npagar · restaurante · cuenta · correr · camarero"},
+    {"id":"tabu_082","categorias":["tabu"],"texto":"{J1}, da pistas. Ni la solución ni las 5 prohibidas. Vale la idea.\n30 s. Quien acierte reparte 3 tragos. Si fallas o se acaba el tiempo, bebe 3 tragos.","pista":"Sujetavelas\npareja · cita · sobrar · tres · amigos"},
+    {"id":"tabu_083","categorias":["tabu"],"texto":"{J1}, da pistas. Ni la solución ni las 5 prohibidas. Vale la idea.\n30 s. Quien acierte reparte 3 tragos. Si fallas o se acaba el tiempo, bebe 3 tragos.","pista":"Borracho\nalcohol · beber · copas · fiesta · vino"},
+    {"id":"tabu_084","categorias":["tabu"],"texto":"{J1}, da pistas. Ni la solución ni las 5 prohibidas. Vale la idea.\n30 s. Quien acierte reparte 3 tragos. Si fallas o se acaba el tiempo, bebe 3 tragos.","pista":"Gallumbos\nropa · interior · calzoncillos · bóxer · pantalón"},
+    {"id":"tabu_085","categorias":["tabu"],"texto":"{J1}, da pistas. Ni la solución ni las 5 prohibidas. Vale la idea.\n30 s. Quien acierte reparte 3 tragos. Si fallas o se acaba el tiempo, bebe 3 tragos.","pista":"Exsuegra\nmadre · pareja · familia · novia · relación"},
+    {"id":"tabu_086","categorias":["tabu"],"texto":"{J1}, da pistas. Ni la solución ni las 5 prohibidas. Vale la idea.\n30 s. Quien acierte reparte 3 tragos. Si fallas o se acaba el tiempo, bebe 3 tragos.","pista":"Perreo\nbaile · reguetón · culo · discoteca · música"},
+    {"id":"tabu_087","categorias":["tabu"],"texto":"Adivinad al famoso. {J1}, da pistas sin decir su nombre ni las 5 prohibidas.\n30 s. Quien acierte reparte 3 tragos. Si fallas o se acaba el tiempo, bebe 3 tragos.","pista":"Belén Esteban\nSálvame · televisión · princesa · pueblo · Jesulín"},
+    {"id":"tabu_088","categorias":["tabu"],"texto":"Adivinad al famoso. {J1}, da pistas sin decir su nombre ni las 5 prohibidas.\n30 s. Quien acierte reparte 3 tragos. Si fallas o se acaba el tiempo, bebe 3 tragos.","pista":"Pablo Motos\nHormiguero · presentador · Antena · televisión · invitados"},
+    {"id":"tabu_089","categorias":["tabu"],"texto":"Adivinad al famoso. {J1}, da pistas sin decir su nombre ni las 5 prohibidas.\n30 s. Quien acierte reparte 3 tragos. Si fallas o se acaba el tiempo, bebe 3 tragos.","pista":"Shakira\nPiqué · cantante · Colombia · caderas · canción"},
+    {"id":"tabu_090","categorias":["tabu"],"texto":"Adivinad al famoso. {J1}, da pistas sin decir su nombre ni las 5 prohibidas.\n30 s. Quien acierte reparte 3 tragos. Si fallas o se acaba el tiempo, bebe 3 tragos.","pista":"Mariano Rajoy\npresidente · España · político · PP · gobierno"},
+    {"id":"tabu_091","categorias":["tabu"],"texto":"Adivinad al famoso. {J1}, da pistas sin decir su nombre ni las 5 prohibidas.\n30 s. Quien acierte reparte 3 tragos. Si fallas o se acaba el tiempo, bebe 3 tragos.","pista":"Leticia Sabater\nSalchipapa · cantante · Navidad · verano · canción"},
+    {"id":"tabu_092","categorias":["tabu"],"texto":"Adivinad al famoso. {J1}, da pistas sin decir su nombre ni las 5 prohibidas.\n30 s. Quien acierte reparte 3 tragos. Si fallas o se acaba el tiempo, bebe 3 tragos.","pista":"Cristiano Ronaldo\nfútbol · portugués · Madrid · gol · siete"},
+    {"id":"tabu_093","categorias":["tabu"],"texto":"{J1}, da pistas con {emocion}. Ni la solución ni las 5 prohibidas. Vale la idea.\n30 s. Quien acierte reparte 3 tragos. Si fallas o se acaba el tiempo, bebe 3 tragos.","pista":"Caspa\npelo · champú · blanco · cabeza · escamas"},
+    {"id":"tabu_094","categorias":["tabu"],"texto":"{J1}, da pistas con {emocion}. Ni la solución ni las 5 prohibidas. Vale la idea.\n30 s. Quien acierte reparte 3 tragos. Si fallas o se acaba el tiempo, bebe 3 tragos.","pista":"Axila\nbrazo · sudor · desodorante · olor · pelo"},
+    {"id":"tabu_095","categorias":["tabu"],"texto":"{J1}, da pistas con {emocion}. Ni la solución ni las 5 prohibidas. Vale la idea.\n30 s. Quien acierte reparte 3 tragos. Si fallas o se acaba el tiempo, bebe 3 tragos.","pista":"Multazo\npolicía · pagar · coche · dinero · velocidad"},
+    {"id":"tabu_096","categorias":["tabu"],"texto":"{J1}, da pistas con {emocion}. Ni la solución ni las 5 prohibidas. Vale la idea.\n30 s. Quien acierte reparte 3 tragos. Si fallas o se acaba el tiempo, bebe 3 tragos.","pista":"Calambre\ndolor · pierna · músculo · deporte · estirar"},
+    {"id":"tabu_097","categorias":["tabu","hot"],"texto":"{J1}, da pistas. Ni la solución ni las 5 prohibidas. Vale la idea.\n30 s. Quien acierte reparte 3 tragos. Si fallas o se acaba el tiempo, bebe 3 tragos.","pista":"Satisfyer\njuguete · vibrador · succionador · placer · clítoris"},
+    {"id":"tabu_098","categorias":["tabu","hot"],"texto":"{J1}, da pistas. Ni la solución ni las 5 prohibidas. Vale la idea.\n30 s. Quien acierte reparte 3 tragos. Si fallas o se acaba el tiempo, bebe 3 tragos.","pista":"Striptease\nropa · quitar · bailar · desnudo · escenario"},
+    {"id":"tabu_099","categorias":["tabu","hot"],"texto":"{J1}, da pistas. Ni la solución ni las 5 prohibidas. Vale la idea.\n30 s. Quien acierte reparte 3 tragos. Si fallas o se acaba el tiempo, bebe 3 tragos.","pista":"Beso negro\nculo · boca · lengua · lamer · sexo"},
+    {"id":"tabu_100","categorias":["tabu","hot"],"texto":"{J1}, da pistas. Ni la solución ni las 5 prohibidas. Vale la idea.\n30 s. Quien acierte reparte 3 tragos. Si fallas o se acaba el tiempo, bebe 3 tragos.","pista":"Esposas\npolicía · muñecas · metal · detener · manos"}
+  ],
+
+  // 3. CONFIGURACIÓN DE CATEGORÍAS. Para añadir preguntas no hace falta editar esta sección.
+  "categorias": {
+    "basica": {
+      "nombre": "Básica",
+      "color": "#D0FA54",
+      "siempreActiva": false,
+      "porDefecto": true,
+      "multijugador": false
+    },
+    "accion": {
+      "nombre": "Acción",
+      "color": "#FF996E",
+      "siempreActiva": false,
+      "multijugador": false
+    },
+    "mimica": {
+      "nombre": "Mímica",
+      "color": "#FFCB69",
+      "siempreActiva": false,
+      "multijugador": false
+    },
+    "tabu": { "nombre": "Tabú", "color": "#63E5CB", "siempreActiva": false, "multijugador": false },
+    "redes": {
+      "nombre": "Redes sociales",
+      "color": "#74D6FF",
+      "siempreActiva": false,
+      "multijugador": false
+    },
+    "dilema": {
+      "nombre": "Dilemas",
+      "color": "#BEA4FF",
+      "siempreActiva": false,
+      "multijugador": false
+    },
+    "yo_nunca": {
+      "nombre": "Yo nunca",
+      "color": "#FF94CA",
+      "siempreActiva": false,
+      "multijugador": false
+    },
+    "duelo": {
+      "nombre": "Duelos",
+      "color": "#FF817B",
+      "siempreActiva": false,
+      "multijugador": false
+    },
+    "hot": {
+      "nombre": "Hot",
+      "color": "#FF7898",
+      "siempreActiva": false,
+      "multijugador": false
+    },
+    "virus": {
+      "nombre": "Virus",
+      "color": "#83F59B",
+      "siempreActiva": false,
+      "multijugador": false
+    },
+    "regla_global": {
+      "nombre": "Regla global",
+      "color": "#E2B3FF",
+      "siempreActiva": false,
+      "multijugador": false
+    },
+    "cultura_general": {
+      "nombre": "Cultura general",
+      "color": "#87C7FF",
+      "siempreActiva": false,
+      "multijugador": false
+    },
+    "cultura_musica": {
+      "nombre": "Música",
+      "color": "#F9A9F0",
+      "siempreActiva": false,
+      "multijugador": false
+    },
+    "cultura_cine": {
+      "nombre": "Cine y series",
+      "color": "#FADF83",
+      "siempreActiva": false,
+      "multijugador": false
+    },
+    "cultura_deportes": {
+      "nombre": "Deportes",
+      "color": "#7DE8BD",
+      "siempreActiva": false,
+      "multijugador": false
+    },
+    "impostor": {
+      "nombre": "Impostor",
+      "color": "#FD7D89",
+      "siempreActiva": false,
+      "multijugador": true
+    },
+    "cartas_personalizadas": {
+      "nombre": "Cartas personalizadas",
+      "color": "#BFA0FF",
+      "siempreActiva": false,
+      "multijugador": true
+    },
+    "caos": {
+      "nombre": "Caos",
+      "color": "#FFAF60",
+      "siempreActiva": false,
+      "multijugador": false
+    },
+    "especial": {
+      "nombre": "Especial",
+      "color": "#481494",
+      "colorMenu": "#C79BFF",
+      "siempreActiva": false,
+      "multijugador": false
+    },
+    "castigo_maximo": {
+      "nombre": "Hardcore",
+      "color": "#BE1025",
+      "colorMenu": "#FF6478",
+      "siempreActiva": false,
+      "multijugador": false
+    }
+  }
+}

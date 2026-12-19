@@ -1,0 +1,67 @@
+importScripts("./js/mazo.js");
+// Cambiar la versión al publicar una nueva versión de la interfaz o del motor.
+// En local se recarga el código desde disco sin esperar al cierre de otras pestañas.
+const local = ["localhost","127.0.0.1","[::1]"].includes(self.location.hostname);
+const PREFIJO = "flipp-estatico-";
+const CACHE = PREFIJO + "v1.3.2";
+const ruta = nombre => new URL(nombre,self.registration.scope).href;
+const inicio = ruta("index.html");
+const mazo = ruta("data/cartas.jsonc");
+const archivos = [
+  "index.html","manifest.json","css/styles.css","js/app.js","js/ui.js",
+  "js/mazo.js","js/storage.js","js/motor.js","js/juegos.js","data/cartas.jsonc","icons/icon-192.png",
+  "icons/icon-512.png","icons/apple-touch-icon.png"
+].map(ruta);
+
+self.addEventListener("install", evento => {
+  evento.waitUntil(caches.open(CACHE).then(cache =>
+    cache.addAll(archivos.map(url => new Request(url,{cache:"reload"})))
+      .then(async () => globalThis.leerCartas(await (await cache.match(mazo)).text()))
+      .then(() => local ? self.skipWaiting() : undefined)
+  ));
+});
+
+self.addEventListener("activate", evento => {
+  evento.waitUntil((async () => {
+    const claves = await caches.keys();
+    await Promise.all(claves.filter(k => k.startsWith(PREFIJO) && k !== CACHE).map(k => caches.delete(k)));
+    await self.clients.claim();
+  })());
+});
+
+// Refrescar el mazo al abrir la app. Sin red, mantener la última copia válida.
+async function leerMazo() {
+  const cache = await caches.open(CACHE);
+  const controlador = new AbortController();
+  const limite = setTimeout(() => controlador.abort(), 3500);
+  try {
+    const respuesta = await fetch(mazo,{cache:"no-cache",signal:controlador.signal});
+    if (respuesta.ok) {
+      const datos = globalThis.leerCartas(await respuesta.clone().text());
+      if (datos?.categorias?.basica && Array.isArray(datos.cartas) && datos.cartas.length) {
+        await cache.put(mazo,respuesta.clone());
+        return respuesta;
+      }
+    }
+  } catch { /* Se usa la copia local. */ }
+  finally { clearTimeout(limite); }
+  return (await cache.match(mazo)) || Response.error();
+}
+
+self.addEventListener("fetch", evento => {
+  if (evento.request.method !== "GET") return;
+  const url = new URL(evento.request.url);
+  url.search = "";
+  const clave = url.href === ruta("./") ? inicio : url.href;
+  if (!archivos.includes(clave)) return;
+  if (local && clave !== mazo) {
+    evento.respondWith(fetch(evento.request,{cache:"no-store"}).catch(async error => {
+      const copia = await (await caches.open(CACHE)).match(clave);
+      if (!copia) throw error;
+      return copia;
+    }));
+    return;
+  }
+  evento.respondWith(clave === mazo ? leerMazo() :
+    caches.open(CACHE).then(cache => cache.match(clave)).then(r => r || fetch(evento.request)));
+});
