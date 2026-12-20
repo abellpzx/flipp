@@ -325,6 +325,9 @@ dialog p {margin:10px 0 22px;color:var(--secundario);line-height:1.45}
 /* El lado largo siempre es el ancho de la carta. Los diálogos se pintan
    fuera de la partida en la capa superior y necesitan su propia rotación. */
 @media (orientation:portrait) {
+  /* Al girar la carta, iOS puede tomar el color de la barra del fondo sin girar. */
+  :is(html,body):has(#partida:not([hidden])) {background:var(--fondo-partida,var(--fondo))}
+  :root:has(#partida:not([hidden],.especial,.maximo,.cierre)) {color-scheme:light}
   #partida {
     position:absolute;top:0;left:0;width:100dvh;height:100dvw;
     transform-origin:0 0;transform:translateX(100dvw) rotate(90deg);

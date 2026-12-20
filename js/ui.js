@@ -93,6 +93,11 @@ export function iniciarInterfaz(DATA, {esHost, iniciarPartida, finalizarPartida,
     ajustarTexto();
   }
   const tema = document.querySelector('meta[name="theme-color"]');
+  const temaMenu = tema.content;
+  function actualizarFondo(color) {
+    tema.content = color ?? temaMenu;
+    document.documentElement.style.setProperty("--fondo-partida",color ?? "");
+  }
   let enPartida = false, cargando = false, sesion = 0;
   let espera = null;
 
@@ -365,7 +370,7 @@ export function iniciarInterfaz(DATA, {esHost, iniciarPartida, finalizarPartida,
       const id = par[i];
       uso.setAttribute("href",rutaSimbolo(id));
     });
-    tema.content = cierreNormal ? "#171525" : fondo;
+    actualizarFondo(cierreNormal ? "#171525" : fondo);
     const nombre = subcategorias[datos.subcategoria ?? datos.juego];
     const rotulo = $("etiquetaCarta");
     rotulo.classList.toggle("subcategoria",especial || !!nombre);
@@ -479,7 +484,7 @@ export function iniciarInterfaz(DATA, {esHost, iniciarPartida, finalizarPartida,
     finalizarPartida();
     $("partida").hidden = true;
     $("lobby").hidden = false;
-    tema.content = "#14121F";
+    actualizarFondo();
     actualizarHost();
     mensaje();
     guardar();
