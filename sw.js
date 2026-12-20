@@ -3,7 +3,7 @@ importScripts("./js/mazo.js");
 // En local se recarga el código desde disco sin esperar al cierre de otras pestañas.
 const local = ["localhost","127.0.0.1","[::1]"].includes(self.location.hostname);
 const PREFIJO = "flipp-estatico-";
-const CACHE = PREFIJO + "v1.6.6";
+const CACHE = PREFIJO + "v1.6.7";
 const ruta = nombre => new URL(nombre,self.registration.scope).href;
 const inicio = ruta("index.html");
 const mazo = ruta("data/cartas.jsonc");
