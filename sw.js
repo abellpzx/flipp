@@ -3,14 +3,14 @@ importScripts("./js/mazo.js");
 // En local se recarga el código desde disco sin esperar al cierre de otras pestañas.
 const local = ["localhost","127.0.0.1","[::1]"].includes(self.location.hostname);
 const PREFIJO = "flipp-estatico-";
-const CACHE = PREFIJO + "v1.3.2";
+const CACHE = PREFIJO + "v1.5.1";
 const ruta = nombre => new URL(nombre,self.registration.scope).href;
 const inicio = ruta("index.html");
 const mazo = ruta("data/cartas.jsonc");
 const archivos = [
-  "index.html","manifest.json","css/styles.css","js/app.js","js/ui.js",
-  "js/mazo.js","js/storage.js","js/motor.js","js/juegos.js","data/cartas.jsonc","icons/icon-192.png",
-  "icons/icon-512.png","icons/apple-touch-icon.png"
+  "index.html","manifest.json","css/styles.css","js/app.js","js/ui.js","js/destacados.js",
+  "js/mazo.js","js/storage.js","js/motor.js","js/juegos.js","js/castigos.js","data/cartas.jsonc","icons/icon-192.png",
+  "icons/icon-512.png","icons/apple-touch-icon.png","icons/fondos.svg"
 ].map(ruta);
 
 self.addEventListener("install", evento => {
@@ -52,6 +52,8 @@ self.addEventListener("fetch", evento => {
   if (evento.request.method !== "GET") return;
   const url = new URL(evento.request.url);
   url.search = "";
+  // Todas las referencias de símbolos (#rayo, #corona…) usan el mismo archivo.
+  url.hash = "";
   const clave = url.href === ruta("./") ? inicio : url.href;
   if (!archivos.includes(clave)) return;
   if (local && clave !== mazo) {

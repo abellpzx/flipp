@@ -59,6 +59,19 @@ h2 {font-size:clamp(21px,4.1vh,30px);letter-spacing:-.045em;font-weight:800}
 .jugador span {overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .jugador button {width:32px;height:32px;border-radius:9px;color:var(--secundario);background:transparent;font-size:19px}
 .jugador:before,.categoria:before {content:"";width:9px;height:9px;flex:none;background:var(--color);border-radius:50%}
+.intensidad {flex:none;min-width:0;margin:6px 0 2px;padding:0;border:0}
+.intensidad legend {padding:0;margin-bottom:7px;font-size:clamp(14px,2.4vh,18px);font-weight:750;letter-spacing:-.025em}
+#cantidadCastigo {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;background:var(--panel);border:1px solid var(--borde);border-radius:15px;padding:4px}
+#cantidadCastigo label {position:relative;cursor:pointer;touch-action:manipulation}
+#cantidadCastigo input {position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+#cantidadCastigo span {display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;min-height:clamp(44px,7vh,56px);border-radius:10px;font-size:clamp(11px,1.58vw,15px);font-weight:750;letter-spacing:-.025em;color:#d6d1e4}
+#cantidadCastigo small {height:1.2em;line-height:1.2;font-size:clamp(12px,1.7vw,16px);letter-spacing:-.08em;white-space:nowrap}
+@media (max-width:540px) {
+  #cantidadCastigo small {font-size:10px}
+  #cantidadCastigo span {font-size:10px}
+}
+#cantidadCastigo input:checked+span {background:var(--acento);color:var(--tinta)}
+#cantidadCastigo input:focus-visible+span {outline:2px solid white;outline-offset:1px}
 #btnEmpezar {flex:none;width:100%;min-height:clamp(48px,11vh,66px);margin-top:8px;border-radius:16px;font-size:clamp(17px,3.8vh,23px);letter-spacing:-.035em;gap:14px}
 #btnEmpezar:disabled {background:#353047;color:#858098}
 .panel+.panel {padding-left:clamp(14px,3vw,42px);border-left:1px solid #ffffff15}
@@ -81,8 +94,19 @@ h3 {font-size:10px;font-weight:750;letter-spacing:.12em;text-transform:uppercase
 /* 03. Partida y barra de espera */
 #partida {--tema:#d0fa54;isolation:isolate;color:var(--tinta);background:var(--tema);transition:background .22s,color .22s;user-select:none;-webkit-user-select:none}
 #partida.cierre {color:var(--tema);background:var(--tinta)}
-.estrella {position:absolute;width:23vw;left:-6vw;bottom:-7vw;opacity:.075;fill:currentColor;transform:rotate(12deg);z-index:-1}
-.estrella+.estrella {width:13vw;left:auto;bottom:auto;top:14%;right:-3vw;transform:rotate(-12deg)}
+.simbolo-fondo {
+  position:absolute;z-index:-1;pointer-events:none;fill:currentColor;opacity:.08;
+  width:min(24vw,49vh);left:0;top:0;transform:translate(-12%,-4%) rotate(-14deg)
+}
+.simbolo-fondo+.simbolo-fondo {
+  width:min(20vw,41vh);left:auto;top:auto;right:0;bottom:0;
+  transform:translate(9%,7%) rotate(13deg)
+}
+.cierre .simbolo-fondo {opacity:.1;filter:drop-shadow(0 0 12px var(--tema))}
+@media (prefers-reduced-motion:no-preference) {
+  #partida:has(#carta.entrando) .simbolo-fondo {animation:entradaFondo .36s ease-out}
+}
+@keyframes entradaFondo {from{opacity:0;scale:.92}}
 #partida header,#partida footer {position:absolute;left:var(--izq);right:var(--der);z-index:2}
 #partida header {top:max(10px,var(--arriba));display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
 .mini {font-size:29px;opacity:.65}
@@ -106,6 +130,21 @@ h3 {font-size:10px;font-weight:750;letter-spacing:.12em;text-transform:uppercase
 #etiquetaCarta[hidden] + #textoCarta {margin-top:0}
 #textoCarta {margin-top:clamp(12px,3.8vh,30px);font-size:clamp(26px,min(5.2vw,10vh),78px);font-weight:850;line-height:1.17;letter-spacing:-.045em;overflow-wrap:anywhere;white-space:pre-line;text-wrap:balance}
 .nombre-destacado {background:var(--tinta);color:var(--tema);padding:0 .12em .04em;border-radius:.15em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.tiempo-destacado,.castigo-destacado {
+  display:inline-flex;align-items:center;gap:.12em;white-space:nowrap;vertical-align:-.05em;
+  padding:.045em .24em .15em .16em;border-radius:.2em;
+  font-size:.88em;font-weight:850;line-height:1.04;letter-spacing:-.035em;
+}
+.tiempo-destacado {background:#fff;color:var(--tinta);font-variant-numeric:tabular-nums}
+.castigo-destacado {background:var(--tinta);color:#ffe06a}
+.tiempo-destacado svg,.castigo-destacado svg {width:1em;height:1em;flex:none}
+.cierre .castigo-destacado,#dialogoPista .castigo-destacado {box-shadow:inset 0 0 0 .05em #ffe06a88}
+#relojTabu.urgente .tiempo-destacado {background:#83112a;color:white}
+@media (prefers-reduced-motion:no-preference) {
+  .castigo-destacado {animation:resaltar .26s ease-out .12s}
+  .maximo .castigo-destacado {animation-delay:.45s}
+}
+@keyframes resaltar {0%{transform:scale(.94)}60%{transform:scale(1.035)}100%{transform:scale(1)}}
 .cierre #btnSiguiente,.cierre .nombre-destacado,.cierre #etiquetaCarta {color:var(--tinta);background:var(--tema);border-color:var(--tema)}
 #partida footer {bottom:max(10px,var(--abajo),var(--distintivo,0px));opacity:.65;font-size:12px;letter-spacing:.07em;text-transform:uppercase;font-weight:750}
 #partida footer {display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);left:max(var(--izq),var(--der));right:max(var(--izq),var(--der))}
@@ -146,7 +185,8 @@ body:has(#netlify-badge, #netlify-drawer, #netlify-toolbar, [data-netlify-badge]
 /* Juegos de Especial y veredicto de la misión */
 #carta:has(#minijuego:not([hidden])) #textoCarta {font-size:clamp(20px,min(4vw,6.6vh),52px);margin-top:1.6vh}
 #minijuego {--ficha:clamp(62px,19vh,138px);display:grid;justify-items:center;gap:clamp(5px,1.8vh,16px);margin-top:1.6vh}
-#minijuego :empty:not(.rotor) {display:none}
+/* Ocultar solo las zonas sin contenido, no los <use> de los iconos SVG. */
+#minijuego > :empty {display:none}
 .escena,.mandos,.tirador {display:flex;align-items:center;justify-content:center;gap:12px;max-width:100%}
 .escena {font-weight:900;min-width:0}
 .ayuda {font-size:clamp(14px,3.8vh,24px);font-weight:650;line-height:1.2;text-wrap:balance;overflow-wrap:anywhere;max-width:100%}
@@ -221,6 +261,21 @@ dialog p {margin:10px 0 22px;color:var(--secundario);line-height:1.45}
 @media (max-width:720px) and (orientation:landscape) {
   .columnas{gap:15px}.panel+.panel{padding-left:14px}
   .categoria{font-size:12px;padding:7px;gap:6px}.aviso{font-size:10px}#btnEmpezar{font-size:16px;gap:8px}
+}
+@media (max-height:380px) and (orientation:landscape) {
+  #lobby {gap:6px;padding-block:6px}
+  .panel>.fila {margin-bottom:5px}
+  .intensidad {margin:2px 0 0}
+  .intensidad legend {margin-bottom:4px;font-size:13px}
+  #cantidadCastigo {padding:2px}
+  #cantidadCastigo span {min-height:40px}
+  #btnEmpezar {min-height:42px;margin-top:6px}
+  #mensajeJugadores {margin-block:3px}
+}
+@media (max-height:345px) and (orientation:landscape) {
+  #listaJugadores {padding-block:2px}
+  #mensajeJugadores:not(.error):has(+ #listaJugadores .jugador:nth-child(2)) {display:none}
+  #formJugador.fila {margin-bottom:3px}
 }
 @media (max-height:310px) and (orientation:landscape) {
   #lobby{overflow:auto;padding-block:8px}.columnas{min-height:240px}

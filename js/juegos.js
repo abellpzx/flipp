@@ -1,3 +1,6 @@
+import { formatoCastigo } from "./castigos.js";
+import { escribirDestacados } from "./destacados.js";
+
 // Una ronda completa ocupa un único turno del motor.
 const azar = n => Math.floor(Math.random() * n);
 const titulos = {
@@ -48,8 +51,8 @@ export function montarJuego(datos,jugadores,ajustar,actualizar) {
   }
   function terminar(mensaje,detalle="") {
     terminado = true;
-    texto.textContent = mensaje;
-    ayuda.textContent = detalle;
+    escribirDestacados(texto,mensaje);
+    escribirDestacados(ayuda,detalle);
     opciones();
     actualizar();
   }
@@ -57,7 +60,7 @@ export function montarJuego(datos,jugadores,ajustar,actualizar) {
     const tema = datos.texto.split("\n")[0];
     const bomba = crear("span","mecha","💣");
     escena.append(bomba);
-    ayuda.textContent = "Cuando explote, quien tenga el móvil bebe "+penalizacion+".";
+    escribirDestacados(ayuda,"Cuando explote, quien tenga el móvil recibe "+penalizacion+".");
     function sonido(frecuencia,duracion) {
       if (!audio || audio.state !== "running") return;
       const osc = audio.createOscillator(), gain = audio.createGain();
@@ -85,7 +88,7 @@ export function montarJuego(datos,jugadores,ajustar,actualizar) {
           sonido(380,.65);
           bomba.className = "mecha explosion";
           bomba.textContent = "💥";
-          terminar("¡BOOOOM!","Quien tenga el móvil bebe "+penalizacion+".");
+          terminar("¡BOOOOM!","Quien tenga el móvil recibe "+penalizacion+".");
           navigator.vibrate?.([150,50,250]);
         } else if (ahora - ultimo >= 700) {
           sonido(950,.065);
@@ -100,8 +103,8 @@ export function montarJuego(datos,jugadores,ajustar,actualizar) {
     const rotor = crear("div","rotor");
     rueda.append(rotor);
     escena.append(rueda);
-    const regla = "Quienes fallen el color beben 3 tragos.";
-    ayuda.textContent = regla;
+    const regla = "Quienes fallen el color reciben "+penalizacion+".";
+    escribirDestacados(ayuda,regla);
     opciones(["Girar ruleta",() => {
       // Nueve sectores iguales: un verde y cuatro por cada uno de los otros colores.
       const sector = azar(9);
@@ -122,7 +125,7 @@ export function montarJuego(datos,jugadores,ajustar,actualizar) {
       ayuda.textContent = uno+" ha elegido "+apuesta.toLowerCase()+".";
       animar(ficha,[{transform:"rotateX(0)"},{transform:"rotateX(1440deg)"}],1300,() => {
         ficha.textContent = sale;
-        terminar("¡"+sale+"!",uno+(apuesta === sale ? " decide quién bebe " : " bebe ")+penalizacion+".");
+        terminar("¡"+sale+"!",uno+(apuesta === sale ? " decide quién recibe " : " recibe ")+penalizacion+".");
       });
     }
     opciones(["Cara",()=>lanzar("Cara")],["Cruz",()=>lanzar("Cruz")]);
@@ -143,8 +146,8 @@ export function montarJuego(datos,jugadores,ajustar,actualizar) {
       ayuda.textContent = apuesta ? uno+" eligió el "+apuesta+"." : "¡Sin cambiar de número!";
       lanzarDado(dado,valor=>{
         const resultado = apuesta
-          ? uno+" eligió el "+apuesta+(valor===apuesta ? " y bebe "+penalizacion : " y se salva")
-          : "Quien haya elegido el "+valor+" bebe "+penalizacion;
+          ? uno+" eligió el "+apuesta+(valor===apuesta ? " y recibe "+penalizacion : " y se salva")
+          : "Quien haya elegido el "+valor+" recibe "+penalizacion;
         terminar("¡Ha salido el "+valor+"!",resultado+".");
       });
     }
@@ -154,10 +157,10 @@ export function montarJuego(datos,jugadores,ajustar,actualizar) {
   function sacrificio() {
     const i = jugadores.indexOf(uno);
     const vecino = paso => jugadores[(i+paso+jugadores.length)%jugadores.length];
-    opciones(["Acepto",()=>terminar(uno+" bebe "+penalizacion+".",
+    opciones(["Acepto",()=>terminar(uno+" recibe "+penalizacion+".",
       "¡Has salvado a "+vecino(-1)+" y a "+vecino(1)+"!")],
       ["Me niego",()=>terminar("¡Te salvas, "+uno+"!",
-        vecino(-1)+" y "+vecino(1)+" beben "+penalizacion+" cada uno.")]);
+        vecino(-1)+" y "+vecino(1)+" reciben "+penalizacion+" cada uno.")]);
   }
   function traidor() {
     function elegir(nombre,guardar) {
@@ -166,8 +169,8 @@ export function montarJuego(datos,jugadores,ajustar,actualizar) {
       opciones(["Respetar el pacto",()=>guardar(false)],["Traicionar",()=>guardar(true)]);
     }
     function revelar(a,b) {
-      const resultado = a && b ? "¡Doble traición! Bebéis "+penalizacion+" cada uno." :
-        a || b ? "¡El traidor paga! "+(a?uno:dos)+" bebe "+penalizacion+"." :
+      const resultado = a && b ? "¡Doble traición! Recibís "+penalizacion+" cada uno." :
+        a || b ? "¡El traidor paga! "+(a?uno:dos)+" recibe "+penalizacion+"." :
         "¡Pacto cumplido! Os salváis los dos.";
       const voto = v=>v ? " traicionó" : " cumplió";
       terminar(resultado,uno+voto(a)+" · "+dos+voto(b));
@@ -198,7 +201,7 @@ export function montarJuego(datos,jugadores,ajustar,actualizar) {
           else if (valores[0]===valor) {
             ayuda.textContent = "¡Empate! Repetid la tirada.";
             opciones(["Repetir",preparar]);
-          } else terminar((valores[0]<valor ? uno : dos)+" bebe 5 tragos.",valores.join(" contra "));
+          } else terminar((valores[0]<valor ? uno : dos)+" recibe "+penalizacion+".",valores.join(" contra "));
         });
       }]);
     }
@@ -223,10 +226,10 @@ export function montarJuego(datos,jugadores,ajustar,actualizar) {
     let bote = 1, actual = robar();
     escena.append(actual.ficha);
     function importe() {
-      return bote >= 10 ? "Castigo máximo" : bote + (bote === 1 ? " trago" : " tragos");
+      return bote >= 10 ? "Castigo máximo" : formatoCastigo(datos.tipo_castigo,bote);
     }
     function mostrarBote() {
-      ayuda.textContent = "En juego: " + importe() + " · A = 1 · K = 13";
+      escribirDestacados(ayuda,"En juego: " + importe() + " · A = 1 · K = 13");
     }
     mostrarBote();
     function elegir(mayor) {
@@ -242,7 +245,7 @@ export function montarJuego(datos,jugadores,ajustar,actualizar) {
           mostrarBote();
           texto.textContent = "Siguiente del círculo, ¿mayor o menor?";
         } else {
-          terminar("¡Has fallado!",bote >= 10 ? "Castigo máximo" : "Bebe " + importe() + ".");
+          terminar("¡Has fallado!",bote >= 10 ? "Castigo máximo" : "Recibes " + importe() + ".");
           return;
         }
         botones.querySelectorAll("button").forEach(b => b.disabled = false);
@@ -253,8 +256,8 @@ export function montarJuego(datos,jugadores,ajustar,actualizar) {
   }
   function mision() {
     const nombre = datos.fragmentos.find(f=>f.tipo==="jugador").valor;
-    opciones(["Lo consiguió",()=>terminar(nombre+" reparte 5 tragos.")],
-      ["Falló o le pillaron",()=>terminar(nombre+" bebe 5 tragos.")]);
+    opciones(["Lo consiguió",()=>terminar(nombre+" reparte "+penalizacion+".")],
+      ["Falló o le pillaron",()=>terminar(nombre+" recibe "+penalizacion+".")]);
   }
   const modos = {bomba:partidaBomba,ruleta,dados,moneda,naipes,mision,
     dadoSolo:numeroMaldito,dadoGrupo:numeroMaldito,sacrificio,traidor};

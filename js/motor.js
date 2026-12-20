@@ -1,8 +1,12 @@
+import { nivelCastigo, unidadCastigo, formatoCastigo } from "./castigos.js";
+
 // 02. Motor local. No depende del DOM ni del almacenamiento.
 // ================================================================
 export function crearMotor(DATA) {
   const casino = new Set(["ruleta","dados","moneda","naipes","dadoSolo","dadoGrupo"]);
-  const maximo = "{castigo_maximo}";
+  const tipo_castigo = DATA.variables?.tipo_castigo?.[0] ?? "castigo";
+  const probabilidadHardcoreEnFuerte = 0.01;
+  let nivel, mazoExtra;
   // Las cartas de turno fijo salen una sola vez, incluso con su categoría desactivada.
   const fijas = new Map(DATA.cartas.filter(c => c.turnoFijo).map(c => [c.turnoFijo,c]));
   let jugadores, mazos, efectosActivos, turno, policia, decidir;
@@ -10,6 +14,7 @@ export function crearMotor(DATA) {
     policia = decidir = null;
     jugadores = [];
     mazos = [];
+    mazoExtra = null;
     efectosActivos = [];
     turno = 0;
   }
@@ -19,12 +24,12 @@ export function crearMotor(DATA) {
     finalizar();
     jugadores = [...configuracion.jugadores];
     if (jugadores.length < 2) throw new Error("Se necesitan al menos dos jugadores.");
+    nivel = nivelCastigo(configuracion.cantidad_castigo);
     const activas = Object.keys(DATA.categorias).filter(id => {
+      if (id === "castigo_maximo") return nivel.id === "fuerte" || nivel.id === "hardcore";
       const cat = DATA.categorias[id];
       return !cat.multijugador && (cat.siempreActiva || configuracion.categorias.includes(cat.activarCon ?? id));
     });
-    // Una sola regla de intensidad para textos, cierres y minijuegos.
-    listas.set(maximo,[activas.includes("castigo_maximo") ? "la copa entera" : "5 tragos"]);
     // La primera categoría decide el mazo. Las demás son requisitos.
     const grupos = new Map(activas.map(id => [id, []]));
     for (const carta of DATA.cartas) {
@@ -44,9 +49,13 @@ export function crearMotor(DATA) {
         if (!variantes.has(tipo)) variantes.set(tipo,{tipo,peso:pesos[tipo] || 1,cartas:[],pendientes:[],ultima:null});
         variantes.get(tipo).cartas.push(carta);
       }
-      mazos.push({id,desdeTurno,variantes:[...variantes.values()]});
+      const mazo = {id,desdeTurno,variantes:[...variantes.values()]};
+      if (id === "castigo_maximo") mazoExtra = mazo;
+      else mazos.push(mazo);
     }
-    if (!mazos.some(m => m.desdeTurno <= 1)) throw new Error("No hay cartas disponibles.");
+    if (!mazos.some(m => m.desdeTurno <= 1)) throw new Error("Selecciona al menos una categoría con cartas disponibles.");
+    // En Hardcore el mazo participa en el sorteo con su peso original.
+    if (nivel.id === "hardcore" && mazoExtra) mazos.push(mazoExtra);
   }
 
   function entero(min,max) {
@@ -99,9 +108,11 @@ export function crearMotor(DATA) {
   }
 
   function extraerCarta() {
-    // Cada categoría tiene el mismo peso, incluso si le queda una sola carta.
+    // En Fuerte la probabilidad es fija, independientemente de las categorías activas.
     const disponibles = mazos.filter(m => turno >= m.desdeTurno);
-    const grupo = disponibles[entero(0,disponibles.length - 1)];
+    const especialFuerte = nivel.id === "fuerte" && mazoExtra && turno >= mazoExtra.desdeTurno
+      && Math.random() < probabilidadHardcoreEnFuerte;
+    const grupo = especialFuerte ? mazoExtra : disponibles[entero(0,disponibles.length - 1)];
     const opciones = grupo.variantes.filter(v => v.tipo !== "mision" ||
       !efectosActivos.some(e => e.juego === "mision"));
     let azar = entero(1,opciones.reduce((s,v) => s + v.peso,0));
@@ -119,6 +130,7 @@ export function crearMotor(DATA) {
   // Solo se reconocen marcadores completos. Los valores no se vuelven a interpretar.
   const patron = /(\{[^{}\r\n]+\})/g;
   const participante = /^\{J[1-4]\}$/;
+  const castigos = new Set(["{cantidad_castigo}","{tipo_castigo}","{tipo_castigo_plural}","{castigo_maximo}"]);
   const listas = new Map(Object.entries(DATA.variables || {}).map(([id,lista]) =>
     ["{" + id + "}", [...new Set(lista.map(s => s.trim()).filter(Boolean))]]
   ));
@@ -138,7 +150,7 @@ export function crearMotor(DATA) {
     if (jugadores.length < (carta.minJugadores ?? 2)) return false;
     const cantidades = new Map();
     for (const token of marcadores(carta)) {
-      if (participante.test(token)) continue;
+      if (participante.test(token) || castigos.has(token)) continue;
       const clave = claveLista(token);
       if ((clave.endsWith("_hot}") || soloHot.has(clave)) && !carta.categorias.includes("hot")) return false;
       const cantidad = (cantidades.get(clave) || 0) + 1;
@@ -149,10 +161,20 @@ export function crearMotor(DATA) {
   }
 
   function asignarVariables(carta) {
-    const valores = new Map();
+    // Un único sorteo para todas las alternativas, pistas y cierres de la carta.
+    const cantidad = entero(nivel.min,nivel.max);
+    const maximo = carta.categorias[0] === "castigo_maximo" || nivel.id === "hardcore"
+      ? "el castigo máximo" : formatoCastigo(tipo_castigo,nivel.max);
+    const valores = new Map([
+      ["{cantidad_castigo}",String(cantidad)],
+      ["{tipo_castigo}",unidadCastigo(tipo_castigo,cantidad)],
+      ["{tipo_castigo_plural}",unidadCastigo(tipo_castigo,2)],
+      ["{castigo_maximo}",maximo]
+    ]);
     const disponibles = new Map();
     let bolsa = [];
     for (const token of marcadores(carta)) {
+      if (castigos.has(token)) continue;
       if (participante.test(token)) {
         if (!bolsa.length) bolsa = barajar(jugadores);
         valores.set(token,bolsa.pop());
@@ -192,6 +214,7 @@ export function crearMotor(DATA) {
     );
     const efecto = {
       id:carta.id, categorias:carta.categorias, turnosRestantes, etiquetaFin, juego:carta.juego,
+      penalizacion:contenido.penalizacion, inmediato:turnosRestantes === 1,
       revelar() {
         const resultado = sustituirVariables(carta.textoFin,nombres);
         if (nombres.has("{color_ruleta}")) resultado.colorRuleta = nombres.get("{color_ruleta}");
@@ -199,7 +222,7 @@ export function crearMotor(DATA) {
       }
     };
     if (carta.juego === "mision") {
-      contenido.pista += "\nTienes " + turnosRestantes + " turnos. No vale pedirlo directamente. Si adivinan tu misión, pierdes.";
+      contenido.pista += "\nTienes " + turnosRestantes + " rondas. No vale pedirlo directamente. Si adivinan tu misión, pierdes.";
     }
     if (carta.eleccion) {
       const candidatos = jugadores.filter(j => j !== nombres.get("{J1}"));
@@ -210,8 +233,8 @@ export function crearMotor(DATA) {
         else efectosActivos.splice(efectosActivos.indexOf(efecto),1);
       };
     }
-    // Resuelve la apuesta antes de los avisos que vencen en el mismo turno.
-    if (carta.cierrePrioritario) efectosActivos.unshift(efecto);
+    // El giro o la respuesta de la última carta va antes de los avisos anteriores.
+    if (efecto.inmediato || carta.cierrePrioritario) efectosActivos.unshift(efecto);
     else efectosActivos.push(efecto);
   }
 
@@ -230,7 +253,7 @@ export function crearMotor(DATA) {
     return {
       id:efecto.id + "_fin_" + turno, tipo:"cierre", categorias:[...efecto.categorias],
       categoriaPrincipal, etiqueta:efecto.etiquetaFin, color:DATA.categorias[categoriaPrincipal].color,
-      ...efecto.revelar(), juego:efecto.juego, turno, policia, efectosActivos:efectosActivos.length
+      ...efecto.revelar(), juego:efecto.juego, penalizacion:efecto.penalizacion, turno, policia, efectosActivos:efectosActivos.length
     };
   }
 
@@ -242,7 +265,7 @@ export function crearMotor(DATA) {
     const fija = fijas.get(turno);
     const pendientes = avanzarEfectos();
     // Los resultados simultáneos se leen por separado sin consumir turnos.
-    const vencido = fija ? null : pendientes.shift();
+    const vencido = !fija || pendientes[0]?.inmediato ? pendientes.shift() : null;
     const resultados = pendientes.map(pantallaCierre);
     if (!fija && vencido) return {...pantallaCierre(vencido), resultados};
     const carta = fija || extraerCarta();
@@ -253,17 +276,23 @@ export function crearMotor(DATA) {
     const contenido = sustituirVariables(carta.texto,nombres);
     if (carta.juego) {
       contenido.juego = carta.juego;
-      contenido.penalizacion = listas.get(maximo)[0];
+      contenido.tipo_castigo = tipo_castigo;
+      contenido.penalizacion = ["ruleta","dados","mision"].includes(carta.juego)
+        ? formatoCastigo(tipo_castigo,Number(nombres.get("{cantidad_castigo}")))
+        : nombres.get("{castigo_maximo}");
       contenido.protagonistas = [nombres.get("{J1}"),nombres.get("{J2}")];
     }
     if (carta.pista) contenido.pista = sustituirVariables(carta.pista,nombres).texto;
     registrarEfecto(carta,nombres,contenido);
-    return {
+    const pantalla = {
       id:carta.id, tipo:"normal", categorias:[...carta.categorias],
-      categoriaPrincipal, etiqueta:carta.policia ? "Especial · Policía" : categoria.nombre, resultados,
+      categoriaPrincipal, etiqueta:carta.policia ? "Especial · Policía" : categoria.nombre,
       policia,
       color:categoria.color, ...contenido, turno, efectosActivos:efectosActivos.length
     };
+    // Si coincide con el brindis fijo, enseñar primero el giro sin perder el brindis.
+    if (vencido) return {...pantallaCierre(vencido), resultados:[pantalla,...resultados]};
+    return {...pantalla,resultados};
   }
   return Object.freeze({iniciar,siguienteCarta,finalizar});
 }

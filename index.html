@@ -16,6 +16,15 @@
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="cronometro" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round">
+      <circle cx="12" cy="13.8" r="8.5"/>
+      <path d="M9.5 1.8h5M12 2v3M18.5 7.6l1.8-1.9M12 14l3-4"/>
+    </g>
+  </symbol>
+  <symbol id="llama" viewBox="0 0 24 24">
+    <path fill="currentColor" fill-rule="evenodd" d="M10 1c.9 5.7-6.6 8.2-6.6 14a8.6 8.6 0 0 0 17.2 0c0-3.1-1.8-6.4-4.1-8.3.2 2.2-.5 3.8-1.7 4.7C16 6.8 13.2 3.1 10 1Zm2 11.6c-.2 2.3-3.2 3.7-3.2 5.9a3.2 3.2 0 0 0 6.4 0c0-2.2-1.6-4.5-3.2-5.9Z"/>
+  </symbol>
   <symbol id="phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></symbol>
   <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 15v2"/></symbol>
   <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
@@ -46,6 +55,10 @@
         </form>
         <p id="mensajeJugadores" role="status">Cargando cartas…</p>
         <ul id="listaJugadores" class="scroll" aria-label="Jugadores añadidos"></ul>
+        <fieldset class="intensidad">
+          <legend>Cantidad de castigos</legend>
+          <div id="cantidadCastigo"></div>
+        </fieldset>
         <button id="btnEmpezar" disabled>Empezar partida <svg class="icono" aria-hidden="true"><use href="#arrow"/></svg></button>
       </section>
       <section class="panel">
@@ -56,8 +69,8 @@
   </section>
   <section id="partida" class="pantalla" aria-label="Partida en curso" hidden>
     <div id="progreso" aria-hidden="true" hidden><div id="barraProgreso"></div></div>
-    <svg class="estrella" viewBox="0 0 100 100" aria-hidden="true"><use href="#spark"/></svg>
-    <svg class="estrella" viewBox="0 0 100 100" aria-hidden="true"><use href="#spark"/></svg>
+    <svg class="simbolo-fondo" viewBox="0 0 100 100" aria-hidden="true"><use href="#spark"/></svg>
+    <svg class="simbolo-fondo" viewBox="0 0 100 100" aria-hidden="true"><use href="#spark"/></svg>
     <header>
       <button id="btnVolver"><svg class="icono" style="transform:rotate(180deg)" aria-hidden="true"><use href="#arrow"/></svg>Lobby</button>
       <span class="mini" aria-hidden="true">flipp.</span>

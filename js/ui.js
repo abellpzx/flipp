@@ -1,19 +1,45 @@
 import { crearPreferencias } from "./storage.js";
 import { montarJuego } from "./juegos.js";
+import { nivelesCastigo } from "./castigos.js";
+import { escribirDestacados } from "./destacados.js";
 
 const DURACION_ESPERA_MS = 1500;
 
+// Los juegos y las variantes heredan el par de su categoría principal.
+const fondos = {
+  basica:["#spark","#spark"],
+  accion:["rayo","explosion"],
+  mimica:["mascara","mano"],
+  tabu:["cremallera","prohibido"],
+  redes:["corazon","mensaje"],
+  dilema:["favor","contra"],
+  yo_nunca:["silencio","ojos"],
+  duelo:["espadas","guante"],
+  hot:["#llama","labios"],
+  virus:["virus","biologico"],
+  regla_global:["balanza","mazo"],
+  cultura_general:["cerebro","pregunta"],
+  cultura_musica:["notas","auriculares"],
+  cultura_cine:["claqueta","palomitas"],
+  cultura_deportes:["balon","trofeo"],
+  caos:["espiral","bomba"],
+  especial:["diamante","corona"],
+  castigo_maximo:["calavera","alerta"]
+};
+
 // La interfaz recibe la sesión y nunca accede directamente al motor.
 export function iniciarInterfaz(DATA, {esHost, iniciarPartida, finalizarPartida, pedirSiguienteCarta}) {
-  const {jugadores,categorias,limpiar,existe,guardar} = crearPreferencias(DATA);
+  const preferencias = crearPreferencias(DATA);
+  const {jugadores,categorias,limpiar,existe,guardar} = preferencias;
   const $ = id => document.getElementById(id);
+  const simbolos = document.querySelectorAll("#partida .simbolo-fondo use");
   const grupos = [
     ["Base","basica"],
     ["Retos y acción","accion","mimica","tabu","redes","dilema"],
     ["Grupo y social","yo_nunca","duelo","hot"],
     ["Maldiciones","virus","regla_global"],
     ["Cultura y trivial","cultura_general","cultura_musica","cultura_cine","cultura_deportes"],
-    ["Especiales","caos","castigo_maximo","especial","impostor","cartas_personalizadas"]
+    ["Especiales","caos","especial","cartas_personalizadas"]
   ];
   const colores = ["#D0FA54","#FF94CA","#74D6FF","#FFCB69","#BEA4FF","#85F0D3","#FF817B","#F9A9F0"];
   const campo = $("nombreJugador");
@@ -42,10 +68,14 @@ export function iniciarInterfaz(DATA, {esHost, iniciarPartida, finalizarPartida,
     const fin = Date.now() + 30000;
     btnPista.textContent = "Volver a ver en privado";
     reloj.hidden = false;
+    let anterior;
     function contar() {
       const segundos = Math.max(0,Math.ceil((fin - Date.now()) / 1000));
-      $("tituloPista").textContent = "Tabú · " + (segundos ? segundos + " s" : "¡Tiempo!") + " · Palabra y cinco prohibidas";
-      reloj.textContent = segundos ? segundos + " s" : "¡Tiempo! · " + pista.split("\n")[0];
+      if (segundos === anterior) return;
+      anterior = segundos;
+      escribirDestacados($("tituloPista"),"Tabú · " + (segundos ? segundos + " s" : "¡Tiempo!") + " · Palabra y cinco prohibidas");
+      if (segundos) escribirDestacados(reloj,segundos + " s");
+      else reloj.textContent = "¡Tiempo! · " + pista.split("\n")[0];
       reloj.classList.toggle("urgente",segundos <= 5);
       if (!segundos) {
         btnPista.textContent = "Revisar palabras";
@@ -114,6 +144,24 @@ export function iniciarInterfaz(DATA, {esHost, iniciarPartida, finalizarPartida,
     guardar();
     $("listaJugadores").scrollTop = $("listaJugadores").scrollHeight;
     campo.focus({preventScroll:true});
+  }
+
+  function mostrarIntensidad() {
+    for (const [indice,{id,nombre}] of nivelesCastigo.entries()) {
+      const etiqueta = crear("label");
+      const opcion = crear("input");
+      opcion.type = "radio";
+      opcion.name = "cantidad_castigo";
+      opcion.value = id;
+      opcion.checked = preferencias.cantidad_castigo === id;
+      opcion.onchange = () => { preferencias.cantidad_castigo = id; };
+      const texto = crear("span","",nombre);
+      const simbolo = crear("small","",id === "hardcore" ? "💀" : "🔥".repeat(indice + 1));
+      simbolo.setAttribute("aria-hidden","true");
+      texto.append(simbolo);
+      etiqueta.append(opcion,texto);
+      $("cantidadCastigo").append(etiqueta);
+    }
   }
 
   function contarCategorias() {
@@ -201,6 +249,11 @@ export function iniciarInterfaz(DATA, {esHost, iniciarPartida, finalizarPartida,
     $("partida").classList.toggle("maximo",maximo);
     $("partida").classList.toggle("cierre",cierreNormal);
     $("partida").style.setProperty("--tema",fondo);
+    const par = fondos[datos.categoriaPrincipal] ?? fondos.basica;
+    simbolos.forEach((uso,i) => {
+      const id = par[i];
+      uso.setAttribute("href",id.startsWith("#") ? id : "./icons/fondos.svg#" + id);
+    });
     tema.content = cierreNormal ? "#171525" : fondo;
     $("etiquetaCarta").hidden = !cierre && !maximo && !especial;
     let etiqueta = cierre ? "ϟ " + datos.etiqueta : "";
@@ -211,15 +264,8 @@ export function iniciarInterfaz(DATA, {esHost, iniciarPartida, finalizarPartida,
       etiqueta = "Misión secreta";
     }
     $("etiquetaCarta").textContent = etiqueta;
-    const texto = $("textoCarta");
-    texto.replaceChildren();
-    // Insertar los nombres como texto, sin interpretar HTML.
-    if (datos.fragmentos?.length) {
-      for (const f of datos.fragmentos) {
-        texto.append(f.tipo === "jugador" ? crear("span","nombre-destacado",f.valor) : f.valor);
-      }
-    } else texto.textContent = datos.texto;
-    $("numeroTurno").textContent = esResultado ? "Resultado" : "Turno " + String(datos.turno).padStart(2,"0");
+    escribirDestacados($("textoCarta"),datos.texto,datos.fragmentos);
+    $("numeroTurno").textContent = esResultado && cierre ? "Resultado" : "Ronda " + String(datos.turno).padStart(2,"0");
     $("carta").classList.remove("entrando");
     if (datos.juego && !misionPendiente) juego = montarJuego(datos,jugadores,ajustarTexto,actualizarHost);
     ajustarTexto();
@@ -295,7 +341,7 @@ export function iniciarInterfaz(DATA, {esHost, iniciarPartida, finalizarPartida,
     if (enPartida || jugadores.length < 2) return;
     campo.blur();
     guardar();
-    try { iniciarPartida({jugadores,categorias:[...categorias]}); }
+    try { iniciarPartida({jugadores,categorias:[...categorias],cantidad_castigo:preferencias.cantidad_castigo}); }
     catch (error) { mensaje(error.message); return; }
     sesion++;
     enPartida = true;
@@ -345,6 +391,7 @@ export function iniciarInterfaz(DATA, {esHost, iniciarPartida, finalizarPartida,
   function iniciar() {
 
     mostrarJugadores();
+    mostrarIntensidad();
     mostrarCategorias();
     actualizarHost();
     campo.oninput = () => mensaje();
@@ -353,7 +400,7 @@ export function iniciarInterfaz(DATA, {esHost, iniciarPartida, finalizarPartida,
     siguiente.onclick = iniciarEspera;
     btnPista.onclick = () => {
       if (!pista || btnPista.disabled) return;
-      $("textoPista").textContent = pista;
+      escribirDestacados($("textoPista"),pista);
       dialogoPista.showModal();
       if (misionPendiente) {
         misionPendiente = false;

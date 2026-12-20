@@ -1,0 +1,179 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <!-- Acción -->
+  <symbol id="rayo" viewBox="0 0 100 100">
+    <path d="M56 3C61-2 68 2 66 9L55 39H84Q93 39 87 47L40 96C35 101 28 97 30 90L42 61H15Q6 61 12 53Z"/>
+  </symbol>
+  <symbol id="explosion" viewBox="0 0 100 100">
+    <path stroke="currentColor" stroke-linejoin="round" stroke-width="5" d="M49 5L60 27L83 13L76 39L96 48L73 59L86 85L59 75L47 96L38 72L10 84L24 58L4 46L28 37L18 12L41 26Z"/>
+  </symbol>
+
+  <!-- Mímica -->
+  <symbol id="mascara" viewBox="0 0 100 100">
+    <path fill-rule="evenodd" d="M8 16Q8 8 16 11Q50 23 84 11Q92 8 92 16C92 65 76 86 53 94Q50 95 47 94C24 86 8 65 8 16ZM20 44Q31 23 44 43Q33 40 20 44ZM56 43Q69 23 80 44Q67 40 56 43ZM29 55Q50 64 71 55C63 83 37 83 29 55Z"/>
+  </symbol>
+  <symbol id="mano" viewBox="0 0 100 100">
+    <path d="M26 56V23a6 6 0 0 1 12 0v22a2 2 0 0 0 4 0V10a6 6 0 0 1 12 0v33a2 2 0 0 0 4 0V16a6 6 0 0 1 12 0v31a2 2 0 0 0 4 0V29a6 6 0 0 1 12 0v35C86 84 74 97 55 97C39 97 31 90 23 80L7 58C1 48 13 42 19 50L26 59Z"/>
+  </symbol>
+
+  <!-- Tabú -->
+  <symbol id="cremallera" viewBox="0 0 100 100">
+    <path fill-rule="evenodd" d="M96 50a46 46 0 1 1-92 0 46 46 0 1 1 92 0ZM25 37a7 9 0 1 0 14 0 7 9 0 1 0-14 0ZM61 37a7 9 0 1 0 14 0 7 9 0 1 0-14 0ZM19 59H26V54H32V59H40V54H46V59H54V54H60V59H74V65H60V70H54V65H46V70H40V65H32V70H26V65H19ZM68 66V57H78V66L81 75Q81 78 78 78H68Q65 78 65 75Z"/>
+  </symbol>
+  <symbol id="prohibido" viewBox="0 0 100 100">
+    <g stroke="currentColor" stroke-width="14" fill="none">
+      <circle cx="50" cy="50" r="40"/><path d="M21 21L79 79"/>
+    </g>
+  </symbol>
+
+  <!-- Redes -->
+  <symbol id="corazon" viewBox="0 0 100 100">
+    <path d="M50 24C30-6 2 12 2 35C2 55 24 74 45 91Q50 95 55 91C76 74 98 55 98 35C98 12 70-6 50 24Z"/>
+  </symbol>
+  <symbol id="mensaje" viewBox="0 0 100 100">
+    <path fill-rule="evenodd" d="M24 10H76Q96 10 96 30V57Q96 77 76 77H49L26 93Q21 96 21 89V77Q4 76 4 57V30Q4 10 24 10ZM22 44a6 6 0 1 0 12 0 6 6 0 1 0-12 0ZM44 44a6 6 0 1 0 12 0 6 6 0 1 0-12 0ZM66 44a6 6 0 1 0 12 0 6 6 0 1 0-12 0Z"/>
+  </symbol>
+
+  <!-- Dilemas -->
+  <symbol id="favor" viewBox="0 0 100 100">
+    <rect x="5" y="39" width="18" height="51" rx="5"/>
+    <path d="M29 40L46 20Q49 15 50 7Q51 2 57 4C69 8 64 24 62 34H84Q99 34 95 49L86 82Q84 91 73 91H50Q39 91 29 86Z"/>
+  </symbol>
+  <symbol id="contra" viewBox="0 0 100 100">
+    <g transform="rotate(180 50 50)">
+      <rect x="5" y="39" width="18" height="51" rx="5"/>
+      <path d="M29 40L46 20Q49 15 50 7Q51 2 57 4C69 8 64 24 62 34H84Q99 34 95 49L86 82Q84 91 73 91H50Q39 91 29 86Z"/>
+    </g>
+  </symbol>
+
+  <!-- Yo nunca -->
+  <symbol id="silencio" viewBox="0 0 100 100">
+    <path fill-rule="evenodd" d="M31 88A44 44 0 1 1 79 81L77 74Q73 67 62 66V53C62 38 38 38 38 53V58Q24 65 31 88ZM25 34a6 8 0 1 0 12 0 6 8 0 1 0-12 0ZM63 34a6 8 0 1 0 12 0 6 8 0 1 0-12 0Z"/>
+    <path d="M44 76V53a6 6 0 0 1 12 0V70L69 74Q75 76 73 84L69 98H42L34 82Q32 76 37 73Z"/>
+  </symbol>
+  <symbol id="ojos" viewBox="0 0 100 100">
+    <g fill="none" stroke="currentColor" stroke-width="7">
+      <ellipse cx="26" cy="50" rx="19" ry="33"/><ellipse cx="74" cy="50" rx="19" ry="33"/>
+    </g>
+    <ellipse cx="19" cy="54" rx="10" ry="17"/><ellipse cx="67" cy="54" rx="10" ry="17"/>
+  </symbol>
+
+  <!-- Duelos -->
+  <symbol id="espadas" viewBox="0 0 100 100">
+    <path d="M7 6L27 10L78 65L86 57Q93 52 96 61L82 76L94 88L87 95L75 83L60 96Q51 93 56 86L64 78L10 27Z"/>
+    <path d="M93 6L90 27L64 53L53 40L73 10ZM36 53L47 65L36 78L44 86Q49 93 40 96L25 83L13 95L6 88L18 76L4 61Q7 52 14 57L22 65Z"/>
+  </symbol>
+  <symbol id="guante" viewBox="0 0 100 100">
+    <path d="M25 72C19 68 11 59 11 39C11 15 24 5 51 5Q83 5 84 29V36C77 32 67 34 63 42L57 53Q55 59 61 59L70 45C77 34 94 41 90 54L81 72Z"/>
+    <rect x="24" y="77" width="57" height="19" rx="5"/>
+  </symbol>
+
+  <!-- Hot utiliza también la llama del indicador de castigos. -->
+  <symbol id="labios" viewBox="0 0 100 100">
+    <path d="M2 48C19 43 29 10 50 27C71 10 81 43 98 48C74 56 62 40 50 45C38 40 26 56 2 48ZM3 53C22 59 36 53 50 53C64 53 78 59 97 53C72 89 28 89 3 53Z"/>
+  </symbol>
+
+  <!-- Virus -->
+  <symbol id="virus" viewBox="0 0 100 100">
+    <g fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round">
+      <path d="M50 23V7M44 7H56M50 77V93M44 93H56M23 50H7M7 44V56M77 50H93M93 44V56"/>
+      <path transform="rotate(45 50 50)" d="M50 23V7M44 7H56M50 77V93M44 93H56M23 50H7M7 44V56M77 50H93M93 44V56"/>
+    </g>
+    <path fill-rule="evenodd" d="M81 50a31 31 0 1 1-62 0 31 31 0 1 1 62 0ZM32 40a7 7 0 1 0 14 0 7 7 0 1 0-14 0ZM53 53a9 9 0 1 0 18 0 9 9 0 1 0-18 0ZM36 62a5 5 0 1 0 10 0 5 5 0 1 0-10 0Z"/>
+  </symbol>
+  <symbol id="biologico" viewBox="0 0 100 100">
+    <circle cx="50" cy="52" r="22" fill="none" stroke="currentColor" stroke-width="7"/>
+    <path d="M46 3A24 24 0 1 0 54 3A18 18 0 1 1 46 3Z"/>
+    <path transform="rotate(120 50 52)" d="M46 3A24 24 0 1 0 54 3A18 18 0 1 1 46 3Z"/>
+    <path transform="rotate(240 50 52)" d="M46 3A24 24 0 1 0 54 3A18 18 0 1 1 46 3Z"/>
+  </symbol>
+
+  <!-- Regla global -->
+  <symbol id="balanza" viewBox="0 0 100 100">
+    <g fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round">
+      <path d="M5 55L21 22L37 55ZM63 55L79 22L95 55Z"/>
+    </g>
+    <path d="M2 54H40a19 15 0 0 1-38 0ZM60 54H98a19 15 0 0 1-38 0Z"/>
+    <path stroke="currentColor" stroke-width="10" stroke-linecap="round" d="M50 10V86M13 21H87M24 89H76"/>
+    <circle cx="50" cy="21" r="11"/>
+  </symbol>
+  <symbol id="mazo" viewBox="0 0 100 100">
+    <g transform="rotate(-45 39 36)">
+      <rect x="11" y="12" width="10" height="48" rx="4"/>
+      <rect x="25" y="17" width="28" height="38" rx="3"/>
+      <rect x="57" y="12" width="10" height="48" rx="4"/>
+      <rect x="32" y="48" width="14" height="59" rx="6"/>
+    </g>
+    <rect x="5" y="85" width="54" height="11" rx="5"/>
+    <rect x="11" y="76" width="42" height="10" rx="5"/>
+  </symbol>
+
+  <!-- Cultura general -->
+  <symbol id="cerebro" viewBox="0 0 100 100">
+    <path d="M47 16C47 1 26 1 24 15Q35 16 35 26Q33 31 29 27C23 15 6 24 10 39C0 44 1 62 10 66Q14 55 25 55Q32 58 26 62C6 66 12 88 27 86C31 101 47 97 47 86V62Q47 49 34 47Q28 44 33 40Q41 38 47 45Z"/>
+    <path transform="translate(100) scale(-1 1)" d="M47 16C47 1 26 1 24 15Q35 16 35 26Q33 31 29 27C23 15 6 24 10 39C0 44 1 62 10 66Q14 55 25 55Q32 58 26 62C6 66 12 88 27 86C31 101 47 97 47 86V62Q47 49 34 47Q28 44 33 40Q41 38 47 45Z"/>
+  </symbol>
+  <symbol id="pregunta" viewBox="0 0 100 100">
+    <path d="M26 30C29 5 77 5 75 32C74 48 48 45 48 61" fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round"/>
+    <circle cx="48" cy="86" r="10"/>
+  </symbol>
+
+  <!-- Música -->
+  <symbol id="notas" viewBox="0 0 100 100">
+    <path d="M26 26Q26 19 33 18L83 6Q90 4 90 12V72C90 89 55 93 55 76C55 65 70 60 79 62V32L37 42V82C37 99 2 103 2 86Q2 71 26 71Z"/>
+  </symbol>
+  <symbol id="auriculares" viewBox="0 0 100 100">
+    <path d="M10 61V49C10-2 90-2 90 49V61" stroke="currentColor" stroke-width="11" fill="none"/>
+    <rect x="3" y="48" width="27" height="40" rx="10"/><rect x="70" y="48" width="27" height="40" rx="10"/>
+    <rect x="28" y="44" width="9" height="48" rx="4"/><rect x="63" y="44" width="9" height="48" rx="4"/>
+  </symbol>
+
+  <!-- Cine y series -->
+  <symbol id="claqueta" viewBox="0 0 100 100">
+    <path transform="rotate(-14 6 28)" d="M6 22Q6 16 12 16H27L16 32H6ZM34 16H51L40 32H23ZM58 16H75L64 32H47ZM82 16H91V32H71Z"/>
+    <path d="M6 37H16L27 52H6ZM23 37H40L51 52H34ZM47 37H64L75 52H58ZM71 37H94V52H82Z"/>
+    <path fill-rule="evenodd" d="M6 56H94V86Q94 94 86 94H14Q6 94 6 86ZM42 63V87L64 75Z"/>
+  </symbol>
+  <symbol id="palomitas" viewBox="0 0 100 100">
+    <path d="M10 34C1 26 10 14 19 17C20 6 32 4 39 11C43-1 59-1 63 13C73 6 85 12 84 22C95 20 99 31 90 36Z"/>
+    <path d="M8 40H26L33 96H23Q18 96 17 90ZM34 40H46V96H40ZM54 40H66L60 96H54ZM74 40H92L83 90Q82 96 77 96H67Z"/>
+  </symbol>
+
+  <!-- Deportes -->
+  <symbol id="balon" viewBox="0 0 100 100">
+    <circle cx="50" cy="50" r="43" stroke="currentColor" stroke-width="8" fill="none"/>
+    <path d="M50 30L69 44L62 66H38L31 44ZM30 11L50 22L70 11L50 5ZM8 54L24 40L20 19L8 35ZM92 54L76 40L80 19L92 35ZM17 78L39 75L50 94L30 90ZM83 78L61 75L50 94L70 90Z"/>
+    <path d="M50 18V34M20 39L35 45M80 39L65 45M40 64L34 79M60 64L66 79" stroke="currentColor" stroke-width="5"/>
+  </symbol>
+  <symbol id="trofeo" viewBox="0 0 100 100">
+    <path d="M27 21H7Q6 55 39 56M73 21H93Q94 55 61 56" stroke="currentColor" stroke-width="8" fill="none" stroke-linejoin="round"/>
+    <path fill-rule="evenodd" d="M21 7H79Q79 63 56 68V79Q56 84 66 84H72Q78 84 78 94H22Q22 84 28 84H34Q44 84 44 79V68Q21 63 21 7ZM50 16L55 27L67 28L58 37L61 49L50 43L39 49L42 37L33 28L45 27Z"/>
+  </symbol>
+
+  <!-- Caos -->
+  <symbol id="espiral" viewBox="0 0 100 100">
+    <path d="M92 46C92 19 63 2 38 11C2 23-3 72 30 88C63 104 96 73 79 42C65 16 24 24 26 54C28 76 60 79 62 57Q63 43 49 49" stroke="currentColor" stroke-width="12" stroke-linecap="round" fill="none"/>
+  </symbol>
+  <symbol id="bomba" viewBox="0 0 100 100">
+    <path fill-rule="evenodd" d="M78 60a37 37 0 1 1-74 0 37 37 0 1 1 74 0ZM15 53Q20 36 34 35Q42 36 37 42Q26 45 22 56Q15 60 15 53Z"/>
+    <rect x="50" y="19" width="23" height="16" rx="4" transform="rotate(32 61 27)"/>
+    <path d="M63 24Q69 9 78 15M84 9L86 4M89 16L96 14M86 23L91 28" stroke="currentColor" stroke-width="6" stroke-linecap="round" fill="none"/>
+  </symbol>
+
+  <!-- Especial -->
+  <symbol id="diamante" viewBox="0 0 100 100">
+    <path d="M4 35L22 11H34L24 35ZM31 35L41 11H59L69 35ZM76 35L66 11H78L96 35ZM4 41H24L43 86ZM31 41H69L50 93ZM76 41H96L57 86Z"/>
+  </symbol>
+  <symbol id="corona" viewBox="0 0 100 100">
+    <circle cx="50" cy="14" r="8"/><circle cx="8" cy="30" r="7"/><circle cx="92" cy="30" r="7"/>
+    <path fill-rule="evenodd" d="M5 30L30 49L50 13L70 49L95 30L84 74H16ZM50 42L42 54L50 66L58 54Z"/>
+    <rect x="16" y="79" width="68" height="12" rx="5"/>
+  </symbol>
+
+  <!-- Hardcore -->
+  <symbol id="calavera" viewBox="0 0 100 100">
+    <path fill-rule="evenodd" d="M50 4C24 4 5 21 5 46Q5 69 25 74V88Q25 95 32 95H37V85Q40 81 43 85V95H57V85Q60 81 63 85V95H68Q75 95 75 88V74Q95 69 95 46C95 21 76 4 50 4ZM18 47a13 13 0 1 0 26 0 13 13 0 1 0-26 0ZM56 47a13 13 0 1 0 26 0 13 13 0 1 0-26 0ZM48 60L42 71Q40 76 50 73Q60 76 58 71L52 60Q50 56 48 60Z"/>
+  </symbol>
+  <symbol id="alerta" viewBox="0 0 100 100">
+    <path fill-rule="evenodd" d="M42 11Q50-2 58 11L97 80Q102 92 87 92H13Q-2 92 3 80ZM43 37L45 59Q50 65 55 59L57 37C58 27 42 27 43 37ZM43 75a7 7 0 1 0 14 0 7 7 0 1 0-14 0Z"/>
+  </symbol>
+</svg>
