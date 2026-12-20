@@ -558,18 +558,20 @@ export function iniciarInterfaz(DATA, {esHost, iniciarPartida, finalizarPartida,
       if (evento.key === "Escape") { evento.preventDefault(); solicitarSalida(); }
       if (evento.key === "ArrowRight" && evento.target !== decision) iniciarEspera();
     });
-    // Si el teléfono gira hacia el otro lado, la parte superior del menú sigue
-    // apuntando al borde del auricular. El teclado no debe provocar un giro.
+    // CSS reacciona al cambio de tamaño aunque el ángulo llegue más tarde.
+    // Al escribir en vertical, el teclado puede dejar la ventana más ancha que alta.
     function orientarMenu() {
       const angulo = screen.orientation?.angle ?? window.orientation ?? 0;
-      const movil = matchMedia("(pointer:coarse)").matches;
       const tumbado = Math.abs(angulo) % 180 === 90 || screen.width > screen.height;
-      $("app").classList.toggle("menu-girado",movil && tumbado && innerWidth > innerHeight);
-      $("app").classList.toggle("giro-inverso",angulo === 270 || angulo === -90);
+      $("app").classList.toggle("teclado-vertical",document.activeElement === campo && !tumbado);
+      if (tumbado) $("app").classList.toggle("giro-inverso",angulo === 270 || angulo === -90);
     }
     orientarMenu();
+    campo.addEventListener("focus",orientarMenu);
+    campo.addEventListener("blur",orientarMenu);
     screen.orientation?.addEventListener?.("change",orientarMenu);
-    window.addEventListener("resize",() => { orientarMenu(); ajustarTexto(); });
+    window.addEventListener("orientationchange",orientarMenu);
+    window.addEventListener("resize",ajustarTexto);
     if ("ResizeObserver" in window) new ResizeObserver(ajustarTexto).observe($("zonaCarta"));
   }
   iniciar();

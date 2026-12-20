@@ -132,22 +132,22 @@ h3 {display:flex;gap:9px;align-items:center;margin:0}
 }
 /* En móviles apaisados el menú mantiene la orientación del teléfono de pie.
    En escritorio permanece como una sola columna centrada. */
-@media (orientation:landscape) {
-  .menu-girado .menu {
+@media (orientation:landscape) and (pointer:coarse) {
+  main:not(.teclado-vertical) .menu {
     position:absolute;left:0;top:0;width:100dvh;height:100dvw;max-width:none;
     transform-origin:0 0;transform:translateY(100dvh) rotate(-90deg);
-    padding:max(16px,env(safe-area-inset-left)) max(var(--margen),env(safe-area-inset-top))
-      max(16px,env(safe-area-inset-right)) max(var(--margen),env(safe-area-inset-bottom))
+    padding:max(20px,env(safe-area-inset-left)) max(var(--margen),env(safe-area-inset-top))
+      max(20px,env(safe-area-inset-right)) max(var(--margen),env(safe-area-inset-bottom))
   }
-  .menu-girado.giro-inverso .menu {
+  main:not(.teclado-vertical).giro-inverso .menu {
     transform:translateX(100dvw) rotate(90deg);
-    padding:max(16px,env(safe-area-inset-right)) max(var(--margen),env(safe-area-inset-bottom))
-      max(16px,env(safe-area-inset-left)) max(var(--margen),env(safe-area-inset-top))
+    padding:max(20px,env(safe-area-inset-right)) max(var(--margen),env(safe-area-inset-bottom))
+      max(20px,env(safe-area-inset-left)) max(var(--margen),env(safe-area-inset-top))
   }
-  .menu-girado .participantes {margin:5dvw 0 16px}
-  .menu-girado #formJugador {--lado:clamp(50px,7dvw,58px);margin-top:16px}
-  .menu-girado .principal {min-height:clamp(58px,8.5dvw,74px)}
-  .menu-girado #resumen {min-height:clamp(46px,7dvw,64px)}
+  main:not(.teclado-vertical) .participantes {margin:clamp(18px,5dvw,52px) 0 16px}
+  main:not(.teclado-vertical) #formJugador {--lado:clamp(50px,7dvw,58px);margin-top:16px}
+  main:not(.teclado-vertical) .principal {min-height:clamp(58px,8.5dvw,74px)}
+  main:not(.teclado-vertical) #resumen {min-height:clamp(46px,7dvw,64px)}
 }
 
 /* 03. Partida y barra de espera */
