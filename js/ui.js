@@ -1,14 +1,57 @@
 import { crearPreferencias, tiposCastigo } from "./storage.js";
 import { nivelesHumor, nivelesHot } from "./humor.js";
 import { montarJuego } from "./juegos.js";
-import { nivelesCastigo } from "./castigos.js";
-import { escribirDestacados } from "./destacados.js";
+import { nivelesCastigo, limitesCastigo, palabraCastigo, sugerirPlural, castigoPersonalizado } from "./castigos.js";
+import { crearDestacador } from "./destacados.js";
 
 const DURACION_ESPERA_MS = 1500;
 const subcategorias = {
   juicio:"El juicio", sincronizados:"Sincronizados", roast:"Roast", herencia:"La herencia",
   mision:"Misión secreta", traidor:"El traidor", sacrificio:"El sacrificio", bomba:"Bomba",
-  casino:"Casino", policia:"El policía"
+  casino:"Casino", policia:"El policía", mimica:"Mímica", tabu:"Tabú"
+};
+
+const instrucciones = {
+  mimica:[
+    "Solo quienes actúan pueden ver la pista. Al abrirla empieza el tiempo.",
+    "En «Solo gestos» no vale hablar. Si se permite hablar, no digáis la respuesta.",
+    "Quien acierte reparte. Si nadie acierta, paga cada intérprete."
+  ],
+  tabu:[
+    "Mira la palabra en privado. El reloj empieza al abrirla.",
+    "Da pistas sin decir la solución ni las cinco palabras prohibidas. Vale una respuesta equivalente.",
+    "Quien acierte reparte. Si dices una prohibida, revelas la solución o se acaba el tiempo, te toca a ti."
+  ],
+  bomba:[
+    "Pulsad «Iniciar bomba». Empieza la persona de la carta.",
+    "Dad una respuesta nueva y pasad el móvil en círculo.",
+    "El tiempo es secreto. Pierde quien tenga el móvil cuando explote."
+  ],
+  mision:[
+    "Solo la persona elegida debe leer la misión.",
+    "Consigue tu objetivo dentro del plazo sin pedirlo directamente. Si te descubren, pierdes.",
+    "Al final el grupo decide si lo lograste. Si ganas, repartes. Si pierdes, te toca a ti."
+  ],
+  sincronizados:[
+    "Contad hasta tres y responded a la vez sin daros pistas.",
+    "Si coincidís, repartís la cantidad indicada entre los dos. Si no, cada uno la recibe entera."
+  ],
+  juicio:[
+    "La defensa tiene 15 segundos para inventar una excusa.",
+    "El juez decide si absuelve o condena. Solo paga la persona acusada si hay condena."
+  ],
+  roast:[
+    "Improvisa una pulla sobre la persona de la carta siguiendo el tema.",
+    "El público decide si ha tenido gracia. Si no le convences, te toca a ti."
+  ],
+  ruleta:["Cada persona anuncia rojo, negro o verde antes de girar.","Solo quienes fallen el color reciben la penalización."],
+  moneda:["Elige cara o cruz. Si aciertas, eliges quién recibe la penalización. Si fallas, la recibes tú."],
+  dados:["Lanzad un dado por persona en el orden indicado.","Pierde el número más bajo. Si empatáis, repetid la tirada."],
+  dadoSolo:["Elige un número del 1 al 6. Al tocarlo se lanza el dado. Solo pierdes si sale tu número."],
+  dadoGrupo:["Mostrad a la vez del 1 al 6 con los dedos. No cambiéis de número.","Lanzad el dado. Pierden quienes coincidan con el resultado."],
+  naipes:["Adivina si la próxima carta es mayor o menor. El as vale 1 y el rey 13.",
+    "Si empatas, repites. Si aciertas, el bote sube uno y sigue la persona de al lado.",
+    "Quien falle recibe todo el bote. A partir de 10 se aplica el castigo máximo."]
 };
 
 // Los juegos y las variantes heredan el par de su categoría principal.
@@ -40,12 +83,14 @@ function rutaSimbolo(id) {
 export function iniciarInterfaz(DATA, {esHost, iniciarPartida, finalizarPartida, pedirSiguienteCarta}) {
   const preferencias = crearPreferencias(DATA);
   const {jugadores,ajustes,disponibles,limpiar,existe,guardar} = preferencias;
+  let escribirDestacados = crearDestacador();
   const $ = id => document.getElementById(id);
   const simbolos = document.querySelectorAll("#partida .simbolo-fondo use");
   const colores = ["#D0FA54","#FF94CA","#74D6FF","#FFCB69","#BEA4FF","#85F0D3","#FF817B","#F9A9F0"];
   const campo = $("nombreJugador");
   const dialogo = $("dialogoSalir");
   const efectos = $("dialogoEfectos");
+  const info = $("dialogoInfo");
   const btnEfectos = $("btnEfectos");
   const siguiente = $("btnSiguiente");
   let resultados = [];
@@ -55,34 +100,35 @@ export function iniciarInterfaz(DATA, {esHost, iniciarPartida, finalizarPartida,
   let eleccion = 0;
   const dialogoPista = $("dialogoPista");
   let pista = "";
-  const reloj = $("relojTabu");
+  const reloj = $("reloj");
   let temporizador = null;
-  let esTabu = false;
+  let segundosPista = 0, relojIniciado = false, esTabu = false;
   let juego = null, misionPendiente = false;
 
   function limpiarReloj() {
     clearInterval(temporizador);
     temporizador = null;
+    relojIniciado = false;
     reloj.hidden = true;
     reloj.textContent = "";
     reloj.classList.remove("urgente");
   }
 
-  function iniciarTabu() {
-    const fin = Date.now() + 30000;
-    btnPista.textContent = "Volver a ver en privado";
-    reloj.hidden = false;
+  function iniciarReloj() {
+    relojIniciado = true;
+    const fin = Date.now() + segundosPista * 1000;
+    btnPista.textContent = esTabu ? "Ver palabras" : "Ver pista";
     let anterior;
     function contar() {
       const segundos = Math.max(0,Math.ceil((fin - Date.now()) / 1000));
       if (segundos === anterior) return;
       anterior = segundos;
-      escribirDestacados($("tituloPista"),"Tabú · " + (segundos ? segundos + " s" : "¡Tiempo!") + " · Palabra y cinco prohibidas");
+      escribirDestacados($("tituloPista"),(esTabu ? "Tabú" : "Mímica") + " · " + (segundos ? segundos + " s" : "¡Tiempo!"));
       if (segundos) escribirDestacados(reloj,segundos + " s");
-      else reloj.textContent = "¡Tiempo! · " + pista.split("\n")[0];
+      else reloj.textContent = "¡Tiempo!" + (esTabu ? " · " + pista.split("\n")[0] : "");
       reloj.classList.toggle("urgente",segundos <= 5);
       if (!segundos) {
-        btnPista.textContent = "Revisar palabras";
+        btnPista.textContent = esTabu ? "Revisar palabras" : "Revisar pista";
         clearInterval(temporizador);
         temporizador = null;
         ajustarTexto();
@@ -155,23 +201,81 @@ export function iniciarInterfaz(DATA, {esHost, iniciarPartida, finalizarPartida,
     campo.focus({preventScroll:true});
   }
 
-  function selector(id,campo,opciones) {
-    const contenedor = $(id);
-    for (const {nombre,id:valor,icono} of opciones) {
+  const personalizado = $("personalizado");
+  const singular = $("singular"), plural = $("plural");
+  function validarAjustes() {
+    const activo = formulario.elements.tipo_castigo.value === "personalizado";
+    personalizado.hidden = !activo;
+    const valor = castigoPersonalizado({singular:singular.value,plural:plural.value});
+    const ayuda = $("ayudaCastigo");
+    const error = activo && !valor && (singular.value || plural.value);
+    for (const campo of [singular,plural]) {
+      campo.disabled = !activo;
+      campo.setAttribute("aria-invalid",String(!!error && !palabraCastigo(campo.value,campo.id)));
+    }
+    ayuda.classList.toggle("error",!!error);
+    ayuda.textContent = valor ? "1 " + valor.singular + " · 3 " + valor.plural + " · Puedes editar el plural."
+      : "Solo letras. De 2 a " + limitesCastigo.singular + " en singular y hasta " + limitesCastigo.plural + " en plural.";
+    $("btnGuardar").disabled = !seleccion.size || (activo && !valor);
+    return activo ? valor : ajustes.personalizado;
+  }
+
+  function selectorTipo() {
+    const contenedor = $("tipoCastigo");
+    for (const {nombre,id} of tiposCastigo) {
       const etiqueta = crear("label");
       const opcion = crear("input");
       opcion.type = "radio";
-      opcion.name = campo;
-      opcion.value = valor;
-      const texto = crear("span","",nombre);
-      if (icono) {
-        const simbolo = crear("small","",icono);
-        simbolo.setAttribute("aria-hidden","true");
-        texto.append(simbolo);
-      }
-      etiqueta.append(opcion,texto);
+      opcion.name = "tipo_castigo";
+      opcion.value = id;
+      etiqueta.append(opcion,crear("span","",nombre));
       contenedor.append(etiqueta);
     }
+    contenedor.onchange = validarAjustes;
+    singular.maxLength = limitesCastigo.singular;
+    plural.maxLength = limitesCastigo.plural;
+    singular.oninput = () => {
+      plural.value = sugerirPlural(singular.value);
+      validarAjustes();
+    };
+    plural.oninput = validarAjustes;
+  }
+
+  // El rango utiliza índices, pero las preferencias conservan sus identificadores.
+  const escalas = [];
+  function escala(id,campo,opciones) {
+    const contenedor = $(id);
+    const rango = crear("input");
+    rango.type = "range";
+    rango.min = 0;
+    rango.max = opciones.length - 1;
+    rango.step = 1;
+    rango.setAttribute("aria-label",contenedor.closest("fieldset").querySelector("legend").textContent);
+    contenedor.style.setProperty("--niveles",opciones.length);
+    const botones = opciones.map(({nombre,icono},i) => {
+      const boton = crear("button");
+      boton.type = "button";
+      boton.tabIndex = -1;
+      const simbolo = crear("small","",icono);
+      simbolo.setAttribute("aria-hidden","true");
+      boton.append(simbolo,crear("span","",nombre));
+      boton.onclick = () => elegir(i);
+      return boton;
+    });
+    function elegir(indice) {
+      rango.value = indice;
+      rango.setAttribute("aria-valuetext",opciones[indice].nombre);
+      contenedor.style.setProperty("--posicion",100 * indice / (opciones.length - 1) + "%");
+      botones.forEach((b,i) => b.setAttribute("aria-pressed",String(i === indice)));
+    }
+    rango.oninput = () => elegir(rango.valueAsNumber);
+    const via = crear("div","via");
+    via.append(crear("div","linea"),rango);
+    contenedor.append(...botones,via);
+    escalas.push({
+      cargar:() => elegir(opciones.findIndex(o => o.id === ajustes[campo])),
+      guardar:() => { ajustes[campo] = opciones[rango.valueAsNumber].id; }
+    });
   }
 
   const intensidades = nivelesCastigo.map((n,i) => ({
@@ -195,7 +299,7 @@ export function iniciarInterfaz(DATA, {esHost, iniciarPartida, finalizarPartida,
     }
     $("contadorCategorias").textContent = seleccion.size;
     $("btnTodas").textContent = seleccion.size === disponibles.length ? "Quitar todas" : "Marcar todas";
-    $("btnGuardar").disabled = !seleccion.size;
+    validarAjustes();
     $("avisoCategorias").hidden = !!seleccion.size;
   }
 
@@ -203,9 +307,9 @@ export function iniciarInterfaz(DATA, {esHost, iniciarPartida, finalizarPartida,
     const grupos = [
       ["Clásicas","basica","yo_nunca","dilema","redes"],
       ["Retos y juegos","accion","mimica","tabu","duelo"],
-      ["Maldiciones","virus","regla_global"],
+      ["Efectos","virus","regla_global"],
       ["Cultura y trivial","cultura_general","cultura_musica","cultura_cine","cultura_deportes"],
-      ["Especiales","caos","especial"],
+      ["Descontrol","caos","especial"],
       ["Personalizadas","cartas_personalizadas"]
     ];
     for (const [titulo,...ids] of grupos) {
@@ -263,10 +367,13 @@ export function iniciarInterfaz(DATA, {esHost, iniciarPartida, finalizarPartida,
     campo.blur();
     seleccion.clear();
     ajustes.categorias.forEach(id => seleccion.add(id));
-    actualizarCategorias();
-    for (const opcion of formulario.querySelectorAll("input")) {
+    escalas.forEach(e => e.cargar());
+    for (const opcion of formulario.querySelectorAll("input[type=radio]")) {
       opcion.checked = ajustes[opcion.name] === opcion.value;
     }
+    singular.value = ajustes.personalizado?.singular ?? "";
+    plural.value = ajustes.personalizado?.plural ?? "";
+    actualizarCategorias();
     $("lobby").hidden = true;
     formulario.hidden = false;
     $("opciones").scrollTop = 0;
@@ -281,8 +388,10 @@ export function iniciarInterfaz(DATA, {esHost, iniciarPartida, finalizarPartida,
 
   function guardarAjustes(evento) {
     evento.preventDefault();
-    if (!seleccion.size) return;
-    Object.assign(ajustes,Object.fromEntries(new FormData(formulario)),{categorias:[...seleccion]});
+    const personalizado = validarAjustes();
+    if ($("btnGuardar").disabled) return;
+    escalas.forEach(e => e.guardar());
+    Object.assign(ajustes,Object.fromEntries(new FormData(formulario)),{personalizado,categorias:[...seleccion]});
     guardar();
     resumen();
     mensaje();
@@ -321,35 +430,69 @@ export function iniciarInterfaz(DATA, {esHost, iniciarPartida, finalizarPartida,
     }));
   }
 
-  function actualizarVirus(virus = []) {
-    btnEfectos.hidden = !virus.length;
-    $("cuentaVirus").textContent = virus.length;
-    btnEfectos.setAttribute("aria-label",virus.length === 1 ? "Ver 1 virus activo" : "Ver " + virus.length + " virus activos");
-    $("listaVirus").replaceChildren(...virus.map(({texto,fragmentos,rondas}) => {
-      const item = crear("li");
-      const regla = crear("div");
-      escribirDestacados(regla,texto,fragmentos);
-      item.append(regla,crear("small","",rondas === 1 ? "Última ronda" : "Quedan " + rondas + " rondas"));
-      return item;
-    }));
+  function actualizarEfectos(visibles = []) {
+    const total = visibles.length;
+    btnEfectos.hidden = !total;
+    $("cuentaEfectos").textContent = total;
+    btnEfectos.setAttribute("aria-label",total === 1 ? "Ver 1 efecto activo" : "Ver " + total + " efectos activos");
+    const lista = $("listaEfectos");
+    lista.replaceChildren();
+    for (const [id,titulo] of [["virus","Virus"],["regla_global","Reglas globales"]]) {
+      const activos = visibles.filter(e => e.categoria === id);
+      if (!activos.length) continue;
+      const grupo = crear("section");
+      grupo.style.setProperty("--tema",DATA.categorias[id].color);
+      const items = crear("ul");
+      for (const {texto,fragmentos,rondas} of activos) {
+        const item = crear("li");
+        const regla = crear("div");
+        escribirDestacados(regla,texto,fragmentos);
+        item.append(regla,crear("small","",rondas === 1 ? "Última ronda" : "Quedan " + rondas + " rondas"));
+        items.append(item);
+      }
+      grupo.append(crear("h3","",titulo),items);
+      lista.append(grupo);
+    }
+  }
+
+  function prepararAyuda(datos) {
+    const clave = datos.subcategoria;
+    let pasos = instrucciones[clave === "casino" ? datos.juego : clave];
+    if (clave === "mimica" && !datos.pista) {
+      pasos = ["Interpretad la escena de la carta. En este reto no hay pista secreta.",
+        "Seguid la condición indicada para decidir quién recibe la penalización."];
+    }
+    $("btnInfo").hidden = !pasos;
+    if (!pasos) return;
+    const titulo = subcategorias[clave];
+    $("btnInfo").setAttribute("aria-label","Cómo se juega a " + titulo);
+    $("tituloInfo").textContent = titulo;
+    $("reglasInfo").replaceChildren(...pasos.map(p => crear("li","",p)));
   }
 
   function mostrarCarta(datos, esResultado = false) {
     juego?.cerrar();
     juego = null;
-    actualizarVirus(datos.virusActivos);
+    actualizarEfectos(datos.efectosVisibles);
     misionPendiente = datos.juego === "mision" && datos.tipo === "normal";
     prepararDecision(datos.opciones);
     $("policia").textContent = datos.policia ? "Policía · " + datos.policia : "";
     $("policia").hidden = !datos.policia;
     limpiarReloj();
     esTabu = datos.categoriaPrincipal === "tabu";
-    btnPista.textContent = esTabu ? "Ver en privado e iniciar 30 s" : "Ver pista en privado";
+    segundosPista = datos.segundos || 0;
+    if (segundosPista) {
+      reloj.hidden = false;
+      escribirDestacados(reloj,segundosPista + " s");
+    }
+    $("modoPista").hidden = !datos.modo;
+    $("modoPista").textContent = datos.modo || "";
+    btnPista.textContent = esTabu ? "Ver palabra e iniciar" : segundosPista ? "Ver pista e iniciar" : "Ver pista en privado";
     dialogoPista.classList.toggle("tabu",esTabu);
     $("tituloPista").textContent = esTabu ? "Tabú · Palabra secreta y cinco prohibidas" : "Solo para quien actúa";
     $("ocultarPista").textContent = esTabu ? "Ocultar palabras" : "Ocultar y jugar";
     pista = datos.pista || "";
-    btnPista.hidden = !pista;
+    $("controlesPista").hidden = !pista;
     if (misionPendiente) {
       btnPista.textContent = "Ver misión en privado";
       $("tituloPista").textContent = "Misión secreta · Solo para ti";
@@ -376,12 +519,15 @@ export function iniciarInterfaz(DATA, {esHost, iniciarPartida, finalizarPartida,
     rotulo.classList.toggle("subcategoria",especial || !!nombre);
     let etiqueta = cierre ? datos.etiqueta : nombre || "";
     if (cierre && !especial && !nombre) etiqueta = "ϟ " + etiqueta;
-    rotulo.hidden = !etiqueta;
+    $("cabeceraCarta").hidden = !etiqueta;
     rotulo.textContent = etiqueta;
     escribirDestacados($("textoCarta"),datos.texto,datos.fragmentos);
+    $("detalleCarta").hidden = !datos.detalle;
+    if (datos.detalle) escribirDestacados($("detalleCarta"),datos.detalle.texto,datos.detalle.fragmentos);
     $("numeroTurno").textContent = esResultado && cierre ? "Resultado" : "Ronda " + String(datos.turno).padStart(2,"0");
     $("carta").classList.remove("entrando");
-    if (datos.juego && !misionPendiente) juego = montarJuego(datos,jugadores,ajustarTexto,actualizarHost);
+    if (datos.juego && !misionPendiente) juego = montarJuego(datos,jugadores,ajustarTexto,actualizarHost,escribirDestacados);
+    prepararAyuda(datos);
     ajustarTexto();
     $("zonaCarta").scrollTop = 0;
     void $("carta").offsetWidth;
@@ -389,6 +535,7 @@ export function iniciarInterfaz(DATA, {esHost, iniciarPartida, finalizarPartida,
   }
 
   function actualizarHost() {
+    $("btnInfo").disabled = !enPartida || cargando || !!espera;
     btnEfectos.disabled = !enPartida || cargando || !!espera;
     btnPista.disabled = !enPartida || cargando || !!espera;
     siguiente.hidden = esHost !== true || !!juego?.activo;
@@ -428,7 +575,7 @@ export function iniciarInterfaz(DATA, {esHost, iniciarPartida, finalizarPartida,
   // La animación y el cambio de turno comparten un único reloj.
   function iniciarEspera() {
     if (siguiente.disabled) return;
-    if (!esHost || !enPartida || cargando || espera || dialogo.open || dialogoPista.open || efectos.open) return;
+    if (!esHost || !enPartida || cargando || espera || document.querySelector("dialog[open]")) return;
     $("progreso").hidden = false;
     const animacion = $("barraProgreso").animate(
       [{transform:"scaleX(0)"},{transform:"scaleX(1)"}],
@@ -458,6 +605,7 @@ export function iniciarInterfaz(DATA, {esHost, iniciarPartida, finalizarPartida,
     guardar();
     try { iniciarPartida({jugadores,...ajustes}); }
     catch (error) { mensaje(error.message); return; }
+    escribirDestacados = crearDestacador(ajustes.tipo_castigo === "personalizado" ? ajustes.personalizado : null);
     sesion++;
     enPartida = true;
     $("lobby").hidden = true;
@@ -475,7 +623,8 @@ export function iniciarInterfaz(DATA, {esHost, iniciarPartida, finalizarPartida,
     pista = "";
     if (dialogoPista.open) dialogoPista.close();
     if (efectos.open) efectos.close();
-    actualizarVirus();
+    if (info.open) info.close();
+    actualizarEfectos();
     sesion++;
     enPartida = false;
     cargando = false;
@@ -508,10 +657,10 @@ export function iniciarInterfaz(DATA, {esHost, iniciarPartida, finalizarPartida,
   function iniciar() {
 
     mostrarJugadores();
-    selector("cantidadCastigo","cantidad_castigo",intensidades);
-    selector("tipoCastigo","tipo_castigo",tiposCastigo);
-    selector("humor","humor",nivelesHumor);
-    selector("hot","hot",nivelesHot);
+    escala("cantidadCastigo","cantidad_castigo",intensidades);
+    selectorTipo();
+    escala("humor","humor",nivelesHumor);
+    escala("hot","hot",nivelesHot);
     mostrarCategorias();
     resumen();
     $("btnPersonalizar").onclick = abrirAjustes;
@@ -522,9 +671,10 @@ export function iniciarInterfaz(DATA, {esHost, iniciarPartida, finalizarPartida,
     $("formJugador").onsubmit = anadir;
     $("btnEmpezar").onclick = empezar;
     siguiente.onclick = iniciarEspera;
+    $("btnInfo").onclick = () => info.showModal();
     btnEfectos.onclick = () => {
       efectos.showModal();
-      $("listaVirus").scrollTop = 0;
+      $("listaEfectos").scrollTop = 0;
     };
     decision.onclick = () => dialogoDecision.showModal();
     $("cancelarDecision").onclick = () => dialogoDecision.close();
@@ -537,7 +687,7 @@ export function iniciarInterfaz(DATA, {esHost, iniciarPartida, finalizarPartida,
         actualizarHost();
       }
       // El reloj sigue visible al agotarse hasta que cambiamos de carta.
-      if (esTabu && reloj.hidden) iniciarTabu();
+      if (segundosPista && !relojIniciado) iniciarReloj();
     };
     dialogoPista.onclose = () => { if (!dialogoPista.open) $("textoPista").textContent = ""; };
     $("ocultarPista").onclick = evento => {
@@ -554,25 +704,12 @@ export function iniciarInterfaz(DATA, {esHost, iniciarPartida, finalizarPartida,
     dialogo.oncancel = evento => { evento.preventDefault(); cancelarSalida(); };
     document.addEventListener("keydown",evento => {
       if (!formulario.hidden && evento.key === "Escape") cerrarAjustes();
-      if (!enPartida || dialogo.open || dialogoPista.open || dialogoDecision.open || efectos.open || evento.repeat) return;
+      if (!enPartida || document.querySelector("dialog[open]") || evento.repeat) return;
       if (evento.key === "Escape") { evento.preventDefault(); solicitarSalida(); }
       if (evento.key === "ArrowRight" && evento.target !== decision) iniciarEspera();
     });
-    // CSS reacciona al cambio de tamaño aunque el ángulo llegue más tarde.
-    // Al escribir en vertical, el teclado puede dejar la ventana más ancha que alta.
-    function orientarMenu() {
-      const angulo = screen.orientation?.angle ?? window.orientation ?? 0;
-      const tumbado = Math.abs(angulo) % 180 === 90 || screen.width > screen.height;
-      $("app").classList.toggle("teclado-vertical",document.activeElement === campo && !tumbado);
-      if (tumbado) $("app").classList.toggle("giro-inverso",angulo === 270 || angulo === -90);
-    }
-    orientarMenu();
-    campo.addEventListener("focus",orientarMenu);
-    campo.addEventListener("blur",orientarMenu);
-    screen.orientation?.addEventListener?.("change",orientarMenu);
-    window.addEventListener("orientationchange",orientarMenu);
-    window.addEventListener("resize",ajustarTexto);
     if ("ResizeObserver" in window) new ResizeObserver(ajustarTexto).observe($("zonaCarta"));
+    else window.addEventListener("resize",ajustarTexto);
   }
   iniciar();
 }

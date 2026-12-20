@@ -1,5 +1,5 @@
 import { nivelHumor, nivelesHot, prepararListas, opcionesHumor } from "./humor.js";
-import { nivelCastigo, unidadCastigo, formatoCastigo } from "./castigos.js";
+import { nivelCastigo, unidadCastigo, formatoCastigo, castigoPersonalizado } from "./castigos.js";
 
 // 02. Motor local. No depende del DOM ni del almacenamiento.
 // ================================================================
@@ -28,6 +28,10 @@ export function crearMotor(DATA) {
     if (jugadores.length < 2) throw new Error("Se necesitan al menos dos jugadores.");
     nivel = nivelCastigo(configuracion.cantidad_castigo);
     tipo_castigo = configuracion.tipo_castigo === "trago" ? "trago" : "castigo";
+    if (configuracion.tipo_castigo === "personalizado") {
+      tipo_castigo = castigoPersonalizado(configuracion.personalizado);
+      if (!tipo_castigo) throw new Error("Revisa el castigo personalizado en los ajustes.");
+    }
     const pesosHumor = nivelHumor(configuracion.humor).pesos;
     const limite = pesosHumor.length;
     const hot = Math.max(0,nivelesHot.findIndex(n => n.id === configuracion.hot));
@@ -141,7 +145,7 @@ export function crearMotor(DATA) {
   const castigos = new Set(["{cantidad_castigo}","{tipo_castigo}","{tipo_castigo_plural}","{castigo_maximo}"]);
 
   function marcadores(carta) {
-    return new Set([carta.texto, carta.textoFin || "", carta.pista || ""].flatMap(t => t.match(patron) || []));
+    return new Set([carta.texto, carta.detalle || "", carta.textoFin || "", carta.pista || ""].flatMap(t => t.match(patron) || []));
   }
 
   // Las claves literales tienen prioridad sobre los índices de una lista.
@@ -231,10 +235,9 @@ export function crearMotor(DATA) {
       contenido.pista += "\nTienes " + turnosRestantes + " rondas. No vale pedirlo directamente. Si adivinan tu misión, pierdes.";
     }
     // Conservar solo la parte pública, sin volver a sortear jugadores ni castigos.
-    if (carta.categorias[0] === "virus") {
-      efecto.virus = carta.juego === "mision"
-        ? sustituirVariables("{J1} tiene una misión secreta.",nombres)
-        : {texto:contenido.texto, fragmentos:contenido.fragmentos};
+    const categoria = carta.categorias[0];
+    if ((categoria === "virus" && carta.juego !== "mision") || categoria === "regla_global") {
+      efecto.publico = {categoria, texto:contenido.texto, fragmentos:contenido.fragmentos};
     }
     if (carta.eleccion) {
       const candidatos = jugadores.filter(j => j !== nombres.get("{J1}"));
@@ -260,9 +263,9 @@ export function crearMotor(DATA) {
     return vencidos;
   }
 
-  function virusActivos() {
-    return efectosActivos.filter(e => e.virus).map(e => ({
-      ...e.virus, rondas:e.turnosRestantes
+  function efectosVisibles() {
+    return efectosActivos.filter(e => e.publico).map(e => ({
+      ...e.publico, rondas:e.turnosRestantes
     }));
   }
 
@@ -272,7 +275,7 @@ export function crearMotor(DATA) {
       id:efecto.id + "_fin_" + turno, tipo:"cierre", categorias:[...efecto.categorias],
       categoriaPrincipal, etiqueta:efecto.etiquetaFin, color:DATA.categorias[categoriaPrincipal].color,
       ...efecto.revelar(), juego:efecto.juego, penalizacion:efecto.penalizacion, turno, policia,
-      efectosActivos:efectosActivos.length, virusActivos:virusActivos()
+      efectosVisibles:efectosVisibles()
     };
   }
 
@@ -294,6 +297,16 @@ export function crearMotor(DATA) {
     const nombres = asignarVariables(opcion);
     if (carta.policia) policia = nombres.get("{J1}");
     const contenido = sustituirVariables(carta.texto,nombres);
+    if (carta.detalle) contenido.detalle = sustituirVariables(carta.detalle,nombres);
+    if (categoriaPrincipal === "tabu" || carta.actuacion) {
+      const pareja = carta.actuacion === "pareja";
+      contenido.segundos = carta.actuacion === "individual" ? 30 : 40;
+      if (carta.actuacion) contenido.modo = carta.soloGestos ? "Solo gestos" : pareja ? "Podéis hablar" : "Puedes hablar";
+      const fallo = carta.actuacion ? "Si nadie acierta" : "Si fallas o se acaba el tiempo";
+      contenido.detalle = sustituirVariables(
+        "Quien acierte reparte {cantidad_castigo} {tipo_castigo}. " + fallo +
+        (pareja ? ", os toca a los dos." : ", te toca a ti."),nombres);
+    }
     if (carta.juego) {
       contenido.juego = carta.juego;
       contenido.tipo_castigo = tipo_castigo;
@@ -307,9 +320,10 @@ export function crearMotor(DATA) {
     const pantalla = {
       id:carta.id, tipo:"normal", humor, hot:carta.hot, categorias:[...carta.categorias],
       categoriaPrincipal, familia:carta.familia, etiqueta:categoria.nombre,
-      subcategoria:casino.has(carta.juego) ? "casino" : carta.policia ? "policia" : carta.juego ?? carta.familia,
+      subcategoria:["tabu","mimica"].includes(categoriaPrincipal) ? categoriaPrincipal :
+        casino.has(carta.juego) ? "casino" : carta.policia ? "policia" : carta.juego ?? carta.familia,
       policia,
-      color:categoria.color, ...contenido, turno, efectosActivos:efectosActivos.length, virusActivos:virusActivos()
+      color:categoria.color, ...contenido, turno, efectosVisibles:efectosVisibles()
     };
     // Si coincide con el brindis fijo, enseñar primero el giro sin perder el brindis.
     if (vencido) return {...pantallaCierre(vencido), resultados:[pantalla,...resultados]};

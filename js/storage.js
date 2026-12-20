@@ -1,11 +1,12 @@
-import { nivelCastigo } from "./castigos.js";
+import { nivelCastigo, castigoPersonalizado } from "./castigos.js";
 import { nivelHumor, nivelesHot } from "./humor.js";
 
 const CLAVE_STORAGE = "flipp_fase1_configuracion_v1";
 
 export const tiposCastigo = [
   {id:"castigo", nombre:"Castigos"},
-  {id:"trago", nombre:"Tragos"}
+  {id:"trago", nombre:"Tragos"},
+  {id:"personalizado", nombre:"Personalizado"}
 ];
 
 export function crearPreferencias(DATA) {
@@ -30,10 +31,13 @@ export function crearPreferencias(DATA) {
   const categorias = disponibles.filter(id => !previas || previas.includes(id) || DATA.categorias[id].siempreActiva);
   // Antes Hot era una categoría y podía ser la única seleccionada.
   if (!categorias.length) categorias.push("basica");
+  const personalizado = castigoPersonalizado(datos.personalizado);
   const ajustes = {
     categorias,
     cantidad_castigo:nivelCastigo(datos.cantidad_castigo).id,
-    tipo_castigo:tiposCastigo.find(t => t.id === datos.tipo_castigo)?.id ?? "castigo",
+    personalizado,
+    tipo_castigo:datos.tipo_castigo === "personalizado" && personalizado
+      ? "personalizado" : datos.tipo_castigo === "trago" ? "trago" : "castigo",
     humor:nivelHumor(datos.humor).id,
     hot:nivelesHot.find(n => n.id === datos.hot)?.id ?? (previas?.includes("hot") ? "muy_hot" : "no")
   };

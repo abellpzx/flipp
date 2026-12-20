@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="./css/styles.css">
 </head>
 <body>
+<div id="barraEstado" aria-hidden="true"></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="cronometro" viewBox="0 0 24 24">
     <g fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round">
@@ -101,19 +102,28 @@
     <div class="scroll" id="opciones">
       <fieldset>
         <legend>Intensidad</legend>
-        <div class="selector" id="cantidadCastigo"></div>
+        <div class="escala" id="cantidadCastigo"></div>
       </fieldset>
       <fieldset>
         <legend>Tipo de castigo</legend>
         <div class="selector" id="tipoCastigo"></div>
+        <div id="personalizado" hidden>
+          <label>Singular
+            <input id="singular" type="text" placeholder="flexión" autocapitalize="none" autocomplete="off" aria-describedby="ayudaCastigo">
+          </label>
+          <label>Plural
+            <input id="plural" type="text" placeholder="flexiones" autocapitalize="none" autocomplete="off" aria-describedby="ayudaCastigo">
+          </label>
+          <p id="ayudaCastigo" aria-live="polite"></p>
+        </div>
       </fieldset>
       <fieldset>
         <legend>Nivel de humor</legend>
-        <div class="selector" id="humor"></div>
+        <div class="escala" id="humor"></div>
       </fieldset>
       <fieldset>
         <legend>Nivel Hot</legend>
-        <div class="selector" id="hot"></div>
+        <div class="escala" id="hot"></div>
       </fieldset>
       <section aria-labelledby="tituloCategorias">
         <div class="fila">
@@ -135,9 +145,9 @@
     <header>
       <div class="controles-partida">
         <button id="btnVolver"><svg class="icono" style="transform:rotate(180deg)" aria-hidden="true"><use href="#arrow"/></svg>Lobby</button>
-        <button id="btnEfectos" aria-haspopup="dialog" title="Ver virus activos" hidden>
+        <button id="btnEfectos" aria-haspopup="dialog" title="Ver efectos activos" hidden>
           <svg viewBox="0 0 100 100" aria-hidden="true"><use href="./icons/fondos.svg#virus"/></svg>
-          <span id="cuentaVirus"></span>
+          <span id="cuentaEfectos"></span>
         </button>
       </div>
       <span class="mini" aria-hidden="true">flipp.</span>
@@ -145,10 +155,21 @@
     </header>
     <div id="zonaCarta">
       <article id="carta" aria-live="polite" aria-atomic="true">
-        <div id="etiquetaCarta" hidden></div>
+        <div id="cabeceraCarta" hidden>
+          <div id="etiquetaCarta"></div>
+          <button id="btnInfo" aria-haspopup="dialog" aria-label="Cómo se juega" hidden>
+            <svg class="icono" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.3"/>
+            </svg>
+          </button>
+        </div>
         <p id="textoCarta"></p>
-        <button id="btnPista" aria-haspopup="dialog" hidden>Ver pista en privado</button>
-        <div id="relojTabu" role="timer" hidden></div>
+        <div id="controlesPista" hidden>
+          <span id="reloj" role="timer" hidden></span>
+          <span id="modoPista" hidden></span>
+          <button id="btnPista" aria-haspopup="dialog">Ver pista en privado</button>
+        </div>
+        <p id="detalleCarta" hidden></p>
         <div id="minijuego" hidden></div>
         <button id="decision" aria-haspopup="dialog" hidden></button>
       </article>
@@ -160,12 +181,17 @@
     </footer>
   </section>
 </main>
+<dialog id="dialogoInfo" aria-labelledby="tituloInfo">
+  <h2 id="tituloInfo"></h2>
+  <ul id="reglasInfo"></ul>
+  <form method="dialog" class="acciones"><button autofocus>Entendido</button></form>
+</dialog>
 <dialog id="dialogoEfectos" aria-labelledby="tituloEfectos">
   <form method="dialog" class="fila">
-    <h2 id="tituloEfectos">Virus activos</h2>
+    <h2 id="tituloEfectos">Efectos activos</h2>
     <button aria-label="Cerrar" autofocus>×</button>
   </form>
-  <ul id="listaVirus" class="scroll"></ul>
+  <div id="listaEfectos" class="scroll"></div>
 </dialog>
 <dialog id="dialogoDecision" aria-labelledby="tituloDecision">
   <h2 id="tituloDecision"></h2>

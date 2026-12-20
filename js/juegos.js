@@ -1,10 +1,9 @@
 import { formatoCastigo } from "./castigos.js";
-import { escribirDestacados } from "./destacados.js";
 
 // Una ronda completa ocupa un único turno del motor.
 const azar = n => Math.floor(Math.random() * n);
 
-export function montarJuego(datos,jugadores,ajustar,actualizar) {
+export function montarJuego(datos,jugadores,ajustar,actualizar,escribirDestacados) {
   const {juego,protagonistas = [],penalizacion} = datos;
   const [uno,dos] = protagonistas;
   const zona = document.getElementById("zonaCarta");

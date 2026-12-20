@@ -1,6 +1,6 @@
 /* 01. Estilos generales */
 :root {
-  color-scheme:dark;
+  color-scheme:dark;-webkit-text-size-adjust:100%;text-size-adjust:100%;
   --fondo:#14121f; --panel:#1e1b2d; --superficie:#2a263c; --borde:#39344c;
   --texto:#f7f5ff; --secundario:#aaa5bf; --acento:#d0fa54; --tinta:#171525;
   --espacio:clamp(12px,2.5dvmax,36px);
@@ -10,7 +10,14 @@
 }
 * {box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body {width:100%;height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
-body {background:var(--fondo);color:var(--texto);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+body {
+  background:radial-gradient(ellipse at 42% 0%,#2d2347,transparent 58%),var(--fondo);
+  color:var(--texto);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none
+}
+/* Un dedo puede desplazar las listas, incluso en los paneles girados. */
+html.instalada,html.instalada * {touch-action:manipulation;touch-action:pan-x pan-y}
+#nombreJugador,#personalizado input {-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
 h1,h2,h3,p,ul {margin:0;padding:0}
 button,input {font:inherit;color:inherit}
 button {border:0;cursor:pointer;touch-action:manipulation;user-select:none;transition:transform .12s,background-color .16s,opacity .16s}
@@ -18,7 +25,7 @@ button:disabled {cursor:default}
 button:not(:disabled):active {transform:scale(.96)}
 button:focus-visible,input:focus-visible {outline:3px solid var(--acento);outline-offset:2px}
 [hidden] {display:none!important}
-.pantalla {position:relative;width:100%;height:100vh;height:100dvh;overflow:hidden}
+.pantalla {position:relative;width:100%;height:100%;overflow:hidden}
 .scroll {overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#49435e transparent}
 .scroll::-webkit-scrollbar {width:4px}
 .scroll::-webkit-scrollbar-thumb {background:#49435e;border-radius:20px}
@@ -28,13 +35,24 @@ button:focus-visible,input:focus-visible {outline:3px solid var(--acento);outlin
 button {justify-content:center}
 
 /* 02. Menús verticales */
-#app {height:100vh;height:100dvh}
-body {background:radial-gradient(ellipse at 42% 0%,#2d2347,transparent 58%),var(--fondo)}
+/* El centro es el mismo antes y después del giro. Medir los dos lados de
+   la superficie disponible evita estirar un panel mientras cambia el ángulo. */
+#app {
+  height:100vh;height:100dvh;overflow:clip;
+  display:grid;grid-template:100% / 100%;place-items:center;
+  container-type:size;--corto:100dvmin;--largo:100dvmax
+}
+.instalada #app {height:100%}
+@supports (width:1cqmin) {
+  #app {--corto:100cqmin;--largo:100cqmax}
+}
 .menu {
-  --margen:clamp(16px,5.4vmin,30px);
-  display:flex;flex-direction:column;width:min(100%,520px);height:100%;margin:auto;
-  padding:max(20px,var(--arriba)) max(var(--margen),env(safe-area-inset-right))
-    max(20px,var(--abajo)) max(var(--margen),env(safe-area-inset-left));
+  --margen:clamp(16px,5.4vmin,30px);--vertical:20px;--vh-menu:1dvh;
+  --inicio:var(--arriba);--fin:var(--abajo);
+  --izquierda:env(safe-area-inset-left,0px);--derecha:env(safe-area-inset-right,0px);
+  display:flex;flex-direction:column;width:min(100%,520px);height:100%;container-type:size;
+  padding:max(var(--vertical),var(--inicio)) max(var(--margen),var(--derecha))
+    max(var(--vertical),var(--fin)) max(var(--margen),var(--izquierda));
   overflow-y:auto;overscroll-behavior:contain
 }
 .menu header,.menu footer {flex:none}
@@ -42,11 +60,11 @@ body {background:radial-gradient(ellipse at 42% 0%,#2d2347,transparent 58%),var(
 .marca svg {width:1.04em;transform:rotate(-8deg)}
 .marca b {color:var(--acento)}
 .autor {color:#b6acce;font-size:15px;font-weight:700;letter-spacing:-.02em}
-.participantes {display:flex;flex-direction:column;flex:1;min-height:200px;margin:clamp(18px,5dvh,52px) 0 16px}
+.participantes {display:flex;flex-direction:column;flex:1;min-height:200px;margin:clamp(18px,5 * var(--vh-menu),52px) 0 16px}
 h2 {font-size:clamp(24px,6.6vmin,30px);letter-spacing:-.045em;font-weight:800}
 .contador {background:#ffffff12;color:#c3bbdc;padding:5px 12px;border-radius:30px;font-size:14px;letter-spacing:0;font-weight:800}
 .valido {color:var(--acento);background:#d0fa541a}
-#formJugador {gap:10px;margin-top:16px;--lado:clamp(50px,7dvh,58px)}
+#formJugador {gap:10px;margin-top:16px;--lado:clamp(50px,7 * var(--vh-menu),58px)}
 #nombreJugador {flex:1;min-width:0;height:var(--lado);padding:0 16px;border:1px solid #49425f;border-radius:16px;background:#242035;font-size:17px}
 #nombreJugador::placeholder {color:#ada6c5}
 #btnAnadir,.principal,#btnConfirmarSalir {background:var(--acento);color:var(--tinta);font-weight:850}
@@ -71,10 +89,10 @@ h2 {font-size:clamp(24px,6.6vmin,30px);letter-spacing:-.045em;font-weight:800}
 #btnPersonalizar {min-height:54px;background:#272338;border:1px solid #504865;font-size:17px;font-weight:700;gap:12px;padding:0 16px;justify-content:flex-start}
 #btnPersonalizar svg:first-child {color:#c3a9ff}
 #btnPersonalizar svg:last-child {margin-left:auto;color:var(--secundario)}
-#resumen {display:flex;justify-content:center;align-items:center;min-height:clamp(46px,7dvh,64px);font-size:16px;letter-spacing:-.06em}
+#resumen {display:flex;justify-content:center;align-items:center;min-height:clamp(46px,7 * var(--vh-menu),64px);font-size:16px;letter-spacing:-.06em}
 #resumen span {display:flex;align-items:center}
 #resumen span+span:before {content:"";width:4px;height:4px;border-radius:50%;background:#766e8f;margin:0 13px}
-.principal {min-height:clamp(58px,8.5dvh,74px);font-size:clamp(20px,5.8vmin,25px);gap:14px;box-shadow:0 4px 0 #91b42b;margin-bottom:4px}
+.principal {min-height:clamp(58px,8.5 * var(--vh-menu),74px);font-size:clamp(20px,5.8vmin,25px);gap:14px;box-shadow:0 4px 0 #91b42b;margin-bottom:4px}
 .principal:disabled {background:#393449;color:#aca5bd;box-shadow:none}
 
 /* Ajustes */
@@ -90,10 +108,49 @@ h3 {display:flex;gap:9px;align-items:center;margin:0}
 .selector label {position:relative;cursor:pointer;touch-action:manipulation}
 .selector input {position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
 .selector span {display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;min-height:62px;border-radius:13px;font-size:clamp(12px,3.55vmin,16px);font-weight:750;letter-spacing:-.025em;color:#d6d1e4}
-.selector small {line-height:1.2;font-size:clamp(14px,4vmin,18px);letter-spacing:-.08em;white-space:nowrap}
-#humor {grid-template-columns:.8fr 1.06fr .94fr 1.3fr}
-#humor span {text-align:center;height:100%;font-size:clamp(11px,3.35vmin,15px)}
-#tipoCastigo span {min-height:46px}
+.escala {display:grid;grid-template-columns:repeat(var(--niveles),minmax(0,1fr));margin-bottom:-10px}
+.escala button {
+  flex-direction:column;gap:4px;padding:0;min-height:44px;background:transparent;
+  font-size:clamp(11px,3.7cqw,15px);font-weight:700;letter-spacing:-.035em;color:#bbb5ce;
+  white-space:nowrap;transition:color .16s
+}
+.escala small {font-size:clamp(16px,5cqw,21px);line-height:1.2;letter-spacing:-.09em;opacity:.65;transition:opacity .16s}
+.escala button[aria-pressed=true] {color:var(--acento)}
+.escala button[aria-pressed=true] small {opacity:1}
+.via {grid-column:1/-1;position:relative;margin:0 calc(50% / var(--niveles));height:34px}
+.linea {position:absolute;inset:calc(50% - 2px) 0 auto;height:4px;background:#49445d;border-radius:4px}
+.linea::before,.linea::after {content:"";position:absolute;background:var(--acento);border-radius:20px}
+.linea::before {height:100%;width:var(--posicion);transition:width .15s}
+.linea::after {
+  width:16px;height:16px;left:var(--posicion);top:50%;transform:translate(-50%,-50%);
+  box-shadow:0 0 0 4px #d0fa5426;transition:left .15s
+}
+.escala button {position:relative}
+.escala button::after {
+  content:"";position:absolute;bottom:-21px;width:8px;height:8px;z-index:1;pointer-events:none;
+  border-radius:50%;background:#9089a8
+}
+.escala button:has(~ button[aria-pressed=true])::after {background:var(--acento)}
+.escala button[aria-pressed=true]::after {visibility:hidden}
+.via input {
+  appearance:none;-webkit-appearance:none;position:absolute;inset:0 -10px;width:calc(100% + 20px);
+  height:100%;padding:0;margin:0;opacity:0;cursor:pointer;touch-action:pan-y
+}
+.via input::-webkit-slider-thumb {-webkit-appearance:none;width:20px;height:32px}
+.via input::-moz-range-thumb {width:20px;height:32px;border:none}
+.via:has(input:focus-visible) .linea::after {outline:2px solid white;outline-offset:4px}
+#tipoCastigo {grid-template-columns:1fr .9fr 1.5fr}
+#tipoCastigo span {min-height:46px;font-size:clamp(11px,3.8cqw,15px)}
+#personalizado {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+#personalizado label {color:#cec9de;font-size:13px;font-weight:650}
+#personalizado input {
+  display:block;margin-top:5px;width:100%;height:44px;padding:0 10px;
+  background:var(--panel);color:var(--texto);border:1px solid var(--borde);border-radius:12px;font-size:16px
+}
+#personalizado input::placeholder {color:var(--secundario)}
+#personalizado input[aria-invalid=true] {border-color:#ff9daf}
+#ayudaCastigo {grid-column:1/-1;color:var(--secundario);font-size:13px;line-height:1.35}
+#ayudaCastigo.error {color:#ff9daf}
 .selector input:checked+span {background:var(--acento);color:var(--tinta)}
 .selector input:focus-visible+span {outline:2px solid white;outline-offset:1px}
 #btnTodas {font-size:14px;font-weight:700;background:transparent;color:var(--acento);min-height:44px}
@@ -117,41 +174,45 @@ h3 {display:flex;gap:9px;align-items:center;margin:0}
 #avisoCategorias {margin:0 0 8px;text-align:center}
 #btnGuardar {min-height:56px;font-size:19px}
 
-@media (max-height:640px) {
-  .menu {padding-block:max(10px,var(--arriba)) max(12px,var(--abajo))}
+@container (max-height:640px) {
+  .menu {--vertical:12px}
   .participantes {margin:16px 0 10px}
   #formJugador {margin-top:10px}
 }
-@media (max-height:490px) {
+@container (max-height:490px) {
   #lobby:focus-within .participantes {min-height:170px}
   #lobby:focus-within .marca {font-size:30px}
 }
-@media (max-width:355px) {
+@container (max-width:320px) {
   .categoria {padding:6px;gap:5px}
   .categoria svg {width:17px}
 }
-/* En móviles apaisados el menú mantiene la orientación del teléfono de pie.
-   En escritorio permanece como una sola columna centrada. */
+/* En móviles el menú siempre se mide en vertical. Solo cambia la rotación
+   de la superficie completa cuando el sistema gira la ventana. */
+@media (pointer:coarse) {
+  main:not(.teclado-vertical) .menu {
+    width:min(var(--corto),520px);height:var(--largo);--vertical:20px;--vh-menu:1dvmax;
+    transform:rotate(0deg)
+  }
+  @container (max-height:640px) and (max-width:640px) {
+    main:not(.teclado-vertical) .menu {--vertical:12px}
+  }
+}
 @media (orientation:landscape) and (pointer:coarse) {
   main:not(.teclado-vertical) .menu {
-    position:absolute;left:0;top:0;width:100dvh;height:100dvw;max-width:none;
-    transform-origin:0 0;transform:translateY(100dvh) rotate(-90deg);
-    padding:max(20px,env(safe-area-inset-left)) max(var(--margen),env(safe-area-inset-top))
-      max(20px,env(safe-area-inset-right)) max(var(--margen),env(safe-area-inset-bottom))
+    transform:rotate(-90deg);
+    --inicio:env(safe-area-inset-left,0px);--fin:env(safe-area-inset-right,0px);
+    --izquierda:var(--abajo);--derecha:var(--arriba)
   }
   main:not(.teclado-vertical).giro-inverso .menu {
-    transform:translateX(100dvw) rotate(90deg);
-    padding:max(20px,env(safe-area-inset-right)) max(var(--margen),env(safe-area-inset-bottom))
-      max(20px,env(safe-area-inset-left)) max(var(--margen),env(safe-area-inset-top))
+    transform:rotate(90deg);
+    --inicio:env(safe-area-inset-right,0px);--fin:env(safe-area-inset-left,0px);
+    --izquierda:var(--arriba);--derecha:var(--abajo)
   }
-  main:not(.teclado-vertical) .participantes {margin:clamp(18px,5dvw,52px) 0 16px}
-  main:not(.teclado-vertical) #formJugador {--lado:clamp(50px,7dvw,58px);margin-top:16px}
-  main:not(.teclado-vertical) .principal {min-height:clamp(58px,8.5dvw,74px)}
-  main:not(.teclado-vertical) #resumen {min-height:clamp(46px,7dvw,64px)}
 }
 
 /* 03. Partida y barra de espera */
-#partida {--tema:#d0fa54;isolation:isolate;color:var(--tinta);background:var(--tema);transition:background .22s,color .22s;user-select:none;-webkit-user-select:none}
+#partida {--tema:#d0fa54;width:var(--largo);height:var(--corto);isolation:isolate;color:var(--tinta);background:var(--tema);transition:background .22s,color .22s}
 #partida.cierre {color:var(--tema);background:var(--tinta)}
 .simbolo-fondo {
   position:absolute;z-index:-1;pointer-events:none;fill:currentColor;opacity:.08;
@@ -178,7 +239,12 @@ h3 {display:flex;gap:9px;align-items:center;margin:0}
 #btnEfectos svg {width:20px;height:20px;fill:currentColor}
 #btnSiguiente {justify-self:end;padding:10px 19px;background:var(--tinta);color:white;min-height:46px}
 #btnSiguiente:disabled {opacity:.45}
-#btnPista {margin:clamp(8px,3dvmin,22px) auto 0;padding:10px 20px;background:var(--tinta);color:white}
+#controlesPista {
+  display:flex;align-items:center;justify-content:center;flex-wrap:wrap;
+  gap:6px 14px;margin-top:clamp(8px,3dvmin,22px)
+}
+#modoPista {font-size:clamp(15px,4.5dvmin,23px);font-weight:700}
+#btnPista {padding:10px 20px;background:var(--tinta);color:white;font-weight:700}
 #dialogoPista {width:min(560px,90dvmax)}
 #tituloPista {font-size:14px;text-transform:uppercase;letter-spacing:.08em;color:var(--secundario)}
 #textoPista {color:var(--texto);font-weight:750;font-size:clamp(19px,6dvmin,30px);line-height:1.2;overflow-wrap:anywhere}
@@ -189,7 +255,14 @@ h3 {display:flex;gap:9px;align-items:center;margin:0}
 #zonaCarta {position:absolute;inset:max(64px,calc(var(--arriba) + 56px)) max(6dvmax,var(--der)) max(35px,calc(var(--abajo) + 26px),calc(var(--distintivo,0px) + 24px)) max(6dvmax,var(--izq));display:flex;overflow:auto}
 #carta {text-align:center;margin:auto;width:100%;min-width:0;max-width:1250px}
 #etiquetaCarta {display:inline-flex;align-items:center;gap:7px;border-radius:100px;border:1.5px solid currentColor;padding:7px 15px;font-size:clamp(11px,2.5dvmin,17px);font-weight:850;letter-spacing:.11em;text-transform:uppercase}
-#etiquetaCarta[hidden] + #textoCarta {margin-top:0}
+#cabeceraCarta {display:flex;justify-content:center;align-items:center}
+#cabeceraCarta[hidden] + #textoCarta {margin-top:0}
+#btnInfo {width:44px;margin:-8px -10px -8px -5px;background:transparent;color:inherit}
+#btnInfo svg {width:20px;height:20px;stroke-width:2}
+#detalleCarta {
+  margin:clamp(9px,3dvmin,20px) auto 0;font-weight:650;font-size:clamp(15px,4.5dvmin,24px);
+  line-height:1.38;text-wrap:balance;overflow-wrap:anywhere
+}
 #textoCarta {margin-top:clamp(12px,3.8dvmin,30px);font-size:clamp(26px,min(5.2dvmax,10dvmin),78px);font-weight:850;line-height:1.17;letter-spacing:-.045em;overflow-wrap:anywhere;white-space:pre-line;text-wrap:balance}
 .nombre-destacado {background:var(--tinta);color:var(--tema);padding:0 .12em .04em;border-radius:.15em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .tiempo-destacado,.castigo-destacado {
@@ -201,7 +274,7 @@ h3 {display:flex;gap:9px;align-items:center;margin:0}
 .castigo-destacado {background:var(--tinta);color:#ffe06a}
 .tiempo-destacado svg,.castigo-destacado svg {width:1em;height:1em;flex:none}
 .cierre .castigo-destacado,#dialogoPista .castigo-destacado {box-shadow:inset 0 0 0 .05em #ffe06a88}
-#relojTabu.urgente .tiempo-destacado {background:#83112a;color:white}
+#reloj.urgente .tiempo-destacado {background:#83112a;color:white}
 @media (prefers-reduced-motion:no-preference) {
   .castigo-destacado {animation:resaltar .26s ease-out .12s}
   .maximo .castigo-destacado {animation-delay:.45s}
@@ -218,8 +291,8 @@ body:has(#netlify-badge, #netlify-drawer, #netlify-toolbar, [data-netlify-badge]
 }
 #textoPista {white-space:pre-line}
 #dialogoPista.tabu #textoPista::first-line {color:#63e5cb;font-size:1.25em;line-height:1.6}
-#relojTabu {margin:8px auto 0;font-size:clamp(22px,6dvmin,42px);font-weight:850;font-variant-numeric:tabular-nums}
-#relojTabu.urgente {color:#83112a}
+#reloj {font-size:clamp(22px,6dvmin,36px);font-weight:850;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#reloj.urgente {color:#83112a}
 .entrando {animation:entrada .24s ease-out both}
 @keyframes entrada {from{opacity:0;transform:translateY(9px) scale(.985)}to{opacity:1;transform:none}}
 
@@ -309,10 +382,18 @@ dialog {max-width:none;width:min(390px,90dvmax);max-height:90dvmin;padding:clamp
 }
 #tituloEfectos {font-size:21px;color:var(--tema)}
 #dialogoEfectos button {background:transparent;width:44px;height:44px;border-radius:50%;font-size:26px}
-#listaVirus {list-style:none;padding-right:6px}
-#listaVirus li {padding:12px 0;overflow-wrap:anywhere;font-size:clamp(16px,4.6dvmin,21px);line-height:1.35;font-weight:650}
-#listaVirus li+li {border-top:1px solid var(--borde)}
-#listaVirus small {display:block;margin-top:5px;font-size:13px;color:var(--secundario)}
+#listaEfectos {padding-right:6px}
+#listaEfectos ul {list-style:none}
+#listaEfectos h3 {margin-top:12px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--tema)}
+#listaEfectos li {padding:10px 0;overflow-wrap:anywhere;font-size:clamp(16px,4.6dvmin,21px);line-height:1.35;font-weight:650}
+#listaEfectos li+li {border-top:1px solid var(--borde)}
+#listaEfectos small {display:block;margin-top:5px;font-size:13px;color:var(--secundario)}
+#dialogoInfo {width:min(540px,86dvmax);padding:clamp(14px,4.5dvmin,24px) 22px}
+#dialogoInfo h2 {font-size:clamp(20px,5.6dvmin,26px)}
+#reglasInfo {text-align:left;padding-left:18px;margin:12px 0 16px;line-height:1.35;font-size:clamp(15px,4.2dvmin,18px)}
+#reglasInfo li+li {margin-top:7px}
+#reglasInfo li::marker {color:var(--acento)}
+#dialogoInfo button {background:var(--acento);color:var(--tinta)}
 #dialogoDecision {width:min(560px,90dvmax)}
 #tituloDecision {font-size:clamp(18px,5dvmin,24px)}
 #candidatos {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:16px 0 6px}
@@ -322,20 +403,29 @@ dialog {max-width:none;width:min(390px,90dvmax);max-height:90dvmin;padding:clamp
 dialog::backdrop {background:#0c0a18a8;backdrop-filter:blur(5px)}
 dialog p {margin:10px 0 22px;color:var(--secundario);line-height:1.45}
 .acciones button {flex:1;min-height:46px;border-radius:12px;font-weight:750;background:var(--superficie);font-size:15px}
-/* El lado largo siempre es el ancho de la carta. Los diálogos se pintan
-   fuera de la partida en la capa superior y necesitan su propia rotación. */
+/* WebKit toma el tono de la barra de estado de una superficie fija y opaca.
+   Queda fuera del panel girado y dentro del margen libre de los controles. */
+#barraEstado {display:none}
+@supports (-webkit-touch-callout:none) {
+  @media (orientation:portrait) {
+    .instalada #barraEstado {
+      display:block;position:fixed;inset:0 0 auto;z-index:6;height:8px;
+      background-color:var(--fondo-partida,#2d2347);transition:background-color .22s
+    }
+  }
+}
+/* Los diálogos están en la capa superior y necesitan su propia rotación. */
 @media (orientation:portrait) {
   /* Al girar la carta, iOS puede tomar el color de la barra del fondo sin girar. */
   :is(html,body):has(#partida:not([hidden])) {background:var(--fondo-partida,var(--fondo))}
   :root:has(#partida:not([hidden],.especial,.maximo,.cierre)) {color-scheme:light}
   #partida {
-    position:absolute;top:0;left:0;width:100dvh;height:100dvw;
-    transform-origin:0 0;transform:translateX(100dvw) rotate(90deg);
+    transform:rotate(90deg);
     --arriba:env(safe-area-inset-right,0px);--abajo:env(safe-area-inset-left,0px);
     --izq:max(var(--espacio),env(safe-area-inset-top,0px));
     --der:max(var(--espacio),env(safe-area-inset-bottom,0px))
   }
-  dialog {position:fixed;inset:-100dvmax;margin:auto;transform:rotate(90deg)}
+  dialog {position:fixed;inset:50% auto auto 50%;margin:0;transform:translate(-50%,-50%) rotate(90deg)}
 }
 @media (max-height:310px),(max-width:310px) {
   #partida header{top:6px}#zonaCarta{top:54px;bottom:max(30px,calc(var(--distintivo,0px) + 24px),calc(var(--abajo) + 24px))}#textoCarta{margin-top:9px}

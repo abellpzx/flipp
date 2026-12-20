@@ -35,6 +35,9 @@ globalThis.leerCartas = function leerCartas(fuente) {
         !nivelValido(c.humor,4) || !nivelValido(c.hot,2) ||
         (c.minJugadores !== undefined && (!Number.isInteger(c.minJugadores) || c.minJugadores < 2)) ||
         (c.pista !== undefined && (typeof c.pista !== "string" || !c.pista.trim())) ||
+        (c.detalle !== undefined && (typeof c.detalle !== "string" || !c.detalle.trim())) ||
+        (c.actuacion !== undefined && (!["individual","pareja"].includes(c.actuacion) || c.categorias[0] !== "mimica")) ||
+        ((c.actuacion || c.categorias[0] === "tabu") && !c.pista) ||
         (c.textoFin !== undefined && typeof c.textoFin !== "string")) {
       throw new Error("Carta incorrecta o repetida: " + c?.id);
     }
