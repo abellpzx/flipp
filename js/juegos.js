@@ -3,12 +3,6 @@ import { escribirDestacados } from "./destacados.js";
 
 // Una ronda completa ocupa un único turno del motor.
 const azar = n => Math.floor(Math.random() * n);
-const titulos = {
-  traidor:"El traidor", sacrificio:"El sacrificio",
-  dadoSolo:"Casino · Número maldito", dadoGrupo:"Casino · Dado en grupo",
-  bomba:"Bomba", ruleta:"Casino · Ruleta", dados:"Casino · Dados",
-  moneda:"Casino · Cara o cruz", naipes:"Casino · Mayor o menor", mision:"Fin de misión"
-};
 
 export function montarJuego(datos,jugadores,ajustar,actualizar) {
   const {juego,protagonistas = [],penalizacion} = datos;
@@ -16,8 +10,6 @@ export function montarJuego(datos,jugadores,ajustar,actualizar) {
   const zona = document.getElementById("zonaCarta");
   const texto = document.getElementById("textoCarta");
   const panel = document.getElementById("minijuego");
-  const titulo = document.getElementById("etiquetaCarta");
-  titulo.textContent = titulos[juego];
   const reducido = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let terminado = false, espera, pulso, audio;
   function crear(tipo,clase,valor="") {

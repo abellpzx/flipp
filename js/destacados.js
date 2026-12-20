@@ -1,5 +1,5 @@
 // El mazo usa «15 s» para los plazos de juego y escribe las duraciones narrativas con palabras.
-const patron = /\b(?:(\d+ +s)|\d+ +castigos?|castigo máximo)\b/gi;
+const patron = /\b(?:(\d+ +s)|\d+ +(?:castigos?|tragos?)|castigo máximo)\b/gi;
 const svg = "http://www.w3.org/2000/svg";
 
 function destacarTexto(destino,texto) {

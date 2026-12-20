@@ -9,9 +9,22 @@ globalThis.leerCartas = function leerCartas(fuente) {
   if (!datos?.categorias?.basica || !Array.isArray(datos.cartas) || !datos.cartas.length) {
     throw new Error("Faltan cartas o categorías.");
   }
-  for (const [id,lista] of Object.entries(datos.variables || {})) {
-    if (!/^[a-z][a-z_0-9]*$/.test(id) || !Array.isArray(lista) || lista.some(v => typeof v !== "string")) {
+  const nivelValido = (n,max) => Number.isInteger(n) && n >= 0 && n <= max;
+  for (const [id,grupos] of Object.entries(datos.variables || {})) {
+    if (!/^[a-z][a-z_0-9]*$/.test(id) || !grupos || typeof grupos !== "object" || Array.isArray(grupos) ||
+        !nivelValido(grupos.hot ?? 0,2)) {
       throw new Error("Revisa la lista " + id);
+    }
+    const vistos = new Set();
+    for (const [nivel,valores] of Object.entries(grupos)) {
+      if (nivel === "hot") continue;
+      if (!/^[0-4]$/.test(nivel) || !Array.isArray(valores)) throw new Error("Revisa el nivel de " + id);
+      for (const valor of valores) {
+        if (typeof valor !== "string" || !valor.trim() || vistos.has(valor.trim())) {
+          throw new Error("Valor vacío o repetido en " + id);
+        }
+        vistos.add(valor.trim());
+      }
     }
   }
   const ids = new Set();
@@ -19,6 +32,7 @@ globalThis.leerCartas = function leerCartas(fuente) {
     if (!c?.id || ids.has(c.id) || typeof c.texto !== "string" || !c.texto.trim() ||
         !Array.isArray(c.categorias) || !c.categorias.length ||
         c.categorias.some(k => !Object.prototype.hasOwnProperty.call(datos.categorias,k)) ||
+        !nivelValido(c.humor,4) || !nivelValido(c.hot,2) ||
         (c.minJugadores !== undefined && (!Number.isInteger(c.minJugadores) || c.minJugadores < 2)) ||
         (c.pista !== undefined && (typeof c.pista !== "string" || !c.pista.trim())) ||
         (c.textoFin !== undefined && typeof c.textoFin !== "string")) {

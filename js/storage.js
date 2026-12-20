@@ -1,51 +1,49 @@
 import { nivelCastigo } from "./castigos.js";
+import { nivelHumor, nivelesHot } from "./humor.js";
 
 const CLAVE_STORAGE = "flipp_fase1_configuracion_v1";
 
+export const tiposCastigo = [
+  {id:"castigo", nombre:"Castigos"},
+  {id:"trago", nombre:"Tragos"}
+];
 
 export function crearPreferencias(DATA) {
   const jugadores = [];
-  const categorias = new Set();
-  let cantidad_castigo;
-  function guardar() {
-    try {
-      localStorage.setItem(CLAVE_STORAGE,JSON.stringify({jugadores,categorias:[...categorias],cantidad_castigo}));
-    } catch {
-      // Algunos navegadores restringen el almacenamiento en archivos locales.
-    }
-  }
-
   const limpiar = s => s.trim().replace(/\s+/g," ").slice(0,24);
   const clave = s => s.normalize("NFC").toLocaleLowerCase("es");
   const existe = s => jugadores.some(n => clave(n) === clave(s));
 
-  function cargar() {
-    let datos = {};
-    try { datos = JSON.parse(localStorage.getItem(CLAVE_STORAGE)) || {}; } catch {}
-    cantidad_castigo = nivelCastigo(datos.cantidad_castigo).id;
-    if (Array.isArray(datos.jugadores)) {
-      for (const valor of datos.jugadores) {
-        const nombre = typeof valor === "string" ? limpiar(valor) : "";
-        if (nombre && !existe(nombre)) jugadores.push(nombre);
-      }
+  let datos = {};
+  try { datos = JSON.parse(localStorage.getItem(CLAVE_STORAGE)) || {}; } catch {}
+  if (Array.isArray(datos.jugadores)) {
+    for (const valor of datos.jugadores) {
+      const nombre = typeof valor === "string" ? limpiar(valor) : "";
+      if (nombre && !existe(nombre)) jugadores.push(nombre);
     }
-    const seleccion = Array.isArray(datos.categorias) ? datos.categorias : null;
-    for (const [id,cat] of Object.entries(DATA.categorias)) {
-      if (id === "castigo_maximo") continue;
-      const elegida = seleccion ? seleccion.includes(id) : cat.porDefecto;
-      if (!cat.multijugador && !cat.activarCon && (cat.siempreActiva || elegida)) categorias.add(id);
-    }
-    // Partidas antiguas que solo tenían seleccionada la categoría retirada.
-    if (!categorias.size && seleccion?.includes("castigo_maximo")) categorias.add("basica");
   }
-
-  cargar();
-  return {
-    jugadores,categorias,limpiar,existe,guardar,
-    get cantidad_castigo() { return cantidad_castigo; },
-    set cantidad_castigo(id) {
-      cantidad_castigo = nivelCastigo(id).id;
-      guardar();
-    }
+  const disponibles = Object.keys(DATA.categorias).filter(id => {
+    const cat = DATA.categorias[id];
+    return !cat.multijugador && !cat.activarCon && id !== "castigo_maximo";
+  });
+  const previas = Array.isArray(datos.categorias) ? datos.categorias : null;
+  const categorias = disponibles.filter(id => !previas || previas.includes(id) || DATA.categorias[id].siempreActiva);
+  // Antes Hot era una categoría y podía ser la única seleccionada.
+  if (!categorias.length) categorias.push("basica");
+  const ajustes = {
+    categorias,
+    cantidad_castigo:nivelCastigo(datos.cantidad_castigo).id,
+    tipo_castigo:tiposCastigo.find(t => t.id === datos.tipo_castigo)?.id ?? "castigo",
+    humor:nivelHumor(datos.humor).id,
+    hot:nivelesHot.find(n => n.id === datos.hot)?.id ?? (previas?.includes("hot") ? "muy_hot" : "no")
   };
+
+  function guardar() {
+    try {
+      localStorage.setItem(CLAVE_STORAGE,JSON.stringify({jugadores,...ajustes}));
+    } catch {
+      // La partida sigue funcionando aun sin almacenamiento local.
+    }
+  }
+  return {jugadores,ajustes,disponibles,limpiar,existe,guardar};
 }

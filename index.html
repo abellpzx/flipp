@@ -25,13 +25,15 @@
   <symbol id="llama" viewBox="0 0 24 24">
     <path fill="currentColor" fill-rule="evenodd" d="M10 1c.9 5.7-6.6 8.2-6.6 14a8.6 8.6 0 0 0 17.2 0c0-3.1-1.8-6.4-4.1-8.3.2 2.2-.5 3.8-1.7 4.7C16 6.8 13.2 3.1 10 1Zm2 11.6c-.2 2.3-3.2 3.7-3.2 5.9a3.2 3.2 0 0 0 6.4 0c0-2.2-1.6-4.5-3.2-5.9Z"/>
   </symbol>
-  <symbol id="phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></symbol>
+  <symbol id="ajustes" viewBox="0 0 24 24">
+    <path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/>
+  </symbol>
   <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 15v2"/></symbol>
   <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
   <symbol id="spark" viewBox="0 0 100 100"><path d="M50 0C53 34 66 47 100 50 66 53 53 66 50 100 47 66 34 53 0 50 34 47 47 34 50 0Z"/></symbol>
 </svg>
 <main id="app" inert>
-  <section id="lobby" class="pantalla" aria-label="Configuración de partida">
+  <section id="lobby" class="menu" aria-label="Menú principal">
     <header class="fila">
       <h1 class="marca" aria-label="Flipp">
         <svg viewBox="0 0 52 52" aria-hidden="true">
@@ -43,36 +45,101 @@
         </svg>
         <span>flipp<b>.</b></span>
       </h1>
-      <span class="autor" aria-label="Autor @abelpzz, versión 1.0">@abelpzz · v1.0</span>
-      <div class="modo"><svg class="icono" aria-hidden="true"><use href="#phone"/></svg>Un solo móvil</div>
+      <span class="autor">@abelpzz</span>
     </header>
-    <div class="columnas">
-      <section class="panel">
-        <div class="fila"><h2>Jugadores</h2><span id="contadorJugadores" class="contador">0</span></div>
-        <form id="formJugador" class="fila" autocomplete="off">
-          <input id="nombreJugador" placeholder="Nombre del jugador" aria-label="Nombre del jugador" maxlength="24" enterkeyhint="done" autocapitalize="words" spellcheck="false">
-          <button id="btnAnadir" type="submit" aria-label="Añadir jugador">+</button>
-        </form>
-        <p id="mensajeJugadores" role="status">Cargando cartas…</p>
-        <ul id="listaJugadores" class="scroll" aria-label="Jugadores añadidos"></ul>
-        <fieldset class="intensidad">
-          <legend>Cantidad de castigos</legend>
-          <div id="cantidadCastigo"></div>
-        </fieldset>
-        <button id="btnEmpezar" disabled>Empezar partida <svg class="icono" aria-hidden="true"><use href="#arrow"/></svg></button>
-      </section>
-      <section class="panel">
-        <div class="fila"><h2>Categorías</h2><span id="contadorCategorias" class="contador valido"></span></div>
-        <div id="listaCategorias" class="scroll"></div>
+    <section class="participantes" aria-labelledby="tituloJugadores">
+      <div class="fila">
+        <h2 id="tituloJugadores">Jugadores</h2>
+        <span id="contadorJugadores" class="contador">0</span>
+      </div>
+      <form id="formJugador" class="fila" autocomplete="off">
+        <input id="nombreJugador" placeholder="Nombre del jugador" aria-label="Nombre del jugador" maxlength="24" enterkeyhint="done" autocapitalize="words" spellcheck="false">
+        <button id="btnAnadir" type="submit" aria-label="Añadir jugador">
+          <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg>
+        </button>
+      </form>
+      <p id="mensajeJugadores" role="status">Cargando cartas…</p>
+      <ul id="listaJugadores" class="scroll" aria-label="Jugadores añadidos"></ul>
+      <svg class="baraja" viewBox="0 0 250 172" aria-hidden="true">
+        <ellipse cx="124" cy="154" rx="66" ry="6" fill="#100e1a"/>
+        <g stroke="#13101e" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+          <g transform="rotate(-17 102 89)">
+            <rect x="61" y="30" width="82" height="112" rx="14" fill="#9271ed"/>
+            <rect x="61" y="25" width="82" height="112" rx="14" fill="#b79bff"/>
+            <path d="M77 67q6-10 12 0m7 0q6-10 12 0" fill="none"/>
+            <path d="M78 80q15 4 29 0c-4 26-24 26-29 0Z" fill="#13101e"/>
+          </g>
+          <g transform="rotate(13 151 87)">
+            <rect x="111" y="39" width="86" height="112" rx="14" fill="#8fb92e"/>
+            <rect x="111" y="34" width="86" height="112" rx="14" fill="#d0fa54"/>
+            <ellipse cx="139" cy="81" rx="3" ry="7" fill="#13101e"/>
+            <path d="M162 82l11-6M162 82l11 1m-38 15q18 26 40-3" stroke-width="5" fill="none"/>
+            <path d="M155 108q9 21 19 6l-5-12Z" fill="#ff94ca" stroke-width="3"/>
+          </g>
+        </g>
+        <use href="#spark" x="14" y="64" width="31" height="31" fill="#ff94ca"/>
+        <use href="#spark" x="202" y="9" width="29" height="29" fill="#ffcb69"/>
+        <use href="#spark" x="216" y="101" width="17" height="17" fill="#b79bff"/>
+        <path d="M44 21l11 8M58 10l5 10" stroke="#d0fa54" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+    </section>
+    <footer>
+      <button id="btnPersonalizar" aria-describedby="resumen">
+        <svg class="icono" aria-hidden="true"><use href="#ajustes"/></svg>
+        Personalizar partida
+        <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </button>
+      <div id="resumen"></div>
+      <button id="btnEmpezar" class="principal" disabled>Empezar partida <svg class="icono" aria-hidden="true"><use href="#arrow"/></svg></button>
+    </footer>
+  </section>
+  <form id="personalizar" class="menu" aria-labelledby="tituloAjustes" hidden>
+    <header>
+      <button type="button" id="btnAtras" aria-label="Volver sin guardar"><svg class="icono" aria-hidden="true"><use href="#arrow"/></svg></button>
+      <h2 id="tituloAjustes">Personalizar partida</h2>
+    </header>
+    <div class="scroll" id="opciones">
+      <fieldset>
+        <legend>Intensidad</legend>
+        <div class="selector" id="cantidadCastigo"></div>
+      </fieldset>
+      <fieldset>
+        <legend>Tipo de castigo</legend>
+        <div class="selector" id="tipoCastigo"></div>
+      </fieldset>
+      <fieldset>
+        <legend>Nivel de humor</legend>
+        <div class="selector" id="humor"></div>
+      </fieldset>
+      <fieldset>
+        <legend>Nivel Hot</legend>
+        <div class="selector" id="hot"></div>
+      </fieldset>
+      <section aria-labelledby="tituloCategorias">
+        <div class="fila">
+          <h3 id="tituloCategorias">Categorías <span id="contadorCategorias" class="contador"></span></h3>
+          <button type="button" id="btnTodas">Todas</button>
+        </div>
+        <div id="listaCategorias"></div>
       </section>
     </div>
-  </section>
+    <footer>
+      <p id="avisoCategorias" role="status" hidden>Selecciona al menos una categoría.</p>
+      <button id="btnGuardar" class="principal" type="submit">Guardar ajustes <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg></button>
+    </footer>
+  </form>
   <section id="partida" class="pantalla" aria-label="Partida en curso" hidden>
     <div id="progreso" aria-hidden="true" hidden><div id="barraProgreso"></div></div>
     <svg class="simbolo-fondo" viewBox="0 0 100 100" aria-hidden="true"><use href="#spark"/></svg>
     <svg class="simbolo-fondo" viewBox="0 0 100 100" aria-hidden="true"><use href="#spark"/></svg>
     <header>
-      <button id="btnVolver"><svg class="icono" style="transform:rotate(180deg)" aria-hidden="true"><use href="#arrow"/></svg>Lobby</button>
+      <div class="controles-partida">
+        <button id="btnVolver"><svg class="icono" style="transform:rotate(180deg)" aria-hidden="true"><use href="#arrow"/></svg>Lobby</button>
+        <button id="btnEfectos" aria-haspopup="dialog" title="Ver virus activos" hidden>
+          <svg viewBox="0 0 100 100" aria-hidden="true"><use href="./icons/fondos.svg#virus"/></svg>
+          <span id="cuentaVirus"></span>
+        </button>
+      </div>
       <span class="mini" aria-hidden="true">flipp.</span>
       <button id="btnSiguiente" hidden>Siguiente <svg class="icono" aria-hidden="true"><use href="#arrow"/></svg></button>
     </header>
@@ -83,7 +150,7 @@
         <button id="btnPista" aria-haspopup="dialog" hidden>Ver pista en privado</button>
         <div id="relojTabu" role="timer" hidden></div>
         <div id="minijuego" hidden></div>
-        <select id="decision" aria-label="Decisión de la carta" hidden></select>
+        <button id="decision" aria-haspopup="dialog" hidden></button>
       </article>
     </div>
     <footer class="fila">
@@ -93,6 +160,18 @@
     </footer>
   </section>
 </main>
+<dialog id="dialogoEfectos" aria-labelledby="tituloEfectos">
+  <form method="dialog" class="fila">
+    <h2 id="tituloEfectos">Virus activos</h2>
+    <button aria-label="Cerrar" autofocus>×</button>
+  </form>
+  <ul id="listaVirus" class="scroll"></ul>
+</dialog>
+<dialog id="dialogoDecision" aria-labelledby="tituloDecision">
+  <h2 id="tituloDecision"></h2>
+  <div id="candidatos"></div>
+  <button id="cancelarDecision">Cancelar</button>
+</dialog>
 <dialog id="dialogoPista" aria-labelledby="tituloPista">
   <h2 id="tituloPista">Solo para quien actúa</h2>
   <p id="textoPista"></p>
@@ -108,11 +187,6 @@
     <button id="btnConfirmarSalir">Salir</button>
   </div>
 </dialog>
-<aside id="avisoOrientacion" role="status">
-  <svg class="icono" aria-hidden="true"><use href="#phone"/></svg>
-  <h2>Gira el móvil</h2>
-  <p>Flipp se juega en horizontal. Gira tu dispositivo para empezar.</p>
-</aside>
 <script type="module" src="./js/app.js"></script>
 </body>
 </html>
