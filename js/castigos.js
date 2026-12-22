@@ -1,12 +1,30 @@
 export const nivelesCastigo = [
-  {id:"suave", nombre:"Suave", min:1, max:4},
-  {id:"normal", nombre:"Normal", min:3, max:6},
-  {id:"fuerte", nombre:"Fuerte", min:3, max:9},
-  {id:"hardcore", nombre:"Hardcore", min:3, max:9}
+  {id:"suave", nombre:"Suave", min:1, max:3, maxPorFallo:1, probabilidadHardcore:0},
+  {id:"normal", nombre:"Normal", min:2, max:5, maxPorFallo:1, probabilidadHardcore:0},
+  {id:"fuerte", nombre:"Fuerte", min:3, max:7, maxPorFallo:2, probabilidadHardcore:0.02},
+  {id:"hardcore", nombre:"Hardcore", min:4, max:9, maxPorFallo:2, probabilidadHardcore:0.08}
 ];
+
+export const turnosPorNivel = 10;
 
 export function nivelCastigo(id = "normal") {
   return nivelesCastigo.find(n => n.id === id) ?? nivelesCastigo.find(n => n.id === "normal");
+}
+
+export function nivelEnTurno(objetivo, progresivo, turno) {
+  if (!progresivo) return objetivo;
+  const tramo = Math.floor((turno - 1) / turnosPorNivel);
+  return tramo < nivelesCastigo.indexOf(objetivo) ? nivelesCastigo[tramo] : objetivo;
+}
+
+export function rangoCastigo(nivel, perfil) {
+  const {min,max} = nivel;
+  switch (perfil) {
+    case "acumulativo": return [1,nivel.maxPorFallo];
+    case "bajo": return [min,min + 1];
+    case "alto": return [max - 1,max];
+    default: return [min,max];
+  }
 }
 
 export const limitesCastigo = {singular:10, plural:12};

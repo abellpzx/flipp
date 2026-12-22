@@ -1,13 +1,12 @@
 import { nivelHumor, nivelesHot, prepararListas, opcionesHumor } from "./humor.js";
-import { nivelCastigo, unidadCastigo, formatoCastigo, castigoPersonalizado } from "./castigos.js";
+import { nivelCastigo, nivelEnTurno, rangoCastigo, unidadCastigo, formatoCastigo, castigoPersonalizado } from "./castigos.js";
 
 // 02. Motor local. No depende del DOM ni del almacenamiento.
 // ================================================================
 export function crearMotor(DATA) {
   const casino = new Set(["ruleta","dados","moneda","naipes","dadoSolo","dadoGrupo"]);
   let tipo_castigo;
-  const probabilidadHardcoreEnFuerte = 0.01;
-  let nivel, mazoExtra;
+  let objetivo, progresivo, nivel, mazoExtra;
   const fijas = new Map();
   let listas;
   let jugadores, mazos, efectosActivos, turno, policia, decidir;
@@ -26,7 +25,8 @@ export function crearMotor(DATA) {
     finalizar();
     jugadores = [...configuracion.jugadores];
     if (jugadores.length < 2) throw new Error("Se necesitan al menos dos jugadores.");
-    nivel = nivelCastigo(configuracion.cantidad_castigo);
+    objetivo = nivelCastigo(configuracion.cantidad_castigo);
+    progresivo = configuracion.progresivo === true;
     tipo_castigo = configuracion.tipo_castigo === "trago" ? "trago" : "castigo";
     if (configuracion.tipo_castigo === "personalizado") {
       tipo_castigo = castigoPersonalizado(configuracion.personalizado);
@@ -37,7 +37,7 @@ export function crearMotor(DATA) {
     const hot = Math.max(0,nivelesHot.findIndex(n => n.id === configuracion.hot));
     listas = prepararListas(DATA.variables ?? {},limite);
     const activas = Object.keys(DATA.categorias).filter(id => {
-      if (id === "castigo_maximo") return nivel.id === "fuerte" || nivel.id === "hardcore";
+      if (id === "castigo_maximo") return objetivo.probabilidadHardcore > 0;
       const cat = DATA.categorias[id];
       return !cat.multijugador && (cat.siempreActiva || configuracion.categorias.includes(cat.activarCon ?? id));
     });
@@ -79,8 +79,6 @@ export function crearMotor(DATA) {
       else mazos.push(mazo);
     }
     if (!mazos.some(m => m.desdeTurno <= 1)) throw new Error("Selecciona al menos una categoría con cartas disponibles.");
-    // En Hardcore el mazo participa en el sorteo con su peso original.
-    if (nivel.id === "hardcore" && mazoExtra) mazos.push(mazoExtra);
   }
 
   function entero(min,max) {
@@ -129,11 +127,11 @@ export function crearMotor(DATA) {
   }
 
   function extraerCarta() {
-    // En Fuerte la probabilidad es fija, independientemente de las categorías activas.
+    // Un único sorteo independiente del número de categorías activas.
     const disponibles = mazos.filter(m => turno >= m.desdeTurno);
-    const especialFuerte = nivel.id === "fuerte" && mazoExtra && turno >= mazoExtra.desdeTurno
-      && Math.random() < probabilidadHardcoreEnFuerte;
-    const grupo = especialFuerte ? mazoExtra : disponibles[entero(0,disponibles.length - 1)];
+    const hardcore = nivel.probabilidadHardcore > 0 && mazoExtra && turno >= mazoExtra.desdeTurno
+      && Math.random() < nivel.probabilidadHardcore;
+    const grupo = hardcore ? mazoExtra : disponibles[entero(0,disponibles.length - 1)];
     const opciones = grupo.variantes.filter(v => v.tipo !== "mision" ||
       !efectosActivos.some(e => e.juego === "mision"));
     return extraerDeVariante(ponderar(opciones));
@@ -163,11 +161,11 @@ export function crearMotor(DATA) {
     return cantidades;
   }
 
-  function asignarVariables({carta,humor,elevan}) {
+  function asignarVariables({carta,humor,elevan},perfil) {
     // Si la plantilla es más suave, una de sus variables debe alcanzar el nivel sorteado.
     const forzar = humor > carta.humor ? elevan[entero(0,elevan.length-1)] : null;
     // Un único sorteo para todas las alternativas, pistas y cierres de la carta.
-    const cantidad = entero(nivel.min,nivel.max);
+    const cantidad = entero(...rangoCastigo(nivel,perfil));
     const maximo = carta.categorias[0] === "castigo_maximo" || nivel.id === "hardcore"
       ? "el castigo máximo" : formatoCastigo(tipo_castigo,nivel.max);
     const valores = new Map([
@@ -274,7 +272,7 @@ export function crearMotor(DATA) {
     return {
       id:efecto.id + "_fin_" + turno, tipo:"cierre", categorias:[...efecto.categorias],
       categoriaPrincipal, etiqueta:efecto.etiquetaFin, color:DATA.categorias[categoriaPrincipal].color,
-      ...efecto.revelar(), juego:efecto.juego, penalizacion:efecto.penalizacion, turno, policia,
+      ...efecto.revelar(), juego:efecto.juego, penalizacion:efecto.penalizacion, turno, policia, intensidad:nivel.id,
       efectosVisibles:efectosVisibles()
     };
   }
@@ -284,6 +282,7 @@ export function crearMotor(DATA) {
     decidir?.(indice);
     decidir = null;
     turno++;
+    nivel = nivelEnTurno(objetivo,progresivo,turno);
     const fija = fijas.get(turno);
     const pendientes = avanzarEfectos();
     // Los resultados simultáneos se leen por separado sin consumir turnos.
@@ -294,9 +293,15 @@ export function crearMotor(DATA) {
     const {carta,humor} = opcion;
     const categoriaPrincipal = carta.categorias[0];
     const categoria = DATA.categorias[categoriaPrincipal];
-    const nombres = asignarVariables(opcion);
+    const perfil = carta.perfilCastigo ?? categoria.perfilCastigo ?? "normal";
+    const nombres = asignarVariables(opcion,perfil);
     if (carta.policia) policia = nombres.get("{J1}");
     const contenido = sustituirVariables(carta.texto,nombres);
+    if (perfil === "acumulativo") {
+      const limite = " Hasta " + formatoCastigo(tipo_castigo,nivel.max) + " en total por persona.";
+      contenido.texto += limite;
+      contenido.fragmentos.push({tipo:"texto",valor:limite});
+    }
     if (carta.detalle) contenido.detalle = sustituirVariables(carta.detalle,nombres);
     if (categoriaPrincipal === "tabu" || carta.actuacion) {
       const pareja = carta.actuacion === "pareja";
@@ -310,15 +315,16 @@ export function crearMotor(DATA) {
     if (carta.juego) {
       contenido.juego = carta.juego;
       contenido.tipo_castigo = tipo_castigo;
-      contenido.penalizacion = ["ruleta","dados","mision"].includes(carta.juego)
-        ? formatoCastigo(tipo_castigo,Number(nombres.get("{cantidad_castigo}")))
-        : nombres.get("{castigo_maximo}");
+      contenido.penalizacion = carta.texto.includes("{castigo_maximo}")
+        ? nombres.get("{castigo_maximo}")
+        : formatoCastigo(tipo_castigo,Number(nombres.get("{cantidad_castigo}")));
+      if (carta.juego === "naipes") contenido.limiteBote = nivel.max;
       contenido.protagonistas = [nombres.get("{J1}"),nombres.get("{J2}")];
     }
     if (carta.pista) contenido.pista = sustituirVariables(carta.pista,nombres).texto;
     registrarEfecto(carta,nombres,contenido);
     const pantalla = {
-      id:carta.id, tipo:"normal", humor, hot:carta.hot, categorias:[...carta.categorias],
+      id:carta.id, tipo:"normal", intensidad:nivel.id, humor, hot:carta.hot, categorias:[...carta.categorias],
       categoriaPrincipal, familia:carta.familia, etiqueta:categoria.nombre,
       subcategoria:["tabu","mimica"].includes(categoriaPrincipal) ? categoriaPrincipal :
         casino.has(carta.juego) ? "casino" : carta.policia ? "policia" : carta.juego ?? carta.familia,

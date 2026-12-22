@@ -32,21 +32,22 @@
   <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 15v2"/></symbol>
   <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
   <symbol id="spark" viewBox="0 0 100 100"><path d="M50 0C53 34 66 47 100 50 66 53 53 66 50 100 47 66 34 53 0 50 34 47 47 34 50 0Z"/></symbol>
+  <symbol id="logoFlipp" viewBox="0 0 52 52">
+    <rect x="5" y="9" width="32" height="39" rx="8" fill="#a88aff" transform="rotate(-12 21 28)"/>
+    <g transform="rotate(10 30 24)" stroke="#171525" stroke-width="3" stroke-linecap="round" fill="none">
+      <rect x="14" y="4" width="33" height="40" rx="8" fill="#d0fa54"/>
+      <path fill="#171525" stroke="none" transform="translate(-1.5 0)" d="M22 36 25 12H43L42 18H31L30.5 21.5H40L39 27H30L29 36Z"/>
+    </g>
+  </symbol>
 </svg>
 <main id="app" inert>
   <section id="lobby" class="menu" aria-label="Menú principal">
     <header class="fila">
       <h1 class="marca" aria-label="Flipp">
-        <svg viewBox="0 0 52 52" aria-hidden="true">
-          <rect x="5" y="9" width="32" height="39" rx="8" fill="#a88aff" transform="rotate(-12 21 28)"/>
-          <g transform="rotate(10 30 24)" stroke="#171525" stroke-width="3" stroke-linecap="round" fill="none">
-            <rect x="14" y="4" width="33" height="40" rx="8" fill="#d0fa54"/>
-            <path fill="#171525" stroke="none" transform="translate(-1.5 0)" d="M22 36 25 12H43L42 18H31L30.5 21.5H40L39 27H30L29 36Z"/>
-          </g>
-        </svg>
+        <svg viewBox="0 0 52 52" aria-hidden="true"><use href="#logoFlipp"/></svg>
         <span>flipp<b>.</b></span>
       </h1>
-      <span class="autor">@abelpzz</span>
+      <button type="button" class="autor" id="btnAutor" aria-haspopup="dialog" aria-controls="dialogoBienvenida" aria-label="@abelpzz · Consultar aviso de bienvenida">@abelpzz</button>
     </header>
     <section class="participantes" aria-labelledby="tituloJugadores">
       <div class="fila">
@@ -103,6 +104,11 @@
       <fieldset>
         <legend>Intensidad</legend>
         <div class="escala" id="cantidadCastigo"></div>
+        <label class="progresivo">
+          Modo progresivo
+          <input type="checkbox" role="switch" id="progresivo" aria-label="Modo progresivo" aria-describedby="ayudaProgresivo">
+          <span id="ayudaProgresivo" hidden></span>
+        </label>
       </fieldset>
       <fieldset>
         <legend>Tipo de castigo</legend>
@@ -175,12 +181,37 @@
       </article>
     </div>
     <footer class="fila">
-      <span id="numeroTurno"></span>
+      <span><span id="numeroTurno"></span><span id="nivelActual" role="status"></span></span>
       <span id="firma">@abelpzz</span>
       <span id="policia" hidden></span>
     </footer>
   </section>
 </main>
+<dialog id="dialogoBienvenida" aria-labelledby="tituloBienvenida" closedby="none">
+  <div id="contenidoBienvenida" class="scroll" tabindex="0" autofocus>
+    <div class="cabecera-bienvenida">
+      <span class="marca" aria-hidden="true">
+        <svg viewBox="0 0 52 52"><use href="#logoFlipp"/></svg>
+        <span>flipp<b>.</b></span>
+      </span>
+      <span class="beta">BETA</span>
+    </div>
+    <h2 id="tituloBienvenida">Bienvenido a Flipp</h2>
+    <p>Flipp es un proyecto independiente creado y desarrollado por <strong>@abelpzz</strong>, con fines recreativos y de entretenimiento.</p>
+    <h3>Versión beta</h3>
+    <p>Flipp se encuentra actualmente en fase de desarrollo y está disponible de forma gratuita durante este periodo. Tanto su funcionamiento como su contenido y condiciones de acceso están sujetos a modificaciones en futuras versiones.</p>
+    <h3>Aviso sobre el contenido</h3>
+    <p>El contenido de Flipp tiene una finalidad estrictamente humorística y de entretenimiento. Puede incluir humor negro, lenguaje explícito, referencias sexuales y otros temas potencialmente sensibles. Dicho contenido no representa necesariamente las opiniones de su autor ni pretende ofender, discriminar o perjudicar a ninguna persona o colectivo.</p>
+    <h3>Uso responsable</h3>
+    <p>La participación es voluntaria. Cada usuario es responsable de sus actos y decisiones durante el juego. El autor no se responsabiliza del uso indebido de la aplicación ni de las consecuencias derivadas de las acciones realizadas por los participantes.</p>
+    <p>Flipp no fomenta el consumo de alcohol ni la realización de actividades que puedan poner en riesgo la integridad de las personas.</p>
+    <p>Al continuar, declaras haber leído y comprendido este aviso.</p>
+  </div>
+  <footer>
+    <button type="button" class="principal" id="btnBienvenida" aria-live="polite" aria-atomic="true">Aceptar y continuar</button>
+    <small>© 2026 Abel López Santiago. Todos los derechos reservados.</small>
+  </footer>
+</dialog>
 <dialog id="dialogoInfo" aria-labelledby="tituloInfo">
   <h2 id="tituloInfo"></h2>
   <ul id="reglasInfo"></ul>

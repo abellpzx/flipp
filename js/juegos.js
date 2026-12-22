@@ -217,10 +217,10 @@ export function montarJuego(datos,jugadores,ajustar,actualizar,escribirDestacado
     let bote = 1, actual = robar();
     escena.append(actual.ficha);
     function importe() {
-      return bote >= 10 ? "Castigo máximo" : formatoCastigo(datos.tipo_castigo,bote);
+      return formatoCastigo(datos.tipo_castigo,bote);
     }
     function mostrarBote() {
-      escribirDestacados(ayuda,"En juego: " + importe() + " · A = 1 · K = 13");
+      escribirDestacados(ayuda,"En juego: " + importe() + " · Tope " + datos.limiteBote + " · A = 1 · K = 13");
     }
     mostrarBote();
     function elegir(mayor) {
@@ -232,11 +232,11 @@ export function montarJuego(datos,jugadores,ajustar,actualizar,escribirDestacado
         if (actual.valor === anterior.valor) {
           texto.textContent = "Empate. Repites tú. ¿Mayor o menor?";
         } else if ((actual.valor > anterior.valor) === mayor) {
-          bote = Math.min(10,bote+1);
+          bote = Math.min(datos.limiteBote,bote+1);
           mostrarBote();
           texto.textContent = "Siguiente del círculo, ¿mayor o menor?";
         } else {
-          terminar("¡Has fallado!",bote >= 10 ? "Castigo máximo" : "Recibes " + importe() + ".");
+          terminar("¡Has fallado!","Recibes " + importe() + ".");
           return;
         }
         botones.querySelectorAll("button").forEach(b => b.disabled = false);

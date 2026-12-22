@@ -1,10 +1,11 @@
 import { crearPreferencias, tiposCastigo } from "./storage.js";
 import { nivelesHumor, nivelesHot } from "./humor.js";
 import { montarJuego } from "./juegos.js";
-import { nivelesCastigo, limitesCastigo, palabraCastigo, sugerirPlural, castigoPersonalizado } from "./castigos.js";
+import { nivelesCastigo, turnosPorNivel, limitesCastigo, palabraCastigo, sugerirPlural, castigoPersonalizado } from "./castigos.js";
 import { crearDestacador } from "./destacados.js";
 
 const DURACION_ESPERA_MS = 1500;
+const CLAVE_BIENVENIDA = "flipp_bienvenida_v1";
 const subcategorias = {
   juicio:"El juicio", sincronizados:"Sincronizados", roast:"Roast", herencia:"La herencia",
   mision:"Misión secreta", traidor:"El traidor", sacrificio:"El sacrificio", bomba:"Bomba",
@@ -51,7 +52,7 @@ const instrucciones = {
   dadoGrupo:["Mostrad a la vez del 1 al 6 con los dedos. No cambiéis de número.","Lanzad el dado. Pierden quienes coincidan con el resultado."],
   naipes:["Adivina si la próxima carta es mayor o menor. El as vale 1 y el rey 13.",
     "Si empatas, repites. Si aciertas, el bote sube uno y sigue la persona de al lado.",
-    "Quien falle recibe todo el bote. A partir de 10 se aplica el castigo máximo."]
+    "Quien falle recibe todo el bote. El bote se detiene en el máximo de la intensidad actual."]
 };
 
 // Los juegos y las variantes heredan el par de su categoría principal.
@@ -77,6 +78,78 @@ const fondos = {
 
 function rutaSimbolo(id) {
   return id.startsWith("#") ? id : "./icons/fondos.svg#" + id;
+}
+
+// La carga del mazo puede continuar mientras el menú permanece inactivo.
+export function prepararBienvenida() {
+  const dialogo = document.getElementById("dialogoBienvenida");
+  const accion = document.getElementById("btnBienvenida");
+  const contenido = document.getElementById("contenidoBienvenida");
+  const autor = document.getElementById("btnAutor");
+  let aceptado = false;
+  try { aceptado = localStorage.getItem(CLAVE_BIENVENIDA) === "1"; } catch {}
+  if (!aceptado) {
+    try { aceptado = sessionStorage.getItem(CLAVE_BIENVENIDA) === "1"; } catch {}
+  }
+
+  function abrir() {
+    dialogo.setAttribute("closedby",aceptado ? "closerequest" : "none");
+    if (aceptado) accion.textContent = "Cerrar";
+    dialogo.showModal();
+    contenido.scrollTop = 0;
+  }
+
+  function esperarLectura() {
+    accion.disabled = true;
+    accion.textContent = "Baja hasta el final";
+    function comprobarFinal() {
+      // Admite el redondeo de scrollTop y el caso en que todo el aviso cabe en pantalla.
+      if (!dialogo.open || contenido.scrollHeight - contenido.clientHeight - contenido.scrollTop > 1) return;
+      contenido.removeEventListener("scroll",comprobarFinal);
+      window.removeEventListener("resize",comprobarFinal);
+      function contar(segundos) {
+        if (segundos > 0) {
+          accion.textContent = "Aceptar en " + segundos + " s";
+          setTimeout(() => contar(segundos - 1),1000);
+        } else {
+          accion.textContent = "Aceptar y continuar";
+          accion.disabled = false;
+        }
+      }
+      contar(3);
+    }
+    contenido.addEventListener("scroll",comprobarFinal);
+    window.addEventListener("resize",comprobarFinal);
+    comprobarFinal();
+  }
+  autor.onclick = abrir;
+  dialogo.oncancel = evento => {
+    if (!aceptado) evento.preventDefault();
+  };
+  dialogo.onclose = () => {
+    // Algunos navegadores pueden cerrar el diálogo con el gesto de retroceso.
+    if (!aceptado && !dialogo.open) abrir();
+  };
+  return new Promise(continuar => {
+    accion.onclick = () => {
+      if (accion.disabled) return;
+      if (!aceptado) {
+        aceptado = true;
+        try { localStorage.setItem(CLAVE_BIENVENIDA,"1"); }
+        catch {
+          try { sessionStorage.setItem(CLAVE_BIENVENIDA,"1"); }
+          catch { /* La aceptación se conserva en memoria mientras dure esta página. */ }
+        }
+        continuar();
+      }
+      dialogo.close();
+    };
+    if (aceptado) continuar();
+    else {
+      abrir();
+      esperarLectura();
+    }
+  });
 }
 
 // La interfaz recibe la sesión y nunca accede directamente al motor.
@@ -202,6 +275,8 @@ export function iniciarInterfaz(DATA, {esHost, iniciarPartida, finalizarPartida,
   }
 
   const personalizado = $("personalizado");
+  const progresivo = $("progresivo");
+  const nivelActual = $("nivelActual");
   const singular = $("singular"), plural = $("plural");
   function validarAjustes() {
     const activo = formulario.elements.tipo_castigo.value === "personalizado";
@@ -243,7 +318,7 @@ export function iniciarInterfaz(DATA, {esHost, iniciarPartida, finalizarPartida,
 
   // El rango utiliza índices, pero las preferencias conservan sus identificadores.
   const escalas = [];
-  function escala(id,campo,opciones) {
+  function escala(id,campo,opciones,alElegir) {
     const contenedor = $(id);
     const rango = crear("input");
     rango.type = "range";
@@ -267,6 +342,7 @@ export function iniciarInterfaz(DATA, {esHost, iniciarPartida, finalizarPartida,
       rango.setAttribute("aria-valuetext",opciones[indice].nombre);
       contenedor.style.setProperty("--posicion",100 * indice / (opciones.length - 1) + "%");
       botones.forEach((b,i) => b.setAttribute("aria-pressed",String(i === indice)));
+      alElegir?.(opciones[indice]);
     }
     rango.oninput = () => elegir(rango.valueAsNumber);
     const via = crear("div","via");
@@ -281,6 +357,14 @@ export function iniciarInterfaz(DATA, {esHost, iniciarPartida, finalizarPartida,
   const intensidades = nivelesCastigo.map((n,i) => ({
     ...n, icono:n.id === "hardcore" ? "💀" : "🔥".repeat(i + 1)
   }));
+  function actualizarProgresivo(nivel) {
+    progresivo.disabled = nivel.id === "suave";
+    if (progresivo.disabled) progresivo.checked = false;
+    $("ayudaProgresivo").textContent = progresivo.disabled
+      ? "Elige Normal, Fuerte o Hardcore para activarlo."
+      : "Empieza en Suave y sube cada " + turnosPorNivel + " rondas hasta " + nivel.nombre + ".";
+    progresivo.closest("label").title = $("ayudaProgresivo").textContent;
+  }
   function resumen() {
     const buscar = (lista,valor) => lista.find(o => o.id === valor);
     const intensidad = buscar(intensidades,ajustes.cantidad_castigo);
@@ -288,7 +372,9 @@ export function iniciarInterfaz(DATA, {esHost, iniciarPartida, finalizarPartida,
     const hot = buscar(nivelesHot,ajustes.hot);
     const linea = $("resumen");
     linea.replaceChildren(...[intensidad,humor,hot].map(o => crear("span","",o.icono)));
-    linea.setAttribute("aria-label",[intensidad.nombre,humor.nombre,hot.id === "no" ? "Sin Hot" : hot.nombre].join(", "));
+    if (ajustes.progresivo) linea.firstChild.prepend("↗ ");
+    const nombre = ajustes.progresivo ? "Progresivo hasta " + intensidad.nombre : intensidad.nombre;
+    linea.setAttribute("aria-label",[nombre,humor.nombre,hot.id === "no" ? "Sin Hot" : hot.nombre].join(", "));
   }
 
   const formulario = $("personalizar");
@@ -367,6 +453,7 @@ export function iniciarInterfaz(DATA, {esHost, iniciarPartida, finalizarPartida,
     campo.blur();
     seleccion.clear();
     ajustes.categorias.forEach(id => seleccion.add(id));
+    progresivo.checked = ajustes.progresivo;
     escalas.forEach(e => e.cargar());
     for (const opcion of formulario.querySelectorAll("input[type=radio]")) {
       opcion.checked = ajustes[opcion.name] === opcion.value;
@@ -391,6 +478,7 @@ export function iniciarInterfaz(DATA, {esHost, iniciarPartida, finalizarPartida,
     const personalizado = validarAjustes();
     if ($("btnGuardar").disabled) return;
     escalas.forEach(e => e.guardar());
+    ajustes.progresivo = progresivo.checked && !progresivo.disabled;
     Object.assign(ajustes,Object.fromEntries(new FormData(formulario)),{personalizado,categorias:[...seleccion]});
     guardar();
     resumen();
@@ -525,6 +613,15 @@ export function iniciarInterfaz(DATA, {esHost, iniciarPartida, finalizarPartida,
     $("detalleCarta").hidden = !datos.detalle;
     if (datos.detalle) escribirDestacados($("detalleCarta"),datos.detalle.texto,datos.detalle.fragmentos);
     $("numeroTurno").textContent = esResultado && cierre ? "Resultado" : "Ronda " + String(datos.turno).padStart(2,"0");
+    if (ajustes.progresivo && nivelActual.dataset.nivel !== datos.intensidad) {
+      const nivel = intensidades.find(n => n.id === datos.intensidad);
+      nivelActual.textContent = " · " + nivel.nombre;
+      nivelActual.dataset.nivel = nivel.id;
+      nivelActual.classList.toggle("subida",nivel.id !== "suave");
+      if (nivel.id !== "suave") {
+        setTimeout(() => nivelActual.classList.remove("subida"),2200);
+      }
+    }
     $("carta").classList.remove("entrando");
     if (datos.juego && !misionPendiente) juego = montarJuego(datos,jugadores,ajustarTexto,actualizarHost,escribirDestacados);
     prepararAyuda(datos);
@@ -608,6 +705,9 @@ export function iniciarInterfaz(DATA, {esHost, iniciarPartida, finalizarPartida,
     escribirDestacados = crearDestacador(ajustes.tipo_castigo === "personalizado" ? ajustes.personalizado : null);
     sesion++;
     enPartida = true;
+    nivelActual.textContent = "";
+    delete nivelActual.dataset.nivel;
+    nivelActual.classList.remove("subida");
     $("lobby").hidden = true;
     $("partida").hidden = false;
     solicitarYMostrarCarta();
@@ -657,7 +757,7 @@ export function iniciarInterfaz(DATA, {esHost, iniciarPartida, finalizarPartida,
   function iniciar() {
 
     mostrarJugadores();
-    escala("cantidadCastigo","cantidad_castigo",intensidades);
+    escala("cantidadCastigo","cantidad_castigo",intensidades,actualizarProgresivo);
     selectorTipo();
     escala("humor","humor",nivelesHumor);
     escala("hot","hot",nivelesHot);

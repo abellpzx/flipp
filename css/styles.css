@@ -59,7 +59,8 @@ button {justify-content:center}
 .marca,.mini {font-size:clamp(39px,11vmin,52px);font-weight:1000;font-style:italic;line-height:1;letter-spacing:-.085em}
 .marca svg {width:1.04em;transform:rotate(-8deg)}
 .marca b {color:var(--acento)}
-.autor {color:#b6acce;font-size:15px;font-weight:700;letter-spacing:-.02em}
+.autor {padding:0;background:transparent;color:#b6acce;font-size:15px;font-weight:700;letter-spacing:-.02em;position:relative}
+.autor::after {content:"";position:absolute;inset:-12px -4px}
 .participantes {display:flex;flex-direction:column;flex:1;min-height:200px;margin:clamp(18px,5 * var(--vh-menu),52px) 0 16px}
 h2 {font-size:clamp(24px,6.6vmin,30px);letter-spacing:-.045em;font-weight:800}
 .contador {background:#ffffff12;color:#c3bbdc;padding:5px 12px;border-radius:30px;font-size:14px;letter-spacing:0;font-weight:800}
@@ -117,6 +118,20 @@ h3 {display:flex;gap:9px;align-items:center;margin:0}
 .escala small {font-size:clamp(16px,5cqw,21px);line-height:1.2;letter-spacing:-.09em;opacity:.65;transition:opacity .16s}
 .escala button[aria-pressed=true] {color:var(--acento)}
 .escala button[aria-pressed=true] small {opacity:1}
+#opciones fieldset:has(.progresivo) {margin-bottom:10px}
+.progresivo {
+  display:flex;align-items:center;gap:9px;width:fit-content;margin:9px auto 0;
+  min-height:36px;padding:0 10px;cursor:pointer;color:#c2bcd4;font-size:13px;font-weight:600
+}
+.progresivo input {
+  appearance:none;-webkit-appearance:none;flex:none;margin:0;width:32px;height:18px;
+  padding:3px;border:0;border-radius:20px;background:#58516d;cursor:inherit
+}
+.progresivo input::before {content:"";display:block;width:12px;height:12px;border-radius:50%;background:white}
+.progresivo input:checked {background:var(--acento)}
+.progresivo input:checked::before {transform:translateX(14px);background:var(--tinta)}
+.progresivo:has(input:disabled) {cursor:default;color:var(--secundario)}
+.progresivo input:disabled {opacity:.5}
 .via {grid-column:1/-1;position:relative;margin:0 calc(50% / var(--niveles));height:34px}
 .linea {position:absolute;inset:calc(50% - 2px) 0 auto;height:4px;background:#49445d;border-radius:4px}
 .linea::before,.linea::after {content:"";position:absolute;background:var(--acento);border-radius:20px}
@@ -283,6 +298,8 @@ h3 {display:flex;gap:9px;align-items:center;margin:0}
 .cierre #btnSiguiente,.cierre .nombre-destacado,.cierre #etiquetaCarta {color:var(--tinta);background:var(--tema);border-color:var(--tema)}
 #partida footer {bottom:max(10px,var(--abajo),var(--distintivo,0px));opacity:.65;font-size:12px;letter-spacing:.07em;text-transform:uppercase;font-weight:750}
 #partida footer {display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);left:max(var(--izq),var(--der));right:max(var(--izq),var(--der))}
+#nivelActual.subida {background:var(--tinta);color:var(--acento);border-radius:8px;padding:3px 6px;margin-left:4px}
+#partida footer:has(.subida) {opacity:1}
 #firma {grid-column:2;justify-self:center;text-transform:none;font-size:11px;letter-spacing:.02em}
 #policia {grid-column:3;justify-self:end;min-width:0;max-width:100%;text-align:right}
 /* Deja libre la franja inferior si el alojamiento añade su distintivo. */
@@ -403,6 +420,44 @@ dialog {max-width:none;width:min(390px,90dvmax);max-height:90dvmin;padding:clamp
 dialog::backdrop {background:#0c0a18a8;backdrop-filter:blur(5px)}
 dialog p {margin:10px 0 22px;color:var(--secundario);line-height:1.45}
 .acciones button {flex:1;min-height:46px;border-radius:12px;font-weight:750;background:var(--superficie);font-size:15px}
+
+/* La bienvenida sigue la orientación del menú. Solo se desplaza el texto. */
+#dialogoBienvenida {
+  --margen:clamp(15px,4.6vmin,25px);
+  --ancho:calc(100dvw - var(--izq) - var(--der));
+  --alto:calc(100dvh - var(--arriba) - var(--abajo) - 24px);
+  position:fixed;inset:calc(var(--arriba) + 12px) var(--der) calc(var(--abajo) + 12px) var(--izq);
+  margin:auto;transform:none;width:min(520px,86dvw,var(--ancho));max-height:min(810px,86dvh,var(--alto));
+  padding:0;overflow:hidden;box-shadow:0 18px 64px #09071380
+}
+#dialogoBienvenida[open] {display:flex;flex-direction:column}
+#contenidoBienvenida {min-height:0;padding:var(--margen) var(--margen) 8px;margin-bottom:12px;text-align:left}
+#contenidoBienvenida:focus-visible {outline:0;box-shadow:inset 3px 0 #b79bff66}
+.cabecera-bienvenida {display:flex;justify-content:center;align-items:center;gap:12px;margin-bottom:14px}
+.cabecera-bienvenida .marca {font-size:34px;gap:6px}
+.beta {color:#ceb7ff;background:#b79bff1a;border:1px solid #b79bff50;padding:4px 8px;border-radius:8px;font-size:11px;font-weight:800;letter-spacing:.08em}
+#tituloBienvenida {text-align:center;font-size:clamp(21px,5.8vmin,25px);margin-bottom:13px}
+#contenidoBienvenida h3 {margin-top:16px;font-size:16px;font-weight:800;letter-spacing:-.02em}
+#contenidoBienvenida p {margin:6px 0 0;color:#d0ccdf;font-size:15px;line-height:1.48}
+#contenidoBienvenida strong {color:var(--texto)}
+#contenidoBienvenida p+p {margin-top:13px}
+#contenidoBienvenida p:last-child {color:#c3b9da;font-size:14px}
+#dialogoBienvenida footer {flex:none;padding:12px var(--margen);border-top:1px solid var(--borde)}
+#btnBienvenida {min-height:46px;font-size:16px;border-radius:14px;font-weight:800}
+#btnBienvenida:disabled {color:#d0ccdf;font-size:15px;font-weight:650;font-variant-numeric:tabular-nums}
+#dialogoBienvenida small {display:block;margin-top:10px;color:var(--secundario);font-size:11px;line-height:1.4;text-wrap:balance}
+@media (orientation:landscape) and (pointer:coarse) {
+  #dialogoBienvenida {
+    width:min(520px,86dvh,var(--alto));max-height:min(810px,86dvw,var(--ancho));
+    inset:calc(50% + (var(--arriba) - var(--abajo)) / 2) auto auto calc(50% + (var(--izq) - var(--der)) / 2);
+    margin:0;transform:translate(-50%,-50%) rotate(-90deg)
+  }
+  #app.giro-inverso ~ #dialogoBienvenida {transform:translate(-50%,-50%) rotate(90deg)}
+}
+@media (max-height:420px) and (pointer:fine) {
+  #dialogoBienvenida footer {padding-block:9px}
+  #btnBienvenida {min-height:42px}
+}
 /* WebKit toma el tono de la barra de estado de una superficie fija y opaca.
    Queda fuera del panel girado y dentro del margen libre de los controles. */
 #barraEstado {display:none}

@@ -10,6 +10,10 @@ globalThis.leerCartas = function leerCartas(fuente) {
     throw new Error("Faltan cartas o categorías.");
   }
   const nivelValido = (n,max) => Number.isInteger(n) && n >= 0 && n <= max;
+  const perfilValido = perfil => perfil === undefined || ["acumulativo","bajo","normal","alto"].includes(perfil);
+  for (const [id,categoria] of Object.entries(datos.categorias)) {
+    if (!perfilValido(categoria.perfilCastigo)) throw new Error("Revisa el perfil de castigo de " + id);
+  }
   for (const [id,grupos] of Object.entries(datos.variables || {})) {
     if (!/^[a-z][a-z_0-9]*$/.test(id) || !grupos || typeof grupos !== "object" || Array.isArray(grupos) ||
         !nivelValido(grupos.hot ?? 0,2)) {
@@ -32,7 +36,7 @@ globalThis.leerCartas = function leerCartas(fuente) {
     if (!c?.id || ids.has(c.id) || typeof c.texto !== "string" || !c.texto.trim() ||
         !Array.isArray(c.categorias) || !c.categorias.length ||
         c.categorias.some(k => !Object.prototype.hasOwnProperty.call(datos.categorias,k)) ||
-        !nivelValido(c.humor,4) || !nivelValido(c.hot,2) ||
+        !nivelValido(c.humor,4) || !nivelValido(c.hot,2) || !perfilValido(c.perfilCastigo) ||
         (c.minJugadores !== undefined && (!Number.isInteger(c.minJugadores) || c.minJugadores < 2)) ||
         (c.pista !== undefined && (typeof c.pista !== "string" || !c.pista.trim())) ||
         (c.detalle !== undefined && (typeof c.detalle !== "string" || !c.detalle.trim())) ||

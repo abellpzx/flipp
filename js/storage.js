@@ -32,9 +32,11 @@ export function crearPreferencias(DATA) {
   // Antes Hot era una categoría y podía ser la única seleccionada.
   if (!categorias.length) categorias.push("basica");
   const personalizado = castigoPersonalizado(datos.personalizado);
+  const intensidad = nivelCastigo(datos.cantidad_castigo).id;
   const ajustes = {
     categorias,
-    cantidad_castigo:nivelCastigo(datos.cantidad_castigo).id,
+    cantidad_castigo:intensidad,
+    progresivo:intensidad !== "suave" && datos.progresivo === true,
     personalizado,
     tipo_castigo:datos.tipo_castigo === "personalizado" && personalizado
       ? "personalizado" : datos.tipo_castigo === "trago" ? "trago" : "castigo",

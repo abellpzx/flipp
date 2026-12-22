@@ -1,6 +1,6 @@
 import "./mazo.js";
 import { crearMotor } from "./motor.js";
-import { iniciarInterfaz } from "./ui.js";
+import { iniciarInterfaz, prepararBienvenida } from "./ui.js";
 
 // Configurar la ventana antes de esperar al mazo, también sin conexión.
 async function prepararVentana() {
@@ -59,11 +59,13 @@ function sesionLocal(datos) {
 }
 
 async function iniciar() {
+  const bienvenida = prepararBienvenida();
   const respuesta = await fetch("./data/cartas.jsonc");
   if (!respuesta.ok) throw new Error("No se pudo leer el mazo.");
   const datos = globalThis.leerCartas(await respuesta.text());
   if (!datos.categorias?.basica || !datos.cartas?.length) throw new Error("Mazo incompleto.");
   iniciarInterfaz(datos, sesionLocal(datos));
+  await bienvenida;
   document.getElementById("app").removeAttribute("inert");
 }
 
