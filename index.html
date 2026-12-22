@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#14121F">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="mobile-web-app-capable" content="yes">
 <title>Flipp — Juego de fiesta</title>
 <meta name="author" content="@abelpzz">
@@ -16,7 +16,6 @@
 <link rel="stylesheet" href="./css/styles.css">
 </head>
 <body>
-<div id="barraEstado" aria-hidden="true"></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="cronometro" viewBox="0 0 24 24">
     <g fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round">
@@ -308,6 +307,15 @@
     </button>
     <small id="avisoCompartir" role="status" hidden></small>
   </form>
+</dialog>
+<dialog id="avisoRotacion" closedby="none" aria-labelledby="tituloRotacion" aria-describedby="ayudaRotacion">
+  <svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true">
+    <rect x="11" y="3" width="26" height="42" rx="6"/><path d="M21 39h6M20 22v-3a4 4 0 0 1 8 0v3"/>
+    <rect x="17" y="22" width="14" height="10" rx="2"/>
+  </svg>
+  <h2 id="tituloRotacion">Activa el bloqueo de rotación</h2>
+  <p id="ayudaRotacion">Para jugar a Flipp, activa el bloqueo de orientación vertical desde el centro de control de tu dispositivo.</p>
+  <strong>Las cartas se mostrarán en horizontal automáticamente.</strong>
 </dialog>
 <script src="./js/version.js"></script>
 <script type="module" src="./js/app.js"></script>

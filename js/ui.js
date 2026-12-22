@@ -187,8 +187,10 @@ export function iniciarInterfaz(DATA, motor) {
   const pantallaEncendida = crearBloqueo();
   let stats, estadoJuego, finPista, acumulado=0, inicio=null, borrador, pausadas=[];
   const ahora = () => acumulado + (inicio===null ? 0 : performance.now()-inicio);
+  const rotacion = $("avisoRotacion");
+  rotacion.addEventListener("toggle",actualizarTiempo);
   function actualizarTiempo() {
-    const pausa = document.hidden || dialogo.open || !enPartida;
+    const pausa = document.hidden || dialogo.open || rotacion.open || !enPartida;
     if (pausa && inicio!==null) {
       acumulado=ahora();
       inicio=null;
@@ -243,12 +245,6 @@ export function iniciarInterfaz(DATA, motor) {
     temporizador = setInterval(contar,200);
     contar();
     ajustarTexto();
-  }
-  const tema = document.querySelector('meta[name="theme-color"]');
-  const temaMenu = tema.content;
-  function actualizarFondo(color) {
-    tema.content = color ?? temaMenu;
-    document.documentElement.style.setProperty("--fondo-partida",color ?? "");
   }
   let enPartida = false, pantallaActual = null;
   let espera = null;
@@ -660,7 +656,6 @@ export function iniciarInterfaz(DATA, motor) {
       const id = par[i];
       uso.setAttribute("href",rutaSimbolo(id));
     });
-    actualizarFondo(cierreNormal ? "#171525" : fondo);
     const nombre = subcategorias[datos.subcategoria ?? datos.juego];
     const rotulo = $("etiquetaCarta");
     rotulo.classList.toggle("subcategoria",especial || !!nombre);
@@ -817,7 +812,6 @@ export function iniciarInterfaz(DATA, motor) {
     motor.finalizar();
     $("partida").hidden = true;
     $("lobby").hidden = false;
-    actualizarFondo();
     actualizarControles();
     mensaje();
     guardar();
@@ -1067,6 +1061,7 @@ export function iniciarInterfaz(DATA, motor) {
     window.addEventListener("pagehide",()=>{ guardarPartida(); pantallaEncendida(false); });
     window.addEventListener("pageshow",()=>pantallaEncendida(enPartida));
     document.addEventListener("keydown",evento => {
+      if (rotacion.open) return;
       if (!formulario.hidden && evento.key === "Escape") cerrarAjustes();
       if (!enPartida || document.querySelector("dialog[open]") || evento.repeat) return;
       if (evento.key === "Escape") { evento.preventDefault(); solicitarSalida(); }

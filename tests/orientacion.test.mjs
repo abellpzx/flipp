@@ -1,29 +1,53 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { calcularVista, solicitarVertical } from "../js/orientacion.js";
+import { iniciarOrientacion, solicitarVertical } from "../js/orientacion.js";
 
-const vertical = {ancho:390,alto:844};
-const horizontal = {ancho:844,alto:390};
-
-test("el eje sigue las dimensiones disponibles en cada giro y al volver",()=>{
-  let vista = calcularVista(vertical);
-  for (let i=0;i<4;i++) {
-    assert.equal(vista.vertical,true);
-    vista = calcularVista(horizontal,vista);
-    assert.equal(vista.vertical,false);
-    vista = calcularVista(vertical,vista);
+function simularMovil(t,movil=true) {
+  const horizontal = new EventTarget();
+  horizontal.matches = false;
+  const aviso = {open:false, showModal(){this.open=true;}, close(){this.open=false;}};
+  t.mock.method(aviso,"showModal");
+  const entorno = {
+    document:{getElementById:()=>aviso,activeElement:null},
+    window:new EventTarget(),screen:{width:390,height:844},innerWidth:390,
+    matchMedia:consulta=>consulta.includes("pointer") ? {matches:movil} : horizontal
+  };
+  for (const [clave,valor] of Object.entries(entorno)) {
+    const anterior = Object.getOwnPropertyDescriptor(globalThis,clave);
+    Object.defineProperty(globalThis,clave,{value:valor,configurable:true});
+    t.after(()=>anterior ? Object.defineProperty(globalThis,clave,anterior) : delete globalThis[clave]);
   }
-  assert.deepEqual(vista,calcularVista(vertical));
+  iniciarOrientacion();
+  return {aviso,girar(valor){
+    horizontal.matches=valor;
+    horizontal.dispatchEvent(new Event("change"));
+  }};
+}
+
+test("el aviso bloquea la cancelación y se cierra al volver a vertical",t=>{
+  const {aviso,girar}=simularMovil(t);
+  assert.equal(aviso.open,false);
+  girar(true);
+  window.dispatchEvent(new Event("pageshow"));
+  assert.equal(aviso.showModal.mock.callCount(),1);
+  const evento=new Event("cancel",{cancelable:true});
+  aviso.oncancel(evento);
+  assert.equal(evento.defaultPrevented,true);
+  girar(false);
+  assert.equal(aviso.open,false);
 });
 
-test("el teclado no cambia de eje aunque el campo pierda el foco antes de cerrarse",()=>{
-  const inicio = calcularVista(vertical);
-  const teclado = calcularVista({...vertical,alto:310,escribiendo:true},inicio);
-  const cierre = calcularVista({...vertical,alto:350},teclado);
-  assert.equal(teclado.vertical,true);
-  assert.equal(cierre.vertical,true);
-  assert.deepEqual(calcularVista(vertical,cierre),inicio);
-  assert.equal(calcularVista({...horizontal,escribiendo:true},teclado).vertical,false);
+test("el teclado en vertical no abre el aviso",t=>{
+  const {aviso,girar}=simularMovil(t);
+  document.activeElement={type:"text"};
+  girar(true);
+  assert.equal(aviso.open,false);
+});
+
+test("el escritorio sigue funcionando en horizontal",t=>{
+  const {aviso,girar}=simularMovil(t,false);
+  girar(true);
+  assert.equal(aviso.open,false);
 });
 
 test("se pide el bloqueo vertical una sola vez",async()=>{
