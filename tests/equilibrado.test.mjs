@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import "../js/mazo.js";
-import {crearMotor} from "../js/motor.js";
+import {crearEscenario} from "./escenarios.mjs";
 import {crearPreferencias} from "../js/storage.js";
 import {elegirJugador, esperaPantalla, importesTraidor} from "../js/equilibrado.js";
 import {reglasTraidor, resultadoTraidor} from "../js/juegos.js";
@@ -14,7 +14,7 @@ const config = {jugadores,categorias:["basica"],humor:"cancelable",hot:"muy_hot"
 const base = {id:"base",categorias:["basica"],texto:"{J1}",humor:0,hot:0};
 const fija = (id,turnoFijo,duracion) => ({...buscar(id),turnoFijo,...(duracion ? {duracion} : {})});
 function partida(cartas,ajustes={}) {
-  const motor = crearMotor({...datos,cartas});
+  const motor = crearEscenario({...datos,cartas});
   motor.iniciar({...config,...ajustes});
   return motor;
 }
@@ -172,8 +172,14 @@ test("cada misión conserva su dueño y penalización, incluso si varias termina
   assert.equal(m.siguienteCarta().turno,13);
 });
 
-test("las resoluciones preceden al cambio de nivel y al brindis sin acortar el virus",()=>{
-  const m=partida([base,fija("virus_001",7,5),fija("accion_001",10,1),fija("accion_001",25,1),buscar("basica_070")],
+test("el brindis se baraja como cualquier carta de Básica sin reservar la ronda 26",t=>{
+  t.mock.method(Math,"random",()=>0);
+  const m=partida([base,buscar("basica_070")]);
+  for(let i=1;i<=26;i++) assert.equal(m.siguienteCarta().id,i%2 ? "basica_070" : base.id);
+});
+
+test("las resoluciones preceden al cambio de nivel sin acortar el virus",()=>{
+  const m=partida([base,fija("virus_001",7,5),fija("accion_001",10,1),fija("accion_001",25,1)],
     {cantidad_castigo:"normal",progresivo:true});
   for(let i=1;i<=26;i++){
     const c=m.siguienteCarta();
@@ -185,7 +191,7 @@ test("las resoluciones preceden al cambio de nivel y al brindis sin acortar el v
       assert.equal(fin.tipo,"cierre");
       assert.equal(fin.intensidad,i===10?"suave":"normal");
     }
-    if(i===26)assert.equal(c.id,"basica_070");
+    if(i===26)assert.equal(c.id,base.id);
   }
 });
 

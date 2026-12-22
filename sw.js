@@ -1,14 +1,14 @@
-importScripts("./js/mazo.js");
+importScripts("./js/version.js","./js/mazo.js");
 // Cambiar la versión al publicar una nueva versión de la interfaz o del motor.
 // En local se recarga el código desde disco sin esperar al cierre de otras pestañas.
 const local = ["localhost","127.0.0.1","[::1]"].includes(self.location.hostname);
 const PREFIJO = "flipp-estatico-";
-const CACHE = PREFIJO + "v1.8.0";
+const CACHE = PREFIJO + "v" + globalThis.FLIPP_VERSION;
 const ruta = nombre => new URL(nombre,self.registration.scope).href;
 const inicio = ruta("index.html");
 const mazo = ruta("data/cartas.jsonc");
 const archivos = [
-  "index.html","manifest.json","css/styles.css","js/app.js","js/ui.js","js/destacados.js",
+  "index.html","manifest.json","css/styles.css","js/app.js","js/version.js","js/sesion.js","js/resumen.js","js/compartir.js","js/ui.js","js/destacados.js",
   "js/mazo.js","js/storage.js","js/motor.js","js/equilibrado.js","js/juegos.js","js/castigos.js","js/humor.js","data/cartas.jsonc","icons/icon-192.png",
   "icons/icon-512.png","icons/apple-touch-icon.png","icons/fondos.svg"
 ].map(ruta);
@@ -37,11 +37,9 @@ async function leerMazo() {
   try {
     const respuesta = await fetch(mazo,{cache:"no-cache",signal:controlador.signal});
     if (respuesta.ok) {
-      const datos = globalThis.leerCartas(await respuesta.clone().text());
-      if (datos?.categorias?.basica && Array.isArray(datos.cartas) && datos.cartas.length) {
-        await cache.put(mazo,respuesta.clone());
-        return respuesta;
-      }
+      globalThis.leerCartas(await respuesta.clone().text());
+      await cache.put(mazo,respuesta.clone());
+      return respuesta;
     }
   } catch { /* Se usa la copia local. */ }
   finally { clearTimeout(limite); }

@@ -1,0 +1,187 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import "../js/mazo.js";
+import {crearMotor} from "../js/motor.js";
+import {crearEscenario} from "./escenarios.mjs";
+import {premios} from "../js/resumen.js";
+import {crearEstadisticas,registrarCarta,registrarResultado,registrarSalto,crearBloqueo,
+  leerSesion,guardarSesion,borrarSesion} from "../js/sesion.js";
+
+const datos=leerCartas(readFileSync(new URL("../data/cartas.jsonc",import.meta.url),"utf8"));
+const config={jugadores:["Ana","Leo","Cris","Sara"],categorias:["basica"],humor:"cancelable",hot:"muy_hot"};
+const copia=x=>JSON.parse(JSON.stringify(x));
+const buscar=id=>datos.cartas.find(c=>c.id===id);
+function partida(...ids) {
+  const cartas=ids.map((id,i)=>({...buscar(id),turnoFijo:i+1,duracion:5}));
+  const m=crearEscenario({...datos,cartas:[...cartas,buscar("basica_001")]});
+  m.iniciar(config);
+  return m;
+}
+
+test("un guardado conserva efectos, barajas y reparto en 150 rondas",t=>{
+  let seed=44;
+  t.mock.method(Math,"random",()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296));
+  const opciones={...config,categorias:Object.keys(datos.categorias),cantidad_castigo:"hardcore",progresivo:true};
+  const m=crearMotor(datos),otro=crearMotor(datos);
+  m.iniciar(opciones);
+  let c=m.siguienteCarta();
+  while(c.turno<150) {
+    otro.restaurar(opciones,copia(m.exportar()));
+    const anterior=seed;
+    c=m.siguienteCarta(1);
+    seed=anterior;
+    assert.deepEqual(copia(otro.siguienteCarta(1)),copia(c));
+  }
+});
+
+test("el policía cuenta para el premio sin persistir como estado de la partida",()=>{
+  const m=partida("especial_007");
+  const s=crearEstadisticas();
+  const c=m.siguienteCarta();
+  registrarCarta(s,c,config.jugadores);
+  const siguiente=m.siguienteCarta();
+  registrarCarta(s,siguiente,config.jugadores);
+  assert.equal(s.personas.reduce((total,p)=>total+p.policia,0),1);
+  assert(!premios(s).some(p=>p.id==="policia"));
+  registrarCarta(s,{...c,turno:3},config.jugadores);
+  assert(premios(s).some(p=>p.id==="policia"));
+  for(const estado of [c,siguiente,m.exportar()]) assert(!("policia" in estado));
+});
+
+test("saltar cancela la carta actual y conserva los efectos anteriores sin inventar resultados",()=>{
+  for (const id of ["virus_001","virus_066","accion_002","especial_021","especial_014","especial_007","cultura_general_016"]) {
+    const m=partida("regla_global_002",id);
+    const s=crearEstadisticas();
+    registrarCarta(s,m.siguienteCarta(),config.jugadores);
+    const antes=copia(s);
+    const carta=m.siguienteCarta();
+    assert.equal(carta.id,id);
+    registrarCarta(s,carta,config.jugadores);
+    const nueva=m.saltarCarta(carta);
+    registrarSalto(s,carta,config.jugadores);
+    assert.equal(nueva.turno,3);
+    assert.deepEqual(m.exportar().activos.map(([id])=>id),["regla_global_002"]);
+    assert.equal(m.exportar().decidir,null);
+    assert.equal(s.rondas,2);
+    assert.equal(s.virus+s.traiciones+s.bombas+s.misiones,0);
+    for (const [i,p] of s.personas.entries()) {
+      assert.equal(p.apariciones,antes.personas[i].apariciones);
+      assert.equal(p.rondas,2);
+      assert(!p.policia && !p.virus && !p.encargos && !p.exposiciones);
+    }
+  }
+});
+
+test("el desglose cuenta una categoría por ronda, incluidos los saltos y sin duplicar cierres o recargas",()=>{
+  const grupo=config.jugadores;
+  const s=crearEstadisticas();
+  const carta={tipo:"normal",turno:1,categoriaPrincipal:"especial",categorias:["especial","basica"],fragmentos:[]};
+  registrarCarta(s,carta,grupo);
+  registrarSalto(s,carta,grupo);
+  const guardado=copia(s);
+  registrarCarta(guardado,carta,grupo);
+  registrarCarta(guardado,{...carta,turno:2,categoriaPrincipal:"castigo_maximo"},grupo);
+  registrarCarta(guardado,{...carta,turno:2,tipo:"cierre"},grupo);
+  registrarCarta(guardado,{...carta,turno:3},grupo);
+  assert.deepEqual(guardado.porCategoria,{especial:2,castigo_maximo:1});
+  assert.equal(guardado.rondas,3);
+  delete guardado.porCategoria;
+  registrarCarta(guardado,{...carta,turno:4},grupo);
+  assert.deepEqual(guardado.porCategoria,{especial:1});
+});
+
+test("saltar respeta un cierre pendiente de otra carta",()=>{
+  const m=partida("virus_004","basica_002","basica_003","basica_004","especial_021");
+  for(let i=1;i<=4;i++) m.siguienteCarta();
+  const fin=m.saltarCarta(m.siguienteCarta());
+  assert.equal(fin.etiqueta,"FIN DE VIRUS");
+  assert.equal(fin.turno,5);
+  assert.equal(m.siguienteCarta().turno,6);
+});
+
+test("al salir se cancelan el virus compartido y la misión del ausente, sin reiniciar",()=>{
+  const m=partida("virus_001","virus_066");
+  const a=m.siguienteCarta(),b=m.siguienteCarta();
+  const ausentes=[a.afectados[0],b.protagonistas[0]];
+  const jugadores=config.jugadores.filter(j=>!ausentes.includes(j));
+  assert.throws(()=>m.cambiarJugadores({...config,jugadores:["Ana"]},b,[]));
+  m.cambiarJugadores({...config,jugadores},b,[]);
+  assert.equal(m.exportar().activos.length,0);
+  assert.equal(b.efectosVisibles.length,0);
+  assert.equal(m.siguienteCarta().turno,3);
+});
+
+test("al cambiar el grupo y restaurar se conserva la elección del giro",()=>{
+  const m=partida("accion_002");
+  const c=m.siguienteCarta();
+  const opciones={...config,jugadores:[...config.jugadores,"Bea"]};
+  m.cambiarJugadores(opciones,c,[]);
+  m.restaurar(opciones,copia(m.exportar()));
+  m.siguienteCarta(c.opciones.indexOf("Bea"));
+  for(let i=3;i<=5;i++) m.siguienteCarta();
+  assert.match(m.siguienteCarta().texto,/Bea/);
+});
+
+test("los cierres y las recargas no duplican estadísticas y se reconoce al reincorporado",()=>{
+  const s=crearEstadisticas();
+  for(let i=1;i<=6;i++){
+    const c={tipo:"normal",turno:i,fragmentos:[{tipo:"jugador",valor:"Ana"}]};
+    registrarCarta(s,c,["Ana",i===1?"leo":"Leo",...(i===6?["Sara"]:[])]);
+    registrarCarta(s,c,["Ana","Leo"]);
+    registrarCarta(s,{tipo:"cierre",turno:i},[]);
+  }
+  registrarResultado(s,{juego:"traidor",protagonistas:["Ana","Leo"]},{traidores:["Ana","Leo"]});
+  registrarResultado(s,{juego:"mision"},{logro:"Leo"});
+  registrarResultado(s,{juego:"bomba"});
+  assert.deepEqual([s.rondas,s.personas.length,s.traiciones,s.logros,s.bombas],[6,3,2,1,1]);
+  assert.equal(s.personas[0].apariciones,6);
+  assert(!premios(s).some(p=>p.id==="ausencias"));
+  assert.deepEqual(premios(s).find(p=>p.id==="logros").nombres,["leo"]);
+});
+
+test("caducidad de doce horas, borrado y almacenamiento no disponible",t=>{
+  let valor=null,fecha=100;
+  t.mock.method(Date,"now",()=>fecha);
+  Object.defineProperty(globalThis,"localStorage",{configurable:true,value:{
+    setItem:(k,v)=>{valor=v;},getItem:()=>valor,removeItem:()=>{valor=null;}
+  }});
+  t.after(()=>delete globalThis.localStorage);
+  const s={config,stats:crearEstadisticas(),motor:{turno:1,colas:[]},pantalla:{turno:1},
+    tiempo:0,estadoJuego:{pasos:[],azar:[]},resultados:[]};
+  assert(guardarSesion(s));
+  fecha+=12*3600000-1;
+  assert(leerSesion());
+  fecha++;
+  assert.equal(leerSesion(),null);
+  assert.equal(valor,null);
+  guardarSesion(s);
+  borrarSesion();
+  assert.equal(leerSesion(),null);
+  delete globalThis.localStorage;
+  assert.equal(guardarSesion(s),false);
+  assert.equal(leerSesion(),null);
+});
+
+test("bloqueo de pantalla al jugar, volver a primer plano y salir",async t=>{
+  let peticiones=0,liberaciones=0;
+  globalThis.document={hidden:false};
+  const anterior=Object.getOwnPropertyDescriptor(globalThis,"navigator");
+  Object.defineProperty(globalThis,"navigator",{configurable:true,value:{wakeLock:{request:async tipo=>{
+    assert.equal(tipo,"screen");
+    peticiones++;
+    return {addEventListener(){},async release(){liberaciones++;}};
+  }}}});
+  t.after(()=>{delete globalThis.document;if(anterior)Object.defineProperty(globalThis,"navigator",anterior);else delete globalThis.navigator;});
+  const activar=crearBloqueo();
+  await activar(true);
+  await activar(true);
+  document.hidden=true;
+  await activar(true);
+  document.hidden=false;
+  await activar(true);
+  await activar(false);
+  assert.deepEqual([peticiones,liberaciones],[2,2]);
+  navigator.wakeLock.request=async()=>{throw Error("Denegado");};
+  await activar(true);
+});

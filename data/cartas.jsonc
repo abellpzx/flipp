@@ -441,7 +441,7 @@
 
     // Cartas rápidas y brindis
     {"id":"basica_069","categorias":["basica"],"humor":2,"hot":0,"texto":"Los solteros reciben {cantidad_castigo} {tipo_castigo}. Los de «es complicado» también, que nos conocemos."},
-    {"id":"basica_070","categorias":["basica"],"humor":0,"hot":0,"turnoFijo":26,"texto":"¡Todos de pie! Brindad por esta noche."},
+    {"id":"basica_070","categorias":["basica"],"humor":0,"hot":0,"texto":"¡Todos de pie! Brindad por esta noche."},
     {"id":"basica_071","categorias":["basica"],"humor":2,"hot":0,"texto":"¿Quién se ducha menos? Señalad a la de tres. Los más votados reciben {cantidad_castigo} {tipo_castigo} cada uno."},
 
     // Hot · Improvisación y rondas en círculo

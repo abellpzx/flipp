@@ -47,7 +47,7 @@
         <svg viewBox="0 0 52 52" aria-hidden="true"><use href="#logoFlipp"/></svg>
         <span>flipp<b>.</b></span>
       </h1>
-      <button type="button" class="autor" id="btnAutor" aria-haspopup="dialog" aria-controls="dialogoBienvenida" aria-label="@abelpzz · Consultar aviso de bienvenida">@abelpzz</button>
+      <div class="firma"><button type="button" class="autor" id="btnAutor" aria-haspopup="dialog" aria-controls="dialogoBienvenida" aria-label="@abelpzz · Consultar aviso de bienvenida">@abelpzz</button><small id="version"></small></div>
     </header>
     <section class="participantes" aria-labelledby="tituloJugadores">
       <div class="fila">
@@ -150,7 +150,7 @@
     <svg class="simbolo-fondo" viewBox="0 0 100 100" aria-hidden="true"><use href="#spark"/></svg>
     <header>
       <div class="controles-partida">
-        <button id="btnVolver"><svg class="icono" style="transform:rotate(180deg)" aria-hidden="true"><use href="#arrow"/></svg>Lobby</button>
+        <button id="btnVolver" aria-haspopup="dialog"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke-width="4"/></svg>Pausa</button>
         <button id="btnEfectos" aria-haspopup="dialog" title="Ver efectos activos" hidden>
           <svg viewBox="0 0 100 100" aria-hidden="true"><use href="./icons/fondos.svg#virus"/></svg>
           <span id="cuentaEfectos"></span>
@@ -180,10 +180,9 @@
         <button id="decision" aria-haspopup="dialog" hidden></button>
       </article>
     </div>
-    <footer class="fila">
+    <footer class="fila" id="piePartida">
       <span><span id="numeroTurno"></span><span id="nivelActual" role="status"></span></span>
       <span id="firma">@abelpzz</span>
-      <span id="policia" hidden></span>
     </footer>
   </section>
 </main>
@@ -237,13 +236,79 @@
   </form>
 </dialog>
 <dialog id="dialogoSalir" aria-labelledby="tituloDialogo">
-  <h2 id="tituloDialogo">¿Volver al lobby?</h2>
+  <section id="pausa">
+    <h2 id="tituloDialogo">Partida en pausa</h2>
+    <p id="datosPausa"></p>
+    <div class="opcionesPausa">
+      <button id="continuar" class="principal" autofocus>Continuar jugando</button>
+      <button id="gestionar">Gestionar jugadores</button>
+      <button id="salirMenu">Volver al menú</button>
+    </div>
+  </section>
+  <section id="gestion" hidden>
+    <h2 id="tituloGestion">Gestionar jugadores</h2>
+    <form class="fila" id="formPausa" autocomplete="off">
+      <input id="nombrePausa" placeholder="Nombre del jugador" aria-label="Nombre del jugador" maxlength="24" enterkeyhint="done" autocapitalize="words">
+      <button type="submit" id="anadirPausa" aria-label="Añadir jugador">+</button>
+    </form>
+    <p id="errorPausa" role="status"></p>
+    <ul class="scroll" id="listaPausa"></ul>
+    <div class="acciones"><button id="cancelarGestion">Cancelar</button><button id="guardarGestion">Guardar cambios</button></div>
+  </section>
+  <section id="confirmacion" hidden>
+  <h2 id="tituloSalir">¿Volver al menú?</h2>
   <p>La partida actual terminará. Tus jugadores y categorías seguirán guardados.</p>
   <div class="acciones">
-    <button id="btnCancelarSalir" autofocus>Seguir jugando</button>
+    <button id="btnCancelarSalir">Seguir jugando</button>
     <button id="btnConfirmarSalir">Salir</button>
   </div>
+  </section>
 </dialog>
+<dialog id="recuperacion" class="menuModal" aria-labelledby="tituloRecuperar" closedby="none">
+  <h2 id="tituloRecuperar">Partida sin terminar</h2>
+  <p id="datosRecuperar"></p>
+  <div class="opcionesPausa">
+    <button class="principal" id="recuperar">Continuar partida</button>
+    <button id="descartar">Descartar partida</button>
+  </div>
+</dialog>
+<dialog id="finPartida" class="menuModal" aria-labelledby="tituloFin">
+  <div class="scroll" id="detalleFin">
+    <header>
+      <span class="marca" aria-hidden="true">
+        <svg viewBox="0 0 52 52"><use href="#logoFlipp"/></svg>
+        <span>flipp<b>.</b></span>
+      </span>
+      <h2 id="tituloFin">Fin de la partida</h2>
+      <p id="mensajeFin"></p>
+    </header>
+    <dl id="cifrasFin">
+      <div><dt>Duración</dt><dd id="tiempoFin"></dd></div>
+      <div><dt>Rondas</dt><dd id="rondasFin"></dd></div>
+      <div><dt>Jugadores</dt><dd id="personasFin"></dd></div>
+    </dl>
+    <section id="premiosFin" aria-labelledby="tituloPremios">
+      <h3 id="tituloPremios">
+        <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v5a6 6 0 0 1-12 0zM6 5H2v1q0 5 5 5m11-6h4v1q0 5-5 5m-5 3v6m-5 1h10"/></svg>
+        Premios de la noche
+      </h3>
+      <div id="ganadoresFin"></div>
+    </section>
+    <details id="estadisticasFin">
+      <summary>Estadísticas de la partida</summary>
+      <div id="filasFin"></div>
+    </details>
+  </div>
+  <form method="dialog" id="accionesFin">
+    <button id="cerrarFin">Cerrar</button>
+    <button class="principal" id="compartirFin" type="button" disabled>
+      <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m-5 5 5-5 5 5M5 12H3v9h18v-9h-2"/></svg>
+      <span>Compartir resumen</span>
+    </button>
+    <small id="avisoCompartir" role="status" hidden></small>
+  </form>
+</dialog>
+<script src="./js/version.js"></script>
 <script type="module" src="./js/app.js"></script>
 </body>
 </html>

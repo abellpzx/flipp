@@ -1,7 +1,7 @@
 import { formatoCastigo } from "./castigos.js";
 
 // Una ronda completa ocupa un único turno del motor.
-const azar = n => Math.floor(Math.random() * n);
+
 
 export function reglasTraidor({pacto,doble,penalizacion}) {
   return [
@@ -17,14 +17,21 @@ export function resultadoTraidor({protagonistas:[uno,dos],pacto,doble,penalizaci
   return (a ? uno : dos) + " se salva. " + (a ? dos : uno) + " recibe " + penalizacion + ".";
 }
 
-export function montarJuego(datos,jugadores,ajustar,actualizar,escribirDestacados) {
+export function montarJuego(datos,estado,ajustar,actualizar,escribirDestacados,ahora,guardar,resultado) {
   const {juego,protagonistas = [],penalizacion} = datos;
   const [uno,dos] = protagonistas;
   const zona = document.getElementById("zonaCarta");
   const texto = document.getElementById("textoCarta");
   const panel = document.getElementById("minijuego");
   const reducido = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let terminado = false, espera, pulso, audio;
+  let terminado = false, pulso, audio, pausado=false, cerrado=false;
+  // Reproducir sin animaciones solo los pasos de la carta en curso. Así una
+  // recarga conserva las tiradas, el bote y las decisiones que siguen ocultas.
+  let reproduciendo=true, posicion=0;
+  function azar(n) {
+    estado.azar[posicion] ??= Math.floor(Math.random()*n);
+    return estado.azar[posicion++];
+  }
   function crear(tipo,clase,valor="") {
     const n = document.createElement(tipo);
     n.className = clase;
@@ -37,29 +44,40 @@ export function montarJuego(datos,jugadores,ajustar,actualizar,escribirDestacado
   panel.replaceChildren(escena,ayuda,botones);
   panel.hidden = false;
   function ajustarPanel() {
+    if (reproduciendo) return;
     ajustar();
     zona.scrollTop = 0;
   }
   function opciones(...acciones) {
-    botones.replaceChildren(...acciones.map(([nombre,accion]) => {
+    botones.replaceChildren(...acciones.map(([nombre,accion],indice) => {
       const b = crear("button","",nombre);
       b.type = "button";
-      b.onclick = accion;
+      b.onclick = () => {
+        if (!reproduciendo) estado.pasos.push(indice);
+        accion();
+        if (!reproduciendo) guardar();
+      };
       return b;
     }));
     ajustarPanel();
   }
   function animar(nodo,fotogramas,ms,fin) {
     botones.querySelectorAll("button").forEach(b => b.disabled = true);
-    if (!reducido) nodo.animate(fotogramas,{duration:ms,easing:"ease-out"});
-    espera = setTimeout(fin,reducido ? 50 : ms);
+    if (reproduciendo) return fin();
+    const animacion=nodo.animate(reducido ? [] : fotogramas,{duration:reducido ? 50 : ms,easing:"ease-out"});
+    animacion.onfinish=()=>{ if (!cerrado) fin(); };
   }
-  function terminar(mensaje,detalle="") {
+  function terminar(mensaje,detalle="",evento) {
     terminado = true;
+    if (!estado.resuelto) {
+      estado.resuelto=true;
+      resultado(evento);
+      guardar();
+    }
     escribirDestacados(texto,mensaje);
     escribirDestacados(ayuda,detalle);
     opciones();
-    actualizar();
+    if (!reproduciendo) actualizar();
   }
   function partidaBomba() {
     const tema = datos.texto.split("\n")[0];
@@ -79,7 +97,11 @@ export function montarJuego(datos,jugadores,ajustar,actualizar,escribirDestacado
       osc.stop(t+duracion);
     }
     function empezar() {
-      const fin = Date.now() + 15000 + azar(25001);
+      estado.fin ??= ahora() + 15000 + azar(25001);
+      if (estado.resuelto) {
+        bomba.textContent="💥";
+        return terminar("¡BOOOOM!","Quien tenga el móvil recibe "+penalizacion+".");
+      }
       try { if (window.AudioContext) audio = new AudioContext(); } catch { /* Modo silencioso */ }
       texto.textContent = tema;
       ayuda.textContent = "Responde sin repetir y pasa el móvil.";
@@ -87,17 +109,18 @@ export function montarJuego(datos,jugadores,ajustar,actualizar,escribirDestacado
       opciones();
       let ultimo = 0;
       pulso = setInterval(() => {
-        const ahora = Date.now();
-        if (ahora >= fin) {
+        if (pausado) return;
+        const tiempo = ahora();
+        if (tiempo >= estado.fin) {
           clearInterval(pulso);
           sonido(380,.65);
           bomba.className = "mecha explosion";
           bomba.textContent = "💥";
           terminar("¡BOOOOM!","Quien tenga el móvil recibe "+penalizacion+".");
           navigator.vibrate?.([150,50,250]);
-        } else if (ahora - ultimo >= 700) {
+        } else if (tiempo - ultimo >= 700) {
           sonido(950,.065);
-          ultimo = ahora;
+          ultimo = tiempo;
         }
       },100);
     }
@@ -130,7 +153,8 @@ export function montarJuego(datos,jugadores,ajustar,actualizar,escribirDestacado
       ayuda.textContent = uno+" ha elegido "+apuesta.toLowerCase()+".";
       animar(ficha,[{transform:"rotateX(0)"},{transform:"rotateX(1440deg)"}],1300,() => {
         ficha.textContent = sale;
-        terminar("¡"+sale+"!",uno+(apuesta === sale ? " decide quién recibe " : " recibe ")+penalizacion+".");
+        terminar("¡"+sale+"!",uno+(apuesta === sale ? " decide quién recibe " : " recibe ")+penalizacion+".",
+          {perdedor:apuesta===sale ? null : uno});
       });
     }
     opciones(["Cara",()=>lanzar("Cara")],["Cruz",()=>lanzar("Cruz")]);
@@ -153,19 +177,17 @@ export function montarJuego(datos,jugadores,ajustar,actualizar,escribirDestacado
         const resultado = apuesta
           ? uno+" eligió el "+apuesta+(valor===apuesta ? " y recibe "+penalizacion : " y se salva")
           : "Quien haya elegido el "+valor+" recibe "+penalizacion;
-        terminar("¡Ha salido el "+valor+"!",resultado+".");
+        terminar("¡Ha salido el "+valor+"!",resultado+".",{perdedor:valor===apuesta ? uno : null});
       });
     }
     if (juego==="dadoGrupo") opciones(["Lanzar dado",()=>tirar()]);
     else opciones(...[1,2,3,4,5,6].map(n=>[String(n),()=>tirar(n)]));
   }
   function sacrificio() {
-    const i = jugadores.indexOf(uno);
-    const vecino = paso => jugadores[(i+paso+jugadores.length)%jugadores.length];
     opciones(["Acepto",()=>terminar(uno+" recibe "+penalizacion+".",
-      "¡Has salvado a "+vecino(-1)+" y a "+vecino(1)+"!")],
+      "¡Has salvado a quienes están a tu izquierda y a tu derecha!",{acepta:true})],
       ["Me niego",()=>terminar("¡Te salvas, "+uno+"!",
-        vecino(-1)+" y "+vecino(1)+" reciben "+penalizacion+" cada uno.")]);
+        "Quienes están a tu izquierda y a tu derecha reciben "+penalizacion+" cada uno.",{acepta:false})]);
   }
   function traidor() {
     escribirDestacados(ayuda,reglasTraidor(datos).join(" "));
@@ -177,7 +199,7 @@ export function montarJuego(datos,jugadores,ajustar,actualizar,escribirDestacado
     function revelar(a,b) {
       const resultado = resultadoTraidor(datos,a,b);
       const voto = v=>v ? " traicionó" : " cumplió";
-      terminar(resultado,uno+voto(a)+" · "+dos+voto(b));
+      terminar(resultado,uno+voto(a)+" · "+dos+voto(b),{traidores:[uno,dos].filter((_,i)=>[a,b][i])});
     }
     opciones(["Empieza "+uno,()=>elegir(uno,a=>{
       texto.textContent = "Pasa el móvil a "+dos+".";
@@ -205,7 +227,10 @@ export function montarJuego(datos,jugadores,ajustar,actualizar,escribirDestacado
           else if (valores[0]===valor) {
             ayuda.textContent = "¡Empate! Repetid la tirada.";
             opciones(["Repetir",preparar]);
-          } else terminar((valores[0]<valor ? uno : dos)+" recibe "+penalizacion+".",valores.join(" contra "));
+          } else {
+            const perdedor=valores[0]<valor ? uno : dos;
+            terminar(perdedor+" recibe "+penalizacion+".",valores.join(" contra "),{perdedor});
+          }
         });
       }]);
     }
@@ -260,18 +285,30 @@ export function montarJuego(datos,jugadores,ajustar,actualizar,escribirDestacado
   }
   function mision() {
     const nombre = datos.fragmentos.find(f=>f.tipo==="jugador").valor;
-    opciones(["Lo consiguió",()=>terminar(nombre+" reparte "+penalizacion+".")],
+    opciones(["Lo consiguió",()=>terminar(nombre+" reparte "+penalizacion+".","",{logro:nombre})],
       ["Falló o le pillaron",()=>terminar(nombre+" recibe "+penalizacion+".")]);
   }
   const modos = {bomba:partidaBomba,ruleta,dados,moneda,naipes,mision,
     dadoSolo:numeroMaldito,dadoGrupo:numeroMaldito,sacrificio,traidor};
   modos[juego]();
+  for (const i of estado.pasos) botones.children[i].click();
+  reproduciendo=false;
+  ajustarPanel();
+  function detener() {
+    if (cerrado) return;
+    cerrado=true;
+    for (const b of botones.children) b.disabled=true;
+    for (const a of panel.getAnimations({subtree:true})) a.pause();
+    clearInterval(pulso);
+    audio?.close().catch(()=>{});
+  }
   return {
     get activo() { return !terminado; },
+    pausar(valor) { pausado=valor; },
+    detener,
     cerrar() {
-      clearTimeout(espera);
-      clearInterval(pulso);
-      audio?.close().catch(()=>{});
+      detener();
+      for (const a of panel.getAnimations({subtree:true})) a.cancel();
       panel.replaceChildren();
       panel.hidden = true;
     }

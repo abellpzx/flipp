@@ -1,3 +1,7 @@
+import { premios, mensajeFinal } from "./resumen.js";
+import { prepararCompartir } from "./compartir.js";
+import { crearEstadisticas, registrarCarta, registrarResultado, registrarEleccion, registrarSalto, crearBloqueo,
+  leerSesion, guardarSesion, borrarSesion } from "./sesion.js";
 import { crearPreferencias, tiposCastigo } from "./storage.js";
 import { nivelesHumor, nivelesHot } from "./humor.js";
 import { montarJuego, reglasTraidor } from "./juegos.js";
@@ -180,23 +184,49 @@ export function iniciarInterfaz(DATA, motor) {
   let temporizador = null;
   let segundosPista = 0, relojIniciado = false, esTabu = false;
   let juego = null, misionPendiente = false;
+  const pantallaEncendida = crearBloqueo();
+  let stats, estadoJuego, finPista, acumulado=0, inicio=null, borrador, pausadas=[];
+  const ahora = () => acumulado + (inicio===null ? 0 : performance.now()-inicio);
+  function actualizarTiempo() {
+    const pausa = document.hidden || dialogo.open || !enPartida;
+    if (pausa && inicio!==null) {
+      acumulado=ahora();
+      inicio=null;
+      pausadas=$("partida").getAnimations({subtree:true}).filter(a=>a.playState==="running");
+      pausadas.forEach(a=>a.pause());
+      juego?.pausar(true);
+    } else if (!pausa && inicio===null) {
+      inicio=performance.now();
+      pausadas.forEach(a=>{ if (a.playState!=="idle") a.play(); });
+      pausadas=[];
+      juego?.pausar(false);
+    }
+  }
+
+  function guardarPartida() {
+    if (!enPartida || !pantallaActual) return;
+    const ok=guardarSesion({config:{jugadores,...ajustes},motor:motor.exportar(),stats,
+      pantalla:pantallaActual,resultados,eleccion,estadoJuego,misionPendiente,finPista,tiempo:ahora()});
+    if (!ok) borrarSesion();
+  }
 
   function limpiarReloj() {
     clearInterval(temporizador);
     temporizador = null;
     relojIniciado = false;
+    finPista=null;
     reloj.hidden = true;
     reloj.textContent = "";
     reloj.classList.remove("urgente");
   }
 
-  function iniciarReloj() {
+  function iniciarReloj(finGuardado) {
     relojIniciado = true;
-    const fin = Date.now() + segundosPista * 1000;
+    finPista = finGuardado ?? ahora() + segundosPista * 1000;
     btnPista.textContent = esTabu ? "Ver palabras" : "Ver pista";
     let anterior;
     function contar() {
-      const segundos = Math.max(0,Math.ceil((fin - Date.now()) / 1000));
+      const segundos = Math.max(0,Math.ceil((finPista - ahora()) / 1000));
       if (segundos === anterior) return;
       anterior = segundos;
       escribirDestacados($("tituloPista"),(esTabu ? "Tabú" : "Mímica") + " · " + (segundos ? segundos + " s" : "¡Tiempo!"));
@@ -238,21 +268,25 @@ export function iniciarInterfaz(DATA, motor) {
       "");
   }
 
-  function mostrarJugadores() {
-    const lista = $("listaJugadores");
+  function pintarJugadores(lista,grupo,quitar) {
     lista.replaceChildren();
-    jugadores.forEach((nombre,i) => {
+    grupo.forEach((nombre,i) => {
       const item = crear("li","jugador");
       item.style.setProperty("--color",colores[i % colores.length]);
       const eliminar = crear("button","","×");
       eliminar.setAttribute("aria-label","Eliminar a " + nombre);
-      eliminar.onclick = () => {
-        jugadores.splice(i,1);
-        mostrarJugadores();
-        guardar();
-      };
+      eliminar.type="button";
+      eliminar.onclick = () => quitar(i);
       item.append(crear("span","",nombre),eliminar);
       lista.append(item);
+    });
+  }
+
+  function mostrarJugadores() {
+    pintarJugadores($("listaJugadores"),jugadores,i=>{
+      jugadores.splice(i,1);
+      mostrarJugadores();
+      guardar();
     });
     $("contadorJugadores").textContent = jugadores.length;
     $("contadorJugadores").classList.toggle("valido",jugadores.length >= 2);
@@ -507,6 +541,12 @@ export function iniciarInterfaz(DATA, motor) {
   }
 
   // El selector nativo se abriría en la orientación del móvil, incluso con la carta girada.
+  function seleccionar(indice) {
+    eleccion=indice;
+    decision.textContent=pantallaActual.opciones[indice]+" ▾";
+    ajustarTexto();
+  }
+
   function prepararDecision(opciones,finEfecto) {
     eleccion = 0;
     decision.hidden = !opciones;
@@ -517,10 +557,9 @@ export function iniciarInterfaz(DATA, motor) {
     $("candidatos").replaceChildren(...opciones.slice(1).map((nombre,i) => {
       const boton = crear("button","",nombre);
       boton.onclick = () => {
-        eleccion = i + 1;
-        decision.textContent = nombre + " ▾";
+        seleccionar(i+1);
         dialogoDecision.close();
-        ajustarTexto();
+        guardarPartida();
         actualizarControles();
       };
       return boton;
@@ -577,16 +616,16 @@ export function iniciarInterfaz(DATA, motor) {
     $("reglasInfo").replaceChildren(...pasos.map(p => crear("li","",p)));
   }
 
-  function mostrarCarta(datos) {
+  function mostrarCarta(datos,sesion) {
+    estadoJuego=sesion?.estadoJuego ?? {pasos:[],azar:[]};
+    if (datos.categoriaPrincipal==="virus") estadoJuego.grupo ??= [...jugadores];
+    registrarCarta(stats,datos,jugadores);
     pantallaActual = datos;
     juego?.cerrar();
     juego = null;
     actualizarEfectos(datos.efectosVisibles);
     misionPendiente = datos.juego === "mision" && datos.tipo === "normal";
     prepararDecision(datos.opciones,datos.tipo === "limite");
-    $("textoSiguiente").textContent = datos.soloReglas ? "Siguiente regla" : "Siguiente";
-    $("policia").textContent = datos.policia ? "Policía · " + datos.policia : "";
-    $("policia").hidden = !datos.policia;
     limpiarReloj();
     esTabu = datos.categoriaPrincipal === "tabu";
     segundosPista = datos.segundos || 0;
@@ -632,9 +671,7 @@ export function iniciarInterfaz(DATA, motor) {
     escribirDestacados($("textoCarta"),datos.texto,datos.fragmentos);
     $("detalleCarta").hidden = !datos.detalle;
     if (datos.detalle) escribirDestacados($("detalleCarta"),datos.detalle.texto,datos.detalle.fragmentos);
-    $("numeroTurno").textContent = cierre ? (datos.etiqueta === "RESPUESTA" ? "Respuesta" :
-      datos.etiqueta.startsWith("FIN DE") ? "Fin de efecto" : "Resultado") :
-      datos.tipo === "limite" ? "Efectos activos" : "Ronda " + String(datos.turno).padStart(2,"0");
+    $("numeroTurno").textContent = datos.tipo==="normal" ? "Ronda " + String(datos.turno).padStart(2,"0") : "";
     if (ajustes.progresivo && nivelActual.dataset.nivel !== datos.intensidad) {
       const nivel = intensidades.find(n => n.id === datos.intensidad);
       nivelActual.textContent = " · " + nivel.nombre;
@@ -648,38 +685,54 @@ export function iniciarInterfaz(DATA, motor) {
     prepararAyuda(datos);
     if (datos.juego && !misionPendiente) {
       // Los mandos del minijuego ya ajustan el texto y el desplazamiento.
-      juego = montarJuego(datos,jugadores,ajustarTexto,actualizarControles,escribirDestacados);
+      juego = montarJuego(datos,estadoJuego,ajustarTexto,actualizarControles,escribirDestacados,
+        ahora,guardarPartida,evento=>registrarResultado(stats,datos,evento));
     } else {
       ajustarTexto();
       $("zonaCarta").scrollTop = 0;
+    }
+    if (sesion) {
+      if (sesion.eleccion) seleccionar(sesion.eleccion);
+      if (sesion.finPista!=null) iniciarReloj(sesion.finPista);
+      if (misionPendiente && !sesion.misionPendiente) misionPendiente=false;
     }
     void $("carta").offsetWidth;
     $("carta").classList.add("entrando");
   }
 
+  function requiereAccion() {
+    return juego?.activo || misionPendiente || (!decision.hidden && !eleccion && pantallaActual?.tipo==="normal");
+  }
+
   function actualizarControles() {
     const bloqueado = !enPartida || !!espera || dialogo.open;
-    if (juego && !juego.activo) $("numeroTurno").textContent = "Resultado";
+    $("piePartida").hidden = pantallaActual?.tipo !== "normal" || !!(juego && !juego.activo);
     $("btnInfo").disabled = bloqueado;
     btnEfectos.disabled = bloqueado;
     btnPista.disabled = bloqueado;
-    siguiente.hidden = !!juego?.activo;
+    siguiente.hidden = !enPartida;
+    $("textoSiguiente").textContent = requiereAccion() ? "Saltar" :
+      pantallaActual?.soloReglas ? "Siguiente regla" : "Siguiente";
     decision.disabled = bloqueado;
-    siguiente.disabled = siguiente.hidden || misionPendiente || decision.disabled || (!decision.hidden && !eleccion);
+    siguiente.disabled = bloqueado || (pantallaActual?.tipo==="limite" && !eleccion);
     siguiente.setAttribute("aria-busy",String(!!espera));
   }
 
-  function avanzar() {
+  function avanzar(descartar=false) {
     if (!enPartida) return;
     try {
       if (resultados.length) {
         mostrarCarta(resultados.shift());
       } else {
-        const datos = motor.siguienteCarta(eleccion);
+        const datos = descartar ? motor.saltarCarta(pantallaActual) : motor.siguienteCarta(eleccion);
+        if (descartar) registrarSalto(stats,pantallaActual,estadoJuego.grupo ?? jugadores);
+        else registrarEleccion(stats,pantallaActual,eleccion);
         resultados = datos.resultados;
+        delete datos.resultados;
         mostrarCarta(datos);
       }
       actualizarControles();
+      guardarPartida();
     } catch (error) {
       volverAlLobby();
       mensaje(error.message || "No se pudo cargar la carta.");
@@ -690,6 +743,9 @@ export function iniciarInterfaz(DATA, motor) {
   function iniciarEspera() {
     if (siguiente.disabled) return;
     if (!enPartida || espera || document.querySelector("dialog[open]")) return;
+    const descartar=requiereAccion();
+    // Detener el juego al pulsar para que no se resuelva durante la transición.
+    if (descartar) juego?.detener();
     $("progreso").hidden = false;
     const animacion = $("barraProgreso").animate(
       [{transform:"scaleX(0)"},{transform:"scaleX(1)"}],
@@ -700,7 +756,7 @@ export function iniciarInterfaz(DATA, motor) {
     animacion.onfinish = () => {
       if (espera !== animacion || !enPartida) return;
       cancelarEspera();
-      avanzar();
+      avanzar(descartar);
     };
   }
 
@@ -713,23 +769,42 @@ export function iniciarInterfaz(DATA, motor) {
     $("progreso").hidden = true;
   }
 
-  function empezar() {
+  function empezar(sesion) {
     if (enPartida || jugadores.length < 2) return;
     campo.blur();
     guardar();
-    try { motor.iniciar({jugadores,...ajustes}); }
-    catch (error) { mensaje(error.message); return; }
+    try {
+      if (sesion) motor.restaurar(sesion.config,sesion.motor);
+      else motor.iniciar({jugadores,...ajustes});
+    }
+    catch (error) {
+      if (sesion) throw error;
+      mensaje(error.message);
+      return;
+    }
     escribirDestacados = crearDestacador(ajustes.tipo_castigo === "personalizado" ? ajustes.personalizado : null);
+    stats=sesion?.stats ?? crearEstadisticas();
+    acumulado=sesion?.tiempo ?? 0;
     enPartida = true;
+    actualizarTiempo();
+    pantallaEncendida(true);
     nivelActual.textContent = "";
     delete nivelActual.dataset.nivel;
     nivelActual.classList.remove("subida");
     $("lobby").hidden = true;
     $("partida").hidden = false;
-    avanzar();
+    if (!sesion) return avanzar();
+    resultados=sesion.resultados;
+    mostrarCarta(sesion.pantalla,sesion);
+    actualizarControles();
+    guardarPartida();
   }
 
   function volverAlLobby() {
+    pantallaEncendida(false);
+    inicio=null;
+    pausadas=[];
+    borrarSesion();
     juego?.cerrar();
     juego = null;
     misionPendiente = false;
@@ -754,19 +829,179 @@ export function iniciarInterfaz(DATA, motor) {
     guardar();
   }
 
-  function cancelarSalida() {
-    if (dialogo.open) dialogo.close();
-    espera?.play();
+  function seccion(id) {
+    for (const k of ["pausa","gestion","confirmacion"]) $(k).hidden=k!==id;
+    const titulo=$(id).querySelector("h2");
+    dialogo.setAttribute("aria-labelledby",titulo.id);
+    dialogo.scrollTop=0;
+    if (dialogo.open) $(id).querySelector("button").focus({preventScroll:true});
+  }
+
+  function continuar() {
+    dialogo.close();
+    actualizarTiempo();
     actualizarControles();
+  }
+
+  function duracion(ms) {
+    const s=Math.floor(ms/1000);
+    return Math.floor(s/60)+" min "+String(s%60).padStart(2,"0")+" s";
   }
 
   function solicitarSalida() {
     if (!enPartida || dialogo.open) return;
-    espera?.pause();
-    if (typeof dialogo.showModal === "function") dialogo.showModal();
-    else if (confirm("¿Volver al lobby? La partida actual terminará.")) volverAlLobby();
-    else cancelarSalida();
+    seccion("pausa");
+    $("datosPausa").textContent="Ronda "+stats.rondas+" · "+jugadores.length+" jugadores · "+duracion(ahora());
+    dialogo.showModal();
+    actualizarTiempo();
     actualizarControles();
+    guardarPartida();
+  }
+
+  function pintarGestion() {
+    pintarJugadores($("listaPausa"),borrador,i=>{
+      borrador.splice(i,1);
+      pintarGestion();
+    });
+    $("guardarGestion").disabled=borrador.length<2;
+    $("errorPausa").textContent=borrador.length<2 ? "Se necesitan al menos dos jugadores." : "";
+  }
+
+  function incluirJugador() {
+    const campo=$("nombrePausa"), nombre=limpiar(campo.value);
+    if (!nombre || existe(nombre,borrador)) {
+      $("errorPausa").textContent=nombre ? "Ese nombre ya está en la lista." : "Escribe un nombre.";
+      campo.focus();
+      return false;
+    }
+    borrador.push(nombre);
+    campo.value="";
+    pintarGestion();
+    $("listaPausa").scrollTop=$("listaPausa").scrollHeight;
+    return true;
+  }
+
+  function guardarGrupo() {
+    if ($("nombrePausa").value.trim() && !incluirJugador()) return;
+    if (borrador.length<2) return;
+    const actual=pantallaActual;
+    const elegido=actual.opciones?.[eleccion];
+    const vigente=p=>!p.fragmentos?.some(f=>f.tipo==="jugador" && !borrador.includes(f.valor));
+    resultados=resultados.filter(vigente);
+    const conservar=motor.cambiarJugadores({jugadores:borrador,...ajustes},actual,resultados);
+    jugadores.splice(0,jugadores.length,...borrador);
+    mostrarJugadores();
+    guardar();
+    if (!conservar) {
+      cancelarEspera();
+      continuar();
+      avanzar();
+      return;
+    }
+    actualizarEfectos(actual.efectosVisibles);
+    prepararDecision(actual.opciones,false);
+    const indice=actual.opciones?.indexOf(elegido);
+    if (indice>0) seleccionar(indice);
+    else if (actual.opciones) cancelarEspera();
+    // Conservar la carta hasta pulsar Siguiente, sin exigir el voto ni la
+    // penalización de alguien que ya no está. Desechar también los votos privados.
+    const minimo=DATA.cartas.find(c=>c.id===actual.id)?.minJugadores ?? 2;
+    if (actual.juego && !estadoJuego.resuelto && (!vigente(actual) || jugadores.length<minimo)) {
+      delete actual.juego;
+      delete actual.subcategoria;
+      delete actual.pista;
+      actual.detalle={texto:"El grupo ha cambiado. Podéis pasar sin penalización."};
+      mostrarCarta(actual);
+    }
+    continuar();
+    ajustarTexto();
+    guardarPartida();
+  }
+
+  function finalizarConResumen() {
+    const ms=ahora();
+    volverAlLobby();
+    if (stats.rondas<5) return;
+    const detalle=$("detalleFin");
+    $("mensajeFin").textContent=mensajeFinal(stats.rondas);
+    $("tiempoFin").textContent=ms<60000 ? Math.floor(ms/1000)+" s" : Math.floor(ms/60000)+" min";
+    $("rondasFin").textContent=stats.rondas;
+    $("personasFin").textContent=stats.personas.length;
+    const lista=premios(stats,ajustes.humor);
+    $("premiosFin").hidden=!lista.length;
+    $("ganadoresFin").replaceChildren(...lista.map(({titulo,nombres,detalle,frase})=>{
+      const tarjeta=crear("article","premio");
+      tarjeta.append(crear("h4","",titulo),crear("strong","",nombres.join(", ")),
+        crear("small","",detalle),crear("p","",frase));
+      return tarjeta;
+    }));
+    $("estadisticasFin").open=!lista.length;
+    const filas=$("filasFin");
+    filas.replaceChildren();
+    function fila(nombre,valor) {
+      const item=crear("div","fila");
+      item.append(crear("span","",nombre),crear("strong","",String(valor)));
+      filas.append(item);
+    }
+    fila("Tiempo de juego",duracion(ms));
+    fila("Intensidad alcanzada",nivelNombre(stats.intensidad));
+    for (const [titulo,valor] of [["Virus activados",stats.virus],
+      ["Misiones completadas",stats.misiones && stats.logros+" de "+stats.misiones],
+      ["Bombas explotadas",stats.bombas],["Traiciones",stats.traiciones]]) {
+      if (valor) fila(titulo,valor);
+    }
+    filas.append(crear("h4","","Cartas por categoría"));
+    let pendientes=stats.rondas;
+    const categorias=Object.entries(stats.porCategoria ?? {}).sort((a,b)=>b[1]-a[1]);
+    const reparto=[];
+    for (const [id,total] of categorias) {
+      const categoria=DATA.categorias[id];
+      if (!categoria) continue;
+      reparto.push({nombre:categoria.nombre,color:categoria.colorMenu ?? categoria.color,total});
+      const item=crear("div","fila repartoCategoria");
+      item.style.setProperty("--color",categoria.colorMenu ?? categoria.color);
+      item.append(crear("span","",categoria.nombre),crear("strong","",String(total)));
+      filas.append(item);
+      pendientes-=total;
+    }
+    // Las partidas guardadas antes de incluir el desglose no conservan el historial.
+    if (pendientes>0) {
+      fila("Rondas anteriores sin desglose",pendientes);
+      reparto.push({nombre:"Sin desglose",color:"#aaa5bf",total:pendientes});
+    }
+    $("finPartida").showModal();
+    detalle.scrollTop=0;
+    prepararCompartir({
+      mensaje:$("mensajeFin").textContent, duracion:$("tiempoFin").textContent,
+      rondas:stats.rondas, jugadores:stats.personas.length, intensidad:nivelNombre(stats.intensidad),
+      premios:lista, categorias:reparto
+    });
+  }
+
+  const nivelNombre=id=>nivelesCastigo.find(n=>n.id===id)?.nombre ?? "";
+  function recuperar() {
+    const sesion=leerSesion();
+    if (!sesion) return;
+    const aviso=$("recuperacion");
+    $("datosRecuperar").textContent=sesion.config.jugadores.length+" jugadores · Ronda "+
+      sesion.motor.turno+" · "+nivelNombre(sesion.stats.intensidad);
+    aviso.oncancel=e=>e.preventDefault();
+    $("descartar").onclick=()=>{ borrarSesion(); aviso.close(); };
+    $("recuperar").onclick=()=>{
+      aviso.close();
+      try {
+        const {jugadores:grupo,...opciones}=sesion.config;
+        jugadores.splice(0,jugadores.length,...grupo);
+        Object.assign(ajustes,opciones);
+        mostrarJugadores();
+        resumen();
+        empezar(sesion);
+      } catch {
+        volverAlLobby();
+        mensaje("No se pudo recuperar esta partida.");
+      }
+    };
+    aviso.showModal();
   }
 
   function iniciar() {
@@ -784,7 +1019,7 @@ export function iniciarInterfaz(DATA, motor) {
     actualizarControles();
     campo.oninput = () => mensaje();
     $("formJugador").onsubmit = anadir;
-    $("btnEmpezar").onclick = empezar;
+    $("btnEmpezar").onclick = () => empezar();
     siguiente.onclick = iniciarEspera;
     $("btnInfo").onclick = () => info.showModal();
     btnEfectos.onclick = () => mostrarEfectos(pantallaActual.efectosVisibles);
@@ -800,6 +1035,7 @@ export function iniciarInterfaz(DATA, motor) {
       }
       // El reloj sigue visible al agotarse hasta que cambiamos de carta.
       if (segundosPista && !relojIniciado) iniciarReloj();
+      guardarPartida();
     };
     dialogoPista.onclose = () => { if (!dialogoPista.open) $("textoPista").textContent = ""; };
     $("ocultarPista").onclick = evento => {
@@ -809,11 +1045,33 @@ export function iniciarInterfaz(DATA, motor) {
     };
     document.addEventListener("visibilitychange", () => {
       if (document.hidden && dialogoPista.open) dialogoPista.close();
+      actualizarTiempo();
+      pantallaEncendida(enPartida);
+      if (document.hidden) guardarPartida();
     });
     $("btnVolver").onclick = solicitarSalida;
-    $("btnCancelarSalir").onclick = cancelarSalida;
-    $("btnConfirmarSalir").onclick = volverAlLobby;
-    dialogo.oncancel = evento => { evento.preventDefault(); cancelarSalida(); };
+    $("continuar").onclick=continuar;
+    $("gestionar").onclick=()=>{
+      borrador=[...jugadores];
+      $("nombrePausa").value="";
+      pintarGestion();
+      seccion("gestion");
+    };
+    $("formPausa").onsubmit=e=>{ e.preventDefault(); if (incluirJugador()) $("nombrePausa").focus(); };
+    $("guardarGestion").onclick=guardarGrupo;
+    $("cancelarGestion").onclick=()=>seccion("pausa");
+    $("salirMenu").onclick=()=>seccion("confirmacion");
+    $("btnCancelarSalir").onclick=continuar;
+    $("btnConfirmarSalir").onclick=finalizarConResumen;
+    dialogo.oncancel=e=>{
+      e.preventDefault();
+      if ($("pausa").hidden) seccion("pausa");
+      else continuar();
+    };
+    $("version").textContent="v"+globalThis.FLIPP_VERSION;
+    recuperar();
+    window.addEventListener("pagehide",()=>{ guardarPartida(); pantallaEncendida(false); });
+    window.addEventListener("pageshow",()=>pantallaEncendida(enPartida));
     document.addEventListener("keydown",evento => {
       if (!formulario.hidden && evento.key === "Escape") cerrarAjustes();
       if (!enPartida || document.querySelector("dialog[open]") || evento.repeat) return;

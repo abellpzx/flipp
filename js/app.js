@@ -51,9 +51,8 @@ async function iniciar() {
   const respuesta = await fetch("./data/cartas.jsonc");
   if (!respuesta.ok) throw new Error("No se pudo leer el mazo.");
   const datos = globalThis.leerCartas(await respuesta.text());
-  if (!datos.categorias?.basica || !datos.cartas?.length) throw new Error("Mazo incompleto.");
-  iniciarInterfaz(datos, crearMotor(datos));
   await bienvenida;
+  iniciarInterfaz(datos, crearMotor(datos));
   document.getElementById("app").removeAttribute("inert");
 }
 

@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import "../js/mazo.js";
-import {crearMotor} from "../js/motor.js";
+import {crearEscenario} from "./escenarios.mjs";
 import {castigoPersonalizado, formatoCastigo, sugerirPlural} from "../js/castigos.js";
 
 const datos = leerCartas(readFileSync(new URL("../data/cartas.jsonc",import.meta.url),"utf8"));
@@ -24,7 +24,7 @@ test("el castigo personalizado acepta letras y limita ambas formas",() => {
 });
 
 test("las cartas, los efectos y Casino comparten el castigo personalizado",() => {
-  const motor = crearMotor({...datos,cartas:["regla_global_018","especial_020","tabu_001","castigo_maximo_001"]
+  const motor = crearEscenario({...datos,cartas:["regla_global_018","especial_020","tabu_001","castigo_maximo_001"]
     .map((id,i)=>({...datos.cartas.find(c=>c.id===id),turnoFijo:i+1}))
     .concat(datos.cartas.find(c=>c.id==="basica_001"))});
   const opciones = {jugadores,categorias:["basica"],tipo_castigo:"personalizado",humor:"cancelable",hot:"muy_hot"};
@@ -36,13 +36,21 @@ test("las cartas, los efectos y Casino comparten el castigo personalizado",() =>
   assert.equal(casino.efectosVisibles[0].texto,regla.texto);
   assert.equal(formatoCastigo(casino.tipo_castigo,1),"1 flexión");
   assert.match(motor.siguienteCarta().detalle.texto,/\d flexiones/);
-  assert.match(motor.siguienteCarta().texto,/castigo máximo/);
+  // La regla dura entre tres y seis rondas. Su cierre puede preceder a la cuarta.
+  let cuarta = motor.siguienteCarta();
+  if (cuarta.tipo==="cierre") {
+    assert.equal(cuarta.etiqueta,"FIN DE REGLA");
+    assert.equal(cuarta.turno,3);
+    cuarta=motor.siguienteCarta();
+  }
+  assert.equal(cuarta.turno,4);
+  assert.match(cuarta.texto,/castigo máximo/);
 });
 
 // Forzar el orden de las cartas para comprobar las pantallas de una partida real.
 function partida(cartas) {
   const orden = cartas.map((c,i) => ({...c,turnoFijo:i+1}));
-  const motor = crearMotor({...datos,cartas:[...orden,datos.cartas.find(c => c.id === "basica_001")]});
+  const motor = crearEscenario({...datos,cartas:[...orden,datos.cartas.find(c => c.id === "basica_001")]});
   motor.iniciar({jugadores,categorias:["basica"],humor:"cancelable",hot:"muy_hot",tipo_castigo:"trago"});
   return motor;
 }

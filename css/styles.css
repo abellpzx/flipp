@@ -17,7 +17,7 @@ body {
 }
 /* Un dedo puede desplazar las listas, incluso en los paneles girados. */
 html.instalada,html.instalada * {touch-action:manipulation;touch-action:pan-x pan-y}
-#nombreJugador,#personalizado input {-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+#nombreJugador,#nombrePausa,#personalizado input {-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
 h1,h2,h3,p,ul {margin:0;padding:0}
 button,input {font:inherit;color:inherit}
 button {border:0;cursor:pointer;touch-action:manipulation;user-select:none;transition:transform .12s,background-color .16s,opacity .16s}
@@ -60,13 +60,16 @@ button {justify-content:center}
 .marca svg {width:1.04em;transform:rotate(-8deg)}
 .marca b {color:var(--acento)}
 .autor {padding:0;background:transparent;color:#b6acce;font-size:15px;font-weight:700;letter-spacing:-.02em;position:relative}
+.firma {display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+#version {font-size:11px;color:#ffffff73;font-weight:600;white-space:nowrap}
+#version::before {content:"· ";margin-right:2px}
 .autor::after {content:"";position:absolute;inset:-12px -4px}
 .participantes {display:flex;flex-direction:column;flex:1;min-height:200px;margin:clamp(18px,5 * var(--vh-menu),52px) 0 16px}
 h2 {font-size:clamp(24px,6.6vmin,30px);letter-spacing:-.045em;font-weight:800}
 .contador {background:#ffffff12;color:#c3bbdc;padding:5px 12px;border-radius:30px;font-size:14px;letter-spacing:0;font-weight:800}
 .valido {color:var(--acento);background:#d0fa541a}
 #formJugador {gap:10px;margin-top:16px;--lado:clamp(50px,7 * var(--vh-menu),58px)}
-#nombreJugador {flex:1;min-width:0;height:var(--lado);padding:0 16px;border:1px solid #49425f;border-radius:16px;background:#242035;font-size:17px}
+#nombreJugador,#nombrePausa {flex:1;min-width:0;height:var(--lado);padding:0 16px;border:1px solid #49425f;border-radius:16px;background:#242035;font-size:17px}
 #nombreJugador::placeholder {color:#ada6c5}
 #btnAnadir,.principal,#btnConfirmarSalir {background:var(--acento);color:var(--tinta);font-weight:850}
 #btnAnadir {width:var(--lado);height:var(--lado);border-radius:16px}
@@ -74,7 +77,7 @@ h2 {font-size:clamp(24px,6.6vmin,30px);letter-spacing:-.045em;font-weight:800}
 #mensajeJugadores,#avisoCategorias {color:#b7afcd;font-size:13px;line-height:1.35;margin:8px 2px 0}
 #mensajeJugadores.error,#avisoCategorias {color:#ff9daf}
 #mensajeJugadores:empty {display:none}
-#listaJugadores {display:flex;flex-wrap:wrap;align-content:flex-start;align-items:center;gap:8px;min-height:0;margin:14px -3px 0;padding:3px}
+#listaJugadores,#listaPausa {display:flex;flex-wrap:wrap;align-content:flex-start;align-items:center;gap:8px;min-height:0;margin:14px -3px 0;padding:3px}
 #listaJugadores:empty,#listaJugadores:not(:empty)+.baraja {display:none}
 .baraja {width:min(70%,245px);min-height:0;flex:1;align-self:center;padding:12px 0;filter:drop-shadow(0 10px 24px #100c214a)}
 .jugador {
@@ -246,7 +249,6 @@ h3 {display:flex;gap:9px;align-items:center;margin:0}
 #partida header {top:max(10px,var(--arriba));display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
 .mini {font-size:29px;opacity:.65}
 #decision {display:block;overflow-wrap:anywhere;margin:10px auto 0;max-width:100%;padding:9px 16px;border-radius:20px;font:inherit;font-weight:700;color:var(--tinta);background:white}
-#policia {overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:800}
 #partida button {min-height:44px;border-radius:100px;font-weight:750;outline-color:currentColor}
 #btnVolver {justify-self:start;background:#17152514;padding:0 13px;font-size:14px}
 .controles-partida {display:flex;align-items:center;gap:6px;justify-self:start}
@@ -302,7 +304,6 @@ h3 {display:flex;gap:9px;align-items:center;margin:0}
 #nivelActual.subida {background:var(--tinta);color:var(--acento);border-radius:8px;padding:3px 6px;margin-left:4px}
 #partida footer:has(.subida) {opacity:1}
 #firma {grid-column:2;justify-self:center;text-transform:none;font-size:11px;letter-spacing:.02em}
-#policia {grid-column:3;justify-self:end;min-width:0;max-width:100%;text-align:right}
 /* Deja libre la franja inferior si el alojamiento añade su distintivo. */
 body:has(#netlify-badge, #netlify-drawer, #netlify-toolbar, [data-netlify-badge], iframe[src*="netlify"]) #partida {
   --distintivo:48px;
@@ -421,6 +422,59 @@ dialog {max-width:none;width:min(390px,90dvmax);max-height:90dvmin;padding:clamp
 dialog::backdrop {background:#0c0a18a8;backdrop-filter:blur(5px)}
 dialog p {margin:10px 0 22px;color:var(--secundario);line-height:1.45}
 .acciones button {flex:1;min-height:46px;border-radius:12px;font-weight:750;background:var(--superficie);font-size:15px}
+
+.opcionesPausa {display:grid;gap:8px}
+.opcionesPausa button,#finPartida button {min-height:46px;font-size:16px;border-radius:14px;font-weight:750}
+.opcionesPausa button:not(.principal) {background:var(--superficie)}
+#salirMenu,#descartar {background:transparent;color:#ffafbb}
+#dialogoSalir {width:min(440px,90dvmax);padding:clamp(14px,4dvmin,25px)}
+#dialogoSalir h2,.menuModal h2 {font-size:clamp(21px,6dvmin,27px)}
+#formPausa {--lado:44px;margin-top:12px}
+#anadirPausa {height:44px;width:44px;border-radius:14px;font-size:26px}
+#anadirPausa,#guardarGestion {color:var(--tinta);background:var(--acento);font-weight:800}
+#errorPausa {margin:5px 0;color:#ffafbb;font-size:13px}
+#listaPausa {max-height:35dvmin;margin:8px 0 14px}
+#guardarGestion:disabled {opacity:.45}
+dialog.menuModal {inset:calc(var(--arriba) + 10px) var(--der) calc(var(--abajo) + 10px) var(--izq);
+  margin:auto;transform:none;width:min(430px,calc(100dvw - var(--izq) - var(--der)));
+  max-height:calc(100dvh - var(--arriba) - var(--abajo) - 20px)}
+#finPartida[open] {
+  display:flex;flex-direction:column;text-align:left;width:min(460px,calc(100dvw - var(--izq) - var(--der)));
+  max-height:min(860px,calc(100dvh - var(--arriba) - var(--abajo) - 24px));
+  --margen:clamp(14px,4.6vmin,22px);padding:0;overflow:hidden;box-shadow:0 20px 60px #09071380
+}
+#detalleFin {min-height:0;padding:var(--margen);background:radial-gradient(ellipse 90% 230px at 50% 0,#452d65,transparent)}
+#detalleFin header {text-align:center}
+#detalleFin .marca {justify-content:center;gap:4px;font-size:30px;margin-bottom:12px}
+#detalleFin h2 {font-size:clamp(23px,7vmin,30px)}
+#mensajeFin {font-size:14px;color:#d4cce9;margin:5px 0 16px}
+#cifrasFin {display:grid;grid-template-columns:repeat(3,1fr);margin:0;padding:14px 0;background:#ffffff09;border:1px solid #ffffff12;border-radius:16px}
+#cifrasFin div {display:flex;flex-direction:column-reverse;align-items:center;gap:4px;min-width:0}
+#cifrasFin div+div {border-left:1px solid #ffffff1f}
+#cifrasFin dt {font-size:11px;color:#c6c1d9;font-weight:600}
+#cifrasFin dd {font-size:clamp(17px,5vmin,23px);font-weight:850;margin:0;letter-spacing:-.04em}
+#detalleFin h3 {display:flex;gap:8px;align-items:center;margin:22px 0 12px;font-size:19px;letter-spacing:-.035em;color:var(--acento)}
+#ganadoresFin {display:grid;gap:10px}
+.premio {--tono:#cfb4ff;min-width:0;padding:14px 16px;border:1px solid #ffffff0d;border-radius:16px;background:var(--superficie)}
+.premio:nth-child(3n+2) {--tono:#8be5d1}
+.premio:nth-child(3n) {--tono:#ffb693}
+.premio h4 {margin:0 0 4px;color:var(--tono);font-size:13px;font-weight:750}
+.premio strong {display:block;font-size:21px;letter-spacing:-.035em;overflow-wrap:anywhere}
+.premio small {font-size:13px;color:#b9b3ce}
+.premio p {font-size:14px;line-height:1.35;color:#eeeafc;margin:9px 0 0}
+#estadisticasFin {margin-top:14px}
+#estadisticasFin summary {cursor:pointer;font-size:15px;font-weight:700;padding:12px 0;color:#d4cce9}
+#filasFin .fila {font-size:14px;padding:10px 0;border-top:1px solid var(--borde);color:#c6c1d9}
+#filasFin strong {color:var(--texto);text-align:right}
+#filasFin h4 {margin:18px 0 10px;color:var(--acento);font-size:15px}
+#filasFin .repartoCategoria span {display:flex;align-items:center;gap:9px}
+#filasFin .repartoCategoria span::before {content:"";width:9px;height:9px;border-radius:50%;background:var(--color)}
+#accionesFin {display:grid;grid-template-columns:1fr 2.4fr;align-items:start;gap:10px;flex:none;padding:12px var(--margen) var(--margen);border-top:1px solid var(--borde)}
+#cerrarFin {background:var(--superficie)}
+#finPartida #compartirFin {gap:7px;padding:0 6px;font-size:clamp(14px,4vw,16px)}
+#compartirFin svg {width:19px;height:19px;stroke-width:2}
+#compartirFin:disabled {opacity:.55}
+#avisoCompartir {grid-column:1/-1;color:var(--secundario);text-align:center}
 
 /* La bienvenida sigue la orientación del menú. Solo se desplaza el texto. */
 #dialogoBienvenida {

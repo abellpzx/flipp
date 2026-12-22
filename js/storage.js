@@ -13,7 +13,7 @@ export function crearPreferencias(DATA) {
   const jugadores = [];
   const limpiar = s => s.trim().replace(/\s+/g," ").slice(0,24);
   const clave = s => s.normalize("NFC").toLocaleLowerCase("es");
-  const existe = s => jugadores.some(n => clave(n) === clave(s));
+  const existe = (s,grupo=jugadores) => grupo.some(n => clave(n) === clave(s));
 
   let datos = {};
   try { datos = JSON.parse(localStorage.getItem(CLAVE_STORAGE)) || {}; } catch {}

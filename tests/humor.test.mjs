@@ -36,7 +36,6 @@ test("las doce combinaciones permiten jugar cada categoría con dos y seis perso
         const salida = motor.siguienteCarta(1);
         if (salida.tipo === "normal") {
           ronda++;
-          assert.equal(salida.id==="basica_070",ronda===26 && categoria!=="regla_global");
         }
         assert.equal(salida.turno,ronda);
         if (salida.tipo==="limite") {
@@ -49,7 +48,7 @@ test("las doce combinaciones permiten jugar cada categoría con dos y seis perso
           assert.equal(c.turno,ronda);
           const origen = porId.get(c.id.split("_fin_")[0]);
           assert(origen.humor <= i+1 && origen.hot <= j,c.id);
-          assert(origen.turnoFijo || c.categoriaPrincipal === categoria,c.id);
+          assert.equal(c.categoriaPrincipal,categoria,c.id);
           assert.doesNotMatch([c.texto,c.pista,c.penalizacion].join(" "),/[{}]|undefined|\\n/);
           if (c.tipo === "normal") assert(c.humor >= origen.humor && c.humor <= i+1,c.id);
         }

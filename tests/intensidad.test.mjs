@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import "../js/mazo.js";
 import {crearMotor} from "../js/motor.js";
+import {crearEscenario} from "./escenarios.mjs";
 import {nivelCastigo, rangoCastigo} from "../js/castigos.js";
 import {crearPreferencias} from "../js/storage.js";
 
@@ -24,17 +25,16 @@ test("rangos por perfil y nivel",() => {
   }
 });
 
-test("el modo progresivo respeta el techo, el brindis y el reinicio",t => {
+test("el modo progresivo respeta el techo y el reinicio",t => {
   t.mock.method(Math,"random",()=>0.999);
-  const motor = crearMotor({...datos,cartas:[basica,extra,buscar("basica_070")]});
+  const motor = crearMotor({...datos,cartas:[basica,extra]});
   for (const [tope,id] of niveles.entries()) {
     motor.iniciar({...config,cantidad_castigo:id,progresivo:true});
     for (let turno=1;turno<=45;turno++) {
       const carta = motor.siguienteCarta();
       const tramo = Math.min(tope,Math.floor((turno-1)/10));
       assert.equal(carta.intensidad,niveles[tramo]);
-      if (turno===26) assert.equal(carta.id,"basica_070");
-      else assert.equal(carta.texto,[3,5,7,9][tramo]+" castigos");
+      assert.equal(carta.texto,[3,5,7,9][tramo]+" castigos");
     }
     motor.iniciar({...config,cantidad_castigo:id});
     assert.equal(motor.siguienteCarta().intensidad,id);
@@ -66,7 +66,7 @@ test("Hacienda y los fallos repetidos reducen la cantidad y anuncian el tope por
     .map((id,i)=>({...buscar(id),turnoFijo:i+1}));
   // La segunda regla solo puede entrar después de finalizar la primera.
   cartas[2].duracion = 1;
-  const motor = crearMotor({...datos,cartas:[basica,...cartas]});
+  const motor = crearEscenario({...datos,cartas:[basica,...cartas]});
   for (const [i,id] of niveles.entries()) {
     motor.iniciar({...config,cantidad_castigo:id,tipo_castigo:"personalizado",personalizado:{singular:"reto",plural:"retos"}});
     const max = [3,5,7,9][i];
@@ -91,7 +91,7 @@ test("el cambio de intensidad conserva los importes de efectos y misiones en cur
     {...buscar("virus_053"),turnoFijo:9,duracion:3},
     {...buscar("virus_066"),turnoFijo:10,duracion:2},
     {...buscar("especial_015"),turnoFijo:11}];
-  const motor = crearMotor({...datos,cartas});
+  const motor = crearEscenario({...datos,cartas});
   motor.iniciar({...config,cantidad_castigo:"hardcore",progresivo:true});
   for (let n=1;n<=8;n++) motor.siguienteCarta();
   const virus = motor.siguienteCarta();
