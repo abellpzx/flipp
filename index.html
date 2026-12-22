@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#14121F">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="mobile-web-app-capable" content="yes">
 <title>Flipp — Juego de fiesta</title>
 <meta name="author" content="@abelpzz">
@@ -211,31 +212,31 @@
     <small>© 2026 Abel López Santiago. Todos los derechos reservados.</small>
   </footer>
 </dialog>
-<dialog id="dialogoInfo" aria-labelledby="tituloInfo">
+<dialog id="dialogoInfo" class="dePartida" aria-labelledby="tituloInfo">
   <h2 id="tituloInfo"></h2>
   <ul id="reglasInfo"></ul>
   <form method="dialog" class="acciones"><button autofocus>Entendido</button></form>
 </dialog>
-<dialog id="dialogoEfectos" aria-labelledby="tituloEfectos">
+<dialog id="dialogoEfectos" class="dePartida" aria-labelledby="tituloEfectos">
   <form method="dialog" class="fila">
     <h2 id="tituloEfectos">Efectos activos</h2>
     <button aria-label="Cerrar" autofocus>×</button>
   </form>
   <div id="listaEfectos" class="scroll"></div>
 </dialog>
-<dialog id="dialogoDecision" aria-labelledby="tituloDecision">
+<dialog id="dialogoDecision" class="dePartida" aria-labelledby="tituloDecision">
   <h2 id="tituloDecision"></h2>
   <div id="candidatos"></div>
   <button id="cancelarDecision">Cancelar</button>
 </dialog>
-<dialog id="dialogoPista" aria-labelledby="tituloPista">
+<dialog id="dialogoPista" class="dePartida" aria-labelledby="tituloPista">
   <h2 id="tituloPista">Solo para quien actúa</h2>
   <p id="textoPista"></p>
   <form method="dialog" class="acciones">
     <button id="ocultarPista" value="jugar" autofocus>Ocultar y jugar</button>
   </form>
 </dialog>
-<dialog id="dialogoSalir" aria-labelledby="tituloDialogo">
+<dialog id="dialogoSalir" class="dePartida" aria-labelledby="tituloDialogo">
   <section id="pausa">
     <h2 id="tituloDialogo">Partida en pausa</h2>
     <p id="datosPausa"></p>

@@ -1,4 +1,3 @@
-import { actualizarOrientacion } from "./orientacion.js";
 import { premios, mensajeFinal } from "./resumen.js";
 import { prepararCompartir } from "./compartir.js";
 import { crearEstadisticas, registrarCarta, registrarResultado, registrarEleccion, registrarSalto, crearBloqueo,
@@ -788,7 +787,6 @@ export function iniciarInterfaz(DATA, motor) {
     delete nivelActual.dataset.nivel;
     $("lobby").hidden = true;
     $("partida").hidden = false;
-    actualizarOrientacion();
     if (!sesion) return avanzar();
     resultados=sesion.resultados;
     mostrarCarta(sesion.pantalla,sesion);
@@ -818,7 +816,6 @@ export function iniciarInterfaz(DATA, motor) {
     if (dialogo.open) dialogo.close();
     motor.finalizar();
     $("partida").hidden = true;
-    actualizarOrientacion();
     $("lobby").hidden = false;
     actualizarFondo();
     actualizarControles();
@@ -828,7 +825,6 @@ export function iniciarInterfaz(DATA, motor) {
 
   function seccion(id) {
     for (const k of ["pausa","gestion","confirmacion"]) $(k).hidden=k!==id;
-    actualizarOrientacion();
     const titulo=$(id).querySelector("h2");
     dialogo.setAttribute("aria-labelledby",titulo.id);
     dialogo.scrollTop=0;
