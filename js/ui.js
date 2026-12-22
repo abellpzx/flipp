@@ -187,10 +187,8 @@ export function iniciarInterfaz(DATA, motor) {
   const pantallaEncendida = crearBloqueo();
   let stats, estadoJuego, finPista, acumulado=0, inicio=null, borrador, pausadas=[];
   const ahora = () => acumulado + (inicio===null ? 0 : performance.now()-inicio);
-  const rotacion = $("avisoRotacion");
-  rotacion.addEventListener("toggle",actualizarTiempo);
   function actualizarTiempo() {
-    const pausa = document.hidden || dialogo.open || rotacion.open || !enPartida;
+    const pausa = document.hidden || dialogo.open || !enPartida;
     if (pausa && inicio!==null) {
       acumulado=ahora();
       inicio=null;
@@ -1061,7 +1059,6 @@ export function iniciarInterfaz(DATA, motor) {
     window.addEventListener("pagehide",()=>{ guardarPartida(); pantallaEncendida(false); });
     window.addEventListener("pageshow",()=>pantallaEncendida(enPartida));
     document.addEventListener("keydown",evento => {
-      if (rotacion.open) return;
       if (!formulario.hidden && evento.key === "Escape") cerrarAjustes();
       if (!enPartida || document.querySelector("dialog[open]") || evento.repeat) return;
       if (evento.key === "Escape") { evento.preventDefault(); solicitarSalida(); }

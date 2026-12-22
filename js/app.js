@@ -1,7 +1,6 @@
 import "./mazo.js";
 import { crearMotor } from "./motor.js";
 import { iniciarInterfaz, prepararBienvenida } from "./ui.js";
-import { iniciarOrientacion } from "./orientacion.js";
 
 function prepararVentana() {
   const instalada = navigator.standalone || matchMedia("(display-mode: standalone)").matches;
@@ -20,13 +19,10 @@ prepararVentana();
 
 async function iniciar() {
   const bienvenida = prepararBienvenida();
-  const aviso = iniciarOrientacion();
   const respuesta = await fetch("./data/cartas.jsonc");
   if (!respuesta.ok) throw new Error("No se pudo leer el mazo.");
   const datos = globalThis.leerCartas(await respuesta.text());
   await bienvenida;
-  // La recuperación de partida no debe abrirse encima del aviso de giro.
-  if (aviso.open) await new Promise(resolve => aviso.addEventListener("close",resolve,{once:true}));
   iniciarInterfaz(datos, crearMotor(datos));
   document.getElementById("app").removeAttribute("inert");
 }

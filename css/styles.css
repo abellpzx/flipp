@@ -9,6 +9,14 @@
 }
 * {box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body {width:100%;height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
+/* El documento nunca se desplaza. Cada lista conserva su propio scroll. */
+html.instalada,html.instalada body {overflow:clip}
+@supports (-webkit-touch-callout:none) {
+  @media (orientation:portrait) and (max-width:500px) {
+    /* Al volver a vertical WebKit puede dejar el margen superior a cero. */
+    :root.instalada {--norte:max(64px,env(safe-area-inset-top,0px))}
+  }
+}
 body {
   background:radial-gradient(ellipse at 42% 0%,var(--inicio-menu),transparent 58%),var(--fondo);
   color:var(--texto);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
@@ -44,6 +52,7 @@ button {justify-content:center}
   height:100dvh;overflow:clip;
   display:grid;grid-template:100% / 100%;place-items:center;container-type:size
 }
+.instalada #app {height:100%}
 .menu {
   --margen:clamp(16px,5.4vmin,30px);--vertical:20px;--vh-menu:1dvh;
   display:flex;flex-direction:column;width:min(100%,520px);height:100%;container-type:size;
@@ -200,6 +209,21 @@ h3 {display:flex;gap:9px;align-items:center;margin:0}
 @container (max-width:320px) {
   .categoria {padding:6px;gap:5px}
   .categoria svg {width:17px}
+}
+/* Con poca altura, colocar los controles junto a la lista de jugadores. */
+@container (min-width:560px) and (max-height:520px) {
+  #lobby {
+    display:grid;width:min(100%,900px);--margen:18px;
+    grid-template-columns:minmax(0,1fr) minmax(222px,1fr);
+    grid-template-rows:auto minmax(180px,1fr);gap:10px 20px
+  }
+  #lobby header {grid-column:1/-1}
+  #lobby .marca {font-size:32px}
+  #lobby .participantes {min-width:0;min-height:0;margin:0}
+  #lobby footer {align-self:center}
+  #btnPersonalizar {font-size:15px;gap:6px;padding-inline:8px}
+  #btnEmpezar {font-size:18px}
+  #resumen {font-size:14px;flex-wrap:wrap}
 }
 /* 03. Partida y barra de espera */
 #partida {--tema:#d0fa54;isolation:isolate;color:var(--tinta);background:var(--tema);transition:background .22s,color .22s}
@@ -376,18 +400,12 @@ dialog {
     --ancho:100dvh;--alto:100dvw;
     --arriba:var(--este);--abajo:var(--oeste);--izquierda:var(--norte);--derecha:var(--sur)
   }
-  #partida {width:var(--ancho);height:var(--alto);transform:rotate(90deg)}
+  #partida {width:100cqh;height:100cqw;transform:rotate(90deg)}
   dialog.dePartida:not(:has(#gestion:not([hidden]))) {
     inset:50% auto auto 50%;margin:0;
     transform:translate(-50%,-50%) rotate(90deg) translate(calc((var(--izq) - var(--der)) / 2),calc((var(--arriba) - var(--abajo)) / 2))
   }
 }
-#avisoRotacion {width:480px;padding:clamp(14px,5dvmin,24px)}
-#avisoRotacion::backdrop {background:var(--fondo);backdrop-filter:none}
-#avisoRotacion svg {color:var(--acento);margin-bottom:8px}
-#tituloRotacion {font-size:clamp(20px,6dvmin,26px)}
-#avisoRotacion p {margin:10px 0 14px}
-#avisoRotacion strong {font-size:15px}
 #dialogoEfectos[open] {
   --tema:#83f59b;display:flex;flex-direction:column;text-align:left;
   width:min(600px,90dvmax);padding:12px 20px 16px;overflow:hidden
