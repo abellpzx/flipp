@@ -64,12 +64,12 @@ export function iniciarOrientacion() {
       vista = nueva;
       pendiente = null;
       // Ignorar el viewport antiguo durante un giro y respetar el zoom del navegador.
-      const visible = visual && Math.abs(visual.width-ancho)<2 && visual.height>0 && visual.scale===1;
+      const visible = (nueva.teclado || document.activeElement?.type === "text") && visual && Math.abs(visual.width-ancho)<2 && visual.height>0 && visual.scale===1;
       const altura = visible ? Math.min(alto,visual.height) : alto;
       const y = visible ? Math.max(0,Math.min(alto-altura,visual.offsetTop)) : 0;
       raiz.style.setProperty("--ventana-ancho",ancho+"px");
       raiz.style.setProperty("--ventana-alto",altura+"px");
-      raiz.style.setProperty("--centro-y",(y+altura/2)+"px");
+      raiz.style.setProperty("--desplazamiento",y+"px");
       const eje = vista.vertical ? "vertical" : "horizontal";
       if (raiz.dataset.eje !== eje) raiz.dataset.eje = eje;
       aplicar();

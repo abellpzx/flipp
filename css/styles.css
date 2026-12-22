@@ -4,7 +4,7 @@
   --fondo:#14121f; --inicio-menu:#2d2347; --panel:#1e1b2d; --superficie:#2a263c; --borde:#39344c;
   --texto:#f7f5ff; --secundario:#aaa5bf; --acento:#d0fa54; --tinta:#171525;
   --espacio:clamp(12px,2.5dvmax,36px);
-  --ventana-ancho:100dvw;--ventana-alto:100dvh;--centro-y:50dvh;
+  --ventana-ancho:100dvw;--ventana-alto:100dvh;--desplazamiento:0px;
   --norte:env(safe-area-inset-top,0px);--sur:env(safe-area-inset-bottom,0px);
   --oeste:env(safe-area-inset-left,0px);--este:env(safe-area-inset-right,0px);
 }
@@ -37,11 +37,9 @@ button {justify-content:center}
 /* 02. Menús verticales */
 /* La superficie y los diálogos comparten centro y márgenes en sus ejes locales. */
 :where(#app),dialog {
-  position:fixed;inset:var(--centro-y) auto auto calc(var(--ventana-ancho) / 2);margin:0;
   --ancho:var(--ventana-ancho);--alto:var(--ventana-alto);--giro:0deg;
   --arriba:var(--norte);--abajo:var(--sur);--izquierda:var(--oeste);--derecha:var(--este);
   --izq:max(var(--espacio),var(--izquierda));--der:max(var(--espacio),var(--derecha));
-  transform:translate(-50%,-50%) rotate(var(--giro)) var(--ajuste,translate(0))
 }
 [data-giro="90"],[data-giro="-90"] {
   --ancho:var(--ventana-alto);--alto:var(--ventana-ancho)
@@ -53,12 +51,16 @@ button {justify-content:center}
   --giro:-90deg;--arriba:var(--oeste);--abajo:var(--este);--izquierda:var(--sur);--derecha:var(--norte)
 }
 #app {
-  width:var(--ancho);height:var(--alto);overflow:clip;
+  position:relative;top:var(--desplazamiento);
+  width:var(--ventana-ancho);height:var(--ventana-alto);overflow:clip;
   display:grid;grid-template:100% / 100%;place-items:center;container-type:size
 }
+/* El contenedor conserva las coordenadas del navegador incluso al volver de un giro. */
+#app > .pantalla {width:var(--ancho);height:var(--alto)}
+#app:is([data-giro="90"],[data-giro="-90"]) > :is(.menu,.pantalla) {transform:rotate(var(--giro))}
 .menu {
   --margen:clamp(16px,5.4vmin,30px);--vertical:20px;--vh-menu:calc(var(--alto) / 100);
-  display:flex;flex-direction:column;width:min(100%,520px);height:100%;container-type:size;
+  display:flex;flex-direction:column;width:min(var(--ancho),520px);height:var(--alto);container-type:size;
   padding:max(var(--vertical),var(--arriba)) max(var(--margen),var(--derecha))
     max(var(--vertical),var(--abajo)) max(var(--margen),var(--izquierda));
   overflow-y:auto;overscroll-behavior:contain
@@ -380,11 +382,19 @@ body:has(#netlify-badge, #netlify-drawer, #netlify-toolbar, [data-netlify-badge]
 
 /* 04. Diálogo y orientación */
 dialog {
-  --ajuste:translate(calc((var(--izq) - var(--der)) / 2),calc((var(--arriba) - var(--abajo)) / 2));
+  position:fixed;margin:auto;
+  inset:calc(var(--desplazamiento) + var(--arriba)) var(--der)
+    calc(100% - var(--ventana-alto) - var(--desplazamiento) + var(--abajo)) var(--izq);
   --disponible-x:calc(var(--ancho) - var(--izq) - var(--der));
   --disponible-y:calc(var(--alto) - var(--arriba) - var(--abajo) - 20px);
   max-width:var(--disponible-x);max-height:min(calc(var(--alto) * .9),var(--disponible-y));
   width:min(390px,90dvmax);padding:clamp(18px,5dvmin,30px);border:1px solid var(--borde);border-radius:24px;background:var(--panel);color:var(--texto);text-align:center}
+/* Dejar espacio al lado largo antes de rotar el diálogo nativo. */
+dialog:is([data-giro="90"],[data-giro="-90"]) {
+  inset:calc(var(--desplazamiento) - 100%) -100%
+    calc(0px - var(--ventana-alto) - var(--desplazamiento)) -100%;
+  transform:rotate(var(--giro)) translate(calc((var(--izq) - var(--der)) / 2),calc((var(--arriba) - var(--abajo)) / 2))
+}
 #dialogoEfectos[open] {
   --tema:#83f59b;display:flex;flex-direction:column;text-align:left;
   width:min(600px,90dvmax);padding:12px 20px 16px;overflow:hidden
@@ -499,7 +509,7 @@ dialog.menuModal {width:430px;max-height:var(--disponible-y)}
     background:linear-gradient(to bottom,var(--inicio-menu) max(8px,var(--norte)),var(--fondo) 58%);
   }
   .instalada[data-eje="vertical"] #barraEstado {
-    display:block;position:fixed;inset:0 0 auto;z-index:6;height:8px;
+    display:block;position:fixed;inset:0 0 auto;z-index:6;height:8px;pointer-events:none;
     background-color:var(--fondo-partida,var(--inicio-menu));transition:background-color .22s
   }
 }
