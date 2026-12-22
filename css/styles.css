@@ -267,7 +267,8 @@ h3 {display:flex;gap:9px;align-items:center;margin:0}
 .cierre #btnVolver {background:#ffffff10}
 #progreso {position:absolute;inset:0 0 auto;height:5px;background:#17152518;z-index:5}
 #barraProgreso {height:100%;background:currentColor;transform-origin:left;transform:scaleX(0)}
-#zonaCarta {position:absolute;inset:max(64px,calc(var(--arriba) + 56px)) max(6dvmax,var(--der)) max(35px,calc(var(--abajo) + 26px),calc(var(--distintivo,0px) + 24px)) max(6dvmax,var(--izq));display:flex;overflow:auto}
+/* El ancho de la carta se mantiene al medir el texto y durante la animación de entrada. */
+#zonaCarta {position:absolute;inset:max(64px,calc(var(--arriba) + 56px)) max(6dvmax,var(--der)) max(35px,calc(var(--abajo) + 26px),calc(var(--distintivo,0px) + 24px)) max(6dvmax,var(--izq));display:flex;overflow:auto;scrollbar-gutter:stable both-edges}
 #carta {text-align:center;margin:auto;width:100%;min-width:0;max-width:1250px}
 #etiquetaCarta {display:inline-flex;align-items:center;gap:7px;border-radius:100px;border:1.5px solid currentColor;padding:7px 15px;font-size:clamp(11px,2.5dvmin,17px);font-weight:850;letter-spacing:.11em;text-transform:uppercase}
 #cabeceraCarta {display:flex;justify-content:center;align-items:center}
@@ -373,7 +374,6 @@ body:has(#netlify-badge, #netlify-drawer, #netlify-toolbar, [data-netlify-badge]
   color:#fffaf0;
   background:radial-gradient(ellipse at 50% 35%,#7235bb,var(--tema) 62%,#200940);
 }
-#partida.especial.ruleta {background:radial-gradient(ellipse,var(--tema) 46%,#0007),var(--tema)}
 .especial::before {
   content:"";position:absolute;inset:5px;border:1px solid #ffe39475;border-radius:20px;
   pointer-events:none;box-shadow:inset 0 0 28px #ffcf521a;
@@ -415,7 +415,8 @@ dialog {max-width:none;width:min(390px,90dvmax);max-height:90dvmin;padding:clamp
 #tituloDecision {font-size:clamp(18px,5dvmin,24px)}
 #candidatos {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:16px 0 6px}
 #dialogoDecision button {width:100%;min-height:44px;background:var(--superficie);border-radius:12px;font-weight:700;overflow-wrap:anywhere}
-#candidatos button:last-child {color:var(--acento)}
+#candidatos:not(.fin-efecto) button:last-child {color:var(--acento)}
+#candidatos.fin-efecto {grid-template-columns:1fr}
 #dialogoDecision #cancelarDecision {background:transparent;color:var(--secundario)}
 dialog::backdrop {background:#0c0a18a8;backdrop-filter:blur(5px)}
 dialog p {margin:10px 0 22px;color:var(--secundario);line-height:1.45}

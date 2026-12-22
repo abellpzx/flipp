@@ -64,6 +64,8 @@ test("Hacienda y los fallos repetidos reducen la cantidad y anuncian el tope por
   t.mock.method(Math,"random",()=>0.999);
   const cartas = ["caos_008","virus_053","regla_global_004","regla_global_003","especial_021","especial_020"]
     .map((id,i)=>({...buscar(id),turnoFijo:i+1}));
+  // La segunda regla solo puede entrar después de finalizar la primera.
+  cartas[2].duracion = 1;
   const motor = crearMotor({...datos,cartas:[basica,...cartas]});
   for (const [i,id] of niveles.entries()) {
     motor.iniciar({...config,cantidad_castigo:id,tipo_castigo:"personalizado",personalizado:{singular:"reto",plural:"retos"}});
@@ -74,6 +76,9 @@ test("Hacienda y los fallos repetidos reducen la cantidad y anuncian el tope por
       assert.ok(c.texto.endsWith("Hasta "+max+" retos en total por persona."));
       assert.equal(c.fragmentos.map(f=>f.valor).join(""),c.texto);
     }
+    const finRegla = motor.siguienteCarta();
+    assert.equal(finRegla.etiqueta,"FIN DE REGLA");
+    assert.equal(finRegla.turno,3);
     assert.ok(motor.siguienteCarta().texto.includes([2,3,4,5][i]+" retos"));
     assert.equal(motor.siguienteCarta().penalizacion,max+" retos");
     assert.equal(motor.siguienteCarta().limiteBote,max);
@@ -99,8 +104,9 @@ test("el cambio de intensidad conserva los importes de efectos y misiones en cur
   const cierre = motor.siguienteCarta();
   assert.equal(cierre.intensidad,"normal");
   assert.equal(cierre.resultados[0].penalizacion,mision.penalizacion);
-  assert.equal(cierre.resultados[0].turno,12);
-  assert.equal(motor.siguienteCarta().turno,13);
+  assert.equal(cierre.turno,11);
+  assert.equal(cierre.resultados[0].turno,11);
+  assert.equal(motor.siguienteCarta().turno,12);
 });
 
 test("las preferencias antiguas empiezan sin progresión y Suave la desactiva",() => {

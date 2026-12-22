@@ -1,22 +1,29 @@
 import { nivelHumor, nivelesHot, prepararListas, opcionesHumor } from "./humor.js";
 import { nivelCastigo, nivelEnTurno, rangoCastigo, unidadCastigo, formatoCastigo, castigoPersonalizado } from "./castigos.js";
+import { equilibrio, elegirJugador, importesTraidor } from "./equilibrado.js";
 
 // 02. Motor local. No depende del DOM ni del almacenamiento.
 // ================================================================
 export function crearMotor(DATA) {
   const casino = new Set(["ruleta","dados","moneda","naipes","dadoSolo","dadoGrupo"]);
   let tipo_castigo;
-  let objetivo, progresivo, nivel, mazoExtra;
+  let objetivo, progresivo, nivel, mazoExtra, soloReglas;
   const fijas = new Map();
+  const activos = new Map();
+  const ultima = new Map();
+  const recienCurados = new Set();
+  const tokens = new WeakMap();
   let listas;
-  let jugadores, mazos, efectosActivos, turno, policia, decidir;
+  let jugadores, mazos, turno, policia, decidir;
   function finalizar() {
     policia = decidir = null;
     jugadores = [];
     mazos = [];
     fijas.clear();
     mazoExtra = null;
-    efectosActivos = [];
+    activos.clear();
+    ultima.clear();
+    recienCurados.clear();
     turno = 0;
   }
   finalizar();
@@ -38,12 +45,15 @@ export function crearMotor(DATA) {
     listas = prepararListas(DATA.variables ?? {},limite);
     const activas = Object.keys(DATA.categorias).filter(id => {
       if (id === "castigo_maximo") return objetivo.probabilidadHardcore > 0;
-      const cat = DATA.categorias[id];
-      return !cat.multijugador && (cat.siempreActiva || configuracion.categorias.includes(cat.activarCon ?? id));
+      return configuracion.categorias.includes(id);
     });
+    const ordinarias = activas.filter(id => id !== "castigo_maximo");
+    soloReglas = ordinarias.length === 1 && ordinarias[0] === "regla_global";
     // La primera categoría decide el mazo. Las demás son requisitos.
     const grupos = new Map(activas.map(id => [id, new Map()]));
-    for (const carta of DATA.cartas) {
+    for (const original of DATA.cartas) {
+      if (soloReglas && original.categorias[0] !== "regla_global") continue;
+      const carta = soloReglas && original.textoSoloReglas ? {...original,texto:original.textoSoloReglas} : original;
       if (carta.hot > hot || carta.humor > limite || jugadores.length < (carta.minJugadores ?? 2)) continue;
       if (!carta.turnoFijo && !carta.categorias.every(c => grupos.has(c))) continue;
       const opciones = opcionesHumor(carta,contarVariables(carta),listas,limite);
@@ -58,7 +68,7 @@ export function crearMotor(DATA) {
       const tipo = casino.has(carta.juego) ? "casino" :
         ["bomba","mision"].includes(carta.juego) ? carta.juego : "normal";
       if (!variantes.has(tipo)) {
-        const pesos = id === "especial" ? {normal:45,bomba:30,casino:25} : {normal:80,mision:20};
+        const pesos = id === "especial" ? equilibrio.especiales : equilibrio.variantes;
         variantes.set(tipo,{tipo,peso:pesos[tipo] || 1,niveles:new Map(),total:0,ultima:null});
       }
       const variante = variantes.get(tipo);
@@ -74,7 +84,8 @@ export function crearMotor(DATA) {
     for (const [id,variantes] of grupos) {
       if (!variantes.size) continue;
       const desdeTurno = DATA.categorias[id].desdeTurno ?? 1;
-      const mazo = {id,desdeTurno,variantes:[...variantes.values()]};
+      const mazo = {id,desdeTurno,peso:DATA.categorias[id].peso ?? 1,variantes:[...variantes.values()]};
+      for (const variante of mazo.variantes) variante.niveles = [...variante.niveles.values()];
       if (id === "castigo_maximo") mazoExtra = mazo;
       else mazos.push(mazo);
     }
@@ -99,9 +110,8 @@ export function crearMotor(DATA) {
     return opciones.find(v => (azar -= v.peso) < 0);
   }
 
-  function extraerDeVariante(variante) {
-    const niveles = [...variante.niveles.values()];
-    const libre = ({carta}) => !efectosActivos.some(e => e.id === carta.id);
+  function extraerDeVariante(variante,libre) {
+    const niveles = variante.niveles;
     // El mismo id puede alcanzar varios niveles según sus variables.
     const distinta = opcion => libre(opcion) && opcion.carta !== variante.ultima;
     const hayOtra = niveles.some(n => n.cartas.some(distinta));
@@ -126,15 +136,41 @@ export function crearMotor(DATA) {
     return opcion;
   }
 
-  function extraerCarta() {
-    // Un único sorteo independiente del número de categorías activas.
-    const disponibles = mazos.filter(m => turno >= m.desdeTurno);
-    const hardcore = nivel.probabilidadHardcore > 0 && mazoExtra && turno >= mazoExtra.desdeTurno
-      && Math.random() < nivel.probabilidadHardcore;
-    const grupo = hardcore ? mazoExtra : disponibles[entero(0,disponibles.length - 1)];
-    const opciones = grupo.variantes.filter(v => v.tipo !== "mision" ||
-      !efectosActivos.some(e => e.juego === "mision"));
-    return extraerDeVariante(ponderar(opciones));
+  // Calcular una sola vez por reparto las plazas y las personas disponibles.
+  function disponibilidad() {
+    const virus = new Set(), misiones = new Set();
+    let totalVirus = 0, reglas = 0;
+    for (const e of activos.values()) {
+      if (e.juego === "mision") misiones.add(e.afectados[0]);
+      else if (e.categorias[0] === "virus") {
+        totalVirus++;
+        for (const nombre of e.afectados) virus.add(nombre);
+      } else if (e.categorias[0] === "regla_global") reglas++;
+    }
+    const n = jugadores.length;
+    function libre({carta}) {
+      if (activos.has(carta.id)) return false;
+      if (carta.juego === "mision") return misiones.size < equilibrio.maxMisiones(n);
+      if (carta.categorias[0] === "virus") {
+        return totalVirus < equilibrio.maxVirus(n) && n - virus.size >= (carta.afectados ?? 1);
+      }
+      return carta.categorias[0] !== "regla_global" || reglas < equilibrio.maxReglas;
+    }
+    return {libre,virus,misiones};
+  }
+
+  function extraerCarta(ronda,intensidad,libre) {
+    const fija = fijas.get(ronda);
+    if (fija && libre(fija)) return fija;
+    const viable = v => v.niveles.some(n => n.cartas.some(libre));
+    const disponible = m => ronda >= m.desdeTurno && m.variantes.some(viable);
+    const normales = mazos.filter(disponible);
+    // No repetir el sorteo Hardcore al resolver por adelantado un efecto.
+    if (!normales.length) return null;
+    const hardcore = intensidad.probabilidadHardcore > 0 && mazoExtra && disponible(mazoExtra)
+      && Math.random() < intensidad.probabilidadHardcore;
+    const grupo = hardcore ? mazoExtra : ponderar(normales);
+    return extraerDeVariante(ponderar(grupo.variantes.filter(viable)),libre);
   }
 
   // Solo se reconocen marcadores completos. Los valores no se vuelven a interpretar.
@@ -143,7 +179,11 @@ export function crearMotor(DATA) {
   const castigos = new Set(["{cantidad_castigo}","{tipo_castigo}","{tipo_castigo_plural}","{castigo_maximo}"]);
 
   function marcadores(carta) {
-    return new Set([carta.texto, carta.detalle || "", carta.textoFin || "", carta.pista || ""].flatMap(t => t.match(patron) || []));
+    if (!tokens.has(carta)) {
+      const textos = [carta.texto, carta.detalle || "", carta.textoFin || "", carta.pista || ""];
+      tokens.set(carta,new Set(textos.flatMap(t => t.match(patron) || [])));
+    }
+    return tokens.get(carta);
   }
 
   // Las claves literales tienen prioridad sobre los índices de una lista.
@@ -161,11 +201,38 @@ export function crearMotor(DATA) {
     return cantidades;
   }
 
-  function asignarVariables({carta,humor,elevan},perfil) {
+  function repartirJugadores(carta,valores,{virus,misiones}) {
+    const mision = carta.juego === "mision";
+    const esVirus = !mision && carta.categorias[0] === "virus";
+    const obligados = mision ? 1 : esVirus ? carta.afectados ?? 1 : 0;
+    const usados = new Set();
+    // Repartir primero las obligaciones, luego las meras referencias a otros jugadores.
+    for (const token of ["{J1}","{J2}","{J3}","{J4}"]) {
+      if (!marcadores(carta).has(token) || (carta.eleccion && token === "{J2}")) continue;
+      let candidatos = jugadores.filter(n => !usados.has(n));
+      if (usados.size < obligados) {
+        const ocupados = mision ? misiones : virus;
+        const otros = mision ? virus : misiones;
+        candidatos = candidatos.filter(n => !ocupados.has(n));
+        if (esVirus) {
+          const descansados = candidatos.filter(n => !recienCurados.has(n));
+          if (descansados.length) candidatos = descansados;
+        }
+        const sinEfectos = candidatos.filter(n => !otros.has(n));
+        if (sinEfectos.length) candidatos = sinEfectos;
+      }
+      const nombre = elegirJugador(candidatos,ultima,jugadores.length);
+      if (nombre === undefined) throw new Error("Faltan participantes para " + carta.id);
+      usados.add(nombre);
+      valores.set(token,nombre);
+      ultima.set(nombre,turno);
+    }
+    recienCurados.clear();
+  }
+
+  function asignarVariables({carta,humor,elevan},cantidad,estado) {
     // Si la plantilla es más suave, una de sus variables debe alcanzar el nivel sorteado.
     const forzar = humor > carta.humor ? elevan[entero(0,elevan.length-1)] : null;
-    // Un único sorteo para todas las alternativas, pistas y cierres de la carta.
-    const cantidad = entero(...rangoCastigo(nivel,perfil));
     const maximo = carta.categorias[0] === "castigo_maximo" || nivel.id === "hardcore"
       ? "el castigo máximo" : formatoCastigo(tipo_castigo,nivel.max);
     const valores = new Map([
@@ -175,13 +242,9 @@ export function crearMotor(DATA) {
       ["{castigo_maximo}",maximo]
     ]);
     const disponibles = new Map();
-    let bolsa = [];
+    repartirJugadores(carta,valores,estado);
     for (const token of marcadores(carta)) {
-      if (castigos.has(token)) continue;
-      if (participante.test(token)) {
-        if (!bolsa.length) bolsa = barajar(jugadores);
-        valores.set(token,bolsa.pop());
-      } else {
+      if (!castigos.has(token) && !participante.test(token)) {
         const clave = claveLista(token);
         const nivelLista = listas.get(clave).niveles[humor];
         const primera = !disponibles.has(clave);
@@ -214,23 +277,22 @@ export function crearMotor(DATA) {
   }
 
   function registrarEfecto(carta,nombres,contenido) {
-    const turnosRestantes = resolverDuracion(carta.duracion);
-    if (!turnosRestantes || !carta.textoFin) return;
+    if (soloReglas || !carta.textoFin) return;
+    const duracion = resolverDuracion(carta.duracion);
+    if (!duracion) return;
     const etiquetaFin = carta.etiquetaFin || (
       carta.categorias.includes("virus") ? "FIN DE VIRUS" :
       carta.categorias.includes("regla_global") ? "FIN DE REGLA" : "GIRO DE GUIÓN"
     );
     const efecto = {
-      id:carta.id, categorias:carta.categorias, turnosRestantes, etiquetaFin, juego:carta.juego,
-      penalizacion:contenido.penalizacion, inmediato:turnosRestantes === 1,
-      revelar() {
-        const resultado = sustituirVariables(carta.textoFin,nombres);
-        if (nombres.has("{color_ruleta}")) resultado.colorRuleta = nombres.get("{color_ruleta}");
-        return resultado;
-      }
+      id:carta.id, categorias:carta.categorias, etiquetaFin, juego:carta.juego,
+      hasta:turno + duracion - 1, prioridad:duracion === 1 ? 2 : carta.cierrePrioritario ? 1 : 0,
+      penalizacion:contenido.penalizacion,
+      afectados:carta.afectados === 2 ? [nombres.get("{J1}"),nombres.get("{J2}")] : [nombres.get("{J1}")],
+      revelar:() => sustituirVariables(carta.textoFin,nombres)
     };
     if (carta.juego === "mision") {
-      contenido.pista += "\nTienes " + turnosRestantes + " rondas. No vale pedirlo directamente. Si adivinan tu misión, pierdes.";
+      contenido.pista += "\nTienes " + duracion + " rondas contando esta. No vale pedirlo directamente. Si adivinan tu misión, pierdes.";
     }
     // Conservar solo la parte pública, sin volver a sortear jugadores ni castigos.
     const categoria = carta.categorias[0];
@@ -242,29 +304,50 @@ export function crearMotor(DATA) {
       contenido.opciones = [carta.eleccion, ...candidatos, "Pasar"];
       decidir = indice => {
         const elegido = candidatos[indice-1];
-        if (elegido) nombres.set("{J2}",elegido);
-        else efectosActivos.splice(efectosActivos.indexOf(efecto),1);
+        if (elegido) {
+          nombres.set("{J2}",elegido);
+          ultima.set(elegido,turno);
+        } else activos.delete(carta.id);
       };
     }
-    // El giro o la respuesta de la última carta va antes de los avisos anteriores.
-    if (efecto.inmediato || carta.cierrePrioritario) efectosActivos.unshift(efecto);
-    else efectosActivos.push(efecto);
+    activos.set(carta.id,efecto);
   }
 
-  function avanzarEfectos() {
-    for (const efecto of efectosActivos) {
-      efecto.turnosRestantes = Math.max(0,efecto.turnosRestantes - 1);
+  function cerrarEfectos(anticipado) {
+    const vencidos = [];
+    for (const e of activos.values()) {
+      if (e.hasta > turno && e !== anticipado) continue;
+      activos.delete(e.id);
+      if (e.publico?.categoria === "virus") {
+        for (const nombre of e.afectados) recienCurados.add(nombre);
+      }
+      vencidos.push(e);
     }
-    // Los virus caducan en su turno aunque coincidan con un giro u otro virus.
-    const vencidos = efectosActivos.filter(e => e.turnosRestantes === 0);
-    efectosActivos = efectosActivos.filter(e => e.turnosRestantes > 0);
-    return vencidos;
+    // Mostrar el giro inmediato primero, con todos los efectos vencidos ya retirados.
+    return vencidos.sort((a,b) => b.prioridad - a.prioridad).map(pantallaCierre);
   }
 
   function efectosVisibles() {
-    return efectosActivos.filter(e => e.publico).map(e => ({
-      ...e.publico, rondas:e.turnosRestantes
-    }));
+    const visibles = [];
+    for (const e of activos.values()) {
+      if (e.publico) visibles.push({...e.publico,rondas:e.hasta - turno + 1});
+    }
+    return visibles;
+  }
+
+  // En partidas solo de efectos el grupo decide cuál terminar. No listar misiones.
+  function elegirFin() {
+    const opciones = [...activos.values()].filter(e => e.publico);
+    if (!opciones.length) throw new Error("No hay cartas disponibles para esta ronda.");
+    decidir = indice => opciones[indice-1];
+    return {
+      tipo:"limite", turno, intensidad:nivel.id, policia, resultados:[],
+      categoriaPrincipal:opciones[0].publico.categoria, color:DATA.categorias[opciones[0].publico.categoria].color,
+      texto:"Todos los efectos disponibles están en juego. Elegid uno para terminarlo y seguir jugando.",
+      opciones:["Finalizar efecto",...opciones.map(e => e.publico.categoria === "regla_global"
+        ? "Regla global" : "Virus · " + e.afectados.join(" y "))],
+      efectosVisibles:efectosVisibles()
+    };
   }
 
   function pantallaCierre(efecto) {
@@ -279,22 +362,26 @@ export function crearMotor(DATA) {
 
   function siguienteCarta(indice) {
     if (!mazos.length) throw new Error("No hay partida en curso.");
-    decidir?.(indice);
+    const anticipado = decidir?.(indice);
     decidir = null;
+    const [primero,...resultados] = cerrarEfectos(anticipado);
+    if (primero) return {...primero,resultados};
+    // Solo consumir una ronda cuando ya haya una nueva carta que mostrar.
+    const estado = disponibilidad();
+    const proximo = nivelEnTurno(objetivo,progresivo,turno + 1);
+    const opcion = extraerCarta(turno + 1,proximo,estado.libre);
+    if (!opcion) return elegirFin();
     turno++;
-    nivel = nivelEnTurno(objetivo,progresivo,turno);
-    const fija = fijas.get(turno);
-    const pendientes = avanzarEfectos();
-    // Los resultados simultáneos se leen por separado sin consumir turnos.
-    const vencido = !fija || pendientes[0]?.inmediato ? pendientes.shift() : null;
-    const resultados = pendientes.map(pantallaCierre);
-    if (!fija && vencido) return {...pantallaCierre(vencido), resultados};
-    const opcion = fija || extraerCarta();
+    nivel = proximo;
     const {carta,humor} = opcion;
     const categoriaPrincipal = carta.categorias[0];
     const categoria = DATA.categorias[categoriaPrincipal];
     const perfil = carta.perfilCastigo ?? categoria.perfilCastigo ?? "normal";
-    const nombres = asignarVariables(opcion,perfil);
+    // Un único sorteo para todas las alternativas, pistas y cierres de la carta.
+    const sorteo = entero(...rangoCastigo(nivel,perfil));
+    const traidor = carta.juego === "traidor" ? importesTraidor(sorteo) : null;
+    const cantidad = traidor?.completo ?? sorteo;
+    const nombres = asignarVariables(opcion,cantidad,estado);
     if (carta.policia) policia = nombres.get("{J1}");
     const contenido = sustituirVariables(carta.texto,nombres);
     if (perfil === "acumulativo") {
@@ -317,22 +404,24 @@ export function crearMotor(DATA) {
       contenido.tipo_castigo = tipo_castigo;
       contenido.penalizacion = carta.texto.includes("{castigo_maximo}")
         ? nombres.get("{castigo_maximo}")
-        : formatoCastigo(tipo_castigo,Number(nombres.get("{cantidad_castigo}")));
+        : formatoCastigo(tipo_castigo,cantidad);
       if (carta.juego === "naipes") contenido.limiteBote = nivel.max;
+      if (traidor) {
+        contenido.pacto = formatoCastigo(tipo_castigo,traidor.pacto);
+        contenido.doble = formatoCastigo(tipo_castigo,traidor.doble);
+      }
       contenido.protagonistas = [nombres.get("{J1}"),nombres.get("{J2}")];
     }
     if (carta.pista) contenido.pista = sustituirVariables(carta.pista,nombres).texto;
     registrarEfecto(carta,nombres,contenido);
     const pantalla = {
-      id:carta.id, tipo:"normal", intensidad:nivel.id, humor, hot:carta.hot, categorias:[...carta.categorias],
+      id:carta.id, tipo:"normal", soloReglas, intensidad:nivel.id, humor, hot:carta.hot, categorias:[...carta.categorias],
       categoriaPrincipal, familia:carta.familia, etiqueta:categoria.nombre,
       subcategoria:["tabu","mimica"].includes(categoriaPrincipal) ? categoriaPrincipal :
         casino.has(carta.juego) ? "casino" : carta.policia ? "policia" : carta.juego ?? carta.familia,
       policia,
       color:categoria.color, ...contenido, turno, efectosVisibles:efectosVisibles()
     };
-    // Si coincide con el brindis fijo, enseñar primero el giro sin perder el brindis.
-    if (vencido) return {...pantallaCierre(vencido), resultados:[pantalla,...resultados]};
     return {...pantalla,resultados};
   }
   return Object.freeze({iniciar,siguienteCarta,finalizar});

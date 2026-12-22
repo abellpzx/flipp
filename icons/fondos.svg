@@ -67,11 +67,6 @@
     <rect x="24" y="77" width="57" height="19" rx="5"/>
   </symbol>
 
-  <!-- Hot utiliza también la llama del indicador de castigos. -->
-  <symbol id="labios" viewBox="0 0 100 100">
-    <path d="M2 48C19 43 29 10 50 27C71 10 81 43 98 48C74 56 62 40 50 45C38 40 26 56 2 48ZM3 53C22 59 36 53 50 53C64 53 78 59 97 53C72 89 28 89 3 53Z"/>
-  </symbol>
-
   <!-- Virus -->
   <symbol id="virus" viewBox="0 0 100 100">
     <g fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round">

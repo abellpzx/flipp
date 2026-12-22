@@ -46,25 +46,13 @@ async function prepararVentana() {
 
 prepararVentana();
 
-function sesionLocal(datos) {
-  const motor = crearMotor(datos);
-  const esHost = true;
-
-  // Fase 2. Sustituir este adaptador por el cliente WebSocket.
-  async function pedirSiguienteCarta(indice) {
-    return motor.siguienteCarta(indice);
-  }
-
-  return {esHost, iniciarPartida:motor.iniciar, finalizarPartida:motor.finalizar, pedirSiguienteCarta};
-}
-
 async function iniciar() {
   const bienvenida = prepararBienvenida();
   const respuesta = await fetch("./data/cartas.jsonc");
   if (!respuesta.ok) throw new Error("No se pudo leer el mazo.");
   const datos = globalThis.leerCartas(await respuesta.text());
   if (!datos.categorias?.basica || !datos.cartas?.length) throw new Error("Mazo incompleto.");
-  iniciarInterfaz(datos, sesionLocal(datos));
+  iniciarInterfaz(datos, crearMotor(datos));
   await bienvenida;
   document.getElementById("app").removeAttribute("inert");
 }

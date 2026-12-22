@@ -330,6 +330,7 @@
 },
   // 2. CARTAS. Usa el nombre de la primera categoría y un número consecutivo de tres cifras desde 001.
   // Añade las cartas nuevas al final de su categoría con el siguiente número libre.
+  // Un virus afecta a J1 salvo que afectados sea 2 (J1 y J2). textoSoloReglas omite la duración de la regla.
   // minJugadores evita repartir papeles simultáneos a una misma persona.
   // humor: 0 neutro, 1 Básica, 2 Gamberra, 3 Sin filtro, 4 Cancelable.
   // hot: 0 sin contenido picante, 1 Hot, 2 Muy Hot. Ambos límites son acumulativos.
@@ -932,7 +933,7 @@
 
     // ── 09 · VIRUS [virus] ──
     // Efectos personales y compartidos
-    {"id":"virus_001","categorias":["virus"],"humor":1,"hot":0,"texto":"{J1} y {J2}, intercambiad nombres, voces y gestos durante 5 rondas. Quien responda a su nombre real recibe {cantidad_castigo} {tipo_castigo}.","duracion":5,"cierrePrioritario":true,"textoFin":"{J1} y {J2}, cada cual a su cuerpo. Sin devoluciones.","etiquetaFin":"FIN DE VIRUS"},
+    {"id":"virus_001","afectados":2,"categorias":["virus"],"humor":1,"hot":0,"texto":"{J1} y {J2}, intercambiad nombres, voces y gestos durante 5 rondas. Quien responda a su nombre real recibe {cantidad_castigo} {tipo_castigo}.","duracion":5,"cierrePrioritario":true,"textoFin":"{J1} y {J2}, cada cual a su cuerpo. Sin devoluciones.","etiquetaFin":"FIN DE VIRUS"},
     {"id":"virus_002","categorias":["virus"],"humor":1,"hot":0,"texto":"Un guiño por ronda durante 5 rondas. Empieza {J1}. Si te guiñan, recibes {cantidad_castigo} {tipo_castigo}. En la siguiente ronda te toca guiñar.","duracion":5,"cierrePrioritario":true,"textoFin":"¡Alto el fuego! El próximo guiño ya es por vicio.","etiquetaFin":"FIN DE VIRUS"},
     {"id":"virus_003","categorias":["virus"],"perfilCastigo":"normal","humor":1,"hot":0,"texto":"{J1}, cada vez que se ría {J2}, suelta una carcajada de villano. Son 4 rondas contando esta.","duracion":4,"textoFin":"{J1}, fin de la risa malvada. ¿Fallaste? Recibes {cantidad_castigo} {tipo_castigo}. ¿Ningún fallo? Reparte {cantidad_castigo} {tipo_castigo}.","etiquetaFin":"FIN DE VIRUS"},
     {"id":"virus_004","categorias":["virus"],"perfilCastigo":"acumulativo","humor":1,"hot":0,"texto":"{J1}, termina cada frase con «majestad». Si fallas, recibes {cantidad_castigo} {tipo_castigo}.","duracion":[4,10],"textoFin":"{J1}, ya puedes hablar normal, majestad.","etiquetaFin":"FIN DE VIRUS"},
@@ -944,7 +945,7 @@
     {"id":"virus_010","categorias":["virus"],"perfilCastigo":"acumulativo","humor":1,"hot":0,"texto":"{J1}, habla como un pirata. Llama «grumete» a todo el mundo. Si fallas, recibes {cantidad_castigo} {tipo_castigo}.","duracion":[4,10],"textoFin":"¡Tierra firme, {J1}! Adiós, grumetes.","etiquetaFin":"FIN DE VIRUS"},
     {"id":"virus_011","categorias":["virus"],"perfilCastigo":"acumulativo","humor":1,"hot":0,"texto":"{J1}, copia la voz y los gestos de {personaje}. Si fallas, recibes {cantidad_castigo} {tipo_castigo}.","duracion":[4,10],"textoFin":"{J1}, se acabó el papel de {personaje}.","etiquetaFin":"FIN DE VIRUS"},
     {"id":"virus_012","categorias":["virus"],"perfilCastigo":"acumulativo","humor":1,"hot":0,"texto":"{J1}, imita a {famoso} siempre que hables. Si fallas, recibes {cantidad_castigo} {tipo_castigo}.","duracion":[4,10],"textoFin":"{J1}, se acabó el contrato de doble de {famoso}.","etiquetaFin":"FIN DE VIRUS"},
-    {"id":"virus_013","categorias":["virus"],"humor":2,"hot":0,"texto":"{J1} y {J2}, si castigan a uno, el otro recibe lo mismo. Sin duplicar ni encadenar.","duracion":[4,10],"textoFin":"{J1} y {J2}, divorcio exprés. Cada cual paga lo suyo.","etiquetaFin":"FIN DE VIRUS"},
+    {"id":"virus_013","afectados":2,"categorias":["virus"],"humor":2,"hot":0,"texto":"{J1} y {J2}, si castigan a uno, el otro recibe lo mismo. Sin duplicar ni encadenar.","duracion":[4,10],"textoFin":"{J1} y {J2}, divorcio exprés. Cada cual paga lo suyo.","etiquetaFin":"FIN DE VIRUS"},
     {"id":"virus_014","categorias":["virus"],"perfilCastigo":"acumulativo","humor":1,"hot":0,"texto":"{J1}, mete una palabra en inglés en cada frase. Si fallas, recibes {cantidad_castigo} {tipo_castigo}.","duracion":[4,10],"textoFin":"{J1}, fin del Erasmus de garrafón.","etiquetaFin":"FIN DE VIRUS"},
     {"id":"virus_015","categorias":["virus"],"perfilCastigo":"acumulativo","humor":2,"hot":0,"texto":"{J1}, eres el abogado de {J2}. Por cada cagada suya grita «¡Protesto!» y pon una excusa. Si fallas, recibes {cantidad_castigo} {tipo_castigo}.","duracion":[4,10],"textoFin":"{J1}, que {J2} se busque un abogado de verdad.","etiquetaFin":"FIN DE VIRUS"},
     {"id":"virus_016","categorias":["virus"],"perfilCastigo":"acumulativo","humor":1,"hot":0,"texto":"{J1}, ¿alguien se ríe? Di «¡Ese chiste era mío!». Si fallas, recibes {cantidad_castigo} {tipo_castigo}.","duracion":[4,10],"textoFin":"{J1}, se acabó el monopolio de la comedia.","etiquetaFin":"FIN DE VIRUS"},
@@ -958,24 +959,24 @@
     {"id":"virus_024","categorias":["virus"],"humor":4,"hot":0,"texto":"{J1}, tararea una marcha fúnebre con cada carta nueva. Si fallas, recibes {cantidad_castigo} {tipo_castigo}.","duracion":[4,10],"textoFin":"{J1}, para la música. Ha resucitado.","etiquetaFin":"FIN DE VIRUS"},
     {"id":"virus_025","categorias":["virus"],"perfilCastigo":"acumulativo","humor":2,"hot":0,"texto":"{J1}, habla de ti en tercera persona. Cada «yo» te cuesta {cantidad_castigo} {tipo_castigo}.","duracion":[4,10],"textoFin":"{J1}, ya puedes decir «yo», ególatra.","etiquetaFin":"FIN DE VIRUS"},
     {"id":"virus_026","categorias":["virus"],"perfilCastigo":"acumulativo","humor":1,"hot":0,"texto":"{J1}, ¿alguien le habla a {J2}? Pregúntale «¿Tiene cita?». Si fallas, recibes {cantidad_castigo} {tipo_castigo}.","duracion":[4,10],"textoFin":"{J1}, fin del turno. Que se apañe {J2}.","etiquetaFin":"FIN DE VIRUS"},
-    {"id":"virus_027","categorias":["virus"],"perfilCastigo":"acumulativo","humor":1,"hot":0,"texto":"{J1} y {J2}, acabad las frases del otro. Si uno termina la suya, {cantidad_castigo} {tipo_castigo} cada uno.","duracion":[4,10],"textoFin":"{J1} y {J2}, volved a pensar por separado. Suerte.","etiquetaFin":"FIN DE VIRUS"},
+    {"id":"virus_027","afectados":2,"categorias":["virus"],"perfilCastigo":"acumulativo","humor":1,"hot":0,"texto":"{J1} y {J2}, acabad las frases del otro. Si uno termina la suya, {cantidad_castigo} {tipo_castigo} cada uno.","duracion":[4,10],"textoFin":"{J1} y {J2}, volved a pensar por separado. Suerte.","etiquetaFin":"FIN DE VIRUS"},
     {"id":"virus_028","categorias":["virus"],"perfilCastigo":"acumulativo","humor":1,"hot":0,"texto":"{J1}, al decir «no» mueve un dedo como una abuela y di «¡Ay, ay, ay!». Si fallas, recibes {cantidad_castigo} {tipo_castigo}.","duracion":[4,10],"textoFin":"{J1}, ya puedes decir «no» sin sermón.","etiquetaFin":"FIN DE VIRUS"},
     {"id":"virus_029","categorias":["virus"],"perfilCastigo":"acumulativo","humor":1,"hot":0,"texto":"{J1}, ¿oyes tu nombre? Ponte firme y grita «¡Presente, mi sargento!». Si fallas, recibes {cantidad_castigo} {tipo_castigo}.","duracion":[4,10],"textoFin":"{J1}, puedes romper filas.","etiquetaFin":"FIN DE VIRUS"},
     {"id":"virus_030","categorias":["virus"],"perfilCastigo":"acumulativo","humor":2,"hot":0,"texto":"{J1}, ¿alguien dice «qué»? Mano al pecho y contesta «¡Que te quiero, coño!». Si fallas, recibes {cantidad_castigo} {tipo_castigo}.","duracion":[4,10],"textoFin":"{J1}, se acabó la declaración de amor colectiva.","etiquetaFin":"FIN DE VIRUS"},
     {"id":"virus_031","categorias":["virus"],"perfilCastigo":"acumulativo","humor":2,"hot":0,"texto":"{J1}, ¿oyes un número? Canta «¡Bingo!» y aplaude 2 veces. Si fallas, recibes {cantidad_castigo} {tipo_castigo}.","duracion":[4,10],"textoFin":"{J1}, se cierra el bingo. El premio era una mierda.","etiquetaFin":"FIN DE VIRUS"},
-    {"id":"virus_032","categorias":["virus"],"perfilCastigo":"acumulativo","humor":1,"hot":0,"texto":"{J1}, acaba cada frase con «cambio». {J2}, responde «recibido» con voz de robot. Quien falle recibe {cantidad_castigo} {tipo_castigo}.","duracion":[4,10],"textoFin":"{J1} y {J2}, cambio y corto.","etiquetaFin":"FIN DE VIRUS"},
-    {"id":"virus_033","categorias":["virus"],"perfilCastigo":"acumulativo","humor":1,"hot":0,"texto":"{J1} y {J2}, cuando os miréis, uno grita «¡Tierra!» y el otro «¡A la vista!». Si falláis, {cantidad_castigo} {tipo_castigo} cada uno.","duracion":[4,10],"textoFin":"{J1} y {J2}, ya podéis miraros. América está a salvo.","etiquetaFin":"FIN DE VIRUS"},
+    {"id":"virus_032","afectados":2,"categorias":["virus"],"perfilCastigo":"acumulativo","humor":1,"hot":0,"texto":"{J1}, acaba cada frase con «cambio». {J2}, responde «recibido» con voz de robot. Quien falle recibe {cantidad_castigo} {tipo_castigo}.","duracion":[4,10],"textoFin":"{J1} y {J2}, cambio y corto.","etiquetaFin":"FIN DE VIRUS"},
+    {"id":"virus_033","afectados":2,"categorias":["virus"],"perfilCastigo":"acumulativo","humor":1,"hot":0,"texto":"{J1} y {J2}, cuando os miréis, uno grita «¡Tierra!» y el otro «¡A la vista!». Si falláis, {cantidad_castigo} {tipo_castigo} cada uno.","duracion":[4,10],"textoFin":"{J1} y {J2}, ya podéis miraros. América está a salvo.","etiquetaFin":"FIN DE VIRUS"},
     {"id":"virus_034","categorias":["virus"],"perfilCastigo":"acumulativo","humor":1,"hot":0,"texto":"{J1}, canta todo lo que digas. Si hablas normal, recibes {cantidad_castigo} {tipo_castigo}.","duracion":[4,10],"textoFin":"{J1}, se acabó el musical. Nadie ha pedido un bis.","etiquetaFin":"FIN DE VIRUS"},
     {"id":"virus_035","categorias":["virus"],"perfilCastigo":"acumulativo","humor":1,"hot":0,"texto":"{J1}, cada vez que digas «yo» saca pecho e imita 2 trompetas. Si fallas, recibes {cantidad_castigo} {tipo_castigo}.","duracion":[4,10],"textoFin":"{J1}, tu ego ha despedido a la banda.","etiquetaFin":"FIN DE VIRUS"},
     {"id":"virus_036","categorias":["virus"],"perfilCastigo":"acumulativo","humor":1,"hot":0,"texto":"{J1}, antes de preguntar levanta la mano y di «Profe, ¿esto entra en el examen?». Si fallas, recibes {cantidad_castigo} {tipo_castigo}.","duracion":[4,10],"textoFin":"{J1}, ha sonado el timbre. Al recreo.","etiquetaFin":"FIN DE VIRUS"},
     {"id":"virus_037","categorias":["virus"],"perfilCastigo":"acumulativo","humor":2,"hot":0,"texto":"{J1}, ¿oyes «vale»? Mira al vacío y susurra «Eso mismo dijo mi ex». Si fallas, recibes {cantidad_castigo} {tipo_castigo}.","duracion":[4,10],"textoFin":"{J1}, ya lo has superado. O eso dices.","etiquetaFin":"FIN DE VIRUS"},
-    {"id":"virus_038","categorias":["virus"],"perfilCastigo":"acumulativo","humor":2,"hot":0,"texto":"{J1} y {J2}, sois un dúo de reguetón. Si uno acaba de hablar, el otro grita «¡Dale, papi!» o «¡Prrra!». Cada fallo cuesta {cantidad_castigo} {tipo_castigo}.","duracion":[4,10],"textoFin":"{J1} y {J2}, el dúo se separa por diferencias de talento.","etiquetaFin":"FIN DE VIRUS"},
+    {"id":"virus_038","afectados":2,"categorias":["virus"],"perfilCastigo":"acumulativo","humor":2,"hot":0,"texto":"{J1} y {J2}, sois un dúo de reguetón. Si uno acaba de hablar, el otro grita «¡Dale, papi!» o «¡Prrra!». Cada fallo cuesta {cantidad_castigo} {tipo_castigo}.","duracion":[4,10],"textoFin":"{J1} y {J2}, el dúo se separa por diferencias de talento.","etiquetaFin":"FIN DE VIRUS"},
     {"id":"virus_039","categorias":["virus"],"perfilCastigo":"acumulativo","humor":1,"hot":0,"texto":"{J1}, mueve los labios cuando hable {J2}. Si te pilla con la boca cerrada, recibes {cantidad_castigo} {tipo_castigo}.","duracion":[4,10],"textoFin":"{J1}, se acabó el doblaje de {J2}.","etiquetaFin":"FIN DE VIRUS"},
 
     // Personajes y manías
     {"id":"virus_040","categorias":["virus"],"perfilCastigo":"acumulativo","humor":1,"hot":0,"texto":"El mentiroso. {J1}, responde mal en menos de 3 s. Cada acierto o retraso te cuesta {cantidad_castigo} {tipo_castigo}.","duracion":[4,10],"textoFin":"{J1}, ya puedes decir la verdad. Si te acuerdas.","etiquetaFin":"FIN DE VIRUS"},
     {"id":"virus_041","categorias":["virus"],"perfilCastigo":"acumulativo","humor":1,"hot":0,"texto":"{J1}, ni «sí», ni «no», ni «vale». Tampoco vale responder con la cabeza. Cada fallo cuesta {cantidad_castigo} {tipo_castigo}.","duracion":[4,10],"textoFin":"{J1}, ya puedes decir que sí. O que no.","etiquetaFin":"FIN DE VIRUS"},
-    {"id":"virus_042","categorias":["virus"],"perfilCastigo":"acumulativo","humor":1,"hot":0,"texto":"{J1}, habla en un idioma inventado. {J2}, traduce cada frase. Quien falle recibe {cantidad_castigo} {tipo_castigo}.","duracion":4,"textoFin":"{J1} y {J2}, traductor desconectado.","etiquetaFin":"FIN DE VIRUS"},
+    {"id":"virus_042","afectados":2,"categorias":["virus"],"perfilCastigo":"acumulativo","humor":1,"hot":0,"texto":"{J1}, habla en un idioma inventado. {J2}, traduce cada frase. Quien falle recibe {cantidad_castigo} {tipo_castigo}.","duracion":4,"textoFin":"{J1} y {J2}, traductor desconectado.","etiquetaFin":"FIN DE VIRUS"},
     {"id":"virus_043","categorias":["virus"],"perfilCastigo":"acumulativo","humor":1,"hot":0,"texto":"{J1}, eres el eco de {J2}. Repite su última palabra con voz ridícula. Cada fallo cuesta {cantidad_castigo} {tipo_castigo}.","duracion":[4,10],"textoFin":"{J1}, se acabó el eco… eco…","etiquetaFin":"FIN DE VIRUS"},
     {"id":"virus_044","categorias":["virus"],"perfilCastigo":"acumulativo","humor":1,"hot":0,"texto":"El interrogador. {J1}, habla solo con preguntas. Cada fallo cuesta {cantidad_castigo} {tipo_castigo}.","duracion":[4,10],"textoFin":"{J1}, ¿se acabó el interrogatorio? Se acabó.","etiquetaFin":"FIN DE VIRUS"},
     {"id":"virus_045","categorias":["virus"],"perfilCastigo":"acumulativo","humor":3,"hot":0,"texto":"Ministerio de Igualdad. {J1}, habla en inclusivo. Usa «elle», «todes» y «amigues». Cada fallo cuesta {cantidad_castigo} {tipo_castigo}.","duracion":[4,10],"textoFin":"{J1}, fin del ministerio. Gracias a todes.","etiquetaFin":"FIN DE VIRUS"},
@@ -1016,7 +1017,7 @@
     {"id":"virus_076","categorias":["virus"],"perfilCastigo":"normal","humor":4,"hot":0,"juego":"mision","minJugadores":2,"pista":"Consigue que alguien te explique cómo se haría pasar por muerto.","duracion":[5,10],"etiquetaFin":"FIN DE MISIÓN","textoFin":"{J1}, esta era tu misión:\nConsigue que alguien te explique cómo se haría pasar por muerto.\n¿Lo has conseguido sin que la adivinen?","texto":"{J1}, mira el móvil a solas."},
 
     // ── 10 · REGLA GLOBAL [regla_global] ──
-    {"id":"regla_global_001","categorias":["regla_global"],"humor":2,"hot":0,"texto":"{J1}, inventa una ley absurda para las próximas 5 rondas. Desde ahora, quien la incumpla recibe {cantidad_castigo} {tipo_castigo}.","duracion":5,"cierrePrioritario":true,"textoFin":"¡Golpe de Estado! Cae la ley de {J1}.","etiquetaFin":"FIN DE REGLA"},
+    {"id":"regla_global_001","textoSoloReglas":"{J1}, inventa una ley absurda. Desde ahora, quien la incumpla recibe {cantidad_castigo} {tipo_castigo}.","categorias":["regla_global"],"humor":2,"hot":0,"texto":"{J1}, inventa una ley absurda para las próximas 5 rondas. Desde ahora, quien la incumpla recibe {cantidad_castigo} {tipo_castigo}.","duracion":5,"cierrePrioritario":true,"textoFin":"¡Golpe de Estado! Cae la ley de {J1}.","etiquetaFin":"FIN DE REGLA"},
     {"id":"regla_global_002","categorias":["regla_global"],"perfilCastigo":"acumulativo","humor":1,"hot":0,"texto":"A partir de ahora, llamaos por apodos. Quien diga el nombre real de otro recibe {cantidad_castigo} {tipo_castigo}.","duracion":3,"textoFin":"Vuelven los nombres. Lo siento, Churri.","etiquetaFin":"FIN DE REGLA"},
     {"id":"regla_global_003","categorias":["regla_global"],"humor":1,"hot":0,"texto":"A partir de ahora, coged el móvil con la mano que menos usáis. Quien use la otra recibe {cantidad_castigo} {tipo_castigo}.","duracion":[3,6],"textoFin":"¡Manos libres! Se acabó el cursillo.","etiquetaFin":"FIN DE REGLA"},
     {"id":"regla_global_004","categorias":["regla_global"],"perfilCastigo":"acumulativo","humor":2,"hot":0,"texto":"A partir de ahora, nada de tacos. Cada palabrota cuesta {cantidad_castigo} {tipo_castigo}.","duracion":[3,6],"textoFin":"¡Ya podéis decir «joder», joder!","etiquetaFin":"FIN DE REGLA"},
@@ -1036,7 +1037,7 @@
     {"id":"regla_global_018","categorias":["regla_global"],"humor":1,"hot":0,"texto":"A partir de ahora, no protestes cuando te toquen {tipo_castigo_plural}. Tu primer «no vale» te cuesta {cantidad_castigo} {tipo_castigo}.","duracion":[3,6],"textoFin":"Se admiten quejas. Las tiramos luego.","etiquetaFin":"FIN DE REGLA"},
     {"id":"regla_global_019","categorias":["regla_global"],"humor":1,"hot":0,"texto":"A partir de ahora, si dos habláis a la vez, miraos y decid «Perdón, mi amor». Quien se ría primero recibe {cantidad_castigo} {tipo_castigo}.","duracion":[3,6],"textoFin":"Fin del romance. Ya podéis pisaros al hablar.","etiquetaFin":"FIN DE REGLA"},
     {"id":"regla_global_020","categorias":["regla_global"],"humor":1,"hot":0,"texto":"A partir de ahora, antes de cada reto gritad «¡Que lo haga su abogado!». Quien se calle recibe {cantidad_castigo} {tipo_castigo}.","duracion":[3,6],"textoFin":"Los abogados han dimitido. Suerte.","etiquetaFin":"FIN DE REGLA"},
-    {"id":"regla_global_021","categorias":["regla_global"],"perfilCastigo":"acumulativo","humor":1,"hot":0,"texto":"Durante 5 rondas, {J1} es el capitán. Si le castigan, todos los demás reciben {cantidad_castigo} {tipo_castigo}. Si ya te tocaba, no sumes más.","duracion":5,"textoFin":"¡Motín! {J1} deja de ser capitán.","etiquetaFin":"FIN DE REGLA"},
+    {"id":"regla_global_021","textoSoloReglas":"{J1} es el capitán. Si le castigan, todos los demás reciben {cantidad_castigo} {tipo_castigo}. Si ya te tocaba, no sumes más.","categorias":["regla_global"],"perfilCastigo":"acumulativo","humor":1,"hot":0,"texto":"Durante 5 rondas, {J1} es el capitán. Si le castigan, todos los demás reciben {cantidad_castigo} {tipo_castigo}. Si ya te tocaba, no sumes más.","duracion":5,"textoFin":"¡Motín! {J1} deja de ser capitán.","etiquetaFin":"FIN DE REGLA"},
 
     // Reglas de grupo
     {"id":"regla_global_022","categorias":["regla_global"],"humor":3,"hot":0,"duracion":[3,6],"textoFin":"Se levanta la sesión. Seguid sin hacer nada.","etiquetaFin":"FIN DE REGLA","texto":"A partir de ahora, cada protesta empieza con «Señor presidente». Quien se lo salte recibe {cantidad_castigo} {tipo_castigo}."},
@@ -1226,7 +1227,7 @@
     {"id":"especial_011","categorias":["especial"],"perfilCastigo":"alto","humor":4,"hot":0,"texto":"{J1}, elige a tu heredero. Que te dé las gracias.","eleccion":"Elige a tu heredero","duracion":1,"cierrePrioritario":true,"etiquetaFin":"EL TESTAMENTO","textoFin":"Mi más sentido pésame, {J2}. Solo has heredado deudas. Recibes {cantidad_castigo} {tipo_castigo}.","familia":"herencia"},
     {"id":"especial_012","categorias":["especial"],"humor":4,"hot":0,"texto":"{J1}, elige a tu heredero. Que te dé las gracias.","eleccion":"Elige a tu heredero","duracion":1,"cierrePrioritario":true,"etiquetaFin":"EL TESTAMENTO","textoFin":"{J2}, heredas el poder de decidir quién recibe {castigo_maximo}. Sí, puedes elegir a {J1}.","familia":"herencia"},
     {"id":"especial_013","categorias":["especial"],"humor":1,"hot":0,"texto":"{J1} y {J2}, proponed un reto corto para el otro. Decidlos en voz alta.","duracion":1,"cierrePrioritario":true,"textoFin":"¡Rebote! Haced vuestro propio reto. Empieza {J1}. Quien se raje recibe {castigo_maximo}.","etiquetaFin":"GIRO DE GUIÓN"},
-    {"id":"especial_014","categorias":["especial"],"perfilCastigo":"alto","humor":0,"hot":0,"texto":"{J1} y {J2}, haced un pacto para salvaros. Luego decidid en secreto si lo cumplís o traicionáis al otro.","juego":"traidor"},
+    {"id":"especial_014","categorias":["especial"],"perfilCastigo":"alto","humor":0,"hot":0,"texto":"{J1} y {J2}, decidid en secreto si respetáis el pacto o traicionáis al otro.","juego":"traidor"},
 
     // Casino
     {"id":"especial_015","categorias":["especial"],"humor":0,"hot":0,"texto":"{J1}, elige un número. Si sale, recibes {castigo_maximo}.","juego":"dadoSolo"},
@@ -1283,115 +1284,81 @@
     {"id":"castigo_maximo_009","categorias":["castigo_maximo"],"humor":1,"hot":0,"texto":"{J1}, tienes 10 s para encontrar a alguien que reciba {castigo_maximo} por ti. Si nadie se ofrece, te toca a ti."}
   ],
 
+  // Peso relativo en sorteos ordinarios. Si se omite, vale 1.
   // 3. CONFIGURACIÓN DE CATEGORÍAS. Para añadir preguntas no hace falta editar esta sección.
   "categorias": {
     "basica": {
       "nombre": "Básica",
-      "color": "#D0FA54",
-      "siempreActiva": false,
-      "porDefecto": true,
-      "multijugador": false
+      "color": "#D0FA54"
     },
     "accion": {
       "nombre": "Acción",
-      "color": "#FF996E",
-      "siempreActiva": false,
-      "multijugador": false
+      "color": "#FF996E"
     },
     "mimica": {
       "nombre": "Mímica",
-      "color": "#FFCB69",
-      "siempreActiva": false,
-      "multijugador": false
+      "color": "#FFCB69"
     },
-    "tabu": { "nombre": "Tabú", "color": "#63E5CB", "siempreActiva": false, "multijugador": false },
+    "tabu": { "nombre": "Tabú", "color": "#63E5CB" },
     "redes": {
       "nombre": "Redes sociales",
-      "color": "#74D6FF",
-      "siempreActiva": false,
-      "multijugador": false
+      "color": "#74D6FF"
     },
     "dilema": {
       "nombre": "Dilemas",
-      "color": "#BEA4FF",
-      "siempreActiva": false,
-      "multijugador": false
+      "color": "#BEA4FF"
     },
     "yo_nunca": {
       "nombre": "Yo nunca",
-      "color": "#FF94CA",
-      "siempreActiva": false,
-      "multijugador": false
+      "color": "#FF94CA"
     },
     "duelo": {
       "nombre": "Duelos",
-      "color": "#FF817B",
-      "siempreActiva": false,
-      "multijugador": false
+      "color": "#FF817B"
     },
     "virus": {
       "perfilCastigo": "bajo",
       "nombre": "Virus",
-      "color": "#83F59B",
-      "siempreActiva": false,
-      "multijugador": false
+      "color": "#83F59B"
     },
     "regla_global": {
       "perfilCastigo": "bajo",
       "nombre": "Regla global",
-      "color": "#E2B3FF",
-      "siempreActiva": false,
-      "multijugador": false
+      "color": "#E2B3FF"
     },
     "cultura_general": {
+      "peso": 0.5,
       "nombre": "Cultura general",
-      "color": "#87C7FF",
-      "siempreActiva": false,
-      "multijugador": false
+      "color": "#87C7FF"
     },
     "cultura_musica": {
+      "peso": 0.5,
       "nombre": "Música",
-      "color": "#F9A9F0",
-      "siempreActiva": false,
-      "multijugador": false
+      "color": "#F9A9F0"
     },
     "cultura_cine": {
+      "peso": 0.5,
       "nombre": "Cine y series",
-      "color": "#FADF83",
-      "siempreActiva": false,
-      "multijugador": false
+      "color": "#FADF83"
     },
     "cultura_deportes": {
+      "peso": 0.5,
       "nombre": "Deportes",
-      "color": "#7DE8BD",
-      "siempreActiva": false,
-      "multijugador": false
-    },
-    "cartas_personalizadas": {
-      "nombre": "Cartas personalizadas",
-      "color": "#BFA0FF",
-      "siempreActiva": false,
-      "multijugador": true
+      "color": "#7DE8BD"
     },
     "caos": {
       "nombre": "Caos",
-      "color": "#FFAF60",
-      "siempreActiva": false,
-      "multijugador": false
+      "color": "#FFAF60"
     },
     "especial": {
+      "peso": 2,
       "nombre": "Especial",
       "color": "#481494",
-      "colorMenu": "#C79BFF",
-      "siempreActiva": false,
-      "multijugador": false
+      "colorMenu": "#C79BFF"
     },
     "castigo_maximo": {
       "nombre": "Hardcore",
-      "color": "#BE1025",
-      "colorMenu": "#FF6478",
-      "siempreActiva": false,
-      "multijugador": false
+      "color": "#BE1025"
     }
   }
 }

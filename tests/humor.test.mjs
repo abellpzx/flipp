@@ -7,8 +7,7 @@ import {crearMotor} from "../js/motor.js";
 import {nivelHumor, nivelesHumor, nivelesHot} from "../js/humor.js";
 
 const datos = leerCartas(readFileSync(new URL("../data/cartas.jsonc",import.meta.url),"utf8"));
-const categorias = Object.keys(datos.categorias).filter(id =>
-  id !== "castigo_maximo" && !datos.categorias[id].multijugador);
+const categorias = Object.keys(datos.categorias).filter(id => id !== "castigo_maximo");
 const jugadores = ["Ana","Pablo","Leo","Eva","Alba","Mario"];
 const porId = new Map(datos.cartas.map(c => [c.id,c]));
 
@@ -31,11 +30,23 @@ test("las doce combinaciones permiten jugar cada categoría con dos y seis perso
   for (const [i,h] of nivelesHumor.entries()) for (const [j,z] of nivelesHot.entries()) {
     for (const categoria of categorias) for (const n of [2,6]) {
       motor.iniciar({jugadores:jugadores.slice(0,n),categorias:[categoria],humor:h.id,hot:z.id});
-      for (let ronda=1; ronda<=100; ronda++) {
+      let ronda=0;
+      for (let paso=1; ronda<100; paso++) {
+        assert(paso<=400,"No avanza la partida de "+categoria);
         const salida = motor.siguienteCarta(1);
+        if (salida.tipo === "normal") {
+          ronda++;
+          assert.equal(salida.id==="basica_070",ronda===26 && categoria!=="regla_global");
+        }
+        assert.equal(salida.turno,ronda);
+        if (salida.tipo==="limite") {
+          assert.equal(categoria,"virus");
+          assert(salida.opciones.length>1);
+          continue;
+        }
         const pantallas = [salida,...salida.resultados];
-        if (ronda === 26) assert(pantallas.some(c => porId.get(c.id)?.turnoFijo === 26));
         for (const c of pantallas) {
+          assert.equal(c.turno,ronda);
           const origen = porId.get(c.id.split("_fin_")[0]);
           assert(origen.humor <= i+1 && origen.hot <= j,c.id);
           assert(origen.turnoFijo || c.categoriaPrincipal === categoria,c.id);

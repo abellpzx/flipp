@@ -3,6 +3,20 @@ import { formatoCastigo } from "./castigos.js";
 // Una ronda completa ocupa un único turno del motor.
 const azar = n => Math.floor(Math.random() * n);
 
+export function reglasTraidor({pacto,doble,penalizacion}) {
+  return [
+    "Si ambos cumplís, recibís " + pacto + " cada uno.",
+    "Si solo uno traiciona, se salva y el otro recibe " + penalizacion + ".",
+    "Si ambos traicionáis, recibís " + doble + " cada uno."
+  ];
+}
+
+export function resultadoTraidor({protagonistas:[uno,dos],pacto,doble,penalizacion},a,b) {
+  if (a && b) return "¡Doble traición! Recibís " + doble + " cada uno.";
+  if (!a && !b) return "¡Pacto cumplido! Recibís " + pacto + " cada uno.";
+  return (a ? uno : dos) + " se salva. " + (a ? dos : uno) + " recibe " + penalizacion + ".";
+}
+
 export function montarJuego(datos,jugadores,ajustar,actualizar,escribirDestacados) {
   const {juego,protagonistas = [],penalizacion} = datos;
   const [uno,dos] = protagonistas;
@@ -154,15 +168,14 @@ export function montarJuego(datos,jugadores,ajustar,actualizar,escribirDestacado
         vecino(-1)+" y "+vecino(1)+" reciben "+penalizacion+" cada uno.")]);
   }
   function traidor() {
+    escribirDestacados(ayuda,reglasTraidor(datos).join(" "));
     function elegir(nombre,guardar) {
       texto.textContent = nombre+", elige sin que nadie mire.";
       ayuda.textContent = "Tu decisión se revelará al final.";
       opciones(["Respetar el pacto",()=>guardar(false)],["Traicionar",()=>guardar(true)]);
     }
     function revelar(a,b) {
-      const resultado = a && b ? "¡Doble traición! Recibís "+penalizacion+" cada uno." :
-        a || b ? "¡El traidor paga! "+(a?uno:dos)+" recibe "+penalizacion+"." :
-        "¡Pacto cumplido! Os salváis los dos.";
+      const resultado = resultadoTraidor(datos,a,b);
       const voto = v=>v ? " traicionó" : " cumplió";
       terminar(resultado,uno+voto(a)+" · "+dos+voto(b));
     }

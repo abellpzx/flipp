@@ -1,11 +1,15 @@
 import { crearPreferencias, tiposCastigo } from "./storage.js";
 import { nivelesHumor, nivelesHot } from "./humor.js";
-import { montarJuego } from "./juegos.js";
+import { montarJuego, reglasTraidor } from "./juegos.js";
+import { esperaPantalla } from "./equilibrado.js";
 import { nivelesCastigo, turnosPorNivel, limitesCastigo, palabraCastigo, sugerirPlural, castigoPersonalizado } from "./castigos.js";
 import { crearDestacador } from "./destacados.js";
 
-const DURACION_ESPERA_MS = 1500;
 const CLAVE_BIENVENIDA = "flipp_bienvenida_v1";
+// Los botones de futuras categorías no forman parte del mazo jugable.
+const proximamente = {
+  cartas_personalizadas:{nombre:"Cartas personalizadas",color:"#BFA0FF"}
+};
 const subcategorias = {
   juicio:"El juicio", sincronizados:"Sincronizados", roast:"Roast", herencia:"La herencia",
   mision:"Misión secreta", traidor:"El traidor", sacrificio:"El sacrificio", bomba:"Bomba",
@@ -152,8 +156,7 @@ export function prepararBienvenida() {
   });
 }
 
-// La interfaz recibe la sesión y nunca accede directamente al motor.
-export function iniciarInterfaz(DATA, {esHost, iniciarPartida, finalizarPartida, pedirSiguienteCarta}) {
+export function iniciarInterfaz(DATA, motor) {
   const preferencias = crearPreferencias(DATA);
   const {jugadores,ajustes,disponibles,limpiar,existe,guardar} = preferencias;
   let escribirDestacados = crearDestacador();
@@ -217,7 +220,7 @@ export function iniciarInterfaz(DATA, {esHost, iniciarPartida, finalizarPartida,
     tema.content = color ?? temaMenu;
     document.documentElement.style.setProperty("--fondo-partida",color ?? "");
   }
-  let enPartida = false, cargando = false, sesion = 0;
+  let enPartida = false, pantallaActual = null;
   let espera = null;
 
   function crear(tipo,clase="",texto="") {
@@ -403,7 +406,7 @@ export function iniciarInterfaz(DATA, {esHost, iniciarPartida, finalizarPartida,
       const lista = crear("div","categorias-grupo");
       grupo.append(crear("h4","",titulo),lista);
       for (const id of ids) {
-        if (disponibles.includes(id) || DATA.categorias[id]?.multijugador) lista.append(botonCategoria(id));
+        if (disponibles.includes(id) || proximamente[id]) lista.append(botonCategoria(id));
       }
       if (lista.childElementCount) $("listaCategorias").append(grupo);
     }
@@ -415,7 +418,7 @@ export function iniciarInterfaz(DATA, {esHost, iniciarPartida, finalizarPartida,
   }
 
   function botonCategoria(id) {
-    const cat = DATA.categorias[id];
+    const cat = proximamente[id] ?? DATA.categorias[id];
     const boton = crear("button","categoria");
     boton.type = "button";
     boton.dataset.categoria = id;
@@ -423,11 +426,11 @@ export function iniciarInterfaz(DATA, {esHost, iniciarPartida, finalizarPartida,
     const dibujo = document.createElementNS("http://www.w3.org/2000/svg","svg");
     const uso = document.createElementNS(dibujo.namespaceURI,"use");
     const signo = fondos[id]?.[0];
-    uso.setAttribute("href",cat.multijugador ? "#lock" : rutaSimbolo(signo));
+    uso.setAttribute("href",proximamente[id] ? "#lock" : rutaSimbolo(signo));
     dibujo.setAttribute("aria-hidden","true");
     dibujo.append(uso);
     boton.append(dibujo,crear("span","",cat.nombre));
-    if (cat.multijugador) {
+    if (proximamente[id]) {
       boton.disabled = true;
       dibujo.classList.add("icono");
       boton.append(crear("small","","Próximamente"));
@@ -491,20 +494,26 @@ export function iniciarInterfaz(DATA, {esHost, iniciarPartida, finalizarPartida,
     const zona = $("zonaCarta"), carta = $("carta"), texto = $("textoCarta");
     if (!enPartida || !zona.clientHeight) return;
     texto.style.fontSize = "";
-    let tam = parseFloat(getComputedStyle(texto).fontSize);
-    while (tam > 16 && (carta.offsetHeight > zona.clientHeight - 4 || texto.scrollWidth > zona.clientWidth)) {
-      tam = Math.max(16,tam - 1);
-      texto.style.fontSize = tam + "px";
+    const cabe = () => carta.offsetHeight <= zona.clientHeight - 4 && texto.scrollWidth <= zona.clientWidth;
+    if (cabe()) return;
+    let min = 16, max = Math.floor(parseFloat(getComputedStyle(texto).fontSize));
+    while (min < max) {
+      const medio = Math.ceil((min + max) / 2);
+      texto.style.fontSize = medio + "px";
+      if (cabe()) min = medio;
+      else max = medio - 1;
     }
+    texto.style.fontSize = min + "px";
   }
 
   // El selector nativo se abriría en la orientación del móvil, incluso con la carta girada.
-  function prepararDecision(opciones) {
+  function prepararDecision(opciones,finEfecto) {
     eleccion = 0;
     decision.hidden = !opciones;
     if (!opciones) return;
     $("tituloDecision").textContent = opciones[0];
     decision.textContent = opciones[0] + " ▾";
+    $("candidatos").classList.toggle("fin-efecto",finEfecto);
     $("candidatos").replaceChildren(...opciones.slice(1).map((nombre,i) => {
       const boton = crear("button","",nombre);
       boton.onclick = () => {
@@ -512,7 +521,7 @@ export function iniciarInterfaz(DATA, {esHost, iniciarPartida, finalizarPartida,
         decision.textContent = nombre + " ▾";
         dialogoDecision.close();
         ajustarTexto();
-        actualizarHost();
+        actualizarControles();
       };
       return boton;
     }));
@@ -523,6 +532,11 @@ export function iniciarInterfaz(DATA, {esHost, iniciarPartida, finalizarPartida,
     btnEfectos.hidden = !total;
     $("cuentaEfectos").textContent = total;
     btnEfectos.setAttribute("aria-label",total === 1 ? "Ver 1 efecto activo" : "Ver " + total + " efectos activos");
+    if (!total) $("listaEfectos").replaceChildren();
+  }
+
+  // Solo crear los textos y sus destacados cuando se consulte el diálogo.
+  function mostrarEfectos(visibles) {
     const lista = $("listaEfectos");
     lista.replaceChildren();
     for (const [id,titulo] of [["virus","Virus"],["regla_global","Reglas globales"]]) {
@@ -541,11 +555,16 @@ export function iniciarInterfaz(DATA, {esHost, iniciarPartida, finalizarPartida,
       grupo.append(crear("h3","",titulo),items);
       lista.append(grupo);
     }
+    efectos.showModal();
+    lista.scrollTop = 0;
   }
 
   function prepararAyuda(datos) {
     const clave = datos.subcategoria;
     let pasos = instrucciones[clave === "casino" ? datos.juego : clave];
+    if (clave === "traidor") {
+      pasos = ["Decidid por separado y en privado. Revelad ambas decisiones al grupo al final.",...reglasTraidor(datos)];
+    }
     if (clave === "mimica" && !datos.pista) {
       pasos = ["Interpretad la escena de la carta. En este reto no hay pista secreta.",
         "Seguid la condición indicada para decidir quién recibe la penalización."];
@@ -558,12 +577,14 @@ export function iniciarInterfaz(DATA, {esHost, iniciarPartida, finalizarPartida,
     $("reglasInfo").replaceChildren(...pasos.map(p => crear("li","",p)));
   }
 
-  function mostrarCarta(datos, esResultado = false) {
+  function mostrarCarta(datos) {
+    pantallaActual = datos;
     juego?.cerrar();
     juego = null;
     actualizarEfectos(datos.efectosVisibles);
     misionPendiente = datos.juego === "mision" && datos.tipo === "normal";
-    prepararDecision(datos.opciones);
+    prepararDecision(datos.opciones,datos.tipo === "limite");
+    $("textoSiguiente").textContent = datos.soloReglas ? "Siguiente regla" : "Siguiente";
     $("policia").textContent = datos.policia ? "Policía · " + datos.policia : "";
     $("policia").hidden = !datos.policia;
     limpiarReloj();
@@ -589,10 +610,9 @@ export function iniciarInterfaz(DATA, {esHost, iniciarPartida, finalizarPartida,
     const cierre = datos.tipo === "cierre";
     const maximo = datos.categoriaPrincipal === "castigo_maximo";
     const especial = datos.categoriaPrincipal === "especial";
-    const fondo = {VERDE:"#00643f",ROJO:"#ac1026",NEGRO:"#090812"}[datos.colorRuleta] || datos.color;
+    const fondo = datos.color;
     const cierreNormal = cierre && !maximo && !especial;
     $("partida").classList.toggle("especial",especial);
-    $("partida").classList.toggle("ruleta",!!datos.colorRuleta);
     $("partida").classList.toggle("maximo",maximo);
     $("partida").classList.toggle("cierre",cierreNormal);
     $("partida").style.setProperty("--tema",fondo);
@@ -612,7 +632,9 @@ export function iniciarInterfaz(DATA, {esHost, iniciarPartida, finalizarPartida,
     escribirDestacados($("textoCarta"),datos.texto,datos.fragmentos);
     $("detalleCarta").hidden = !datos.detalle;
     if (datos.detalle) escribirDestacados($("detalleCarta"),datos.detalle.texto,datos.detalle.fragmentos);
-    $("numeroTurno").textContent = esResultado && cierre ? "Resultado" : "Ronda " + String(datos.turno).padStart(2,"0");
+    $("numeroTurno").textContent = cierre ? (datos.etiqueta === "RESPUESTA" ? "Respuesta" :
+      datos.etiqueta.startsWith("FIN DE") ? "Fin de efecto" : "Resultado") :
+      datos.tipo === "limite" ? "Efectos activos" : "Ronda " + String(datos.turno).padStart(2,"0");
     if (ajustes.progresivo && nivelActual.dataset.nivel !== datos.intensidad) {
       const nivel = intensidades.find(n => n.id === datos.intensidad);
       nivelActual.textContent = " · " + nivel.nombre;
@@ -623,67 +645,62 @@ export function iniciarInterfaz(DATA, {esHost, iniciarPartida, finalizarPartida,
       }
     }
     $("carta").classList.remove("entrando");
-    if (datos.juego && !misionPendiente) juego = montarJuego(datos,jugadores,ajustarTexto,actualizarHost,escribirDestacados);
     prepararAyuda(datos);
-    ajustarTexto();
-    $("zonaCarta").scrollTop = 0;
+    if (datos.juego && !misionPendiente) {
+      // Los mandos del minijuego ya ajustan el texto y el desplazamiento.
+      juego = montarJuego(datos,jugadores,ajustarTexto,actualizarControles,escribirDestacados);
+    } else {
+      ajustarTexto();
+      $("zonaCarta").scrollTop = 0;
+    }
     void $("carta").offsetWidth;
     $("carta").classList.add("entrando");
   }
 
-  function actualizarHost() {
-    $("btnInfo").disabled = !enPartida || cargando || !!espera;
-    btnEfectos.disabled = !enPartida || cargando || !!espera;
-    btnPista.disabled = !enPartida || cargando || !!espera;
-    siguiente.hidden = esHost !== true || !!juego?.activo;
-    decision.disabled = !esHost || !enPartida || cargando || !!espera || dialogo.open;
+  function actualizarControles() {
+    const bloqueado = !enPartida || !!espera || dialogo.open;
+    if (juego && !juego.activo) $("numeroTurno").textContent = "Resultado";
+    $("btnInfo").disabled = bloqueado;
+    btnEfectos.disabled = bloqueado;
+    btnPista.disabled = bloqueado;
+    siguiente.hidden = !!juego?.activo;
+    decision.disabled = bloqueado;
     siguiente.disabled = siguiente.hidden || misionPendiente || decision.disabled || (!decision.hidden && !eleccion);
-    siguiente.setAttribute("aria-busy",String(cargando || !!espera));
+    siguiente.setAttribute("aria-busy",String(!!espera));
   }
 
-  async function solicitarYMostrarCarta() {
-    if (!enPartida || cargando) return;
-    const actual = sesion;
-    cargando = true;
-    actualizarHost();
+  function avanzar() {
+    if (!enPartida) return;
     try {
       if (resultados.length) {
-        mostrarCarta(resultados.shift(),true);
+        mostrarCarta(resultados.shift());
       } else {
-        const datos = await pedirSiguienteCarta(eleccion);
-        if (enPartida && sesion === actual) {
-          resultados = datos.resultados || [];
-          mostrarCarta(datos);
-        }
+        const datos = motor.siguienteCarta(eleccion);
+        resultados = datos.resultados;
+        mostrarCarta(datos);
       }
+      actualizarControles();
     } catch (error) {
-      if (sesion === actual) {
-        volverAlLobby();
-        mensaje(error.message || "No se pudo cargar la carta.");
-      }
-    } finally {
-      if (sesion === actual) {
-        cargando = false;
-        actualizarHost();
-      }
+      volverAlLobby();
+      mensaje(error.message || "No se pudo cargar la carta.");
     }
   }
 
   // La animación y el cambio de turno comparten un único reloj.
   function iniciarEspera() {
     if (siguiente.disabled) return;
-    if (!esHost || !enPartida || cargando || espera || document.querySelector("dialog[open]")) return;
+    if (!enPartida || espera || document.querySelector("dialog[open]")) return;
     $("progreso").hidden = false;
     const animacion = $("barraProgreso").animate(
       [{transform:"scaleX(0)"},{transform:"scaleX(1)"}],
-      {duration:DURACION_ESPERA_MS,easing:"linear",fill:"forwards"}
+      {duration:esperaPantalla(pantallaActual,juego && !juego.activo),easing:"linear",fill:"forwards"}
     );
     espera = animacion;
-    actualizarHost();
+    actualizarControles();
     animacion.onfinish = () => {
       if (espera !== animacion || !enPartida) return;
       cancelarEspera();
-      solicitarYMostrarCarta();
+      avanzar();
     };
   }
 
@@ -700,17 +717,16 @@ export function iniciarInterfaz(DATA, {esHost, iniciarPartida, finalizarPartida,
     if (enPartida || jugadores.length < 2) return;
     campo.blur();
     guardar();
-    try { iniciarPartida({jugadores,...ajustes}); }
+    try { motor.iniciar({jugadores,...ajustes}); }
     catch (error) { mensaje(error.message); return; }
     escribirDestacados = crearDestacador(ajustes.tipo_castigo === "personalizado" ? ajustes.personalizado : null);
-    sesion++;
     enPartida = true;
     nivelActual.textContent = "";
     delete nivelActual.dataset.nivel;
     nivelActual.classList.remove("subida");
     $("lobby").hidden = true;
     $("partida").hidden = false;
-    solicitarYMostrarCarta();
+    avanzar();
   }
 
   function volverAlLobby() {
@@ -725,16 +741,15 @@ export function iniciarInterfaz(DATA, {esHost, iniciarPartida, finalizarPartida,
     if (efectos.open) efectos.close();
     if (info.open) info.close();
     actualizarEfectos();
-    sesion++;
+    pantallaActual = null;
     enPartida = false;
-    cargando = false;
     cancelarEspera();
     if (dialogo.open) dialogo.close();
-    finalizarPartida();
+    motor.finalizar();
     $("partida").hidden = true;
     $("lobby").hidden = false;
     actualizarFondo();
-    actualizarHost();
+    actualizarControles();
     mensaje();
     guardar();
   }
@@ -742,7 +757,7 @@ export function iniciarInterfaz(DATA, {esHost, iniciarPartida, finalizarPartida,
   function cancelarSalida() {
     if (dialogo.open) dialogo.close();
     espera?.play();
-    actualizarHost();
+    actualizarControles();
   }
 
   function solicitarSalida() {
@@ -751,7 +766,7 @@ export function iniciarInterfaz(DATA, {esHost, iniciarPartida, finalizarPartida,
     if (typeof dialogo.showModal === "function") dialogo.showModal();
     else if (confirm("¿Volver al lobby? La partida actual terminará.")) volverAlLobby();
     else cancelarSalida();
-    actualizarHost();
+    actualizarControles();
   }
 
   function iniciar() {
@@ -766,16 +781,13 @@ export function iniciarInterfaz(DATA, {esHost, iniciarPartida, finalizarPartida,
     $("btnPersonalizar").onclick = abrirAjustes;
     $("btnAtras").onclick = cerrarAjustes;
     formulario.onsubmit = guardarAjustes;
-    actualizarHost();
+    actualizarControles();
     campo.oninput = () => mensaje();
     $("formJugador").onsubmit = anadir;
     $("btnEmpezar").onclick = empezar;
     siguiente.onclick = iniciarEspera;
     $("btnInfo").onclick = () => info.showModal();
-    btnEfectos.onclick = () => {
-      efectos.showModal();
-      $("listaEfectos").scrollTop = 0;
-    };
+    btnEfectos.onclick = () => mostrarEfectos(pantallaActual.efectosVisibles);
     decision.onclick = () => dialogoDecision.showModal();
     $("cancelarDecision").onclick = () => dialogoDecision.close();
     btnPista.onclick = () => {
@@ -784,7 +796,7 @@ export function iniciarInterfaz(DATA, {esHost, iniciarPartida, finalizarPartida,
       dialogoPista.showModal();
       if (misionPendiente) {
         misionPendiente = false;
-        actualizarHost();
+        actualizarControles();
       }
       // El reloj sigue visible al agotarse hasta que cambiamos de carta.
       if (segundosPista && !relojIniciado) iniciarReloj();
@@ -808,7 +820,7 @@ export function iniciarInterfaz(DATA, {esHost, iniciarPartida, finalizarPartida,
       if (evento.key === "Escape") { evento.preventDefault(); solicitarSalida(); }
       if (evento.key === "ArrowRight" && evento.target !== decision) iniciarEspera();
     });
-    if ("ResizeObserver" in window) new ResizeObserver(ajustarTexto).observe($("zonaCarta"));
+    if ("ResizeObserver" in window) new ResizeObserver(ajustarTexto).observe($("zonaCarta"),{box:"border-box"});
     else window.addEventListener("resize",ajustarTexto);
   }
   iniciar();

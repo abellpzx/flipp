@@ -23,12 +23,10 @@ export function crearPreferencias(DATA) {
       if (nombre && !existe(nombre)) jugadores.push(nombre);
     }
   }
-  const disponibles = Object.keys(DATA.categorias).filter(id => {
-    const cat = DATA.categorias[id];
-    return !cat.multijugador && !cat.activarCon && id !== "castigo_maximo";
-  });
+  const jugables = new Set(DATA.cartas.map(c => c.categorias[0]));
+  const disponibles = Object.keys(DATA.categorias).filter(id => jugables.has(id) && id !== "castigo_maximo");
   const previas = Array.isArray(datos.categorias) ? datos.categorias : null;
-  const categorias = disponibles.filter(id => !previas || previas.includes(id) || DATA.categorias[id].siempreActiva);
+  const categorias = disponibles.filter(id => !previas || previas.includes(id));
   // Antes Hot era una categoría y podía ser la única seleccionada.
   if (!categorias.length) categorias.push("basica");
   const personalizado = castigoPersonalizado(datos.personalizado);
