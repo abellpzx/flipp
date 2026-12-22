@@ -1,3 +1,4 @@
+import { actualizarOrientacion } from "./orientacion.js";
 import { premios, mensajeFinal } from "./resumen.js";
 import { prepararCompartir } from "./compartir.js";
 import { crearEstadisticas, registrarCarta, registrarResultado, registrarEleccion, registrarSalto, crearBloqueo,
@@ -671,15 +672,11 @@ export function iniciarInterfaz(DATA, motor) {
     escribirDestacados($("textoCarta"),datos.texto,datos.fragmentos);
     $("detalleCarta").hidden = !datos.detalle;
     if (datos.detalle) escribirDestacados($("detalleCarta"),datos.detalle.texto,datos.detalle.fragmentos);
-    $("numeroTurno").textContent = datos.tipo==="normal" ? "Ronda " + String(datos.turno).padStart(2,"0") : "";
+    $("numeroTurno").textContent = "Ronda " + String(datos.turno).padStart(2,"0");
     if (ajustes.progresivo && nivelActual.dataset.nivel !== datos.intensidad) {
       const nivel = intensidades.find(n => n.id === datos.intensidad);
       nivelActual.textContent = " · " + nivel.nombre;
       nivelActual.dataset.nivel = nivel.id;
-      nivelActual.classList.toggle("subida",nivel.id !== "suave");
-      if (nivel.id !== "suave") {
-        setTimeout(() => nivelActual.classList.remove("subida"),2200);
-      }
     }
     $("carta").classList.remove("entrando");
     prepararAyuda(datos);
@@ -706,7 +703,6 @@ export function iniciarInterfaz(DATA, motor) {
 
   function actualizarControles() {
     const bloqueado = !enPartida || !!espera || dialogo.open;
-    $("piePartida").hidden = pantallaActual?.tipo !== "normal" || !!(juego && !juego.activo);
     $("btnInfo").disabled = bloqueado;
     btnEfectos.disabled = bloqueado;
     btnPista.disabled = bloqueado;
@@ -790,9 +786,9 @@ export function iniciarInterfaz(DATA, motor) {
     pantallaEncendida(true);
     nivelActual.textContent = "";
     delete nivelActual.dataset.nivel;
-    nivelActual.classList.remove("subida");
     $("lobby").hidden = true;
     $("partida").hidden = false;
+    actualizarOrientacion();
     if (!sesion) return avanzar();
     resultados=sesion.resultados;
     mostrarCarta(sesion.pantalla,sesion);
@@ -822,6 +818,7 @@ export function iniciarInterfaz(DATA, motor) {
     if (dialogo.open) dialogo.close();
     motor.finalizar();
     $("partida").hidden = true;
+    actualizarOrientacion();
     $("lobby").hidden = false;
     actualizarFondo();
     actualizarControles();
@@ -831,6 +828,7 @@ export function iniciarInterfaz(DATA, motor) {
 
   function seccion(id) {
     for (const k of ["pausa","gestion","confirmacion"]) $(k).hidden=k!==id;
+    actualizarOrientacion();
     const titulo=$(id).querySelector("h2");
     dialogo.setAttribute("aria-labelledby",titulo.id);
     dialogo.scrollTop=0;

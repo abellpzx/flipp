@@ -4,9 +4,9 @@
   --fondo:#14121f; --inicio-menu:#2d2347; --panel:#1e1b2d; --superficie:#2a263c; --borde:#39344c;
   --texto:#f7f5ff; --secundario:#aaa5bf; --acento:#d0fa54; --tinta:#171525;
   --espacio:clamp(12px,2.5dvmax,36px);
-  --arriba:env(safe-area-inset-top,0px); --abajo:env(safe-area-inset-bottom,0px);
-  --izq:max(var(--espacio),env(safe-area-inset-left,0px));
-  --der:max(var(--espacio),env(safe-area-inset-right,0px));
+  --ventana-ancho:100dvw;--ventana-alto:100dvh;--centro-y:50dvh;
+  --norte:env(safe-area-inset-top,0px);--sur:env(safe-area-inset-bottom,0px);
+  --oeste:env(safe-area-inset-left,0px);--este:env(safe-area-inset-right,0px);
 }
 * {box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body {width:100%;height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
@@ -35,24 +35,32 @@ button:focus-visible,input:focus-visible {outline:3px solid var(--acento);outlin
 button {justify-content:center}
 
 /* 02. Menús verticales */
-/* El centro es el mismo antes y después del giro. Medir los dos lados de
-   la superficie disponible evita estirar un panel mientras cambia el ángulo. */
-#app {
-  height:100vh;height:100dvh;overflow:clip;
-  display:grid;grid-template:100% / 100%;place-items:center;
-  container-type:size;--corto:100dvmin;--largo:100dvmax
+/* La superficie y los diálogos comparten centro y márgenes en sus ejes locales. */
+:where(#app),dialog {
+  position:fixed;inset:var(--centro-y) auto auto calc(var(--ventana-ancho) / 2);margin:0;
+  --ancho:var(--ventana-ancho);--alto:var(--ventana-alto);--giro:0deg;
+  --arriba:var(--norte);--abajo:var(--sur);--izquierda:var(--oeste);--derecha:var(--este);
+  --izq:max(var(--espacio),var(--izquierda));--der:max(var(--espacio),var(--derecha));
+  transform:translate(-50%,-50%) rotate(var(--giro)) var(--ajuste,translate(0))
 }
-.instalada #app {height:100%}
-@supports (width:1cqmin) {
-  #app {--corto:100cqmin;--largo:100cqmax}
+[data-giro="90"],[data-giro="-90"] {
+  --ancho:var(--ventana-alto);--alto:var(--ventana-ancho)
+}
+[data-giro="90"] {
+  --giro:90deg;--arriba:var(--este);--abajo:var(--oeste);--izquierda:var(--norte);--derecha:var(--sur)
+}
+[data-giro="-90"] {
+  --giro:-90deg;--arriba:var(--oeste);--abajo:var(--este);--izquierda:var(--sur);--derecha:var(--norte)
+}
+#app {
+  width:var(--ancho);height:var(--alto);overflow:clip;
+  display:grid;grid-template:100% / 100%;place-items:center;container-type:size
 }
 .menu {
-  --margen:clamp(16px,5.4vmin,30px);--vertical:20px;--vh-menu:1dvh;
-  --inicio:var(--arriba);--fin:var(--abajo);
-  --izquierda:env(safe-area-inset-left,0px);--derecha:env(safe-area-inset-right,0px);
+  --margen:clamp(16px,5.4vmin,30px);--vertical:20px;--vh-menu:calc(var(--alto) / 100);
   display:flex;flex-direction:column;width:min(100%,520px);height:100%;container-type:size;
-  padding:max(var(--vertical),var(--inicio)) max(var(--margen),var(--derecha))
-    max(var(--vertical),var(--fin)) max(var(--margen),var(--izquierda));
+  padding:max(var(--vertical),var(--arriba)) max(var(--margen),var(--derecha))
+    max(var(--vertical),var(--abajo)) max(var(--margen),var(--izquierda));
   overflow-y:auto;overscroll-behavior:contain
 }
 .menu header,.menu footer {flex:none}
@@ -205,32 +213,12 @@ h3 {display:flex;gap:9px;align-items:center;margin:0}
   .categoria {padding:6px;gap:5px}
   .categoria svg {width:17px}
 }
-/* En móviles el menú siempre se mide en vertical. Solo cambia la rotación
-   de la superficie completa cuando el sistema gira la ventana. */
-@media (pointer:coarse) {
-  main:not(.teclado-vertical) .menu {
-    width:min(var(--corto),520px);height:var(--largo);--vertical:20px;--vh-menu:1dvmax;
-    transform:rotate(0deg)
-  }
-  @container (max-height:640px) and (max-width:640px) {
-    main:not(.teclado-vertical) .menu {--vertical:12px}
-  }
-}
-@media (orientation:landscape) and (pointer:coarse) {
-  main:not(.teclado-vertical) .menu {
-    transform:rotate(-90deg);
-    --inicio:env(safe-area-inset-left,0px);--fin:env(safe-area-inset-right,0px);
-    --izquierda:var(--abajo);--derecha:var(--arriba)
-  }
-  main:not(.teclado-vertical).giro-inverso .menu {
-    transform:rotate(90deg);
-    --inicio:env(safe-area-inset-right,0px);--fin:env(safe-area-inset-left,0px);
-    --izquierda:var(--arriba);--derecha:var(--abajo)
-  }
+@container (max-height:640px) and (max-width:640px) {
+  .menu {--vertical:12px}
 }
 
 /* 03. Partida y barra de espera */
-#partida {--tema:#d0fa54;width:var(--largo);height:var(--corto);isolation:isolate;color:var(--tinta);background:var(--tema);transition:background .22s,color .22s}
+#partida {--tema:#d0fa54;isolation:isolate;color:var(--tinta);background:var(--tema);transition:background .22s,color .22s}
 #partida.cierre {color:var(--tema);background:var(--tinta)}
 .simbolo-fondo {
   position:absolute;z-index:-1;pointer-events:none;fill:currentColor;opacity:.08;
@@ -301,8 +289,6 @@ h3 {display:flex;gap:9px;align-items:center;margin:0}
 .cierre #btnSiguiente,.cierre .nombre-destacado,.cierre #etiquetaCarta {color:var(--tinta);background:var(--tema);border-color:var(--tema)}
 #partida footer {bottom:max(10px,var(--abajo),var(--distintivo,0px));opacity:.65;font-size:12px;letter-spacing:.07em;text-transform:uppercase;font-weight:750}
 #partida footer {display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);left:max(var(--izq),var(--der));right:max(var(--izq),var(--der))}
-#nivelActual.subida {background:var(--tinta);color:var(--acento);border-radius:8px;padding:3px 6px;margin-left:4px}
-#partida footer:has(.subida) {opacity:1}
 #firma {grid-column:2;justify-self:center;text-transform:none;font-size:11px;letter-spacing:.02em}
 /* Deja libre la franja inferior si el alojamiento añade su distintivo. */
 body:has(#netlify-badge, #netlify-drawer, #netlify-toolbar, [data-netlify-badge], iframe[src*="netlify"]) #partida {
@@ -393,7 +379,12 @@ body:has(#netlify-badge, #netlify-drawer, #netlify-toolbar, [data-netlify-badge]
 }
 
 /* 04. Diálogo y orientación */
-dialog {max-width:none;width:min(390px,90dvmax);max-height:90dvmin;padding:clamp(18px,5dvmin,30px);border:1px solid var(--borde);border-radius:24px;background:var(--panel);color:var(--texto);text-align:center}
+dialog {
+  --ajuste:translate(calc((var(--izq) - var(--der)) / 2),calc((var(--arriba) - var(--abajo)) / 2));
+  --disponible-x:calc(var(--ancho) - var(--izq) - var(--der));
+  --disponible-y:calc(var(--alto) - var(--arriba) - var(--abajo) - 20px);
+  max-width:var(--disponible-x);max-height:min(calc(var(--alto) * .9),var(--disponible-y));
+  width:min(390px,90dvmax);padding:clamp(18px,5dvmin,30px);border:1px solid var(--borde);border-radius:24px;background:var(--panel);color:var(--texto);text-align:center}
 #dialogoEfectos[open] {
   --tema:#83f59b;display:flex;flex-direction:column;text-align:left;
   width:min(600px,90dvmax);padding:12px 20px 16px;overflow:hidden
@@ -435,12 +426,10 @@ dialog p {margin:10px 0 22px;color:var(--secundario);line-height:1.45}
 #errorPausa {margin:5px 0;color:#ffafbb;font-size:13px}
 #listaPausa {max-height:35dvmin;margin:8px 0 14px}
 #guardarGestion:disabled {opacity:.45}
-dialog.menuModal {inset:calc(var(--arriba) + 10px) var(--der) calc(var(--abajo) + 10px) var(--izq);
-  margin:auto;transform:none;width:min(430px,calc(100dvw - var(--izq) - var(--der)));
-  max-height:calc(100dvh - var(--arriba) - var(--abajo) - 20px)}
+dialog.menuModal {width:430px;max-height:var(--disponible-y)}
 #finPartida[open] {
-  display:flex;flex-direction:column;text-align:left;width:min(460px,calc(100dvw - var(--izq) - var(--der)));
-  max-height:min(860px,calc(100dvh - var(--arriba) - var(--abajo) - 24px));
+  display:flex;flex-direction:column;text-align:left;width:460px;
+  max-height:min(860px,var(--disponible-y));
   --margen:clamp(14px,4.6vmin,22px);padding:0;overflow:hidden;box-shadow:0 20px 60px #09071380
 }
 #detalleFin {min-height:0;padding:var(--margen);background:radial-gradient(ellipse 90% 230px at 50% 0,#452d65,transparent)}
@@ -479,10 +468,7 @@ dialog.menuModal {inset:calc(var(--arriba) + 10px) var(--der) calc(var(--abajo) 
 /* La bienvenida sigue la orientación del menú. Solo se desplaza el texto. */
 #dialogoBienvenida {
   --margen:clamp(15px,4.6vmin,25px);
-  --ancho:calc(100dvw - var(--izq) - var(--der));
-  --alto:calc(100dvh - var(--arriba) - var(--abajo) - 24px);
-  position:fixed;inset:calc(var(--arriba) + 12px) var(--der) calc(var(--abajo) + 12px) var(--izq);
-  margin:auto;transform:none;width:min(520px,86dvw,var(--ancho));max-height:min(810px,86dvh,var(--alto));
+  width:min(520px,calc(var(--ancho) * .86));max-height:min(810px,calc(var(--alto) * .86),var(--disponible-y));
   padding:0;overflow:hidden;box-shadow:0 18px 64px #09071380
 }
 #dialogoBienvenida[open] {display:flex;flex-direction:column}
@@ -501,14 +487,6 @@ dialog.menuModal {inset:calc(var(--arriba) + 10px) var(--der) calc(var(--abajo) 
 #btnBienvenida {min-height:46px;font-size:16px;border-radius:14px;font-weight:800}
 #btnBienvenida:disabled {color:#d0ccdf;font-size:15px;font-weight:650;font-variant-numeric:tabular-nums}
 #dialogoBienvenida small {display:block;margin-top:10px;color:var(--secundario);font-size:11px;line-height:1.4;text-wrap:balance}
-@media (orientation:landscape) and (pointer:coarse) {
-  #dialogoBienvenida {
-    width:min(520px,86dvh,var(--alto));max-height:min(810px,86dvw,var(--ancho));
-    inset:calc(50% + (var(--arriba) - var(--abajo)) / 2) auto auto calc(50% + (var(--izq) - var(--der)) / 2);
-    margin:0;transform:translate(-50%,-50%) rotate(-90deg)
-  }
-  #app.giro-inverso ~ #dialogoBienvenida {transform:translate(-50%,-50%) rotate(90deg)}
-}
 @media (max-height:420px) and (pointer:fine) {
   #dialogoBienvenida footer {padding-block:9px}
   #btnBienvenida {min-height:42px}
@@ -517,29 +495,16 @@ dialog.menuModal {inset:calc(var(--arriba) + 10px) var(--der) calc(var(--abajo) 
    Queda fuera del panel girado y dentro del margen libre de los controles. */
 #barraEstado {display:none}
 @supports (-webkit-touch-callout:none) {
-  @media (orientation:portrait) {
-    .instalada body:has(#partida[hidden]) {
-      background:linear-gradient(to bottom,var(--inicio-menu) max(8px,var(--arriba)),var(--fondo) 58%);
-    }
-    .instalada #barraEstado {
-      display:block;position:fixed;inset:0 0 auto;z-index:6;height:8px;
-      background-color:var(--fondo-partida,var(--inicio-menu));transition:background-color .22s
-    }
+  .instalada[data-eje="vertical"] body:has(#partida[hidden]) {
+    background:linear-gradient(to bottom,var(--inicio-menu) max(8px,var(--norte)),var(--fondo) 58%);
+  }
+  .instalada[data-eje="vertical"] #barraEstado {
+    display:block;position:fixed;inset:0 0 auto;z-index:6;height:8px;
+    background-color:var(--fondo-partida,var(--inicio-menu));transition:background-color .22s
   }
 }
-/* Los diálogos están en la capa superior y necesitan su propia rotación. */
-@media (orientation:portrait) {
-  /* Al girar la carta, iOS puede tomar el color de la barra del fondo sin girar. */
-  :is(html,body):has(#partida:not([hidden])) {background:var(--fondo-partida,var(--fondo))}
-  :root:has(#partida:not([hidden],.especial,.maximo,.cierre)) {color-scheme:light}
-  #partida {
-    transform:rotate(90deg);
-    --arriba:env(safe-area-inset-right,0px);--abajo:env(safe-area-inset-left,0px);
-    --izq:max(var(--espacio),env(safe-area-inset-top,0px));
-    --der:max(var(--espacio),env(safe-area-inset-bottom,0px))
-  }
-  dialog {position:fixed;inset:50% auto auto 50%;margin:0;transform:translate(-50%,-50%) rotate(90deg)}
-}
+:root:has(#partida:not([hidden])),body:has(#partida:not([hidden])) {background:var(--fondo-partida,var(--fondo))}
+:root:has(#partida:not([hidden],.especial,.maximo,.cierre)) {color-scheme:light}
 @media (max-height:310px),(max-width:310px) {
   #partida header{top:6px}#zonaCarta{top:54px;bottom:max(30px,calc(var(--distintivo,0px) + 24px),calc(var(--abajo) + 24px))}#textoCarta{margin-top:9px}
 }

@@ -8,7 +8,7 @@ const ruta = nombre => new URL(nombre,self.registration.scope).href;
 const inicio = ruta("index.html");
 const mazo = ruta("data/cartas.jsonc");
 const archivos = [
-  "index.html","manifest.json","css/styles.css","js/app.js","js/version.js","js/sesion.js","js/resumen.js","js/compartir.js","js/ui.js","js/destacados.js",
+  "index.html","manifest.json","css/styles.css","js/app.js","js/orientacion.js","js/version.js","js/sesion.js","js/resumen.js","js/compartir.js","js/ui.js","js/destacados.js",
   "js/mazo.js","js/storage.js","js/motor.js","js/equilibrado.js","js/juegos.js","js/castigos.js","js/humor.js","data/cartas.jsonc","icons/icon-192.png",
   "icons/icon-512.png","icons/apple-touch-icon.png","icons/fondos.svg"
 ].map(ruta);
