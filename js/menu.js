@@ -1,8 +1,36 @@
-import { $, crear, notificar, animar, pulso } from "./interfaz.js";
+import { $, crear, notificar, animar, pulso, abrirDialogo } from "./interfaz.js";
 import { actualizarEntrada, maxJugadores } from "./jugadores.js";
 import { prepararBaraja } from "./baraja.js";
+import { CLAVE_AVISO_IOS } from "./storage.js";
 
 const colores = ["#D0FA54","#FF94CA","#74D6FF","#FFCB69","#BEA4FF","#85F0D3","#FF817B","#F9A9F0"];
+
+export function esIOS(nav) {
+  return /iPhone|iPad|iPod/i.test(nav.userAgent) ||
+    (nav.platform === "MacIntel" && nav.maxTouchPoints > 1);
+}
+
+export function prepararAvisoIOS(empezar) {
+  const aviso = $("avisoIOS");
+  let oculto = false;
+  try { oculto = localStorage.getItem(CLAVE_AVISO_IOS) === "1"; } catch {}
+  function continuar(guardar) {
+    if (!aviso.open) return;
+    if (guardar) {
+      oculto = true;
+      try { localStorage.setItem(CLAVE_AVISO_IOS,"1"); } catch {}
+    }
+    aviso.close();
+    empezar();
+  }
+  $("entendidoIOS").onclick = () => continuar(false);
+  $("ocultarIOS").onclick = () => continuar(true);
+  return () => {
+    if (!esIOS(navigator) || oculto) return empezar();
+    $("nombreJugador").blur();
+    abrirDialogo(aviso);
+  };
+}
 
 export function pintarJugadores(lista,grupo,quitar) {
   lista.replaceChildren();
@@ -109,7 +137,7 @@ export function prepararMenu({jugadores,limpiar,existe,guardar},empezar) {
 
   campo.oninput = () => mensaje();
   $("formJugador").onsubmit = anadir;
-  $("btnEmpezar").onclick = () => empezar();
+  $("btnEmpezar").onclick = prepararAvisoIOS(empezar);
   mostrarJugadores();
   return {mostrarJugadores,mensaje};
 }

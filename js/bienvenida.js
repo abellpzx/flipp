@@ -1,5 +1,5 @@
 import { $, abrirDialogo, notificar } from "./interfaz.js";
-import { CLAVE_STORAGE } from "./storage.js";
+import { CLAVE_STORAGE, CLAVE_AVISO_IOS } from "./storage.js";
 import { CLAVE_PARTIDA } from "./sesion.js";
 
 const CLAVE_BIENVENIDA = "flipp_bienvenida_v1";
@@ -16,7 +16,7 @@ function prepararAcerca() {
   $("cancelarBorrado").onclick = () => borrar.close();
   $("confirmarDatos").onclick = () => {
     try {
-      for (const clave of [CLAVE_STORAGE,CLAVE_PARTIDA,CLAVE_BIENVENIDA]) localStorage.removeItem(clave);
+      for (const clave of [CLAVE_STORAGE,CLAVE_PARTIDA,CLAVE_BIENVENIDA,CLAVE_AVISO_IOS]) localStorage.removeItem(clave);
       sessionStorage.removeItem(CLAVE_BIENVENIDA);
       location.reload();
     } catch {

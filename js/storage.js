@@ -3,6 +3,7 @@ import { nivelHumor, nivelesHot } from "./humor.js";
 import { maxJugadores, limpiarNombre as limpiar } from "./jugadores.js";
 
 export const CLAVE_STORAGE = "flipp_fase1_configuracion_v1";
+export const CLAVE_AVISO_IOS = "flipp_aviso_ios_v1";
 
 export const tiposCastigo = [
   {id:"castigo", nombre:"Castigos"},

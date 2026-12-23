@@ -2,8 +2,58 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import { vigilarActualizaciones } from "../js/actualizaciones.js";
+import { esIOS, prepararAvisoIOS } from "../js/menu.js";
+import { CLAVE_AVISO_IOS } from "../js/storage.js";
 
 const leer = ruta => readFileSync(new URL("../"+ruta,import.meta.url),"utf8");
+
+test("el aviso reconoce iPhone y iPadOS sin confundirlos con Android o Mac",()=>{
+  assert.ok(esIOS({userAgent:"iPhone"}));
+  assert.ok(esIOS({userAgent:"iPad"}));
+  assert.ok(esIOS({userAgent:"Macintosh",platform:"MacIntel",maxTouchPoints:5}));
+  assert.ok(!esIOS({userAgent:"Macintosh",platform:"MacIntel",maxTouchPoints:0}));
+  assert.ok(!esIOS({userAgent:"Android"}));
+});
+
+test("el aviso reaparece hasta elegir no volver a mostrar y no bloquea otros dispositivos",t=>{
+  const controles = {};
+  const nodo = id => controles[id] ??= {
+    showModal(){ this.open=true; },close(){ this.open=false; },blur(){}
+  };
+  const guardado=new Map();
+  const nav={userAgent:"iPhone"};
+  const entorno={
+    navigator:nav,document:{getElementById:nodo},
+    localStorage:{getItem:k=>guardado.get(k),setItem:(k,v)=>guardado.set(k,v)}
+  };
+  for (const [k,v] of Object.entries(entorno)) {
+    const original=Object.getOwnPropertyDescriptor(globalThis,k);
+    Object.defineProperty(globalThis,k,{configurable:true,value:v});
+    t.after(()=>original ? Object.defineProperty(globalThis,k,original) : delete globalThis[k]);
+  }
+  let partidas=0;
+  const empezar=()=>partidas++;
+  const pulsar=prepararAvisoIOS(empezar);
+  const aviso=nodo("avisoIOS");
+  pulsar();
+  assert.ok(aviso.open);
+  assert.equal(partidas,0);
+  nodo("entendidoIOS").onclick();
+  assert.equal(partidas,1);
+  pulsar();
+  assert.ok(aviso.open);
+  nodo("ocultarIOS").onclick();
+  assert.equal(partidas,2);
+  assert.equal(guardado.get(CLAVE_AVISO_IOS),"1");
+  prepararAvisoIOS(empezar)();
+  assert.ok(!aviso.open);
+  assert.equal(partidas,3);
+  guardado.clear();
+  nav.userAgent="Android";
+  prepararAvisoIOS(empezar)();
+  assert.ok(!aviso.open);
+  assert.equal(partidas,4);
+});
 
 test("la caché sin conexión incluye todos los módulos de la interfaz",()=>{
   const sw = leer("sw.js");

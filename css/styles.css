@@ -484,6 +484,12 @@ dialog p {margin:10px 0 22px;color:var(--secundario);line-height:1.45}
 #listaPausa {max-height:clamp(54px,calc(var(--alto) * .9 - 210px),160px);margin:8px 0 14px}
 #guardarGestion:disabled {opacity:.45}
 dialog.menuModal {width:430px;max-height:var(--disponible-y)}
+#avisoIOS > .icono {width:36px;height:36px;color:var(--acento);margin-bottom:12px}
+#avisoIOS p {text-wrap:balance;margin-bottom:20px}
+.aviso-ios-acciones {flex-direction:column;gap:6px}
+.aviso-ios-acciones button {flex:none;width:100%}
+#entendidoIOS {background:var(--acento);color:var(--tinta)}
+#ocultarIOS {background:transparent;color:var(--secundario);font-size:13px;font-weight:650}
 #finPartida[open] {
   display:flex;flex-direction:column;text-align:left;width:460px;
   max-height:min(860px,var(--disponible-y));
