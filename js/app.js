@@ -1,6 +1,8 @@
 import "./mazo.js";
 import { crearMotor } from "./motor.js";
-import { iniciarInterfaz, prepararBienvenida } from "./ui.js";
+import { iniciarInterfaz } from "./ui.js";
+import { prepararBienvenida } from "./bienvenida.js";
+import { vigilarActualizaciones } from "./actualizaciones.js";
 
 function prepararVentana() {
   const instalada = navigator.standalone || matchMedia("(display-mode: standalone)").matches;
@@ -28,7 +30,7 @@ async function iniciar() {
 }
 
 if ("serviceWorker" in navigator) {
-  navigator.serviceWorker.register("./sw.js").catch(error =>
+  navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"}).then(vigilarActualizaciones).catch(error =>
     console.warn("No se pudo preparar el modo sin conexión.", error)
   );
 }

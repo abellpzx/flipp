@@ -1,0 +1,73 @@
+import { $, abrirDialogo, duracion } from "./interfaz.js";
+import { pintarJugadores } from "./menu.js";
+
+export function prepararPausa({jugadores,limpiar,existe},{alPausar,alContinuar,guardarGrupo,finalizarConResumen}) {
+  const dialogo = $("dialogoSalir");
+  let borrador;
+  function seccion(id) {
+    for (const k of ["pausa","gestion","confirmacion"]) $(k).hidden=k!==id;
+    const titulo=$(id).querySelector("h2");
+    dialogo.setAttribute("aria-labelledby",titulo.id);
+    dialogo.scrollTop=0;
+    if (dialogo.open) $(id).querySelector("button").focus({preventScroll:true});
+  }
+
+  function continuar() {
+    dialogo.close();
+    alContinuar();
+  }
+
+  function abrir(rondas,tiempo) {
+    if (dialogo.open) return;
+    seccion("pausa");
+    $("datosPausa").textContent="Ronda "+rondas+" · "+jugadores.length+" jugadores · "+duracion(tiempo);
+    abrirDialogo(dialogo);
+    alPausar();
+  }
+
+  function pintarGestion() {
+    pintarJugadores($("listaPausa"),borrador,i=>{
+      borrador.splice(i,1);
+      pintarGestion();
+    });
+    $("guardarGestion").disabled=borrador.length<2;
+    $("errorPausa").textContent=borrador.length<2 ? "Se necesitan al menos dos jugadores." : "";
+  }
+
+  function incluirJugador() {
+    const campo=$("nombrePausa"), nombre=limpiar(campo.value);
+    if (!nombre || existe(nombre,borrador)) {
+      $("errorPausa").textContent=nombre ? "Ese nombre ya está en la lista." : "Escribe un nombre.";
+      campo.focus();
+      return false;
+    }
+    borrador.push(nombre);
+    campo.value="";
+    pintarGestion();
+    $("listaPausa").scrollTop=$("listaPausa").scrollHeight;
+    return true;
+  }
+
+  $("continuar").onclick=continuar;
+  $("gestionar").onclick=()=>{
+    borrador=[...jugadores];
+    $("nombrePausa").value="";
+    pintarGestion();
+    seccion("gestion");
+  };
+  $("formPausa").onsubmit=e=>{ e.preventDefault(); if (incluirJugador()) $("nombrePausa").focus(); };
+  $("guardarGestion").onclick=()=>{
+    if ($("nombrePausa").value.trim() && !incluirJugador()) return;
+    if (borrador.length>=2) guardarGrupo(borrador);
+  };
+  $("cancelarGestion").onclick=()=>seccion("pausa");
+  $("salirMenu").onclick=()=>seccion("confirmacion");
+  $("btnCancelarSalir").onclick=continuar;
+  $("btnConfirmarSalir").onclick=finalizarConResumen;
+  dialogo.oncancel=e=>{
+    e.preventDefault();
+    if ($("pausa").hidden) seccion("pausa");
+    else continuar();
+  };
+  return {abrir,continuar,dialogo};
+}

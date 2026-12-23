@@ -57,11 +57,16 @@ button {justify-content:center}
 .marca,.mini {font-size:clamp(39px,11vmin,52px);font-weight:1000;font-style:italic;line-height:1;letter-spacing:-.085em}
 .marca svg {width:1.04em;transform:rotate(-8deg)}
 .marca b {color:var(--acento)}
-.autor {padding:0;background:transparent;color:#b6acce;font-size:15px;font-weight:700;letter-spacing:-.02em;position:relative}
-.firma {display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;justify-content:flex-end}
-#version {font-size:11px;color:#ffffff73;font-weight:600;white-space:nowrap}
-#version::before {content:"· ";margin-right:2px}
-.autor::after {content:"";position:absolute;inset:-12px -4px}
+#btnFlipp {width:100%;padding:0;background:transparent;border-radius:12px}
+#btnFlipp .marca {margin-right:auto}
+#version,#versionAcerca {font-size:12px;color:#c3b9da;font-weight:600;white-space:nowrap}
+#acerca {margin-top:14px;padding:0 12px;border:1px solid var(--borde);border-radius:14px;background:var(--superficie)}
+#acerca summary {cursor:pointer;padding:13px 0;font-weight:750;font-size:15px}
+#versionAcerca {float:right}
+#acerca h3:first-of-type {margin-top:0}
+#borrarDatos {background:transparent;padding:0;min-height:48px;font-size:14px;font-weight:700}
+#borrarDatos,#confirmarDatos,#errorBorrado {color:#ffafbb}
+#actualizacion button:disabled {opacity:.55}
 .participantes {display:flex;flex-direction:column;flex:1;min-height:200px;margin:clamp(18px,5 * var(--vh-menu),52px) 0 16px}
 h2 {font-size:clamp(24px,6.6vmin,30px);letter-spacing:-.045em;font-weight:800}
 .contador {background:#ffffff12;color:#c3bbdc;padding:5px 12px;border-radius:30px;font-size:14px;letter-spacing:0;font-weight:800}
@@ -69,7 +74,7 @@ h2 {font-size:clamp(24px,6.6vmin,30px);letter-spacing:-.045em;font-weight:800}
 #formJugador {gap:10px;margin-top:16px;--lado:clamp(50px,7 * var(--vh-menu),58px)}
 #nombreJugador,#nombrePausa {flex:1;min-width:0;height:var(--lado);padding:0 16px;border:1px solid #49425f;border-radius:16px;background:#242035;font-size:17px}
 #nombreJugador::placeholder {color:#ada6c5}
-#btnAnadir,.principal,#btnConfirmarSalir {background:var(--acento);color:var(--tinta);font-weight:850}
+#btnAnadir,.principal,#btnConfirmarSalir,#actualizar {background:var(--acento);color:var(--tinta);font-weight:850}
 #btnAnadir {width:var(--lado);height:var(--lado);border-radius:16px}
 #btnAnadir svg,.principal svg {width:26px;height:26px;stroke-width:2.6}
 #mensajeJugadores,#avisoCategorias {color:#b7afcd;font-size:13px;line-height:1.35;margin:8px 2px 0}
@@ -411,7 +416,7 @@ dialog p {margin:10px 0 22px;color:var(--secundario);line-height:1.45}
 .acciones button {flex:1;min-height:46px;border-radius:12px;font-weight:750;background:var(--superficie);font-size:15px}
 
 .opcionesPausa {display:grid;gap:8px}
-.opcionesPausa button,#finPartida button {min-height:46px;font-size:16px;border-radius:14px;font-weight:750}
+.opcionesPausa button,#finPartida button,#btnBienvenida {min-height:46px;font-size:16px;border-radius:14px;font-weight:750}
 .opcionesPausa button:not(.principal) {background:var(--superficie)}
 #salirMenu,#descartar {background:transparent;color:#ffafbb}
 #dialogoSalir {width:min(440px,90dvmax);padding:clamp(14px,4dvmin,25px)}
@@ -503,7 +508,7 @@ dialog.menuModal {width:430px;max-height:var(--disponible-y)}
 #contenidoBienvenida p+p {margin-top:13px}
 #contenidoBienvenida p:last-child {color:#c3b9da;font-size:14px}
 #dialogoBienvenida footer {flex:none;padding:12px var(--margen);border-top:1px solid var(--borde)}
-#btnBienvenida {min-height:46px;font-size:16px;border-radius:14px;font-weight:800}
+#btnBienvenida {font-weight:800}
 #btnBienvenida:disabled {color:#d0ccdf;font-size:15px;font-weight:650;font-variant-numeric:tabular-nums}
 #dialogoBienvenida small {display:block;margin-top:10px;color:var(--secundario);font-size:11px;line-height:1.4;text-wrap:balance}
 @media (max-height:420px) {

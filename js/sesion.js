@@ -1,20 +1,20 @@
-const clave = "flipp_partida_v1";
+export const CLAVE_PARTIDA = "flipp_partida_v1";
 const caducidad = 12 * 60 * 60 * 1000;
 
 export function guardarSesion(datos) {
   try {
-    localStorage.setItem(clave,JSON.stringify({...datos,fecha:Date.now()}));
+    localStorage.setItem(CLAVE_PARTIDA,JSON.stringify({...datos,fecha:Date.now()}));
     return true;
   } catch { return false; }
 }
 
 export function borrarSesion() {
-  try { localStorage.removeItem(clave); } catch {}
+  try { localStorage.removeItem(CLAVE_PARTIDA); } catch {}
 }
 
 export function leerSesion() {
   try {
-    const s = JSON.parse(localStorage.getItem(clave));
+    const s = JSON.parse(localStorage.getItem(CLAVE_PARTIDA));
     if (!s) return null;
     const edad = Date.now()-s.fecha;
     if (edad>=0 && edad<caducidad && Array.isArray(s.config?.jugadores) && s.config.jugadores.length>=2 &&

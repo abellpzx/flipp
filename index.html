@@ -49,12 +49,17 @@
 </svg>
 <main id="app" inert>
   <section id="lobby" class="menu" aria-label="Menú principal">
-    <header class="fila">
-      <h1 class="marca" aria-label="Flipp">
-        <svg viewBox="0 0 52 52" aria-hidden="true"><use href="#logoFlipp"/></svg>
-        <span>flipp<b>.</b></span>
+    <header>
+      <h1>
+        <button type="button" id="btnFlipp" aria-haspopup="dialog" aria-controls="dialogoBienvenida" aria-label="Flipp · Aviso de bienvenida y acerca de Flipp">
+          <span class="marca">
+            <svg viewBox="0 0 52 52" aria-hidden="true"><use href="#logoFlipp"/></svg>
+            <span>flipp<b>.</b></span>
+          </span>
+          <span class="beta">BETA</span>
+          <small id="version"></small>
+        </button>
       </h1>
-      <div class="firma"><button type="button" class="autor" id="btnAutor" aria-haspopup="dialog" aria-controls="dialogoBienvenida" aria-label="@abelpzz · Consultar aviso de bienvenida">@abelpzz</button><small id="version"></small></div>
     </header>
     <section class="participantes" aria-labelledby="tituloJugadores">
       <div class="fila">
@@ -209,6 +214,14 @@
     </div>
     <h2 id="tituloBienvenida">Bienvenido a Flipp</h2>
     <p>Flipp es un proyecto independiente creado y desarrollado por <strong>@abelpzz</strong>, con fines recreativos y de entretenimiento.</p>
+    <details id="acerca" hidden>
+      <summary>Acerca de Flipp <span id="versionAcerca"></span></summary>
+      <h3>Novedades de la versión</h3>
+      <p>Pausa la partida para añadir o quitar jugadores. Si cierras Flipp, puedes retomarla durante 12 horas. A partir de cinco rondas podrás compartir el resumen al finalizar.</p>
+      <h3>Instalación</h3>
+      <p id="instalacion">En iPhone, abre Flipp en Safari y elige Compartir y Añadir a pantalla de inicio. En Android, abre el menú del navegador y elige Instalar aplicación o Añadir a pantalla de inicio.</p>
+      <button type="button" id="borrarDatos" aria-haspopup="dialog">Borrar datos locales</button>
+    </details>
     <h3>Versión beta</h3>
     <p>Flipp se encuentra actualmente en fase de desarrollo y está disponible de forma gratuita durante este periodo. Tanto su funcionamiento como su contenido y condiciones de acceso están sujetos a modificaciones en futuras versiones.</p>
     <h3>Aviso sobre el contenido</h3>
@@ -222,6 +235,23 @@
     <button type="button" class="principal" id="btnBienvenida" aria-live="polite" aria-atomic="true">Aceptar y continuar</button>
     <small>© 2026 Abel López Santiago. Todos los derechos reservados.</small>
   </footer>
+</dialog>
+<dialog id="confirmarBorrado" class="menuModal" aria-labelledby="tituloBorrado">
+  <h2 id="tituloBorrado">¿Borrar los datos de Flipp?</h2>
+  <p>Se eliminarán los jugadores, los ajustes, la partida guardada y la aceptación del aviso en este dispositivo. Esta acción es irreversible.</p>
+  <p id="errorBorrado" role="alert" hidden></p>
+  <div class="acciones">
+    <button id="cancelarBorrado" autofocus>Cancelar</button>
+    <button id="confirmarDatos">Borrar datos</button>
+  </div>
+</dialog>
+<dialog id="actualizacion" class="menuModal" aria-labelledby="tituloActualizacion">
+  <h2 id="tituloActualizacion">Nueva versión disponible</h2>
+  <p id="estadoActualizacion" role="status">Hay una nueva versión de Flipp lista para instalar.</p>
+  <div class="acciones">
+    <button id="masTarde" autofocus>Más tarde</button>
+    <button id="actualizar">Actualizar</button>
+  </div>
 </dialog>
 <dialog id="dialogoInfo" class="dePartida" aria-labelledby="tituloInfo">
   <h2 id="tituloInfo"></h2>
@@ -254,7 +284,7 @@
     <div class="opcionesPausa">
       <button id="continuar" class="principal" autofocus>Continuar jugando</button>
       <button id="gestionar">Gestionar jugadores</button>
-      <button id="salirMenu">Volver al menú</button>
+      <button id="salirMenu">Finalizar partida</button>
     </div>
   </section>
   <section id="gestion" hidden>
@@ -268,11 +298,11 @@
     <div class="acciones"><button id="cancelarGestion">Cancelar</button><button id="guardarGestion">Guardar cambios</button></div>
   </section>
   <section id="confirmacion" hidden>
-  <h2 id="tituloSalir">¿Volver al menú?</h2>
-  <p>La partida actual terminará. Tus jugadores y categorías seguirán guardados.</p>
+  <h2 id="tituloSalir">¿Finalizar partida?</h2>
+  <p>Volverás al menú con tus jugadores y ajustes guardados.</p>
   <div class="acciones">
     <button id="btnCancelarSalir">Seguir jugando</button>
-    <button id="btnConfirmarSalir">Salir</button>
+    <button id="btnConfirmarSalir">Finalizar partida</button>
   </div>
   </section>
 </dialog>

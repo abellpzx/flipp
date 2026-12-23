@@ -1,7 +1,5 @@
 import { formatoCastigo } from "./castigos.js";
-
-// Una ronda completa ocupa un único turno del motor.
-
+import { crear } from "./interfaz.js";
 
 export function reglasTraidor({pacto,doble,penalizacion}) {
   return [
@@ -31,12 +29,6 @@ export function montarJuego(datos,estado,ajustar,actualizar,escribirDestacados,a
   function azar(n) {
     estado.azar[posicion] ??= Math.floor(Math.random()*n);
     return estado.azar[posicion++];
-  }
-  function crear(tipo,clase,valor="") {
-    const n = document.createElement(tipo);
-    n.className = clase;
-    n.textContent = valor;
-    return n;
   }
   const escena = crear("div","escena");
   const ayuda = crear("div","ayuda");
@@ -79,12 +71,16 @@ export function montarJuego(datos,estado,ajustar,actualizar,escribirDestacados,a
     opciones();
     if (!reproduciendo) actualizar();
   }
+  function liberarAudio() {
+    audio?.close().catch(()=>{});
+    audio = null;
+  }
   function partidaBomba() {
     const tema = datos.texto.split("\n")[0];
     const bomba = crear("span","mecha","💣");
     escena.append(bomba);
     escribirDestacados(ayuda,"Cuando explote, quien tenga el móvil recibe "+penalizacion+".");
-    function sonido(frecuencia,duracion) {
+    function sonido(frecuencia,duracion,ultimo=false) {
       if (!audio || audio.state !== "running") return;
       const osc = audio.createOscillator(), gain = audio.createGain();
       const t = audio.currentTime;
@@ -93,6 +89,7 @@ export function montarJuego(datos,estado,ajustar,actualizar,escribirDestacados,a
       gain.gain.setValueAtTime(.14,t);
       gain.gain.exponentialRampToValueAtTime(.001,t+duracion);
       osc.connect(gain).connect(audio.destination);
+      if (ultimo) osc.onended = liberarAudio;
       osc.start(t);
       osc.stop(t+duracion);
     }
@@ -113,7 +110,8 @@ export function montarJuego(datos,estado,ajustar,actualizar,escribirDestacados,a
         const tiempo = ahora();
         if (tiempo >= estado.fin) {
           clearInterval(pulso);
-          sonido(380,.65);
+          if (audio?.state === "running") sonido(380,.65,true);
+          else liberarAudio();
           bomba.className = "mecha explosion";
           bomba.textContent = "💥";
           terminar("¡BOOOOM!","Quien tenga el móvil recibe "+penalizacion+".");
@@ -300,7 +298,7 @@ export function montarJuego(datos,estado,ajustar,actualizar,escribirDestacados,a
     for (const b of botones.children) b.disabled=true;
     for (const a of panel.getAnimations({subtree:true})) a.pause();
     clearInterval(pulso);
-    audio?.close().catch(()=>{});
+    liberarAudio();
   }
   return {
     get activo() { return !terminado; },

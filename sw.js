@@ -3,12 +3,13 @@ importScripts("./js/version.js","./js/mazo.js");
 // En local se recarga el código desde disco sin esperar al cierre de otras pestañas.
 const local = ["localhost","127.0.0.1","[::1]"].includes(self.location.hostname);
 const PREFIJO = "flipp-estatico-";
-const CACHE = PREFIJO + "v" + globalThis.FLIPP_VERSION + "-r3";
+const CACHE = PREFIJO + "v" + globalThis.FLIPP_VERSION;
 const ruta = nombre => new URL(nombre,self.registration.scope).href;
 const inicio = ruta("index.html");
 const mazo = ruta("data/cartas.jsonc");
 const archivos = [
   "index.html","manifest.json","css/styles.css","js/app.js","js/version.js","js/sesion.js","js/resumen.js","js/compartir.js","js/ui.js","js/destacados.js",
+  "js/interfaz.js","js/menu.js","js/ajustes.js","js/pausa.js","js/finPartida.js","js/bienvenida.js","js/actualizaciones.js",
   "js/mazo.js","js/storage.js","js/motor.js","js/equilibrado.js","js/juegos.js","js/castigos.js","js/humor.js","data/cartas.jsonc","icons/icon-192.png",
   "icons/icon-512.png","icons/apple-touch-icon.png","icons/fondos.svg"
 ].map(ruta);
@@ -17,8 +18,11 @@ self.addEventListener("install", evento => {
   evento.waitUntil(caches.open(CACHE).then(cache =>
     cache.addAll(archivos.map(url => new Request(url,{cache:"reload"})))
       .then(async () => globalThis.leerCartas(await (await cache.match(mazo)).text()))
-      .then(() => local ? self.skipWaiting() : undefined)
   ));
+});
+
+self.addEventListener("message", evento => {
+  if (evento.data?.tipo === "ACTUALIZAR") evento.waitUntil(self.skipWaiting());
 });
 
 self.addEventListener("activate", evento => {
