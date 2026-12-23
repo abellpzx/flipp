@@ -98,6 +98,7 @@ function contarCarta(s,c,jugadores,delta) {
 }
 
 export function registrarResultado(s,c,evento={}) {
+  if (c.subcategoria==="casino") s.casino=(s.casino ?? 0)+1;
   if (c.juego==="bomba") s.bombas++;
   if (c.juego==="mision") {
     s.misiones++;

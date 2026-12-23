@@ -74,35 +74,72 @@
         <span id="contadorJugadores" class="contador">0</span>
       </div>
       <form id="formJugador" class="fila" autocomplete="off">
-        <input id="nombreJugador" placeholder="Nombre del jugador" aria-label="Nombre del jugador" maxlength="24" enterkeyhint="done" autocapitalize="words" spellcheck="false">
+        <input id="nombreJugador" placeholder="Nombre del jugador" aria-label="Nombre del jugador" enterkeyhint="done" autocapitalize="sentences" spellcheck="false">
         <button id="btnAnadir" type="submit" aria-label="Añadir jugador">
           <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg>
         </button>
       </form>
       <p id="mensajeJugadores" role="status">Cargando cartas…</p>
       <ul id="listaJugadores" class="scroll" aria-label="Jugadores añadidos"></ul>
-      <svg class="baraja" viewBox="0 0 250 172" aria-hidden="true">
+      <div class="baraja">
+      <svg viewBox="0 0 250 172" role="group" aria-label="Baraja">
+        <defs>
+          <g id="gafas">
+            <path d="M-25-10H25M-23-10h19q0 20-16 11ZM4-10h19L20 1Q4 10 4-10Z" fill="#13101e"/>
+            <path d="M-14-6l-3 4M15-6l-3 4" stroke="white" stroke-width="2"/>
+            <path d="M-8 13q10 6 18-3"/>
+          </g>
+          <g id="mareo">
+            <path d="M-17-5q3 4 5 0c2-7-10-8-10 0s15 12 16 0M11-5q3 4 5 0c2-7-10-8-10 0s15 12 16 0M-12 15q4-7 10-1t11-1" stroke-width="3"/>
+          </g>
+          <g id="rubor">
+            <path d="M-17 6h-5M17 6h5" stroke="#ff779f" stroke-width="7"/>
+            <path d="M-13-9v5M13-9v5M-4 12q4-3 8 0"/>
+          </g>
+          <g id="sueno">
+            <path d="M-21-6q6 8 12 0M7-6q6 8 12 0M12-25h10l-10 10h10"/>
+            <ellipse cy="12" rx="4" ry="5" fill="#13101e"/>
+          </g>
+          <g id="travesura">
+            <path d="M-22-15l15 7M22-15L7-8M-13-10v7M13-10v7M-17 7Q0 35 17 7Q0 13-17 7Z" fill="#13101e"/>
+          </g>
+          <g id="fiesta">
+            <path d="M-22-10l13 3M8-7q6-10 12 0M-16 9Q-3 21 17 5"/>
+            <path d="M2 14q12 19 15-6Z" fill="#ff94ca" stroke-width="3"/>
+          </g>
+          <path id="duda" d="M-22-10h13M8-15q5-7 13-3M-15-6v2M14-7v4M-8 14l15-3"/>
+          <path id="muerta" d="M-21-13l11 11m0-11L-21-2M9-13L20-2m0-11L9-2M-11 12h22m-17-4v8m6-8v8m6-8v8"/>
+        </defs>
         <ellipse cx="124" cy="154" rx="66" ry="6" fill="#100e1a"/>
         <g stroke="#13101e" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
-          <g transform="rotate(-17 102 89)">
+          <g class="naipe"><g transform="rotate(-17 102 89)">
             <rect x="61" y="30" width="82" height="112" rx="14" fill="#9271ed"/>
             <rect x="61" y="25" width="82" height="112" rx="14" fill="#b79bff"/>
-            <path d="M77 67q6-10 12 0m7 0q6-10 12 0" fill="none"/>
-            <path d="M78 80q15 4 29 0c-4 26-24 26-29 0Z" fill="#13101e"/>
-          </g>
-          <g transform="rotate(13 151 87)">
+            <g class="original">
+              <path d="M77 67q6-10 12 0m7 0q6-10 12 0" fill="none"/>
+              <path d="M78 80q15 4 29 0c-4 26-24 26-29 0Z" fill="#13101e"/>
+            </g>
+            <use class="cara" x="95" y="77" fill="none"/>
+          </g></g>
+          <g class="naipe"><g transform="rotate(13 151 87)">
             <rect x="111" y="39" width="86" height="112" rx="14" fill="#8fb92e"/>
             <rect x="111" y="34" width="86" height="112" rx="14" fill="#d0fa54"/>
-            <ellipse cx="139" cy="81" rx="3" ry="7" fill="#13101e"/>
-            <path d="M162 82l11-6M162 82l11 1m-38 15q18 26 40-3" stroke-width="5" fill="none"/>
-            <path d="M155 108q9 21 19 6l-5-12Z" fill="#ff94ca" stroke-width="3"/>
-          </g>
+            <g class="original">
+              <ellipse cx="139" cy="81" rx="3" ry="7" fill="#13101e"/>
+              <path d="M162 82l11-6M162 82l11 1m-38 15q18 26 40-3" stroke-width="5" fill="none"/>
+              <path d="M155 108q9 21 19 6l-5-12Z" fill="#ff94ca" stroke-width="3"/>
+            </g>
+            <use class="cara" x="155" y="90" fill="none"/>
+          </g></g>
         </g>
         <use href="#spark" x="14" y="64" width="31" height="31" fill="#ff94ca"/>
         <use href="#spark" x="202" y="9" width="29" height="29" fill="#ffcb69"/>
         <use href="#spark" x="216" y="101" width="17" height="17" fill="#b79bff"/>
         <path d="M44 21l11 8M58 10l5 10" stroke="#d0fa54" stroke-width="4" stroke-linecap="round"/>
+        <rect role="button" tabindex="0" aria-label="Girar carta morada" fill="transparent" x="61" y="25" width="82" height="117" rx="14" transform="rotate(-17 102 89)"/>
+        <rect role="button" tabindex="0" aria-label="Girar carta verde" fill="transparent" x="111" y="34" width="86" height="117" rx="14" transform="rotate(13 151 87)"/>
       </svg>
+      </div>
     </section>
     <footer>
       <button id="btnPersonalizar" aria-describedby="resumen">
@@ -243,7 +280,7 @@
     <details id="acerca" hidden>
       <summary>Acerca de Flipp <span id="versionAcerca"></span></summary>
       <h3>Novedades de la versión</h3>
-      <p>Hemos actualizado la guía de categorías. En las cartas de elección, usa «Saltar» para continuar sin elegir a nadie.</p>
+      <p>Comparte los premios, la personalidad del grupo o el momento de la noche. Desliza para elegir una tarjeta, cambia su color y decide si quieres mostrar los nombres.</p>
       <h3>Instalación</h3>
       <p id="instalacion">En iPhone, abre Flipp en Safari y elige Compartir y Añadir a pantalla de inicio. En Android, abre el menú del navegador y elige Instalar aplicación o Añadir a pantalla de inicio.</p>
       <button type="button" id="borrarDatos" aria-haspopup="dialog">Borrar datos locales</button>
@@ -316,7 +353,7 @@
   <section id="gestion" hidden>
     <h2 id="tituloGestion">Gestionar jugadores</h2>
     <form class="fila" id="formPausa" autocomplete="off">
-      <input id="nombrePausa" placeholder="Nombre del jugador" aria-label="Nombre del jugador" maxlength="24" enterkeyhint="done" autocapitalize="words">
+      <input id="nombrePausa" placeholder="Nombre del jugador" aria-label="Nombre del jugador" enterkeyhint="done" autocapitalize="sentences" spellcheck="false">
       <button type="submit" id="anadirPausa" aria-label="Añadir jugador">+</button>
     </form>
     <p id="errorPausa" role="status"></p>
@@ -374,12 +411,33 @@
   </div>
   <form method="dialog" id="accionesFin">
     <button id="cerrarFin">Cerrar</button>
-    <button class="principal" id="compartirFin" type="button" disabled>
+    <button class="principal" id="compartirFin" type="button">
       <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m-5 5 5-5 5 5M5 12H3v9h18v-9h-2"/></svg>
-      <span>Compartir resumen</span>
+      <span>Compartir partida</span>
     </button>
-    <small id="avisoCompartir" role="status" hidden></small>
   </form>
+  <section id="galeria" class="scroll" aria-labelledby="tituloGaleria" hidden>
+    <header class="fila">
+      <button id="atrasGaleria" aria-label="Volver al resumen"><svg class="icono" aria-hidden="true"><use href="#arrow"/></svg></button>
+      <h2 id="tituloGaleria" aria-live="polite"></h2>
+      <small id="posicionGaleria"></small>
+    </header>
+    <div id="carrusel">
+      <button id="anteriorHistoria" aria-label="Imagen anterior"><svg class="icono" aria-hidden="true"><use href="#arrow"/></svg></button>
+      <div id="vistaHistoria">
+        <img id="imagenHistoria" alt="" draggable="false">
+        <button id="reintentarHistoria" hidden>Reintentar</button>
+      </div>
+      <button id="siguienteHistoria" aria-label="Imagen siguiente"><svg class="icono" aria-hidden="true"><use href="#arrow"/></svg></button>
+    </div>
+    <div id="paleta" role="group" aria-label="Color de fondo"></div>
+    <label class="progresivo privacidad"><input type="checkbox" role="switch" id="ocultarNombres">Ocultar nombres</label>
+    <small id="avisoCompartir" role="status" hidden></small>
+    <div class="accionesHistoria">
+      <button id="guardarHistoria">Guardar imagen</button>
+      <button id="enviarHistoria" class="principal">Compartir</button>
+    </div>
+  </section>
 </dialog>
 <script src="./js/version.js"></script>
 <script type="module" src="./js/app.js"></script>

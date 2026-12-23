@@ -77,12 +77,12 @@ test("las pistas privadas de Tabú y Mímica llevan reloj y una única penalizac
   }
 });
 
-test("los efectos públicos conservan su texto y caducan sin mostrar misiones ni giros",() => {
+test("Virus incluye al titular de la misión sin revelar el objetivo ni los giros",() => {
   const buscar = id => datos.cartas.find(c => c.id === id);
   const motor = partida([
     {...buscar("virus_001"),duracion:4},
     {...buscar("regla_global_002"),duracion:3},
-    buscar("virus_066"),
+    {...buscar("virus_066"),duracion:5},
     {...buscar("accion_001"),duracion:3}
   ]);
   const virus = motor.siguienteCarta();
@@ -91,7 +91,12 @@ test("los efectos públicos conservan su texto y caducan sin mostrar misiones ni
   const giro = motor.siguienteCarta();
   assert.ok(mision.pista);
   for (const pantalla of [mision,giro]) {
-    assert.equal(pantalla.efectosVisibles.length,2);
+    assert.equal(pantalla.efectosVisibles.length,3);
+    const nombre=mision.protagonistas[0];
+    assert.deepEqual(pantalla.efectosVisibles.at(-1),{
+      categoria:"virus",texto:nombre+" tiene una misión secreta.",rondas:8-pantalla.turno,
+      fragmentos:[{tipo:"jugador",valor:nombre},{tipo:"texto",valor:" tiene una misión secreta."}]
+    });
     for (const original of [virus,regla]) {
       const efecto = pantalla.efectosVisibles.find(e => e.categoria === original.categoriaPrincipal);
       assert.deepEqual(efecto.fragmentos,original.fragmentos);
@@ -101,6 +106,6 @@ test("los efectos públicos conservan su texto y caducan sin mostrar misiones ni
   }
   const cierre = motor.siguienteCarta();
   assert.equal(cierre.resultados.length,1);
-  assert.deepEqual(cierre.efectosVisibles,[]);
-  assert.deepEqual(cierre.resultados[0].efectosVisibles,[]);
+  assert.deepEqual(cierre.efectosVisibles,[giro.efectosVisibles.at(-1)]);
+  assert.deepEqual(cierre.resultados[0].efectosVisibles,cierre.efectosVisibles);
 });

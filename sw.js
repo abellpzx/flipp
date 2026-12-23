@@ -8,6 +8,8 @@ const ruta = nombre => new URL(nombre,self.registration.scope).href;
 const inicio = ruta("index.html");
 const mazo = ruta("data/cartas.jsonc");
 const archivos = [
+  "js/historias.js","js/imagen.js",
+  "js/jugadores.js","js/baraja.js",
   "index.html","manifest.json","css/styles.css","js/app.js","js/version.js","js/sesion.js","js/resumen.js","js/compartir.js","js/partida.js","js/destacados.js",
   "js/interfaz.js","js/menu.js","js/ajustes.js","js/pausa.js","js/finPartida.js","js/bienvenida.js","js/actualizaciones.js",
   "js/mazo.js","js/storage.js","js/motor.js","js/equilibrado.js","js/juegos.js","js/castigos.js","js/humor.js","data/cartas.jsonc","icons/icon-192.png",

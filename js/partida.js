@@ -1,6 +1,7 @@
 import { crearEstadisticas, registrarCarta, registrarResultado, registrarEleccion, registrarSalto, crearBloqueo,
   leerSesion, guardarSesion, borrarSesion } from "./sesion.js";
 import { crearPreferencias } from "./storage.js";
+import { maxJugadores } from "./jugadores.js";
 import { montarJuego, reglasTraidor } from "./juegos.js";
 import { esperaPantalla } from "./equilibrado.js";
 import { nivelesCastigo } from "./castigos.js";
@@ -400,7 +401,7 @@ export function iniciarInterfaz(DATA, motor) {
     $("nombreJugador").blur();
     guardar();
     try {
-      if (sesion) motor.restaurar(sesion.config,sesion.motor);
+      if (sesion) motor.restaurar(sesion.config,sesion.motor,[sesion.pantalla,...sesion.resultados]);
       else motor.iniciar({jugadores,...ajustes});
     }
     catch (error) {
@@ -499,12 +500,12 @@ export function iniciarInterfaz(DATA, motor) {
   function finalizarConResumen() {
     const ms=ahora();
     volverAlLobby();
-    mostrarResumen(DATA,stats,ajustes.humor,ms);
+    mostrarResumen(DATA,stats,ajustes.humor,ms,ajustes.categorias);
   }
 
   function recuperar() {
     const sesion=leerSesion();
-    if (!sesion) return;
+    if (!sesion || sesion.config.jugadores.length > maxJugadores) return;
     const aviso=$("recuperacion");
     $("datosRecuperar").textContent=sesion.config.jugadores.length+" jugadores · Ronda "+
       sesion.motor.turno+" · "+nivelNombre(sesion.stats.intensidad);

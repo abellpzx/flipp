@@ -129,7 +129,8 @@ test("se reparten primero los efectos, se admite uno de cada tipo y se deja desc
   assert.equal(nombres(otro)[0],"Leo");
   const fin=m.siguienteCarta();
   assert.equal(fin.turno,3);
-  assert.equal(fin.efectosVisibles.length,1);
+  assert.equal(fin.efectosVisibles.length,2);
+  assert.equal(fin.efectosVisibles[0].texto,"Leo tiene una misión secreta.");
   const nueva=partida([base,fija("virus_004",1,1),fija("virus_005",2)],dos);
   assert.equal(nombres(nueva.siguienteCarta())[0],"Ana");
   assert.equal(nueva.siguienteCarta().tipo,"cierre");
@@ -159,8 +160,16 @@ test("cada misión conserva su dueño y penalización, incluso si varias termina
   const misiones=[m.siguienteCarta(),m.siguienteCarta(),m.siguienteCarta()];
   assert.equal(new Set(misiones.map(c=>nombres(c)[0])).size,3);
   assert.deepEqual(misiones.map(c=>c.penalizacion),["3 castigos","3 castigos","5 castigos"]);
-  for(const c of misiones) assert.deepEqual(c.efectosVisibles,[]);
-  assert.equal(m.siguienteCarta().turno,12);
+  for(const [i,c] of misiones.entries()) {
+    assert.equal(c.efectosVisibles.length,i+1);
+    for(const [j,efecto] of c.efectosVisibles.entries()) {
+      assert.equal(efecto.texto,nombres(misiones[j])[0]+" tiene una misión secreta.");
+      assert.equal(efecto.rondas,4-i);
+    }
+  }
+  const ultima=m.siguienteCarta();
+  assert.equal(ultima.turno,12);
+  assert.deepEqual(ultima.efectosVisibles.map(e=>e.rondas),[1,1,1]);
   const primera=m.siguienteCarta();
   assert.equal(primera.etiqueta,"GIRO DE GUIÓN");
   assert.equal(primera.resultados.length,3);
@@ -205,7 +214,7 @@ test("al saturarse solo los efectos, el grupo elige un cierre público sin avanz
   assert.equal(b.juego,"mision");
   assert.equal(limite.tipo,"limite");
   assert.equal(limite.turno,2);
-  assert.equal(limite.efectosVisibles.length,1);
+  assert.equal(limite.efectosVisibles.length,2);
   assert.equal(limite.opciones.length,2);
   assert(!JSON.stringify(limite).includes(b.pista.split("\n")[0]));
   const fin=m.siguienteCarta(1);

@@ -1,5 +1,6 @@
 import { $, abrirDialogo, duracion } from "./interfaz.js";
 import { pintarJugadores } from "./menu.js";
+import { actualizarEntrada, maxJugadores } from "./jugadores.js";
 
 export function prepararPausa({jugadores,limpiar,existe},{alPausar,alContinuar,guardarGrupo,finalizarConResumen}) {
   const dialogo = $("dialogoPausa");
@@ -26,6 +27,7 @@ export function prepararPausa({jugadores,limpiar,existe},{alPausar,alContinuar,g
   }
 
   function pintarGestion() {
+    actualizarEntrada($("nombrePausa"),borrador);
     pintarJugadores($("listaPausa"),borrador,i=>{
       borrador.splice(i,1);
       pintarGestion();
@@ -35,6 +37,7 @@ export function prepararPausa({jugadores,limpiar,existe},{alPausar,alContinuar,g
   }
 
   function incluirJugador() {
+    if (borrador.length >= maxJugadores) return false;
     const campo=$("nombrePausa"), nombre=limpiar(campo.value);
     if (!nombre || existe(nombre,borrador)) {
       $("errorPausa").textContent=nombre ? "Ese nombre ya está en la lista." : "Escribe un nombre.";

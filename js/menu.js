@@ -1,4 +1,6 @@
 import { $, crear, notificar, animar, pulso } from "./interfaz.js";
+import { actualizarEntrada, maxJugadores } from "./jugadores.js";
+import { prepararBaraja } from "./baraja.js";
 
 const colores = ["#D0FA54","#FF94CA","#74D6FF","#FFCB69","#BEA4FF","#85F0D3","#FF817B","#F9A9F0"];
 
@@ -18,6 +20,15 @@ export function pintarJugadores(lista,grupo,quitar) {
 
 export function prepararMenu({jugadores,limpiar,existe,guardar},empezar) {
   const campo = $("nombreJugador");
+  const reiniciarBaraja = prepararBaraja();
+  for (const panel of [$("opciones"),$("listaJugadores")]) {
+    const actualizar = ()=>panel.classList.toggle("pendiente",panel.scrollHeight-panel.clientHeight-panel.scrollTop>1);
+    panel.addEventListener("scroll",actualizar,{passive:true});
+    const observador = new ResizeObserver(actualizar);
+    observador.observe(panel);
+    for (const hijo of panel.children) observador.observe(hijo);
+    new MutationObserver(actualizar).observe(panel,{childList:true});
+  }
   function mensaje(error="") {
     const ayuda = jugadores.length === 0 ? "Añade al menos 2 jugadores." :
       jugadores.length === 1 ? "Falta 1 jugador para empezar." : "";
@@ -25,6 +36,8 @@ export function prepararMenu({jugadores,limpiar,existe,guardar},empezar) {
   }
 
   function mostrarJugadores(cambio) {
+    if (jugadores.length) reiniciarBaraja();
+    actualizarEntrada(campo,jugadores);
     const lista = $("listaJugadores");
     // Guardar las posiciones antes de que los nombres cambien de fila.
     const anteriores = new Map();
@@ -73,6 +86,7 @@ export function prepararMenu({jugadores,limpiar,existe,guardar},empezar) {
 
   function anadir(evento) {
     evento.preventDefault();
+    if (jugadores.length >= maxJugadores) return;
     const nombre = limpiar(campo.value);
     if (!nombre || existe(nombre)) {
       mensaje(nombre ? "Ese nombre ya está en la lista." : "Escribe un nombre antes de añadirlo.");

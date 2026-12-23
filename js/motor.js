@@ -1,6 +1,7 @@
 import { nivelHumor, nivelesHot, prepararListas, opcionesHumor } from "./humor.js";
 import { nivelCastigo, nivelEnTurno, rangoCastigo, unidadCastigo, formatoCastigo, castigoPersonalizado } from "./castigos.js";
 import { equilibrio, elegirJugador, importesTraidor } from "./equilibrado.js";
+import { maxJugadores } from "./jugadores.js";
 
 // Motor de partida independiente de la interfaz y del almacenamiento.
 export function crearMotor(DATA, selector) {
@@ -30,6 +31,7 @@ export function crearMotor(DATA, selector) {
     finalizar();
     jugadores = [...configuracion.jugadores];
     if (jugadores.length < 2) throw new Error("Se necesitan al menos dos jugadores.");
+    if (jugadores.length > maxJugadores) throw new Error("Máximo de "+maxJugadores+" jugadores.");
     objetivo = nivelCastigo(configuracion.cantidad_castigo);
     progresivo = configuracion.progresivo === true;
     tipo_castigo = configuracion.tipo_castigo === "trago" ? "trago" : "castigo";
@@ -314,12 +316,19 @@ export function crearMotor(DATA, selector) {
   function efectosVisibles() {
     const visibles = [];
     for (const e of activos.values()) {
-      if (e.publico) visibles.push({...e.publico,rondas:e.hasta - turno + 1});
+      const rondas = e.hasta - turno + 1;
+      if (e.juego === "mision") {
+        // Mostrar al titular sin copiar la pista ni permitir un cierre anticipado.
+        const nombre = e.afectados[0];
+        const aviso = " tiene una misión secreta.";
+        visibles.push({categoria:"virus",rondas,texto:nombre + aviso,
+          fragmentos:[{tipo:"jugador",valor:nombre},{tipo:"texto",valor:aviso}]});
+      } else if (e.publico) visibles.push({...e.publico,rondas});
     }
     return visibles;
   }
 
-  // En partidas solo de efectos el grupo decide cuál terminar. No listar misiones.
+  // El grupo solo puede terminar virus ordinarios y reglas, nunca misiones.
   function elegirFin() {
     const opciones = [...activos.values()].filter(e => e.publico);
     if (!opciones.length) throw new Error("No hay cartas disponibles para esta ronda.");
@@ -435,7 +444,7 @@ export function crearMotor(DATA, selector) {
     return {turno,decidir,ultima:[...ultima],activos:[...activos],curados:[...recienCurados],colas};
   }
 
-  function restaurar(config,estado) {
+  function restaurar(config,estado,pantallas=[]) {
     iniciar(config);
     turno = estado.turno;
     nivel = nivelEnTurno(objetivo,progresivo,turno);
@@ -443,6 +452,8 @@ export function crearMotor(DATA, selector) {
     for (const [j,t] of estado.ultima) ultima.set(j,t);
     for (const j of estado.curados) recienCurados.add(j);
     for (const [id,e] of estado.activos) activos.set(id,e);
+    // Los guardados anteriores no incluían las misiones en la lista visible.
+    for (const pantalla of pantallas) pantalla.efectosVisibles = efectosVisibles();
     const grupos = new Map(variantes());
     for (const [id,anterior,filas] of estado.colas) {
       const v = grupos.get(id);
@@ -463,7 +474,7 @@ export function crearMotor(DATA, selector) {
     const estado = exportar();
     // Una referencia en un virus no ocupa plaza, pero sin ella la instrucción deja de tener sentido.
     estado.activos = estado.activos.filter(([,e])=>e.valores.every(([k,v])=>!participante.test(k)||grupo.includes(v)));
-    restaurar(config,estado);
+    restaurar(config,estado,[pantalla,...pendientes]);
     if (pantalla.tipo==="limite") {
       decidir = null;
       return null;
@@ -478,9 +489,6 @@ export function crearMotor(DATA, selector) {
         decidir = null;
         delete pantalla.opciones;
       }
-    }
-    for (const p of [pantalla,...pendientes]) {
-      p.efectosVisibles = efectosVisibles();
     }
     return pantalla;
   }

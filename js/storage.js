@@ -1,5 +1,6 @@
 import { nivelCastigo, castigoPersonalizado } from "./castigos.js";
 import { nivelHumor, nivelesHot } from "./humor.js";
+import { maxJugadores, limpiarNombre as limpiar } from "./jugadores.js";
 
 export const CLAVE_STORAGE = "flipp_fase1_configuracion_v1";
 
@@ -11,7 +12,6 @@ export const tiposCastigo = [
 
 export function crearPreferencias(DATA) {
   const jugadores = [];
-  const limpiar = s => s.trim().replace(/\s+/g," ").slice(0,24);
   const clave = s => s.normalize("NFC").toLocaleLowerCase("es");
   const existe = (s,grupo=jugadores) => grupo.some(n => clave(n) === clave(s));
 
@@ -21,6 +21,7 @@ export function crearPreferencias(DATA) {
     for (const valor of datos.jugadores) {
       const nombre = typeof valor === "string" ? limpiar(valor) : "";
       if (nombre && !existe(nombre)) jugadores.push(nombre);
+      if (jugadores.length === maxJugadores) break;
     }
   }
   const jugables = new Set(DATA.cartas.map(c => c.categorias[0]));

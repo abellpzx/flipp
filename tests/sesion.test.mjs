@@ -59,6 +59,7 @@ test("saltar cancela la carta actual y conserva los efectos anteriores sin inven
     assert.equal(carta.id,id);
     registrarCarta(s,carta,config.jugadores);
     const nueva=m.saltarCarta(carta);
+    assert.deepEqual(nueva.efectosVisibles.map(e=>e.categoria),["regla_global"]);
     registrarSalto(s,carta,config.jugadores);
     assert.equal(nueva.turno,3);
     assert.deepEqual(m.exportar().activos.map(([id])=>id),["regla_global_002"]);
@@ -98,6 +99,18 @@ test("saltar respeta un cierre pendiente de otra carta",()=>{
   assert.equal(fin.etiqueta,"FIN DE VIRUS");
   assert.equal(fin.turno,5);
   assert.equal(m.siguienteCarta().turno,6);
+});
+
+test("recuperar una partida antigua reconstruye los avisos sin copiar la pista",()=>{
+  const m=partida("virus_066");
+  const carta=m.siguienteCarta();
+  const pantalla={efectosVisibles:[]}, pendiente={efectosVisibles:[]};
+  m.restaurar(config,copia(m.exportar()),[pantalla,pendiente]);
+  for (const p of [pantalla,pendiente]) {
+    assert.deepEqual(p.efectosVisibles,carta.efectosVisibles);
+    assert.equal(p.efectosVisibles[0].rondas,5);
+    assert(!JSON.stringify(p).includes(carta.pista.split("\n")[0]));
+  }
 });
 
 test("al salir se cancelan el virus compartido y la misión del ausente, sin reiniciar",()=>{
