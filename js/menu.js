@@ -1,4 +1,4 @@
-import { $, crear, notificar } from "./interfaz.js";
+import { $, crear, notificar, animar, pulso } from "./interfaz.js";
 
 const colores = ["#D0FA54","#FF94CA","#74D6FF","#FFCB69","#BEA4FF","#85F0D3","#FF817B","#F9A9F0"];
 
@@ -24,16 +24,51 @@ export function prepararMenu({jugadores,limpiar,existe,guardar},empezar) {
     notificar($("mensajeJugadores"),error || ayuda,Boolean(error));
   }
 
-  function mostrarJugadores() {
-    pintarJugadores($("listaJugadores"),jugadores,i=>{
+  function mostrarJugadores(cambio) {
+    const lista = $("listaJugadores");
+    // Guardar las posiciones antes de que los nombres cambien de fila.
+    const anteriores = new Map();
+    if (cambio === "quitar") {
+      for (const item of lista.children) {
+        anteriores.set(item.firstChild.textContent,item.getBoundingClientRect());
+      }
+    }
+    pintarJugadores(lista,jugadores,i=>{
+      const item = lista.children[i];
+      const rect = item.getBoundingClientRect();
+      const padre = lista.parentElement;
+      const caja = padre.getBoundingClientRect();
+      // La copia solo es visual. El jugador sale del grupo inmediatamente.
+      item.inert = true;
+      Object.assign(item.style,{position:"absolute",left:rect.left-caja.left+"px",top:rect.top-caja.top+"px",
+        width:rect.width+"px",pointerEvents:"none"});
+      padre.append(item);
+      const salida = animar(item,[{opacity:1,scale:1},{opacity:0,scale:.75}],140);
+      if (salida) salida.onfinish = salida.oncancel = () => item.remove();
+      else item.remove();
       jugadores.splice(i,1);
-      mostrarJugadores();
+      mostrarJugadores("quitar");
       guardar();
     });
-    $("contadorJugadores").textContent = jugadores.length;
-    $("contadorJugadores").classList.toggle("valido",jugadores.length >= 2);
+    const contador = $("contadorJugadores");
+    contador.textContent = jugadores.length;
+    contador.classList.toggle("valido",jugadores.length >= 2);
     $("btnEmpezar").disabled = jugadores.length < 2;
     mensaje();
+    if (!cambio) return;
+    animar(contador,[{scale:1},{scale:1.16},{scale:1}]);
+    if (cambio === "añadir") {
+      lista.scrollTop = lista.scrollHeight;
+      animar(lista.lastElementChild,[{opacity:0,scale:.8},{opacity:1,scale:1.04},{scale:1}],250);
+      if (jugadores.length === 2) animar($("btnEmpezar"),[{scale:.97},{scale:1.02},{scale:1}],310);
+      return;
+    }
+    for (const item of lista.children) {
+      const antes = anteriores.get(item.firstChild.textContent);
+      const ahora = item.getBoundingClientRect();
+      if (!antes || (antes.left === ahora.left && antes.top === ahora.top)) continue;
+      animar(item,[{translate:(antes.left-ahora.left)+"px "+(antes.top-ahora.top)+"px"},{translate:"0 0"}],220);
+    }
   }
 
   function anadir(evento) {
@@ -47,9 +82,9 @@ export function prepararMenu({jugadores,limpiar,existe,guardar},empezar) {
     }
     jugadores.push(nombre);
     campo.value = "";
-    mostrarJugadores();
+    mostrarJugadores("añadir");
+    pulso();
     guardar();
-    $("listaJugadores").scrollTop = $("listaJugadores").scrollHeight;
     campo.focus({preventScroll:true});
   }
 
@@ -57,5 +92,8 @@ export function prepararMenu({jugadores,limpiar,existe,guardar},empezar) {
   $("formJugador").onsubmit = anadir;
   $("btnEmpezar").onclick = () => empezar();
   mostrarJugadores();
+  animar($("btnFlipp").querySelector(".marca"),[
+    {scale:.88,opacity:0},{scale:1.05,opacity:1},{scale:.98},{scale:1}
+  ],460);
   return {mostrarJugadores,mensaje};
 }

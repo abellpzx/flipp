@@ -49,6 +49,13 @@
 </svg>
 <main id="app" inert>
   <section id="lobby" class="menu" aria-label="Menú principal">
+    <div class="fondoMenu" aria-hidden="true">
+      <svg><use href="./icons/fondos.svg#rayo"/></svg>
+      <svg><use href="./icons/fondos.svg#corona"/></svg>
+      <svg><use href="./icons/fondos.svg#espiral"/></svg>
+      <svg><use href="./icons/fondos.svg#notas"/></svg>
+      <svg><use href="./icons/fondos.svg#diamante"/></svg>
+    </div>
     <header>
       <h1>
         <button type="button" id="btnFlipp" aria-haspopup="dialog" aria-controls="dialogoBienvenida" aria-label="Flipp · Aviso de bienvenida y acerca de Flipp">
@@ -103,7 +110,7 @@
         Personalizar partida
         <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
       </button>
-      <div id="resumen"></div>
+      <button type="button" id="resumen" aria-controls="personalizar"></button>
       <button id="btnEmpezar" class="principal" disabled>Empezar partida <svg class="icono" aria-hidden="true"><use href="#arrow"/></svg></button>
     </footer>
   </section>
@@ -120,15 +127,18 @@
     <div class="scroll" id="opciones">
       <fieldset>
         <legend>Intensidad</legend>
+        <p class="explicacion">Elige cuántos castigos suelen aparecer por carta.</p>
         <div class="escala" id="cantidadCastigo"></div>
+        <p id="ayudaIntensidad" class="detalleNivel" aria-live="polite"></p>
         <label class="progresivo">
           Modo progresivo
           <input type="checkbox" role="switch" id="progresivo" aria-label="Modo progresivo" aria-describedby="ayudaProgresivo">
-          <span id="ayudaProgresivo" hidden></span>
         </label>
+        <p id="ayudaProgresivo" class="detalleNivel"></p>
       </fieldset>
       <fieldset>
         <legend>Tipo de castigo</legend>
+        <p class="explicacion">Elige cómo se llamarán los castigos en las cartas.</p>
         <div class="selector" id="tipoCastigo"></div>
         <div id="personalizado" hidden>
           <label>Singular
@@ -142,17 +152,27 @@
       </fieldset>
       <fieldset>
         <legend>Nivel de humor</legend>
+        <p class="explicacion">Decide hasta dónde pueden llegar las bromas.</p>
         <div class="escala" id="humor"></div>
+        <p id="ayudaHumor" class="detalleNivel" aria-live="polite"></p>
       </fieldset>
       <fieldset>
         <legend>Nivel Hot</legend>
+        <p class="explicacion">Ajusta el contenido sexual por separado del humor.</p>
         <div class="escala" id="hot"></div>
+        <p id="ayudaHot" class="detalleNivel" aria-live="polite"></p>
       </fieldset>
       <section aria-labelledby="tituloCategorias">
-        <div class="fila">
+        <div class="fila cabeceraCategorias">
           <h3 id="tituloCategorias">Categorías <span id="contadorCategorias" class="contador"></span></h3>
+          <button type="button" id="infoCategorias" aria-label="Guía de categorías" aria-haspopup="dialog" aria-controls="guiaCategorias">
+            <svg class="icono" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.3"/>
+            </svg>
+          </button>
           <button type="button" id="btnTodas">Todas</button>
         </div>
+        <p class="explicacion">Selecciona los tipos de cartas que quieres incluir.</p>
         <div id="listaCategorias"></div>
       </section>
     </div>
@@ -203,6 +223,13 @@
     </footer>
   </section>
 </main>
+<dialog id="guiaCategorias" class="menuModal" aria-labelledby="tituloGuia">
+  <header class="fila">
+    <h2 id="tituloGuia">Guía de categorías</h2>
+    <form method="dialog"><button aria-label="Cerrar guía" autofocus>×</button></form>
+  </header>
+  <ul id="descripciones" class="scroll" tabindex="0"></ul>
+</dialog>
 <dialog id="dialogoBienvenida" aria-labelledby="tituloBienvenida" closedby="none">
   <div id="contenidoBienvenida" class="scroll" tabindex="0" autofocus>
     <div class="cabecera-bienvenida">
@@ -217,7 +244,7 @@
     <details id="acerca" hidden>
       <summary>Acerca de Flipp <span id="versionAcerca"></span></summary>
       <h3>Novedades de la versión</h3>
-      <p>Pausa la partida para añadir o quitar jugadores. Si cierras Flipp, puedes retomarla durante 12 horas. A partir de cinco rondas podrás compartir el resumen al finalizar.</p>
+      <p>Pulsa los indicadores del menú para personalizar la partida. Consulta las explicaciones de cada nivel y la guía de categorías antes de jugar.</p>
       <h3>Instalación</h3>
       <p id="instalacion">En iPhone, abre Flipp en Safari y elige Compartir y Añadir a pantalla de inicio. En Android, abre el menú del navegador y elige Instalar aplicación o Añadir a pantalla de inicio.</p>
       <button type="button" id="borrarDatos" aria-haspopup="dialog">Borrar datos locales</button>

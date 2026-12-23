@@ -1,4 +1,4 @@
-import { $, crear, fondos, rutaSimbolo } from "./interfaz.js";
+import { $, crear, fondos, rutaSimbolo, abrirDialogo, animar, pulso } from "./interfaz.js";
 import { tiposCastigo } from "./storage.js";
 import { nivelesHumor, nivelesHot } from "./humor.js";
 import { nivelesCastigo, turnosPorNivel, limitesCastigo, palabraCastigo, sugerirPlural, castigoPersonalizado } from "./castigos.js";
@@ -8,7 +8,40 @@ const proximamente = {
   cartas_personalizadas:{nombre:"Cartas personalizadas",color:"#BFA0FF"}
 };
 
-export function prepararAjustes(DATA,{ajustes,disponibles,guardar},mensaje) {
+const descripcion = {
+  basica:"Preguntas y situaciones para conocer mejor al grupo.",
+  yo_nunca:"Descubrid quién ha vivido cada experiencia.",
+  dilema:"Elegid entre dos opciones difíciles.",
+  redes:"Retos sobre mensajes, perfiles y redes sociales.",
+  accion:"Cumple el reto que propone la carta.",
+  mimica:"Representa la escena sin hablar para que el grupo la adivine.",
+  tabu:"Da pistas sin usar las palabras prohibidas.",
+  duelo:"Enfréntate a otro jugador en una prueba.",
+  virus:"Un efecto individual te acompaña durante varias rondas.",
+  regla_global:"Todo el grupo sigue una regla mientras esté activa.",
+  cultura_general:"Pon a prueba tus conocimientos sobre temas variados.",
+  cultura_musica:"Preguntas sobre artistas, canciones y grupos.",
+  cultura_cine:"Adivina títulos y recuerda personajes de películas y series.",
+  cultura_deportes:"Preguntas sobre deportes, competiciones y deportistas.",
+  caos:"Giros inesperados que cambian lo que ocurre en la partida.",
+  especial:"Minijuegos, misiones secretas y retos con reglas propias.",
+  castigo_maximo:"Aparece automáticamente solo cuando la intensidad actual es Fuerte o Hardcore.",
+  cartas_personalizadas:"Próximamente podrás añadir tus propias cartas."
+};
+
+const humor = {
+  basica:"Bromas ligeras para romper el hielo.",
+  gamberra:"Bromas más atrevidas y alguna que otra polémica.",
+  sin_filtro:"Humor negro y bromas sobre temas sensibles.",
+  cancelable:"Las bromas más irreverentes y el humor más oscuro."
+};
+const hot = {
+  no:"Se excluyen las cartas y variantes Hot.",
+  hot:"Preguntas íntimas y situaciones sugerentes.",
+  muy_hot:"También incluye situaciones y preguntas más explícitas."
+};
+
+export function prepararAjustes(DATA,{ajustes,disponibles,guardar,jugadores},mensaje) {
   const personalizado = $("personalizado");
   const progresivo = $("progresivo");
   const singular = $("singular"), plural = $("plural");
@@ -23,7 +56,7 @@ export function prepararAjustes(DATA,{ajustes,disponibles,guardar},mensaje) {
       campo.setAttribute("aria-invalid",String(!!error && !palabraCastigo(campo.value,campo.id)));
     }
     ayuda.classList.toggle("error",!!error);
-    ayuda.textContent = valor ? "1 " + valor.singular + " · 3 " + valor.plural + " · Puedes editar el plural."
+    ayuda.textContent = valor ? (jugadores[0] || "Abel") + " recibe 3 " + valor.plural + ". Puedes editar el plural."
       : "Solo letras. De 2 a " + limitesCastigo.singular + " en singular y hasta " + limitesCastigo.plural + " en plural.";
     $("btnGuardar").disabled = !seleccion.size || (activo && !valor);
     return activo ? valor : ajustes.personalizado;
@@ -40,7 +73,8 @@ export function prepararAjustes(DATA,{ajustes,disponibles,guardar},mensaje) {
       etiqueta.append(opcion,crear("span","",nombre));
       contenedor.append(etiqueta);
     }
-    contenedor.onchange = validarAjustes;
+    contenedor.onchange = () => { validarAjustes(); pulso(); };
+    progresivo.onchange = pulso;
     singular.maxLength = limitesCastigo.singular;
     plural.maxLength = limitesCastigo.plural;
     singular.oninput = () => {
@@ -52,13 +86,14 @@ export function prepararAjustes(DATA,{ajustes,disponibles,guardar},mensaje) {
 
   // El rango utiliza índices, pero las preferencias conservan sus identificadores.
   const escalas = [];
-  function escala(id,campo,opciones,alElegir) {
+  function escala(id,campo,opciones,ayuda,describir) {
     const contenedor = $(id);
     const rango = crear("input");
     rango.type = "range";
     rango.min = 0;
     rango.max = opciones.length - 1;
     rango.step = 1;
+    rango.setAttribute("aria-describedby",ayuda.id);
     rango.setAttribute("aria-label",contenedor.closest("fieldset").querySelector("legend").textContent);
     contenedor.style.setProperty("--niveles",opciones.length);
     const botones = opciones.map(({nombre,icono},i) => {
@@ -71,19 +106,22 @@ export function prepararAjustes(DATA,{ajustes,disponibles,guardar},mensaje) {
       boton.onclick = () => elegir(i);
       return boton;
     });
-    function elegir(indice) {
+    let anterior;
+    function elegir(indice,cargando=false) {
+      if (!cargando && anterior !== indice) pulso();
+      anterior = indice;
       rango.value = indice;
       rango.setAttribute("aria-valuetext",opciones[indice].nombre);
       contenedor.style.setProperty("--posicion",100 * indice / (opciones.length - 1) + "%");
       botones.forEach((b,i) => b.setAttribute("aria-pressed",String(i === indice)));
-      alElegir?.(opciones[indice]);
+      ayuda.textContent = describir(opciones[indice]);
     }
     rango.oninput = () => elegir(rango.valueAsNumber);
     const via = crear("div","via");
     via.append(crear("div","linea"),rango);
     contenedor.append(...botones,via);
     escalas.push({
-      cargar:() => elegir(opciones.findIndex(o => o.id === ajustes[campo])),
+      cargar:() => elegir(opciones.findIndex(o => o.id === ajustes[campo]),true),
       guardar:() => { ajustes[campo] = opciones[rango.valueAsNumber].id; }
     });
   }
@@ -91,13 +129,15 @@ export function prepararAjustes(DATA,{ajustes,disponibles,guardar},mensaje) {
   const intensidades = nivelesCastigo.map((n,i) => ({
     ...n, icono:n.id === "hardcore" ? "💀" : "🔥".repeat(i + 1)
   }));
-  function actualizarProgresivo(nivel) {
+  function describirIntensidad(nivel) {
     progresivo.disabled = nivel.id === "suave";
     if (progresivo.disabled) progresivo.checked = false;
     $("ayudaProgresivo").textContent = progresivo.disabled
-      ? "Elige Normal, Fuerte o Hardcore para activarlo."
+      ? "Disponible a partir de Normal."
       : "Empieza en Suave y sube cada " + turnosPorNivel + " rondas hasta " + nivel.nombre + ".";
-    progresivo.closest("label").title = $("ayudaProgresivo").textContent;
+    const extra = nivel.id === "hardcore" ? " Más cartas Hardcore." :
+      nivel.probabilidadHardcore ? " Pueden salir cartas Hardcore." : "";
+    return "Entre " + nivel.min + " y " + nivel.max + " castigos." + extra;
   }
   function resumen() {
     const buscar = (lista,valor) => lista.find(o => o.id === valor);
@@ -108,7 +148,7 @@ export function prepararAjustes(DATA,{ajustes,disponibles,guardar},mensaje) {
     linea.replaceChildren(...[intensidad,humor,hot].map(o => crear("span","",o.icono)));
     if (ajustes.progresivo) linea.firstChild.prepend("↗ ");
     const nombre = ajustes.progresivo ? "Progresivo hasta " + intensidad.nombre : intensidad.nombre;
-    linea.setAttribute("aria-label",[nombre,humor.nombre,hot.id === "no" ? "Sin Hot" : hot.nombre].join(", "));
+    linea.setAttribute("aria-label",["Personalizar partida",nombre,humor.nombre,hot.id === "no" ? "Sin Hot" : hot.nombre].join(", "));
   }
 
   const formulario = $("personalizar");
@@ -142,10 +182,38 @@ export function prepararAjustes(DATA,{ajustes,disponibles,guardar},mensaje) {
       if (lista.childElementCount) $("listaCategorias").append(grupo);
     }
     $("btnTodas").onclick = () => {
+      pulso();
       if (seleccion.size === disponibles.length) seleccion.clear();
       else disponibles.forEach(id => seleccion.add(id));
       actualizarCategorias();
     };
+    const guia = $("guiaCategorias");
+    $("infoCategorias").onclick = () => {
+      abrirDialogo(guia);
+      $("descripciones").scrollTop = 0;
+    };
+    agregarDescripcion("castigo_maximo");
+  }
+
+  function iconoCategoria(id) {
+    const dibujo = document.createElementNS("http://www.w3.org/2000/svg","svg");
+    const uso = document.createElementNS(dibujo.namespaceURI,"use");
+    const signo = fondos[id]?.[0];
+    uso.setAttribute("href",proximamente[id] ? "#lock" : rutaSimbolo(signo));
+    dibujo.setAttribute("aria-hidden","true");
+    if (proximamente[id]) dibujo.classList.add("icono");
+    dibujo.append(uso);
+    return dibujo;
+  }
+
+  function agregarDescripcion(id) {
+    const cat = proximamente[id] ?? DATA.categorias[id];
+    const fila = crear("li");
+    fila.style.setProperty("--color",cat.colorMenu ?? cat.color);
+    const texto = crear("div");
+    texto.append(crear("strong","",cat.nombre),crear("p","",descripcion[id]));
+    fila.append(iconoCategoria(id),texto);
+    $("descripciones").append(fila);
   }
 
   function botonCategoria(id) {
@@ -154,16 +222,11 @@ export function prepararAjustes(DATA,{ajustes,disponibles,guardar},mensaje) {
     boton.type = "button";
     boton.dataset.categoria = id;
     boton.style.setProperty("--color",cat.colorMenu ?? cat.color);
-    const dibujo = document.createElementNS("http://www.w3.org/2000/svg","svg");
-    const uso = document.createElementNS(dibujo.namespaceURI,"use");
-    const signo = fondos[id]?.[0];
-    uso.setAttribute("href",proximamente[id] ? "#lock" : rutaSimbolo(signo));
-    dibujo.setAttribute("aria-hidden","true");
-    dibujo.append(uso);
+    const dibujo = iconoCategoria(id);
     boton.append(dibujo,crear("span","",cat.nombre));
+    agregarDescripcion(id);
     if (proximamente[id]) {
       boton.disabled = true;
-      dibujo.classList.add("icono");
       boton.append(crear("small","","Próximamente"));
     } else {
       const marca = document.createElementNS(dibujo.namespaceURI,"svg");
@@ -175,6 +238,7 @@ export function prepararAjustes(DATA,{ajustes,disponibles,guardar},mensaje) {
       marca.append(trazo);
       boton.append(marca);
       boton.onclick = () => {
+        pulso();
         if (seleccion.has(id)) seleccion.delete(id);
         else seleccion.add(id);
         actualizarCategorias();
@@ -183,7 +247,9 @@ export function prepararAjustes(DATA,{ajustes,disponibles,guardar},mensaje) {
     return boton;
   }
 
-  function abrirAjustes() {
+  let origen;
+  function abrirAjustes(evento) {
+    origen = evento.currentTarget;
     $("nombreJugador").blur();
     seleccion.clear();
     ajustes.categorias.forEach(id => seleccion.add(id));
@@ -197,6 +263,7 @@ export function prepararAjustes(DATA,{ajustes,disponibles,guardar},mensaje) {
     actualizarCategorias();
     $("lobby").hidden = true;
     formulario.hidden = false;
+    animar(formulario,[{opacity:0,translate:"22px 0"},{opacity:1,translate:"0 0"}]);
     $("opciones").scrollTop = 0;
     $("btnAtras").focus({preventScroll:true});
   }
@@ -204,7 +271,8 @@ export function prepararAjustes(DATA,{ajustes,disponibles,guardar},mensaje) {
   function cerrarAjustes() {
     formulario.hidden = true;
     $("lobby").hidden = false;
-    $("btnPersonalizar").focus({preventScroll:true});
+    animar($("lobby"),[{opacity:0,translate:"-22px 0"},{opacity:1,translate:"0 0"}]);
+    origen.focus({preventScroll:true});
   }
 
   function guardarAjustes(evento) {
@@ -220,17 +288,18 @@ export function prepararAjustes(DATA,{ajustes,disponibles,guardar},mensaje) {
     cerrarAjustes();
   }
 
-  escala("cantidadCastigo","cantidad_castigo",intensidades,actualizarProgresivo);
+  escala("cantidadCastigo","cantidad_castigo",intensidades,$("ayudaIntensidad"),describirIntensidad);
   selectorTipo();
-  escala("humor","humor",nivelesHumor);
-  escala("hot","hot",nivelesHot);
+  escala("humor","humor",nivelesHumor,$("ayudaHumor"),nivel=>humor[nivel.id]);
+  escala("hot","hot",nivelesHot,$("ayudaHot"),nivel=>hot[nivel.id]);
   mostrarCategorias();
   resumen();
   $("btnPersonalizar").onclick = abrirAjustes;
+  $("resumen").onclick = abrirAjustes;
   $("btnAtras").onclick = cerrarAjustes;
   formulario.onsubmit = guardarAjustes;
   document.addEventListener("keydown",evento => {
-    if (!formulario.hidden && evento.key === "Escape") cerrarAjustes();
+    if (!formulario.hidden && evento.key === "Escape" && !$("guiaCategorias").open) cerrarAjustes();
   });
   return resumen;
 }

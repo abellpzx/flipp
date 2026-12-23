@@ -5,7 +5,7 @@ import { montarJuego, reglasTraidor } from "./juegos.js";
 import { esperaPantalla } from "./equilibrado.js";
 import { nivelesCastigo } from "./castigos.js";
 import { crearDestacador } from "./destacados.js";
-import { $, crear, abrirDialogo, fondos, rutaSimbolo, nivelNombre } from "./interfaz.js";
+import { $, crear, abrirDialogo, fondos, rutaSimbolo, nivelNombre, animar, pulso } from "./interfaz.js";
 import { prepararMenu } from "./menu.js";
 import { prepararAjustes } from "./ajustes.js";
 import { prepararPausa } from "./pausa.js";
@@ -418,7 +418,14 @@ export function iniciarInterfaz(DATA, motor) {
     delete nivelActual.dataset.nivel;
     $("lobby").hidden = true;
     $("partida").hidden = false;
-    if (!sesion) return avanzar();
+    if (!sesion) {
+      avanzar();
+      if (enPartida) {
+        pulso();
+        animar($("partida"),[{clipPath:"circle(0% at center)"},{clipPath:"circle(72% at center)"}],300);
+      }
+      return;
+    }
     resultados=sesion.resultados;
     mostrarCarta(sesion.pantalla,sesion);
     actualizarControles();

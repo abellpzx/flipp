@@ -1,6 +1,15 @@
 import { nivelesCastigo } from "./castigos.js";
 
 export const $ = id => document.getElementById(id);
+
+export function animar(nodo,fotogramas,duracion=200) {
+  if (!nodo.animate || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  return nodo.animate(fotogramas,{duration:duracion,easing:"cubic-bezier(.22,.7,.32,1)"});
+}
+
+export function pulso() {
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) navigator.vibrate?.(10);
+}
 export const nivelNombre = id => nivelesCastigo.find(n=>n.id===id)?.nombre ?? "";
 
 export function crear(tipo,clase="",texto="") {

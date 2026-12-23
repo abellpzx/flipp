@@ -54,6 +54,24 @@ button {justify-content:center}
   overflow-y:auto;overscroll-behavior:contain
 }
 .menu header,.menu footer {flex:none}
+#lobby {position:relative;isolation:isolate}
+.fondoMenu {position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:-1}
+.fondoMenu svg {
+  position:absolute;fill:#c5a5ff;opacity:.035;width:var(--tam);height:auto;aspect-ratio:1;
+  rotate:var(--giro);animation:flotar var(--tiempo) ease-in-out infinite alternate
+}
+.fondoMenu svg:nth-child(1) {--tam:28%;--giro:14deg;--tiempo:13s;left:-9%;top:10%}
+.fondoMenu svg:nth-child(2) {--tam:33%;--giro:19deg;--tiempo:17s;right:-8%;top:22%}
+.fondoMenu svg:nth-child(3) {--tam:35%;--giro:-18deg;--tiempo:21s;left:-12%;top:51%}
+.fondoMenu svg:nth-child(4) {--tam:20%;--giro:16deg;--tiempo:15s;right:9%;top:60%}
+.fondoMenu svg:nth-child(5) {--tam:21%;--giro:-22deg;--tiempo:19s;left:15%;bottom:8%}
+@keyframes flotar {to {translate:8px -16px;rotate:calc(var(--giro) + 10deg)}}
+#btnFlipp .beta {animation:brilloBeta 14s ease-in-out infinite}
+@keyframes brilloBeta {
+  0%,78%,100% {box-shadow:0 0 0 transparent}
+  89% {box-shadow:0 0 14px #b79bff45}
+}
+.participantes {position:relative}
 .marca,.mini {font-size:clamp(39px,11vmin,52px);font-weight:1000;font-style:italic;line-height:1;letter-spacing:-.085em}
 .marca svg {width:1.04em;transform:rotate(-8deg)}
 .marca b {color:var(--acento)}
@@ -96,7 +114,7 @@ h2 {font-size:clamp(24px,6.6vmin,30px);letter-spacing:-.045em;font-weight:800}
 #btnPersonalizar {min-height:54px;background:#272338;border:1px solid #504865;font-size:17px;font-weight:700;gap:12px;padding:0 16px;justify-content:flex-start}
 #btnPersonalizar svg:first-child {color:#c3a9ff}
 #btnPersonalizar svg:last-child {margin-left:auto;color:var(--secundario)}
-#resumen {display:flex;justify-content:center;align-items:center;min-height:clamp(46px,7 * var(--vh-menu),64px);font-size:16px;letter-spacing:-.06em}
+#resumen {width:100%;gap:0;background:transparent;border-radius:12px;min-height:clamp(46px,7 * var(--vh-menu),64px);font-size:16px;letter-spacing:-.06em}
 #resumen span {display:flex;align-items:center}
 #resumen span+span:before {content:"";width:4px;height:4px;border-radius:50%;background:#766e8f;margin:0 13px}
 .principal {min-height:clamp(58px,8.5 * var(--vh-menu),74px);font-size:clamp(20px,5.8vmin,25px);gap:14px;box-shadow:0 4px 0 #91b42b;margin-bottom:4px}
@@ -124,9 +142,14 @@ h3 {display:flex;gap:9px;align-items:center;margin:0}
 .escala small {font-size:clamp(16px,5cqw,21px);line-height:1.2;letter-spacing:-.09em;opacity:.65;transition:opacity .16s}
 .escala button[aria-pressed=true] {color:var(--acento)}
 .escala button[aria-pressed=true] small {opacity:1}
-#opciones fieldset:has(.progresivo) {margin-bottom:10px}
+#opciones legend {margin-bottom:4px}
+.explicacion,.detalleNivel {font-size:13px;line-height:1.38;color:#bdb5d2;text-wrap:pretty}
+.explicacion {margin:0 0 12px}
+.detalleNivel {text-align:center;margin-top:8px;color:#d4c8ed;text-wrap:balance}
+#ayudaProgresivo {margin-top:0;font-size:12px;color:#bdb5d2}
+#opciones fieldset:has(.progresivo) {margin-bottom:18px}
 .progresivo {
-  display:flex;align-items:center;gap:9px;width:fit-content;margin:9px auto 0;
+  display:flex;align-items:center;gap:9px;width:fit-content;margin:2px auto 0;
   min-height:36px;padding:0 10px;cursor:pointer;color:#c2bcd4;font-size:13px;font-weight:600
 }
 .progresivo input {
@@ -174,7 +197,18 @@ h3 {display:flex;gap:9px;align-items:center;margin:0}
 #ayudaCastigo.error {color:#ff9daf}
 .selector input:checked+span {background:var(--acento);color:var(--tinta)}
 .selector input:focus-visible+span {outline:2px solid white;outline-offset:1px}
-#btnTodas {font-size:14px;font-weight:700;background:transparent;color:var(--acento);min-height:44px}
+.cabeceraCategorias {gap:0;flex-wrap:wrap}
+#infoCategorias {width:44px;height:44px;background:transparent;color:#c3a9ff}
+#btnTodas {margin-left:auto;font-size:14px;font-weight:700;background:transparent;color:var(--acento);min-height:44px;padding:0}
+#guiaCategorias[open] {display:flex;flex-direction:column;text-align:left;padding:0;max-height:min(80dvh,720px)}
+#guiaCategorias header {padding:10px 12px 10px 20px;border-bottom:1px solid var(--borde)}
+#guiaCategorias button {border-radius:50%;background:var(--superficie);width:44px;height:44px;font-size:24px}
+#descripciones {min-height:0;padding:0 20px}
+#descripciones li {display:flex;align-items:flex-start;gap:14px;padding:15px 0}
+#descripciones li+li {border-top:1px solid var(--borde)}
+#descripciones svg {width:24px;height:24px;flex:none;color:var(--color)}
+#descripciones svg:not(.icono) {fill:currentColor}
+#descripciones p {font-size:14px;color:#c8c1da;margin:3px 0 0}
 .grupo h4 {margin:20px 2px 9px;color:#b7afcd;font-size:12px;font-weight:750;letter-spacing:.09em;text-transform:uppercase}
 .grupo:first-child h4 {margin-top:8px}
 .categorias-grupo {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
@@ -209,6 +243,7 @@ h3 {display:flex;gap:9px;align-items:center;margin:0}
   .categoria svg {width:17px}
 }
 /* 03. Partida y barra de espera */
+#app:has(#partida:not([hidden])) {background:var(--fondo)}
 #partida {isolation:isolate;color:var(--tinta);background-color:var(--fondo-carta);transition:background-color .22s,color .22s}
 #partida.cierre {color:var(--tema)}
 .simbolo-fondo {
@@ -412,6 +447,10 @@ dialog {
 #candidatos.fin-efecto {grid-template-columns:1fr}
 #dialogoDecision #cancelarDecision {background:transparent;color:var(--secundario)}
 dialog::backdrop {background:#0c0a18a8;backdrop-filter:blur(5px)}
+@media (prefers-reduced-motion:no-preference) {
+  dialog[open] {animation:abrirDialogo .18s ease-out}
+}
+@keyframes abrirDialogo {from {opacity:0;scale:.97}}
 dialog p {margin:10px 0 22px;color:var(--secundario);line-height:1.45}
 .acciones button {flex:1;min-height:46px;border-radius:12px;font-weight:750;background:var(--superficie);font-size:15px}
 
