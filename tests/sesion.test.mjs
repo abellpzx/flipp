@@ -35,7 +35,7 @@ test("un guardado conserva efectos, barajas y reparto en 150 rondas",t=>{
   }
 });
 
-test("el policía cuenta para el premio sin persistir como estado de la partida",()=>{
+test("el policía cuenta como autoridad sin persistir como estado de la partida",()=>{
   const m=partida("especial_007");
   const s=crearEstadisticas();
   const c=m.siguienteCarta();
@@ -43,9 +43,12 @@ test("el policía cuenta para el premio sin persistir como estado de la partida"
   const siguiente=m.siguienteCarta();
   registrarCarta(s,siguiente,config.jugadores);
   assert.equal(s.personas.reduce((total,p)=>total+p.policia,0),1);
-  assert(!premios(s).some(p=>p.id==="policia"));
+  assert(!premios(s).some(p=>p.id==="autoridad"));
   registrarCarta(s,{...c,turno:3},config.jugadores);
-  assert(premios(s).some(p=>p.id==="policia"));
+  assert(!premios(s).some(p=>p.id==="autoridad"));
+  registrarCarta(s,{...c,turno:4},config.jugadores);
+  registrarCarta(s,{tipo:"normal",fragmentos:[],turno:5},config.jugadores);
+  assert(premios(s).some(p=>p.id==="autoridad"));
   for(const estado of [c,siguiente,m.exportar()]) assert(!("policia" in estado));
 });
 
@@ -210,4 +213,28 @@ test("bloqueo de pantalla al jugar, volver a primer plano y salir",async t=>{
   assert.deepEqual([peticiones,liberaciones],[2,2]);
   navigator.wakeLock.request=async()=>{throw Error("Denegado");};
   await activar(true);
+});
+
+test("las parejas se conservan al invertir el orden y se deshacen al saltar",()=>{
+  const s=crearEstadisticas();
+  for(let turno=1;turno<=5;turno++) {
+    const c={tipo:"normal",turno,hot:1,fragmentos:[],papeles:{romance:turno%2?["Ana","Leo"]:["Leo","Ana"]}};
+    registrarCarta(s,c,config.jugadores);
+    registrarCarta(s,c,config.jugadores);
+    if(turno>3) registrarSalto(s,c,config.jugadores);
+  }
+  assert.equal(s.hot,3);
+  assert.equal(s.personas[0].romance,3);
+  assert.deepEqual(premios(copia(s)).find(p=>p.id==="tension").nombres,["Ana","Leo"]);
+});
+
+test("el juicio incluye al defensor y al juez del detalle sin duplicar menciones",()=>{
+  const s=crearEstadisticas(),m=partida("accion_027");
+  const c=m.siguienteCarta();
+  registrarCarta(s,c,config.jugadores);
+  for(const rol of ["acusado","discurso","autoridad"]) {
+    const p=s.personas.find(j=>j.nombre===c.papeles[rol][0]);
+    assert.equal(p[rol],1);
+    assert.equal(p.apariciones,1);
+  }
 });

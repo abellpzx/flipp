@@ -80,6 +80,7 @@
         </button>
       </form>
       <p id="mensajeJugadores" role="status">Cargando cartas…</p>
+      <div class="zonaJugadores">
       <ul id="listaJugadores" class="scroll" aria-label="Jugadores añadidos"></ul>
       <div class="baraja">
       <svg viewBox="0 0 250 172" role="group" aria-label="Baraja">
@@ -139,6 +140,7 @@
         <rect role="button" tabindex="0" aria-label="Girar carta morada" fill="transparent" x="61" y="25" width="82" height="117" rx="14" transform="rotate(-17 102 89)"/>
         <rect role="button" tabindex="0" aria-label="Girar carta verde" fill="transparent" x="111" y="34" width="86" height="117" rx="14" transform="rotate(13 151 87)"/>
       </svg>
+      </div>
       </div>
     </section>
     <footer>
@@ -280,7 +282,7 @@
     <details id="acerca" hidden>
       <summary>Acerca de Flipp <span id="versionAcerca"></span></summary>
       <h3>Novedades de la versión</h3>
-      <p>Comparte los premios, la personalidad del grupo o el momento de la noche. Desliza para elegir una tarjeta, cambia su color y decide si quieres mostrar los nombres.</p>
+      <p>Comparte los premios, los logros, la personalidad del grupo o el momento de la noche. Desliza para elegir una tarjeta, cambia su color y decide si quieres mostrar los nombres.</p>
       <h3>Instalación</h3>
       <p id="instalacion">En iPhone, abre Flipp en Safari y elige Compartir y Añadir a pantalla de inicio. En Android, abre el menú del navegador y elige Instalar aplicación o Añadir a pantalla de inicio.</p>
       <button type="button" id="borrarDatos" aria-haspopup="dialog">Borrar datos locales</button>
@@ -403,6 +405,10 @@
         Premios de la noche
       </h3>
       <div id="ganadoresFin"></div>
+    </section>
+    <section id="logrosFin" aria-labelledby="tituloLogros" hidden>
+      <h3 id="tituloLogros">Logros del grupo</h3>
+      <div id="colectivosFin"></div>
     </section>
     <details id="estadisticasFin">
       <summary>Estadísticas de la partida</summary>

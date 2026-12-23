@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {crearEstadisticas,registrarResultado} from "../js/sesion.js";
-import {crearHistorias,colores,identidad} from "../js/historias.js";
+import {crearHistorias,logrosGrupo,colores,identidad} from "../js/historias.js";
 
 function partida(extra={}) {
   const personas=["Abel","Iván","Alejo"].map(nombre=>({nombre,apariciones:1,rondas:30}));
@@ -37,9 +37,9 @@ test("el perfil usa los hechos de la partida y los umbrales de las categorías a
   const s=partida({traiciones:2});
   s.personas[0].encargos=2;
   assert.equal(perfil(s).titulo,"Una red criminal.");
-  assert.equal(perfil(partida({virus:9})).titulo,"Una pandemia.");
+  assert.equal(perfil(partida({virus:9})).titulo,"Estado de alarma");
   assert.equal(perfil(partida({casino:5})).titulo,"Un casino clandestino.");
-  assert.equal(perfil(partida({porCategoria:{regla_global:10}})).titulo,"Una secta.");
+  assert.equal(perfil(partida({porCategoria:{regla_global:10}})).titulo,"La secta");
   const caos=partida({porCategoria:{caos:10,basica:20}});
   assert.equal(perfil(caos).titulo,"Un desastre organizado.");
   assert.notEqual(perfil(caos,120000,["caos","basica"]).titulo,"Un desastre organizado.");
@@ -47,9 +47,9 @@ test("el perfil usa los hechos de la partida y los umbrales de las categorías a
   assert.equal(perfil(partida({traiciones:1,porCategoria:{dilema:12}})).titulo,"Una familia disfuncional.");
   const solidarios=partida();
   solidarios.personas[1].sacrificios=2;
-  assert.equal(perfil(solidarios).titulo,"Una ONG.");
-  assert.equal(perfil(partida({intensidad:"hardcore",rondas:60})).titulo,"Un grupo de riesgo.");
-  assert.equal(perfil(partida(),100*60000).titulo,"Una previa eterna.");
+  assert.equal(perfil(solidarios).titulo,"Vecinos ejemplares.");
+  assert.equal(perfil(partida({intensidad:"hardcore",rondas:60})).titulo,"Sin miedo al rojo.");
+  assert.equal(perfil(partida(),100*60000).titulo,"¿No ibais a salir?");
 });
 
 test("el momento identifica al protagonista y adapta el remate al humor",()=>{
@@ -69,4 +69,19 @@ test("el casino cuenta una partida por resultado y no una por participante",()=>
   assert.equal(s.casino,1);
   registrarResultado(s,{juego:"ruleta",subcategoria:"casino"});
   assert.equal(s.casino,2);
+});
+
+test("los doce logros respetan los umbrales y se comparten como máximo tres",()=>{
+  for (const [id,campo,min] of [["riesgo","castigo_maximo",10],["alarma","virus",8],["amistad","traiciones",3],
+    ["operacion","logros",4],["vegas","casino",6],["guerra","bombas",5],["secta","regla_global",6],
+    ["ong","sacrificios",3],["academia","cultura_general",15],["after","hot",10],["centenario","rondas",100],["previa","minutos",90]]) {
+    for(const valor of [min-1,min]) {
+      const s=partida({[campo]:valor,porCategoria:{[campo]:valor}});
+      if(campo==="sacrificios") s.personas[0].sacrificios=valor;
+      assert.deepEqual(logrosGrupo(s,(s.minutos??0)*60000).map(l=>l.id),valor===min?[id]:[]);
+    }
+  }
+  const historias=crearHistorias(partida({rondas:120,virus:10,hot:20,bombas:7}),[],100*60000,"basica");
+  assert.equal(historias.filter(h=>h.tipo==="logro").length,3);
+  assert.equal(historias[1].id,"after");
 });

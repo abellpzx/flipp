@@ -80,7 +80,22 @@ export function registrarSalto(s,c,jugadores) {
 }
 
 function contarCarta(s,c,jugadores,delta) {
-  const nombres = new Set(c.fragmentos.filter(f=>f.tipo==="jugador").map(f=>f.valor));
+  const nombres = new Set([...c.fragmentos,...(c.detalle?.fragmentos??[])]
+    .filter(f=>f.tipo==="jugador").map(f=>f.valor));
+  if (c.hot>0) s.hot=Math.max(0,(s.hot??0)+delta);
+  for (const [rol,participantes] of Object.entries(c.papeles??{})) {
+    if (rol!=="rivales") for (const j of participantes) sumar(s,j,rol,delta);
+    if (rol!=="rivales" && rol!=="romance") continue;
+    // En un duelo de piropos los dos pretendientes se dirigen a J3.
+    const destino=participantes.at(-1);
+    for (const j of participantes.slice(0,-1)) {
+      const indices=[j,destino].map(n=>s.personas.indexOf(persona(s,n))).sort((a,b)=>a-b);
+      const clave=indices.join("-");
+      const parejas=s.parejas??={};
+      const pareja=parejas[clave]??={indices};
+      pareja[rol]=Math.max(0,(pareja[rol]??0)+delta);
+    }
+  }
   for (const j of nombres) {
     const participante=persona(s,j);
     participante.apariciones+=delta;

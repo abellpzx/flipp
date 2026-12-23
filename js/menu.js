@@ -21,6 +21,10 @@ export function pintarJugadores(lista,grupo,quitar) {
 export function prepararMenu({jugadores,limpiar,existe,guardar},empezar) {
   const campo = $("nombreJugador");
   const reiniciarBaraja = prepararBaraja();
+  const baraja = document.querySelector(".baraja");
+  baraja.addEventListener("transitionend",evento=>{
+    if (evento.target===baraja && evento.propertyName==="opacity" && baraja.inert) reiniciarBaraja();
+  });
   for (const panel of [$("opciones"),$("listaJugadores")]) {
     const actualizar = ()=>panel.classList.toggle("pendiente",panel.scrollHeight-panel.clientHeight-panel.scrollTop>1);
     panel.addEventListener("scroll",actualizar,{passive:true});
@@ -36,7 +40,8 @@ export function prepararMenu({jugadores,limpiar,existe,guardar},empezar) {
   }
 
   function mostrarJugadores(cambio) {
-    if (jugadores.length) reiniciarBaraja();
+    baraja.inert = jugadores.length>0;
+    if (baraja.inert && (!cambio || matchMedia("(prefers-reduced-motion: reduce)").matches)) reiniciarBaraja();
     actualizarEntrada(campo,jugadores);
     const lista = $("listaJugadores");
     // Guardar las posiciones antes de que los nombres cambien de fila.

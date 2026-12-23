@@ -421,7 +421,10 @@ export function crearMotor(DATA, selector) {
     }
     if (carta.pista) contenido.pista = sustituirVariables(carta.pista,nombres).texto;
     registrarEfecto(carta,nombres,contenido);
+    const papeles = Object.fromEntries(Object.entries(carta.papeles ?? {}).map(([rol,indices])=>
+      [rol,[...indices].map(i=>nombres.get("{J"+i+"}"))]));
     const pantalla = {
+      papeles,
       id:carta.id, tipo:"normal", soloReglas, intensidad:nivel.id, humor, hot:carta.hot, categorias:[...carta.categorias],
       categoriaPrincipal, familia:carta.familia, etiqueta:categoria.nombre,
       subcategoria:["tabu","mimica"].includes(categoriaPrincipal) ? categoriaPrincipal :

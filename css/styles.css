@@ -99,8 +99,17 @@ h2 {font-size:clamp(24px,6.6vmin,30px);letter-spacing:-.045em;font-weight:800}
 #mensajeJugadores.error,#avisoCategorias {color:#ff9daf}
 #mensajeJugadores:empty {display:none}
 #listaJugadores,#listaPausa {display:flex;flex-wrap:wrap;align-content:flex-start;align-items:center;gap:8px;min-height:0;margin:14px -3px 0;padding:3px}
-#listaJugadores:empty,#listaJugadores:not(:empty)+.baraja {display:none}
-.baraja {position:relative;width:min(70%,245px);min-height:0;flex:1;align-self:center}
+.zonaJugadores {position:relative;flex:1;min-height:0;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr)}
+#listaJugadores,.baraja {grid-area:1/1}
+#listaJugadores:empty {display:none}
+.baraja {
+  position:relative;width:min(70%,245px);min-height:0;justify-self:center;
+  transition:opacity .26s ease-out,transform .3s ease-out,visibility 0s
+}
+#listaJugadores:not(:empty)+.baraja {
+  opacity:0;transform:translateY(5px) scale(.97);visibility:hidden;pointer-events:none;
+  transition:opacity .18s ease-out,transform .2s ease-out,visibility 0s .2s
+}
 .baraja svg {position:absolute;inset:12px 0;width:100%;height:calc(100% - 24px);overflow:visible;filter:drop-shadow(0 10px 24px #100c214a)}
 .naipe {transform-box:fill-box;transform-origin:center}
 .baraja [role=button] {cursor:pointer;touch-action:manipulation}
@@ -152,6 +161,8 @@ h3 {display:flex;gap:9px;align-items:center;margin:0}
 .explicacion {margin:0 0 12px}
 .detalleNivel {text-align:center;margin-top:8px;color:#d4c8ed;text-wrap:balance}
 #ayudaProgresivo {font-size:clamp(11px,3.8cqw,12px);font-weight:400;color:#bdb5d2}
+#personalizar .progresivo {display:grid;grid-template-columns:1fr auto;width:100%;row-gap:2px}
+#progresivo {grid-area:1/2/3/3}
 #opciones fieldset:has(.progresivo) {margin-bottom:18px}
 .progresivo {
   display:flex;align-items:center;gap:clamp(6px,2.5cqw,10px);width:fit-content;margin-top:8px;
@@ -489,7 +500,7 @@ dialog.menuModal {width:430px;max-height:var(--disponible-y)}
 #cifrasFin dt {font-size:11px;color:#c6c1d9;font-weight:600}
 #cifrasFin dd {font-size:clamp(17px,5vmin,23px);font-weight:850;margin:0;letter-spacing:-.04em}
 #detalleFin h3 {display:flex;gap:8px;align-items:center;margin:22px 0 12px;font-size:19px;letter-spacing:-.035em;color:var(--acento)}
-#ganadoresFin {display:grid;gap:10px}
+#ganadoresFin, #colectivosFin {display:grid;gap:10px}
 .premio {
   display:grid;grid-template-columns:42px minmax(0,1fr) 32px;gap:3px 11px;text-align:left;
   padding:15px;min-width:0;border:1px solid #ffffff12;background:var(--superficie);

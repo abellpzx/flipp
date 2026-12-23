@@ -131,7 +131,8 @@ export function prepararAjustes(DATA,{ajustes,disponibles,guardar,jugadores},men
   function actualizarProgresivo(nivel) {
     progresivo.disabled = nivel.id === "suave";
     if (progresivo.disabled) progresivo.checked = false;
-    return progresivo.disabled ? "A partir de Normal." : "Sube cada " + turnosPorNivel + " rondas.";
+    return progresivo.disabled ? "Disponible desde Normal." :
+      "Sube un nivel cada " + turnosPorNivel + " rondas hasta " + nivel.nombre + ".";
   }
   function resumen() {
     const buscar = (lista,valor) => lista.find(o => o.id === valor);

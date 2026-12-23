@@ -94,6 +94,14 @@ globalThis.leerCartas = function leerCartas(fuente, inspeccionar) {
         !/^(?!000$)\d{3}$/.test(c.id.slice(c.categorias[0].length+1))) {
       throw new Error("Identificador incorrecto: " + c.id);
     }
+    // Los índices corresponden a J1…J4, incluso cuando aparecen en el detalle.
+    for (const [rol,indices] of Object.entries(c.papeles ?? {})) {
+      if (!["actor","discurso","romance","acusado","autoridad","objetivo","hater","rivales"].includes(rol) ||
+          typeof indices!=="string" || !/^[1-4]+$/.test(indices) || new Set(indices).size!==indices.length ||
+          [...indices].some(i=>!(c.texto+(c.detalle??"")).includes("{J"+i+"}"))) {
+        throw new Error("Papel incorrecto en "+c.id+": "+rol);
+      }
+    }
     if (c.juego !== undefined && !juegos.has(c.juego)) throw new Error("Juego desconocido en " + c.id);
     if (c.duracion !== undefined || c.textoFin !== undefined) {
       if (!duracionValida(c.duracion) || !texto(c.textoFin)) {

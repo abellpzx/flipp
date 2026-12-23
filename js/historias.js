@@ -8,11 +8,39 @@ export const colores = {
 export const identidad = {
   traiciones:["Noche","daga"], traicionado:["Rosa","cuernos"], virus:["Lima","virus"],
   apariciones:["Oro","corona"], ausencias:["Azul","fantasma"], logros:["Menta","espia"],
-  casino:["Hardcore","dados"], policia:["Azul","placa"], sacrificios:["Naranja","explosion"],
-  hardcore:["Hardcore","calavera"], rechazos:["Rosa","corazon"], pactos:["Menta","corazon"],
-  encargos:["Noche","espia"], fallos:["Naranja","ojos"], derrotas:["Rosa","dados"],
-  elecciones:["Oro","rayo"], inmune:["Menta","placa"], completo:["Lima","trofeo"]
+  sacrificios:["Naranja","explosion"], hardcore:["Hardcore","calavera"], derrotas:["Rosa","dados"],
+  elecciones:["Oro","rayo"], inmune:["Menta","placa"], actor:["Oro","trofeo"], romance:["Rosa","corazon"],
+  discurso:["Naranja","rayo"], acusado:["Azul","espia"], autoridad:["Oro","corona"], objetivo:["Rosa","explosion"],
+  hater:["Lima","daga"], tension:["Rosa","corazon"], rivales:["Naranja","rayo"],
+  riesgo:["Hardcore","calavera"], alarma:["Lima","virus"], amistad:["Noche","daga"], operacion:["Menta","espia"],
+  vegas:["Rosa","dados"], guerra:["Naranja","explosion"], secta:["Noche","ojos"], ong:["Menta","corazon"],
+  academia:["Azul","corona"], after:["Rosa","rayo"], centenario:["Oro","trofeo"], previa:["Lima","rayo"]
 };
+
+export function logrosGrupo(s,ms) {
+  const c=s.porCategoria??{};
+  const cultura=Object.entries(c).reduce((n,[id,v])=>id.startsWith("cultura_")?n+v:n,0);
+  const sacrificios=s.personas.reduce((n,p)=>n+(p.sacrificios??0),0);
+  const logros=[];
+  function sumar(id,titulo,total,minimo,unidad,frase) {
+    if (!(total>=minimo)) return;
+    const [color,icono]=identidad[id];
+    logros.push({id,titulo,color,icono,dato:total+" "+unidad,frase,peso:total/minimo});
+  }
+  sumar("riesgo","Grupo de riesgo",c.castigo_maximo,10,"cartas Hardcore","Mañana negaremos todo.");
+  sumar("alarma","Estado de alarma",s.virus,8,"virus activados","El próximo saludo, con el codo.");
+  sumar("amistad","Amistad en peligro",s.traiciones,3,"traiciones","El próximo pacto, ante notario.");
+  sumar("operacion","Operación encubierta",s.logros,4,"misiones cumplidas","El acta de hoy es confidencial.");
+  sumar("vegas","Las Vegas",s.casino,6,"juegos de Casino","El salón ya tiene crupier.");
+  sumar("guerra","Zona de guerra",s.bombas,5,"bombas explotadas","Nadie quiere coger el móvil.");
+  sumar("secta","La secta",c.regla_global,6,"reglas globales","Solo os faltan las túnicas.");
+  sumar("ong","Una ONG",sacrificios,3,"sacrificios aceptados","El grupo entero os debe una.");
+  sumar("academia","La Real Academia",cultura,15,"cartas de cultura","La próxima, en la biblioteca.");
+  sumar("after","After de madrugada",s.hot,10,"cartas Hot o Muy Hot","El grupo ha subido la temperatura.");
+  sumar("centenario","El centenario",s.rondas,100,"rondas","¿Quién dijo una última?");
+  sumar("previa","¿No ibais a salir?",Math.floor(ms/60000),90,"minutos de juego","La previa era el plan.");
+  return logros.sort((a,b)=>b.peso-a.peso).slice(0,3);
+}
 
 const titulares = [
   [10,"Una rápida y nos vamos.","Ni nos dio tiempo a sentarnos."],
@@ -24,7 +52,7 @@ const titulares = [
 
 const contar = (n,uno,varios) => n+" "+(n===1 ? uno : varios);
 
-function personalidad(s,minutos,categorias) {
+function personalidad(s,categorias) {
   const c=s.porCategoria ?? {};
   const misiones=s.personas.reduce((n,p)=>n+(p.encargos ?? 0),0);
   const sacrificios=s.personas.reduce((n,p)=>n+(p.sacrificios ?? 0),0);
@@ -43,7 +71,7 @@ function personalidad(s,minutos,categorias) {
     "El próximo saludo, con el codo.","Sanidad ya está investigando.");
   proponer((s.casino ?? 0)/Math.max(3,s.rondas*.08),"Un casino clandestino.",s.casino+" juegos de casino","dados","Hardcore",
     "La mesa del salón ya tiene crupier.","La banca gana. Vosotros veréis.");
-  proponer((c.regla_global ?? 0)/umbral,"Una secta.",c.regla_global+" reglas globales","ojos","Noche",
+  proponer((c.regla_global ?? 0)/umbral,"Todo por decreto.",c.regla_global+" reglas globales","ojos","Noche",
     "Todos a una, por decreto.","Solo os faltan las túnicas.");
   proponer((c.caos ?? 0)/umbral,"Un desastre organizado.",c.caos+" cartas de Caos","explosion","Naranja",
     "Al menos había un plan.","Nadie estaba al mando. Se nota.");
@@ -51,12 +79,10 @@ function personalidad(s,minutos,categorias) {
     "La próxima, en la biblioteca.","Mucho saber y nadie sabe dónde están las llaves.");
   if (s.traiciones) proponer((c.dilema ?? 0)/Math.max(3,umbral/2),"Una familia disfuncional.",
     c.dilema+" dilemas · "+traiciones,"cuernos","Rosa","La sobremesa promete.","En Navidad, mesas separadas.");
-  proponer(sacrificios/2,"Una ONG.",sacrificios+" sacrificios","corazon","Menta",
+  proponer(sacrificios/2,"Vecinos ejemplares.",sacrificios+" sacrificios","corazon","Menta",
     "Hoy nadie se quedó atrás.","Tanta bondad empieza a ser sospechosa.");
-  if (s.intensidad==="hardcore") proponer(s.rondas/50,"Un grupo de riesgo.",s.rondas+" rondas · Hardcore",
+  if (s.intensidad==="hardcore") proponer(s.rondas/50,"Sin miedo al rojo.",s.rondas+" rondas · Hardcore",
     "calavera","Hardcore","Suave quedaba muy lejos.","Mañana negaremos todo.");
-  proponer(minutos/90,"Una previa eterna.",minutos+" minutos de partida","rayo","Oro",
-    "La previa se convirtió en el plan.","El taxi ya ha vuelto a casa.");
   return opciones.sort((a,b)=>b.peso-a.peso)[0] ?? {
     titulo:"El comité de fiestas.",dato:s.personas.length+" jugadores · "+s.rondas+" rondas",
     icono:"trofeo",color:"Noche",suave:"Queda aprobada otra partida.",atrevida:"Nadie recuerda quién convocó la reunión."
@@ -85,21 +111,25 @@ function momento(s) {
 }
 
 // Generar el contenido una vez al finalizar. Cambiar la paleta nunca vuelve a sortear frases.
-export function crearHistorias(s,premios,ms,humor,categorias=[]) {
+export function crearHistorias(s,premios,ms,humor,categorias=[],logros=logrosGrupo(s,ms)) {
   const minutos=Math.floor(ms/60000);
   const duracion=minutos ? minutos+" min" : Math.floor(ms/1000)+" s";
   const datos={duracion,rondas:s.rondas,jugadores:s.personas.length,intensidad:nivelNombre(s.intensidad)};
   const [,a,b]=titulares.find(([tope])=>minutos<tope);
   const remate=ficha=>["sin_filtro","cancelable"].includes(humor) ||
     (humor==="gamberra" && Math.random()<.5) ? ficha.atrevida : ficha.suave;
-  const grupo=personalidad(s,minutos,categorias);
   const evento=momento(s);
   const tarjetas=[{tipo:"resumen",nombre:"La previa en números",titulo:Math.random()<.5?a:b,
     color:"Lima",icono:"rayo",...datos}];
   if (premios.length) tarjetas.push({tipo:"premios",nombre:"Premios de la noche",color:"Noche",
     icono:"trofeo",premios:premios.slice(0,3),...datos});
-  tarjetas.push({tipo:"grupo",nombre:"Personalidad del grupo",...grupo,frase:remate(grupo)},
-    {tipo:"momento",nombre:"Momento de la noche",...evento,frase:remate(evento)});
+  if (logros.length) {
+    for (const logro of logros) tarjetas.push({tipo:"logro",nombre:"Logro del grupo",...logro});
+  } else {
+    const grupo=personalidad(s,categorias);
+    tarjetas.push({tipo:"grupo",nombre:"Personalidad del grupo",...grupo,frase:remate(grupo)});
+  }
+  tarjetas.push({tipo:"momento",nombre:"Momento de la noche",...evento,frase:remate(evento)});
   for (const p of premios) {
     const [color,icono]=identidad[p.id];
     tarjetas.push({tipo:"individual",nombre:p.titulo,color,icono,...p});

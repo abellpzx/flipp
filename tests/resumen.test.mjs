@@ -15,8 +15,8 @@ test("participación ponderada, mínimo de diez rondas y 40 %, empates parciales
   const s=grupo(30);
   const [a,b,c,d]=s.personas;
   assert.deepEqual(premios(s),[]);
-  a.apariciones=15;
-  b.rondas=12;b.apariciones=6;
+  a.apariciones=25;
+  b.rondas=12;b.apariciones=10;
   c.rondas=11;c.apariciones=10;
   assert.deepEqual(premio(s,"apariciones").nombres,["Ana","Leo"]);
   assert.deepEqual(premio(s,"ausencias").nombres,["Juan"]);
@@ -48,7 +48,7 @@ test("se cuentan decisiones reveladas, sacrificios, misiones y casino individual
 
 test("cuenta el último candidato y se ignoran índices inválidos y cierres de efectos",()=>{
   const s=grupo(), c={tipo:"normal",opciones:["Elegir","Ana","Leo"]};
-  for(const i of [1,1,3,0]) registrarEleccion(s,c,i);
+  for(const i of [1,1,1,3,0]) registrarEleccion(s,c,i);
   registrarEleccion(s,{...c,tipo:"limite"},2);
   assert.deepEqual(premio(s,"elecciones").nombres,["Ana"]);
   assert.equal(s.personas[1].elecciones,undefined);
@@ -60,26 +60,27 @@ test("catálogo completo, mínimos y frases disponibles en todos los niveles",t=
   const s=grupo(60),p=s.personas[0];
   let valor=0;
   t.mock.method(Math,"random",()=>valor);
-  for(const id of ["virus","logros","traiciones","policia","sacrificios","rechazos","pactos","traicionado",
-    "encargos","fallos","casino","derrotas","elecciones","hardcore","inmune","completo"]){
+  for(const id of ["virus","logros","traiciones","sacrificios","traicionado","derrotas","elecciones",
+    "hardcore","inmune","actor","discurso","romance","acusado","autoridad","objetivo","hater","tension","rivales"]){
     const caso=structuredClone(s);
-    if(id==="inmune") caso.personas[0].exposiciones=3;
-    else if(id==="completo") caso.personas.slice(1).forEach(j=>j.rondas--);
-    else caso.personas[0][id]=2;
+    if(id==="inmune") caso.personas[0].exposiciones=5;
+    else if(id==="tension" || id==="rivales") caso.parejas={"0-1":{indices:[0,1],[id==="tension"?"romance":id]:3}};
+    else caso.personas[0][id]=3;
+    if(id==="derrotas") caso.personas[0].casino=4;
     for(const nivel of ["basica","gamberra","sin_filtro","cancelable"]){
       for(valor of [0,.999]) assert(premios(caso,nivel).find(x=>x.id===id)?.frase);
     }
   }
-  p.policia=p.virus=p.traiciones=1;
+  p.virus=p.actor=p.hardcore=1;
   assert.deepEqual(premios(s),[]);
 });
 
 test("hasta seis premios, dos por persona y sin sustituir a un ganador por el segundo",()=>{
-  const s=grupo(60);
+  const s=grupo(120);
   Object.assign(s.personas[0],{logros:4,virus:3,traiciones:5,policia:4});
-  Object.assign(s.personas[1],{logros:2,elecciones:2,sacrificios:2});
-  Object.assign(s.personas[2],{rechazos:2,pactos:3});
-  Object.assign(s.personas[3],{casino:2,derrotas:3});
+  Object.assign(s.personas[1],{logros:2,elecciones:3,sacrificios:2});
+  Object.assign(s.personas[2],{actor:3,hater:3});
+  Object.assign(s.personas[3],{casino:4,derrotas:3});
   const lista=premios(s);
   assert.equal(lista.length,6);
   for(const p of s.personas) assert(lista.filter(x=>x.nombres.includes(p.nombre)).length<=2);
@@ -91,4 +92,20 @@ test("los mensajes cambian en los siete tramos de duración",t=>{
   const inicios=[5,11,26,51,76,101,151];
   assert.equal(new Set(inicios.map(mensajeFinal)).size,7);
   for(let i=1;i<inicios.length;i++) assert.equal(mensajeFinal(inicios[i]-1),mensajeFinal(inicios[i-1]));
+});
+
+test("los papeles necesitan tres apariciones, liderazgo claro y respetan los topes",()=>{
+  for (const [rondas,tope] of [[19,2],[20,3],[40,4],[80,5],[120,6]]) {
+    const s=grupo(rondas),[a,b,c]=s.personas;
+    a.actor=2;
+    assert.equal(premio(s,"actor"),undefined);
+    a.actor=b.actor=3;
+    assert.equal(premio(s,"actor"),undefined);
+    a.actor=5;b.actor=4;
+    assert.equal(premio(s,"actor"),undefined);
+    b.actor=3;
+    assert.deepEqual(premio(s,"actor").nombres,["Ana"]);
+    a.hater=b.objetivo=b.acusado=c.discurso=c.autoridad=4;
+    assert.equal(premios(s).length,tope);
+  }
 });

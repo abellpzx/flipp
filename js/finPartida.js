@@ -1,6 +1,6 @@
 import { premios, mensajeFinal } from "./resumen.js";
 import { prepararCompartir } from "./compartir.js";
-import { crearHistorias } from "./historias.js";
+import { crearHistorias, logrosGrupo } from "./historias.js";
 import { iconoPremio } from "./imagen.js";
 import { $, crear, abrirDialogo, duracion, nivelNombre } from "./interfaz.js";
 
@@ -12,20 +12,26 @@ export function mostrarResumen(DATA,stats,humor,ms,categoriasActivas) {
   $("rondasFin").textContent=stats.rondas;
   $("personasFin").textContent=stats.personas.length;
   const lista=premios(stats,humor);
-  const compartirPremio=prepararCompartir(crearHistorias(stats,lista,ms,humor,categoriasActivas));
+  const logros=logrosGrupo(stats,ms);
+  const compartirPremio=prepararCompartir(crearHistorias(stats,lista,ms,humor,categoriasActivas,logros));
   $("premiosFin").hidden=!lista.length;
-  $("ganadoresFin").replaceChildren(...lista.map(({id,titulo,nombres,detalle,frase})=>{
+  function tarjetaPremio({id,titulo,nombres,detalle,frase,dato}) {
     const tarjeta=crear("button","premio");
     const {svg,tono}=iconoPremio(id);
     tarjeta.style.setProperty("--tono",tono);
     const compartir=$("compartirFin").querySelector("svg").cloneNode(true);
-    tarjeta.append(svg,crear("span","tituloPremio",titulo),compartir,crear("strong","",nombres.join(", ")),
-      crear("small","",detalle),crear("span","frasePremio",frase));
-    tarjeta.setAttribute("aria-label",[titulo,nombres.join(", "),detalle,frase,"Compartir premio"].join(". "));
+    const etiqueta=nombres ? titulo : "Logro del grupo";
+    const nombre=nombres ? nombres.join(", ") : titulo;
+    tarjeta.append(svg,crear("span","tituloPremio",etiqueta),compartir,crear("strong","",nombre),
+      crear("small","",detalle??dato),crear("span","frasePremio",frase));
+    tarjeta.setAttribute("aria-label",[etiqueta,nombre,detalle??dato,frase,"Compartir"].join(". "));
     tarjeta.onclick=()=>compartirPremio(id,tarjeta);
     return tarjeta;
-  }));
-  $("estadisticasFin").open=!lista.length;
+  }
+  $("ganadoresFin").replaceChildren(...lista.map(tarjetaPremio));
+  $("logrosFin").hidden=!logros.length;
+  $("colectivosFin").replaceChildren(...logros.map(tarjetaPremio));
+  $("estadisticasFin").open=!lista.length && !logros.length;
   const filas=$("filasFin");
   filas.replaceChildren();
   function fila(nombre,valor) {
@@ -37,6 +43,7 @@ export function mostrarResumen(DATA,stats,humor,ms,categoriasActivas) {
   fila("Intensidad alcanzada",nivelNombre(stats.intensidad));
   for (const [titulo,valor] of [["Virus activados",stats.virus],
     ["Misiones completadas",stats.misiones && stats.logros+" de "+stats.misiones],
+      ["Cartas Hot o Muy Hot",stats.hot],["Sacrificios aceptados",stats.personas.reduce((n,p)=>n+(p.sacrificios??0),0)],
       ["Bombas explotadas",stats.bombas],["Traiciones",stats.traiciones],["Juegos de casino",stats.casino]]) {
     if (valor) fila(titulo,valor);
   }
