@@ -47,6 +47,15 @@ button {justify-content:center}
   display:grid;grid-template:100% / 100%;place-items:center;container-type:size
 }
 .instalada #app {height:100%}
+#girarMenu {display:none}
+@media (orientation:landscape) and (any-pointer:coarse) {
+  #lobby {display:none}
+  #lobby:not([hidden]) + #girarMenu {
+    display:grid;justify-items:center;gap:14px;padding:20px;
+    text-align:center;font-size:clamp(18px,5vmin,24px);font-weight:750
+  }
+  #girarMenu svg {color:var(--acento)}
+}
 .menu {
   --margen:clamp(16px,5.4vmin,30px);--vertical:20px;--vh-menu:1dvh;
   display:flex;flex-direction:column;width:min(100%,520px);height:100%;container-type:size;
