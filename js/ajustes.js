@@ -14,7 +14,7 @@ const descripcion = {
   dilema:"Elegid entre dos opciones difíciles.",
   redes:"Retos sobre mensajes, perfiles y redes sociales.",
   accion:"Cumple el reto que propone la carta.",
-  mimica:"Representa la escena sin hablar para que el grupo la adivine.",
+  mimica:"Imita a alguien o representa una escena. En algunas cartas puedes hablar y en otras solo puedes hacer gestos.",
   tabu:"Da pistas sin usar las palabras prohibidas.",
   duelo:"Enfréntate a otro jugador en una prueba.",
   virus:"Un efecto individual te acompaña durante varias rondas.",
@@ -25,20 +25,19 @@ const descripcion = {
   cultura_deportes:"Preguntas sobre deportes, competiciones y deportistas.",
   caos:"Giros inesperados que cambian lo que ocurre en la partida.",
   especial:"Minijuegos, misiones secretas y retos con reglas propias.",
-  castigo_maximo:"Aparece automáticamente solo cuando la intensidad actual es Fuerte o Hardcore.",
-  cartas_personalizadas:"Próximamente podrás añadir tus propias cartas."
+  castigo_maximo:"Aparece automáticamente solo cuando la intensidad actual es Fuerte o Hardcore."
 };
 
 const humor = {
   basica:"Bromas ligeras para romper el hielo.",
   gamberra:"Bromas más atrevidas y alguna que otra polémica.",
   sin_filtro:"Humor negro y bromas sobre temas sensibles.",
-  cancelable:"Las bromas más irreverentes y el humor más oscuro."
+  cancelable:"El límite está en el Código Penal."
 };
 const hot = {
   no:"Se excluyen las cartas y variantes Hot.",
   hot:"Preguntas íntimas y situaciones sugerentes.",
-  muy_hot:"También incluye situaciones y preguntas más explícitas."
+  muy_hot:"El preservativo se vende por separado."
 };
 
 export function prepararAjustes(DATA,{ajustes,disponibles,guardar,jugadores},mensaje) {
@@ -129,15 +128,10 @@ export function prepararAjustes(DATA,{ajustes,disponibles,guardar,jugadores},men
   const intensidades = nivelesCastigo.map((n,i) => ({
     ...n, icono:n.id === "hardcore" ? "💀" : "🔥".repeat(i + 1)
   }));
-  function describirIntensidad(nivel) {
+  function actualizarProgresivo(nivel) {
     progresivo.disabled = nivel.id === "suave";
     if (progresivo.disabled) progresivo.checked = false;
-    $("ayudaProgresivo").textContent = progresivo.disabled
-      ? "Disponible a partir de Normal."
-      : "Empieza en Suave y sube cada " + turnosPorNivel + " rondas hasta " + nivel.nombre + ".";
-    const extra = nivel.id === "hardcore" ? " Más cartas Hardcore." :
-      nivel.probabilidadHardcore ? " Pueden salir cartas Hardcore." : "";
-    return "Entre " + nivel.min + " y " + nivel.max + " castigos." + extra;
+    return progresivo.disabled ? "A partir de Normal." : "Sube cada " + turnosPorNivel + " rondas.";
   }
   function resumen() {
     const buscar = (lista,valor) => lista.find(o => o.id === valor);
@@ -207,7 +201,7 @@ export function prepararAjustes(DATA,{ajustes,disponibles,guardar,jugadores},men
   }
 
   function agregarDescripcion(id) {
-    const cat = proximamente[id] ?? DATA.categorias[id];
+    const cat = DATA.categorias[id];
     const fila = crear("li");
     fila.style.setProperty("--color",cat.colorMenu ?? cat.color);
     const texto = crear("div");
@@ -224,11 +218,11 @@ export function prepararAjustes(DATA,{ajustes,disponibles,guardar,jugadores},men
     boton.style.setProperty("--color",cat.colorMenu ?? cat.color);
     const dibujo = iconoCategoria(id);
     boton.append(dibujo,crear("span","",cat.nombre));
-    agregarDescripcion(id);
     if (proximamente[id]) {
       boton.disabled = true;
       boton.append(crear("small","","Próximamente"));
     } else {
+      agregarDescripcion(id);
       const marca = document.createElementNS(dibujo.namespaceURI,"svg");
       marca.classList.add("seleccion");
       marca.setAttribute("aria-hidden","true");
@@ -288,7 +282,7 @@ export function prepararAjustes(DATA,{ajustes,disponibles,guardar,jugadores},men
     cerrarAjustes();
   }
 
-  escala("cantidadCastigo","cantidad_castigo",intensidades,$("ayudaIntensidad"),describirIntensidad);
+  escala("cantidadCastigo","cantidad_castigo",intensidades,$("ayudaProgresivo"),actualizarProgresivo);
   selectorTipo();
   escala("humor","humor",nivelesHumor,$("ayudaHumor"),nivel=>humor[nivel.id]);
   escala("hot","hot",nivelesHot,$("ayudaHot"),nivel=>hot[nivel.id]);

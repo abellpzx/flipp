@@ -92,8 +92,5 @@ export function prepararMenu({jugadores,limpiar,existe,guardar},empezar) {
   $("formJugador").onsubmit = anadir;
   $("btnEmpezar").onclick = () => empezar();
   mostrarJugadores();
-  animar($("btnFlipp").querySelector(".marca"),[
-    {scale:.88,opacity:0},{scale:1.05,opacity:1},{scale:.98},{scale:1}
-  ],460);
   return {mostrarJugadores,mensaje};
 }
