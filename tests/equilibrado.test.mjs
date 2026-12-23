@@ -80,7 +80,7 @@ test("pesos relativos y categorías bloqueadas, con las variantes de Especial in
     const c=m.siguienteCarta();
     conteo[c.id]=(conteo[c.id]??0)+1;
   }
-  for(const [id,p] of Object.entries({base:2/5,trivial:1/5,especial_014:2/5*.45,especial_017:2/5*.25,especial_021:2/5*.30})){
+  for(const [id,p] of Object.entries({base:2/5,trivial:1/5,especial_014:2/15,especial_017:2/15,especial_021:2/15})){
     assert(Math.abs(conteo[id]/total-p)<.015,id);
   }
   for(const peso of [0,-1,"1",null]){

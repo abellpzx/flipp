@@ -1,0 +1,65 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {montarJuego,ritmoBomba} from "../js/juegos.js";
+
+test("el ritmo se acelera con una pequeña variación sin cambiar la duración de la bomba",()=>{
+  assert.ok(ritmoBomba(0,.5)>ritmoBomba(.5,.5));
+  assert.ok(ritmoBomba(.5,.5)>ritmoBomba(1,.5));
+  assert.ok(ritmoBomba(1,0)>=200);
+  assert.notEqual(ritmoBomba(.8,0),ritmoBomba(.8,1));
+});
+
+test("la bomba vibra, respeta la pausa, registra una sola explosión y no la repite al recuperar",t=>{
+  const nodos={};
+  function nodo() {
+    return {
+      children:[],className:"",style:{setProperty(){}},
+      classList:{add(){}},
+      append(...hijos){this.children.push(...hijos);},
+      replaceChildren(...hijos){this.children=hijos;},
+      click(){this.onclick?.();},
+      getAnimations(){return [];}
+    };
+  }
+  const vibraciones=[];
+  let reloj=0,activar,cuentas=0;
+  const entorno={
+    document:{createElement:nodo,getElementById:id=>nodos[id]??=nodo()},
+    navigator:{vibrate:p=>vibraciones.push(p)},window:{},
+    matchMedia:()=>({matches:false}),
+    setInterval:fn=>{activar=fn;return 1;},clearInterval:()=>{activar=null;}
+  };
+  for(const [k,v] of Object.entries(entorno)) {
+    const original=Object.getOwnPropertyDescriptor(globalThis,k);
+    Object.defineProperty(globalThis,k,{configurable:true,value:v});
+    t.after(()=>original ? Object.defineProperty(globalThis,k,original) : delete globalThis[k]);
+  }
+  const estado={azar:[0],pasos:[]};
+  const datos={juego:"bomba",texto:"Animales.",penalizacion:"2 castigos"};
+  const montar=()=>montarJuego(datos,estado,()=>{},()=>{},(n,txt)=>{n.textContent=txt;},()=>reloj,()=>{},()=>cuentas++);
+  const juego=montar();
+  nodos.minijuego.children[2].children[0].click();
+  assert.equal(estado.fin,15000);
+  reloj=10000;
+  activar();
+  assert.equal(vibraciones.at(-1),35);
+  juego.pausar(true);
+  assert.equal(vibraciones.at(-1),0);
+  reloj=15000;
+  activar();
+  assert.equal(cuentas,0);
+  juego.pausar(false);
+  activar();
+  assert.deepEqual(vibraciones.at(-1),[400,80,350,80,350]);
+  assert.equal(cuentas,1);
+  assert.equal(juego.activo,false);
+  assert.equal(nodos.textoCarta.textContent,"¡BOOOOM!");
+  juego.cerrar();
+  assert.equal(vibraciones.at(-1),0);
+  const antes=vibraciones.length;
+  const recuperado=montar();
+  assert.equal(recuperado.activo,false);
+  assert.equal(vibraciones.length,antes);
+  assert.equal(cuentas,1);
+  recuperado.cerrar();
+});

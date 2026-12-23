@@ -15,6 +15,12 @@ export function resultadoTraidor({protagonistas:[uno,dos],pacto,doble,penalizaci
   return (a ? uno : dos) + " se salva. " + (a ? dos : uno) + " recibe " + penalizacion + ".";
 }
 
+// Ritmo orientativo: el azar impide deducir el instante exacto de explosión.
+export function ritmoBomba(progreso,azar=Math.random()) {
+  const avance=Math.max(0,Math.min(1,progreso));
+  return Math.round((850-590*avance**1.25)*(.85+.3*azar));
+}
+
 export function montarJuego(datos,estado,ajustar,actualizar,escribirDestacados,ahora,guardar,resultado) {
   const {juego,protagonistas = [],penalizacion} = datos;
   const [uno,dos] = protagonistas;
@@ -53,10 +59,10 @@ export function montarJuego(datos,estado,ajustar,actualizar,escribirDestacados,a
     }));
     ajustarPanel();
   }
-  function animar(nodo,fotogramas,ms,fin) {
+  function animar(nodo,fotogramas,ms,fin,easing="ease-out") {
     botones.querySelectorAll("button").forEach(b => b.disabled = true);
     if (reproduciendo) return fin();
-    const animacion=nodo.animate(reducido ? [] : fotogramas,{duration:reducido ? 50 : ms,easing:"ease-out"});
+    const animacion=nodo.animate(reducido ? [] : fotogramas,{duration:reducido ? 50 : ms,easing});
     animacion.onfinish=()=>{ if (!cerrado) fin(); };
   }
   function terminar(mensaje,detalle="",evento) {
@@ -75,111 +81,354 @@ export function montarJuego(datos,estado,ajustar,actualizar,escribirDestacados,a
     audio?.close().catch(()=>{});
     audio = null;
   }
+  function vibrar(patron) {
+    try { navigator.vibrate?.(patron); } catch { /* No disponible. */ }
+  }
   function partidaBomba() {
     const tema = datos.texto.split("\n")[0];
     const bomba = crear("span","mecha","💣");
     escena.append(bomba);
     escribirDestacados(ayuda,"Cuando explote, quien tenga el móvil recibe "+penalizacion+".");
-    function sonido(frecuencia,duracion,ultimo=false) {
+    function tono(frecuencia,final,duracion,volumen,tipo="triangle") {
       if (!audio || audio.state !== "running") return;
       const osc = audio.createOscillator(), gain = audio.createGain();
       const t = audio.currentTime;
+      osc.type = tipo;
       osc.frequency.setValueAtTime(frecuencia,t);
-      osc.frequency.exponentialRampToValueAtTime(55,t+duracion);
-      gain.gain.setValueAtTime(.14,t);
+      osc.frequency.exponentialRampToValueAtTime(final,t+duracion);
+      gain.gain.setValueAtTime(.001,t);
+      gain.gain.exponentialRampToValueAtTime(volumen,t+.008);
       gain.gain.exponentialRampToValueAtTime(.001,t+duracion);
       osc.connect(gain).connect(audio.destination);
-      if (ultimo) osc.onended = liberarAudio;
       osc.start(t);
       osc.stop(t+duracion);
     }
+    function estallido() {
+      if (!audio || audio.state !== "running") return liberarAudio();
+      // Sonido de arcade: golpe grave, tono descendente y ruido filtrado.
+      tono(185,55,.8,.25,"sine");
+      tono(720,100,.32,.18);
+      const duracion=.9;
+      const buffer=audio.createBuffer(1,Math.floor(audio.sampleRate*duracion),audio.sampleRate);
+      const muestras=buffer.getChannelData(0);
+      for (let i=0;i<muestras.length;i++) muestras[i]=Math.random()*2-1;
+      const ruido=audio.createBufferSource(), filtro=audio.createBiquadFilter(), gain=audio.createGain();
+      ruido.buffer=buffer;
+      filtro.type="lowpass";
+      filtro.frequency.setValueAtTime(4600,audio.currentTime);
+      filtro.frequency.exponentialRampToValueAtTime(250,audio.currentTime+duracion);
+      gain.gain.setValueAtTime(.001,audio.currentTime);
+      gain.gain.exponentialRampToValueAtTime(.48,audio.currentTime+.012);
+      gain.gain.exponentialRampToValueAtTime(.001,audio.currentTime+duracion);
+      ruido.connect(filtro).connect(gain).connect(audio.destination);
+      ruido.onended=liberarAudio;
+      ruido.start();
+    }
     function empezar() {
-      estado.fin ??= ahora() + 15000 + azar(25001);
+      const inicio=ahora();
+      if (estado.fin == null) {
+        estado.inicioBomba=inicio;
+        estado.fin=inicio+15000+azar(25001);
+      }
+      // Sesiones de versiones anteriores solo conservaban el instante final.
+      estado.inicioBomba ??= Math.min(inicio,estado.fin-15000);
       if (estado.resuelto) {
+        bomba.className="mecha explosion";
         bomba.textContent="💥";
         return terminar("¡BOOOOM!","Quien tenga el móvil recibe "+penalizacion+".");
       }
-      try { if (window.AudioContext) audio = new AudioContext(); } catch { /* Modo silencioso */ }
+      try {
+        const Contexto=window.AudioContext || window.webkitAudioContext;
+        if (Contexto) {
+          audio=new Contexto();
+          audio.resume().catch(()=>{});
+        }
+      } catch { /* Modo silencioso */ }
       texto.textContent = tema;
       ayuda.textContent = "Responde sin repetir y pasa el móvil.";
       bomba.classList.add("encendida");
       opciones();
-      let ultimo = 0;
+      let proximo=inicio;
       pulso = setInterval(() => {
         if (pausado) return;
         const tiempo = ahora();
         if (tiempo >= estado.fin) {
           clearInterval(pulso);
-          if (audio?.state === "running") sonido(380,.65,true);
-          else liberarAudio();
           bomba.className = "mecha explosion";
           bomba.textContent = "💥";
+          try { estallido(); } catch { liberarAudio(); }
+          vibrar([400,80,350,80,350]);
           terminar("¡BOOOOM!","Quien tenga el móvil recibe "+penalizacion+".");
-          navigator.vibrate?.([150,50,250]);
-        } else if (tiempo - ultimo >= 700) {
-          sonido(950,.065);
-          ultimo = tiempo;
+        } else if (tiempo >= proximo) {
+          const progreso=Math.max(0,Math.min(1,(tiempo-estado.inicioBomba)/(estado.fin-estado.inicioBomba)));
+          const intervalo=ritmoBomba(progreso);
+          bomba.style.setProperty("--ritmo",intervalo+"ms");
+          bomba.style.setProperty("--brillo",(8+progreso*22)+"px");
+          if (progreso>.55) bomba.classList.add("peligro");
+          try { tono(1050+progreso*450,780,.105,.32); } catch { liberarAudio(); }
+          if (progreso>.3) vibrar(progreso>.7?75:35);
+          proximo=tiempo+intervalo;
         }
-      },100);
+      },40);
     }
     opciones(["Iniciar bomba",empezar]);
   }
   function ruleta() {
-    const rueda = crear("div","rueda");
-    const rotor = crear("div","rotor");
-    rueda.append(rotor);
+    const rueda=crear("div","rueda"), rotor=crear("div","rotor");
+    const colores=["Rojo","Negro","Verde"];
+    const sectores=Array.from({length:9},(_,i)=>i===0?2:i%2?0:1);
+    rueda.setAttribute("aria-hidden","true");
+    rotor.style.backgroundImage="conic-gradient(from -20deg,"+sectores.map((color,i)=>
+      ["#c72039","#161420","#087353"][color]+" "+i*40+"deg "+(i*40+39)+"deg, #edc46f "+(i*40+39)+"deg "+(i+1)*40+"deg"
+    ).join(",")+")";
+    sectores.forEach((_,i)=>{
+      const numero=crear("span","numeroRuleta",String(i));
+      numero.style.transform="rotate("+i*40+"deg)";
+      rotor.append(numero);
+    });
+    rueda.append(rotor,crear("span","ejeRuleta","f."));
     escena.append(rueda);
-    const regla = "Quienes fallen el color reciben "+penalizacion+".";
+    panel.classList.add("casinoRuleta");
+    const regla="Si fallas, todos reciben "+penalizacion+" cada uno.";
     escribirDestacados(ayuda,regla);
-    opciones(["Girar ruleta",() => {
-      // Nueve sectores iguales: un verde y cuatro por cada uno de los otros colores.
-      const sector = azar(9);
-      const color = sector === 0 ? "Verde" : sector % 2 ? "Rojo" : "Negro";
-      const destino = "rotate(" + (1800 - sector*40) + "deg)";
-      rotor.style.transform = destino;
-      animar(rotor,[{transform:"rotate(0deg)"},{transform:destino}],2200,() => {
-        terminar("¡"+color+"!",regla);
+
+    function clic(fin=false) {
+      if (audio?.state!=="running") return;
+      const t=audio.currentTime, osc=audio.createOscillator(), gain=audio.createGain();
+      const duracion=fin ? .45 : .035;
+      osc.type="triangle";
+      osc.frequency.setValueAtTime(fin?880:1600,t);
+      osc.frequency.exponentialRampToValueAtTime(fin?440:420,t+duracion);
+      gain.gain.setValueAtTime(fin ? .36 : .2,t);
+      gain.gain.exponentialRampToValueAtTime(.001,t+duracion);
+      osc.connect(gain).connect(audio.destination);
+      if (fin) osc.onended=liberarAudio;
+      osc.start(t);
+      osc.stop(t+duracion);
+    }
+
+    function girar(apuesta) {
+      const sector=azar(9), color=colores[sectores[sector]];
+      const grados=6*360-sector*40;
+      const destino="rotate("+grados+"deg)";
+      const acierto=apuesta===color;
+      function revelar() {
+        clearInterval(pulso);
+        botones.replaceChildren();
+        rotor.style.transform=destino;
+        if (!reproduciendo) {
+          clic(true);
+          vibrar(90);
+        }
+        // Las partidas antiguas usaban apuestas individuales en voz alta.
+        terminar("¡"+color+"!",!uno ? "Quienes fallen reciben "+penalizacion+"." :
+          acierto ? uno+" acierta. ¡Os salváis todos!" :
+          uno+" eligió "+apuesta.toLowerCase()+". Todos reciben "+penalizacion+" cada uno.");
+      }
+      if (reproduciendo) return revelar();
+      try {
+        const Contexto=window.AudioContext || window.webkitAudioContext;
+        if (Contexto) {
+          audio=new Contexto();
+          audio.resume().catch(()=>{});
+        }
+      } catch { /* El giro funciona también sin sonido. */ }
+      texto.textContent=uno ? uno+" apuesta al "+apuesta.toLowerCase()+"." : "¡Gira la ruleta!";
+      botones.replaceChildren();
+      ajustarPanel();
+      const giro=rotor.animate(reducido ? [{opacity:.7},{opacity:1}] :
+        [{transform:"rotate(0deg)"},{transform:destino}],
+        {duration:reducido?600:4800,easing:"cubic-bezier(.16,.52,.36,1)"});
+      giro.onfinish=()=>{ if (!cerrado) revelar(); };
+      // El avance de la animación ya incluye la curva de frenado y las pausas.
+      let anterior=-1;
+      if (!reducido) pulso=setInterval(()=>{
+        if (pausado || cerrado) return;
+        const avance=giro.effect.getComputedTiming().progress;
+        if (avance==null) return;
+        const casilla=Math.round(avance*grados/40);
+        if (casilla!==anterior) {
+          anterior=casilla;
+          clic();
+        }
+      },16);
+    }
+    if (!uno) {
+      escribirDestacados(ayuda,"Quienes fallen reciben "+penalizacion+".");
+      opciones(["Girar ruleta",()=>girar(null)]);
+    } else opciones(...colores.map(color=>[color,()=>girar(color)]));
+  }
+  function efectoCasino(final=false) {
+    if (reproduciendo) return;
+    if (final) vibrar(35);
+    try {
+      const Contexto=window.AudioContext || window.webkitAudioContext;
+      if (!Contexto) return;
+      audio ??= new Contexto();
+      if (audio.state!=="running") audio.resume().catch(()=>{});
+      const metal=juego==="moneda";
+      const jugandoDados=juego==="dados" || juego==="dadoGrupo";
+      const notas=jugandoDados ? (final?[780,415,270]:[360,540]) : metal ? (final?[1250,1960]:[1860,2610]) : [520,320];
+      notas.forEach((hz,i)=>{
+        const t=audio.currentTime+i*(metal ? .045 : .025);
+        const osc=audio.createOscillator(), gain=audio.createGain();
+        const fin=t+(metal ? .32 : .08);
+        osc.type=metal?"sine":"triangle";
+        osc.frequency.setValueAtTime(hz,t);
+        if (!metal) osc.frequency.exponentialRampToValueAtTime(120,fin);
+        gain.gain.setValueAtTime(.001,t);
+        gain.gain.exponentialRampToValueAtTime(.12,t+.004);
+        gain.gain.exponentialRampToValueAtTime(.001,fin);
+        osc.connect(gain).connect(audio.destination);
+        osc.start(t);
+        osc.stop(fin);
       });
-    }]);
+    } catch { liberarAudio(); }
   }
   function moneda() {
-    const ficha = crear("div","moneda","?");
+    const ficha = crear("div","moneda");
+    ficha.setAttribute("aria-hidden","true");
+    for (const [simbolo,lado] of [["f.","Cara"],["✕","Cruz"]]) {
+      const cara=crear("span","ladoMoneda");
+      cara.append(crear("b","",simbolo),crear("small","",lado));
+      ficha.append(cara);
+    }
     escena.append(ficha);
     function lanzar(apuesta) {
       const sale = azar(2) ? "Cara" : "Cruz";
-      ficha.textContent = "✦";
+      const vuelta=sale==="Cara"?1440:1620;
+      efectoCasino();
       ayuda.textContent = uno+" ha elegido "+apuesta.toLowerCase()+".";
-      animar(ficha,[{transform:"rotateX(0)"},{transform:"rotateX(1440deg)"}],1300,() => {
-        ficha.textContent = sale;
+      const pose=(y,angulo,escala)=>"translateY("+y+"%) rotateX("+angulo+"deg) scale("+escala+")";
+      animar(ficha, reducido ? [{opacity:.6},{opacity:1}] : [
+        {transform:pose(0,0,1)},
+        {transform:pose(-18,vuelta*.54,1.12),offset:.47},
+        {transform:pose(3,vuelta-18,.96),offset:.8},
+        {transform:pose(-3,vuelta+9,1.02),offset:.91},
+        {transform:pose(0,vuelta,1)}
+      ],1550,() => {
+        ficha.style.transform=pose(0,vuelta,1);
+        efectoCasino(true);
         terminar("¡"+sale+"!",uno+(apuesta === sale ? " decide quién recibe " : " recibe ")+penalizacion+".",
           {perdedor:apuesta===sale ? null : uno});
       });
     }
     opciones(["Cara",()=>lanzar("Cara")],["Cruz",()=>lanzar("Cruz")]);
   }
-  function lanzarDado(ficha,fin) {
-    const valor = azar(6)+1;
-    ficha.textContent = "·";
-    animar(ficha,[{transform:"rotate(0)"},{transform:"rotate(720deg)"}],550,()=>{
-      ficha.textContent = "⚀⚁⚂⚃⚄⚅"[valor-1];
-      ficha.setAttribute("aria-label",String(valor));
-      fin(valor);
+  function juegoDados() {
+    const duelo=juego==="dados";
+    if (duelo) estado.simultaneo=true;
+    const posiciones=["","19","159","1379","13579","134679"];
+    // Cada cara gira desde el frente. El giro inverso deja el resultado a la vista.
+    const caras=[[0,0],[0,90],[90,0],[-90,0],[0,-90],[0,180]];
+    const jugadores=duelo?[uno,dos]:[null];
+    const pose=(x,y)=>"rotateX("+x+"deg) rotateY("+y+"deg)";
+    const orientaciones=jugadores.map(()=>[-15,22]);
+    const cubos=jugadores.map((nombre,i)=>{
+      const caja=crear("div","tirador");
+      const cubo=crear("div","cubo");
+      cubo.setAttribute("aria-hidden","true");
+      caras.forEach(([x,y],j)=>{
+        const cara=crear("div","caraDado",j===0?"f.":"");
+        cara.style.transform=pose(x,y)+" translateZ(calc(var(--lado-dado) / 2))";
+        for (const punto of posiciones[j]) {
+          const marca=crear("i");
+          marca.style.gridArea=Math.ceil(punto/3)+" / "+((punto-1)%3+1);
+          cara.append(marca);
+        }
+        cubo.append(cara);
+      });
+      // Un núcleo cerrado del mismo material rellena los encuentros redondeados.
+      for (const [x,y] of caras) {
+        const fondo=crear("div","interiorDado");
+        fondo.style.transform=pose(x,y)+" translateZ(calc(var(--lado-dado) * .48))";
+        cubo.append(fondo);
+      }
+      if (nombre) caja.append(crear("span","nombreDado",nombre));
+      caja.append(cubo);
+      escena.append(caja);
+      return cubo;
     });
-  }
-  function numeroMaldito() {
-    const dado = crear("span","dado","?");
-    escena.append(dado);
-    function tirar(apuesta) {
-      ayuda.textContent = apuesta ? uno+" eligió el "+apuesta+"." : "¡Sin cambiar de número!";
-      lanzarDado(dado,valor=>{
-        const resultado = apuesta
-          ? uno+" eligió el "+apuesta+(valor===apuesta ? " y recibe "+penalizacion : " y se salva")
-          : "Quien haya elegido el "+valor+" recibe "+penalizacion;
-        terminar("¡Ha salido el "+valor+"!",resultado+".",{perdedor:valor===apuesta ? uno : null});
+    function tirar() {
+      const valores=cubos.map(()=>azar(6)+1);
+      ayuda.textContent=duelo?"":"¡Sin cambiar de número!";
+      efectoCasino();
+      let pendientes=cubos.length;
+      cubos.forEach((cubo,i)=>{
+        const [x,y]=caras[valores[i]-1];
+        const [desdeX,desdeY]=orientaciones[i];
+        const sentido=i?-1:1;
+        // Conservar los mismos ejes en todos los fotogramas evita giros
+        // inesperados al interpolar matrices. El último cuarto de vuelta
+        // se hace sobre un solo eje, con el otro ya apoyado.
+        const hastaX=desdeX+360+((360-x-desdeX)%360);
+        const hastaY=desdeY+sentido*(180+((540-sentido*(y+desdeY))%360));
+        const tramo=(offset,altura,rx,ry,easing="linear")=>({
+          offset,easing,transform:"translateY("+altura+"%) "+pose(rx,ry)
+        });
+        const dx=hastaX-desdeX-90, dy=hastaY-desdeY;
+        const duracion=duelo?(i?3310:2340):2750;
+        cubo.setAttribute("aria-hidden","true");
+        animar(cubo,[
+          tramo(0,0,desdeX,desdeY,"ease-in"),
+          tramo(.08,3,desdeX+12,desdeY+sentido*5),
+          tramo(.25,-12,desdeX+dx*.38,desdeY+dy*.39),
+          tramo(.43,2,desdeX+dx*.76,desdeY+dy*.78,"ease-out"),
+          tramo(.54,-5,desdeX+dx*.91,desdeY+dy*.94),
+          tramo(.65,0,hastaX-90,hastaY,"cubic-bezier(.25,.55,.55,1)"),
+          tramo(.82,-12,hastaX-43,hastaY,"ease-in"),
+          tramo(.93,1,hastaX+4,hastaY,"ease-out"),
+          tramo(1,0,hastaX,hastaY)
+        ],duracion,()=>{
+          orientaciones[i]=[-x,-y];
+          cubo.style.transform=pose(-x,-y);
+          cubo.setAttribute("aria-hidden","false");
+          cubo.setAttribute("role","img");
+          cubo.setAttribute("aria-label","Dado de "+valores[i]+" puntos");
+          efectoCasino(true);
+          if (--pendientes) return;
+          const [a,b]=valores;
+          if (!duelo) return terminar("Número maldito: "+a,"Quien haya elegido el "+a+" recibe "+penalizacion+".");
+          if (a===b) {
+            ayuda.textContent="¡Empate a "+a+"!";
+            opciones(["Repetir tirada",tirar]);
+            return;
+          }
+          const ganador=a>b?uno:dos, perdedor=a>b?dos:uno;
+          escena.children[a>b?0:1].classList.add("ganador");
+          escena.children[a>b?1:0].classList.add("perdedor");
+          terminar("¡Gana "+ganador+"!",perdedor+" recibe "+penalizacion+".",{perdedor});
+        },"linear");
       });
     }
-    if (juego==="dadoGrupo") opciones(["Lanzar dado",()=>tirar()]);
-    else opciones(...[1,2,3,4,5,6].map(n=>[String(n),()=>tirar(n)]));
+    opciones([duelo?"Lanzar dados":"Lanzar dado",tirar]);
+  }
+  function egoista() {
+    function decidir(solo) {
+      texto.textContent="Decisión tomada. Enseña la pantalla al grupo.";
+      ayuda.textContent="";
+      opciones(["Revelar",()=>solo
+        ? terminar(uno+" se salva.","El resto recibe "+penalizacion+" por persona.")
+        : terminar(uno+" ha elegido compartir.","Todos recibís "+datos.solidario+" por persona.")]);
+    }
+    opciones(["Ver en privado",()=>{
+      escribirDestacados(texto,uno+", ¿compartes o te salvas?");
+      escribirDestacados(ayuda,"Si compartes, todos recibís "+datos.solidario+" por persona. Si te salvas, los demás reciben "+penalizacion+" cada uno.");
+      opciones(["Compartir",()=>decidir(false)],["Salvarme",()=>decidir(true)]);
+    }]);
+  }
+  function confianza() {
+    function decidir(vender) {
+      texto.textContent="Decisión tomada. Enseña la pantalla al grupo.";
+      ayuda.textContent="";
+      opciones(["Revelar",()=>terminar(vender ? dos+" ha vendido a "+uno+"." : dos+" ha sido leal.",
+        vender ? uno+" recibe "+penalizacion+"." : dos+" recibe "+datos.costeLealtad+".")]);
+    }
+    opciones(["Ver en privado",()=>{
+      escribirDestacados(texto,dos+", ¿cuánto vale tu lealtad?");
+      escribirDestacados(ayuda,"Si eres leal, recibes "+datos.costeLealtad+". Si traicionas a "+uno+", recibe "+penalizacion+".");
+      opciones(["Ser leal",()=>decidir(false)],["Traicionar",()=>decidir(true)]);
+    }]);
   }
   function sacrificio() {
     opciones(["Acepto",()=>terminar(uno+" recibe "+penalizacion+".",
@@ -209,54 +458,103 @@ export function montarJuego(datos,estado,ajustar,actualizar,escribirDestacados,a
       })]);
     })]);
   }
-  function dados() {
-    const valores = [], fichas = [uno,dos].map(j => {
-      const caja = crear("div","tirador");
-      const dado = crear("span","dado","?");
-      caja.append(dado,crear("span","",j));
-      escena.append(caja);
-      return dado;
+  function maldita() {
+    const mal = azar(6);
+    let quedan = 6;
+    // Los dorsos no dependen de la posición de la maldición.
+    const gestos=["duda","rubor","sueno","travesura","mareo","gafas"];
+    function ilustrar(carta,gesto) {
+      const ns="http://www.w3.org/2000/svg";
+      const dibujo=document.createElementNS(ns,"svg");
+      dibujo.setAttribute("viewBox","0 0 100 124");
+      dibujo.setAttribute("aria-hidden","true");
+      function usar(id,transform) {
+        const uso=document.createElementNS(ns,"use");
+        uso.setAttribute("href","#"+id);
+        uso.setAttribute("transform",transform);
+        dibujo.append(uso);
+        return uso;
+      }
+      for (const posicion of ["translate(8 8)","translate(75 99)"]) {
+        const estrella=usar("spark",posicion);
+        estrella.setAttribute("width",17);
+        estrella.setAttribute("height",17);
+      }
+      usar(gesto,"translate(50 62) scale(1.47)").setAttribute("class","gesto");
+      carta.replaceChildren(dibujo);
+    }
+    botones.classList.add("mazoMaldito");
+    ayuda.setAttribute("aria-live","polite");
+    ayuda.textContent="Elige una carta. Si te salvas, pasa el móvil a quien quieras.";
+    opciones(...Array.from({length:6},(_,i)=>["",()=>revelar(i)]));
+    const cartas = Array.from(botones.children);
+    cartas.forEach((b,i)=>{
+      ilustrar(b,gestos[i]);
+      b.setAttribute("aria-label","Elegir carta "+(i+1));
     });
-    function turno(i) {
-      opciones([i ? "Lanzar segundo dado" : "Lanzar primer dado",()=> {
-        lanzarDado(fichas[i],valor=>{
-          valores[i] = valor;
-          if (!i) { ayuda.textContent = "Turno de "+dos; turno(1); }
-          else if (valores[0]===valor) {
-            ayuda.textContent = "¡Empate! Repetid la tirada.";
-            opciones(["Repetir",preparar]);
-          } else {
-            const perdedor=valores[0]<valor ? uno : dos;
-            terminar(perdedor+" recibe "+penalizacion+".",valores.join(" contra "),{perdedor});
-          }
-        });
-      }]);
+    ajustarPanel();
+    function revelar(i) {
+      const carta = cartas[i];
+      efectoCasino();
+      const pose=(angulo,altura,escala)=>"perspective(650px) translateY("+altura+"%) rotateY("+angulo+"deg) scale("+escala+")";
+      const reposo={transform:pose(0,0,1)};
+      // Se frena de canto antes de enseñar el resultado.
+      animar(carta,[reposo,
+        {transform:pose(9,-6,1.05),offset:.22},
+        {transform:pose(65,-6,1.05),offset:.57},
+        {transform:pose(80,-6,1.05),offset:.73},
+        {transform:pose(82,-6,1.05),offset:.93},
+        {transform:pose(90,-6,1.05)}],
+        quedan<=2 ? 1550 : 1060,()=>{
+          carta.classList.add(i===mal?"maldita":"segura");
+          ilustrar(carta,i===mal?"muerta":"fiesta");
+          carta.setAttribute("aria-label",i===mal?"Carta maldita":"Carta segura");
+          if (i===mal) efectoCasino(true);
+          animar(carta,[{transform:pose(-90,-6,1.05)},
+            {transform:pose(7,-3,1.04),offset:.66},reposo],420,()=>{
+            if (i===mal) {
+              if (!reproduciendo) vibrar([140,70,200]);
+              escena.classList.add("mazoMaldito");
+              escena.append(...cartas);
+              botones.classList.remove("mazoMaldito");
+              return terminar("¡Carta maldita!","Recibes "+penalizacion+".");
+            }
+            quedan--;
+            texto.textContent="¡Te salvas! Pasa el móvil a quien quieras.";
+            ayuda.textContent=(quedan===1?"Solo queda una carta.":"Quedan "+quedan+" cartas.")+" La maldita vale "+penalizacion+".";
+            for (const b of cartas) b.disabled=b.classList.contains("segura");
+            ajustarPanel();
+          });
+        },"linear");
     }
-    function preparar() {
-      fichas.forEach(f=>{ f.textContent="?"; f.removeAttribute("aria-label"); });
-      ayuda.textContent = "Turno de "+uno;
-      turno(0);
-    }
-    preparar();
   }
   function naipes() {
     const mazo = [];
+    function dorso() {
+      const reverso=crear("span","dorsoCasino","f.");
+      reverso.setAttribute("aria-hidden","true");
+      return reverso;
+    }
     function robar() {
       if (!mazo.length) for (let i=0;i<52;i++) mazo.push(i);
       const n = mazo.splice(azar(mazo.length),1)[0];
       const valor = n%13+1, palo = "♠♥♦♣"[Math.floor(n/13)];
       const nombre = ({1:"A",11:"J",12:"Q",13:"K"}[valor] || valor) + palo;
-      const ficha = crear("div","naipe",nombre);
-      ficha.classList.toggle("roja",palo==="♥" || palo==="♦");
+      const ficha = crear("div","cartaCasino");
+      const cara=crear("span","anversoCasino");
+      cara.classList.toggle("roja",palo==="♥" || palo==="♦");
+      cara.append(crear("small","",nombre),crear("b","",palo),crear("small","",nombre));
+      ficha.append(cara,dorso());
       return {valor,ficha};
     }
     let bote = 1, actual = robar();
-    escena.append(actual.ficha);
+    escena.append(actual.ficha,crear("span","flecha","→"),dorso());
     function importe() {
       return formatoCastigo(datos.tipo_castigo,bote);
     }
     function mostrarBote() {
-      escribirDestacados(ayuda,"En juego: " + importe() + " · Tope " + datos.limiteBote + " · A = 1 · K = 13");
+      escribirDestacados(ayuda,"Bote · " + importe() + " de " + datos.limiteBote);
+      ayuda.append(crear("small","valoresNaipes","A = 1   ·   J = 11   ·   Q = 12   ·   K = 13"));
     }
     mostrarBote();
     function elegir(mayor) {
@@ -264,13 +562,20 @@ export function montarJuego(datos,estado,ajustar,actualizar,escribirDestacados,a
       actual = robar();
       anterior.ficha.classList.add("previa");
       escena.replaceChildren(anterior.ficha,crear("span","flecha",mayor?"↑":"↓"),actual.ficha);
-      animar(actual.ficha,[{transform:"rotateY(90deg)"},{transform:"rotateY(0deg)"}],280,()=>{
+      efectoCasino();
+      animar(actual.ficha,reducido ? [{opacity:.5},{opacity:1}] : [
+        {transform:"translateX(18%) rotateZ(6deg) rotateY(180deg)"},
+        {transform:"translateX(0) rotateZ(0deg) rotateY(180deg)",offset:.32},
+        {transform:"translateX(0) rotateZ(0deg) rotateY(90deg) scale(1.08)",offset:.66},
+        {transform:"translateX(0) rotateZ(0deg) rotateY(0deg) scale(1)"}
+      ],680,()=>{
+        efectoCasino(true);
         if (actual.valor === anterior.valor) {
           texto.textContent = "Empate. Repites tú. ¿Mayor o menor?";
         } else if ((actual.valor > anterior.valor) === mayor) {
           bote = Math.min(datos.limiteBote,bote+1);
           mostrarBote();
-          texto.textContent = "Siguiente del círculo, ¿mayor o menor?";
+          texto.textContent = "¡Acierto! ¿Mayor o menor?";
         } else {
           terminar("¡Has fallado!","Recibes " + importe() + ".");
           return;
@@ -286,8 +591,8 @@ export function montarJuego(datos,estado,ajustar,actualizar,escribirDestacados,a
     opciones(["Lo consiguió",()=>terminar(nombre+" reparte "+penalizacion+".","",{logro:nombre})],
       ["Falló o le pillaron",()=>terminar(nombre+" recibe "+penalizacion+".")]);
   }
-  const modos = {bomba:partidaBomba,ruleta,dados,moneda,naipes,mision,
-    dadoSolo:numeroMaldito,dadoGrupo:numeroMaldito,sacrificio,traidor};
+  const modos = {bomba:partidaBomba,ruleta,dados:juegoDados,moneda,naipes,maldita,mision,
+    dadoGrupo:juegoDados,sacrificio,egoista,confianza,traidor};
   modos[juego]();
   for (const i of estado.pasos) botones.children[i].click();
   reproduciendo=false;
@@ -298,15 +603,25 @@ export function montarJuego(datos,estado,ajustar,actualizar,escribirDestacados,a
     for (const b of botones.children) b.disabled=true;
     for (const a of panel.getAnimations({subtree:true})) a.pause();
     clearInterval(pulso);
+    if (juego==="bomba") vibrar(0);
     liberarAudio();
   }
   return {
     get activo() { return !terminado; },
-    pausar(valor) { pausado=valor; },
+    pausar(valor) {
+      pausado=valor;
+      if (audio || juego==="bomba") {
+        if (valor) {
+          vibrar(0);
+          audio?.suspend().catch(()=>{});
+        } else audio?.resume().catch(()=>{});
+      }
+    },
     detener,
     cerrar() {
       detener();
       for (const a of panel.getAnimations({subtree:true})) a.cancel();
+      if (juego==="ruleta") panel.classList.remove("casinoRuleta");
       panel.replaceChildren();
       panel.hidden = true;
     }

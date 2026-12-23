@@ -90,7 +90,7 @@ test("el cambio de intensidad conserva los importes de efectos y misiones en cur
   const cartas = [basica,
     {...buscar("virus_053"),turnoFijo:9,duracion:3},
     {...buscar("virus_066"),turnoFijo:10,duracion:2},
-    {...buscar("especial_015"),turnoFijo:11}];
+    {...buscar("especial_016"),turnoFijo:11}];
   const motor = crearEscenario({...datos,cartas});
   motor.iniciar({...config,cantidad_castigo:"hardcore",progresivo:true});
   for (let n=1;n<=8;n++) motor.siguienteCarta();
@@ -127,5 +127,79 @@ test("las preferencias antiguas empiezan sin progresión y Suave la desactiva",(
   } finally {
     if (anterior) Object.defineProperty(globalThis,"localStorage",anterior);
     else delete globalThis.localStorage;
+  }
+});
+
+test("la carta maldita pertenece a Casino y usa el máximo de la ronda",()=>{
+  const motor=crearMotor({...datos,cartas:[buscar("especial_064")]});
+  for (const [i,id] of niveles.entries()) {
+    for (const progresivo of [false,true]) {
+      motor.iniciar({...config,categorias:["especial"],cantidad_castigo:id,progresivo});
+      const c=motor.siguienteCarta();
+      assert.equal(c.subcategoria,"casino");
+      assert.equal(c.penalizacion,progresivo?"3 castigos":["3 castigos","5 castigos","7 castigos","el castigo máximo"][i]);
+      assert.ok(config.jugadores.includes(c.protagonistas[0]));
+      assert.ok(c.texto.includes(c.protagonistas[0]));
+    }
+  }
+});
+
+test("los giros se sortean una vez y conservan la elección al restaurar",t=>{
+  let azar;
+  t.mock.method(Math,"random",()=>azar);
+  const ajustes={...config,categorias:["especial"]};
+  for (const carta of datos.cartas.filter(c=>c.giros)) {
+    const finales=[carta.textoFin,...carta.giros];
+    for (const [i,fin] of finales.entries()) {
+      azar=(i+.5)/finales.length;
+      const motor=crearMotor({...datos,cartas:[carta]});
+      motor.iniciar(ajustes);
+      const inicio=motor.siguienteCarta();
+      const estado=JSON.parse(JSON.stringify(motor.exportar()));
+      assert.equal(estado.activos[0][1].textoFin,fin);
+      azar=0;
+      motor.restaurar(ajustes,estado);
+      const cierre=motor.siguienteCarta(1);
+      assert.equal(cierre.tipo,"cierre");
+      assert.doesNotMatch(cierre.texto,/[{}]/);
+      if (carta.eleccion) assert.ok(cierre.texto.includes(inicio.opciones[1]));
+    }
+  }
+});
+
+test("la confianza usa el mínimo y el máximo del nivel activo",()=>{
+  const motor=crearMotor({...datos,cartas:[buscar("especial_010")]});
+  for (const [i,id] of niveles.entries()) {
+    motor.iniciar({...config,categorias:["especial"],cantidad_castigo:id});
+    const inicio=motor.siguienteCarta();
+    const cierre=motor.siguienteCarta(2);
+    assert.equal(cierre.juego,"confianza");
+    assert.equal(cierre.protagonistas[1],inicio.opciones[2]);
+    assert.equal(cierre.costeLealtad,["1 castigo","2 castigos","3 castigos","4 castigos"][i]);
+    assert.equal(cierre.penalizacion,["3 castigos","5 castigos","7 castigos","el castigo máximo"][i]);
+  }
+});
+
+test("reparto y subasta muestran el tope numérico del nivel con la unidad elegida",()=>{
+  for (const id of ["especial_066","especial_073"]) {
+    const motor=crearMotor({...datos,cartas:[buscar(id)]});
+    motor.iniciar({...config,categorias:["especial"],cantidad_castigo:"hardcore",progresivo:true,
+      tipo_castigo:"personalizado",personalizado:{singular:"punto",plural:"puntos"}});
+    for (let ronda=0;ronda<31;ronda++) {
+      const c=motor.siguienteCarta();
+      const total=[3,5,7,9][Math.floor(ronda/10)]+" puntos";
+      assert.equal(c.texto.split(total).length,id==="especial_066"?2:3);
+      assert.doesNotMatch(c.texto,/castigo máximo|segundos/);
+    }
+  }
+});
+
+test("el egoísta distingue el coste individual de compartir y de salvarse",()=>{
+  const motor=crearMotor({...datos,cartas:[buscar("especial_067")]});
+  for (const [i,id] of niveles.entries()) {
+    motor.iniciar({...config,categorias:["especial"],cantidad_castigo:id,tipo_castigo:"trago"});
+    const c=motor.siguienteCarta();
+    assert.equal(c.solidario,["1 trago","2 tragos","3 tragos","4 tragos"][i]);
+    assert.equal(c.penalizacion,[2,3,5,6][i]+" tragos");
   }
 });

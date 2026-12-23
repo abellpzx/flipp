@@ -51,13 +51,14 @@ const instrucciones = {
     "Improvisa una pulla sobre la persona de la carta siguiendo el tema.",
     "El público decide si ha tenido gracia. Si no le convences, te toca a ti."
   ],
-  ruleta:["Cada persona anuncia rojo, negro o verde antes de girar.","Solo quienes fallen el color reciben la penalización."],
+  ruleta:["La persona indicada elige por todo el grupo. Al tocar un color gira la ruleta.",
+    "Hay cuatro casillas rojas, cuatro negras y una verde. Si acertáis, os salváis. Si falláis, la penalización es para cada uno."],
   moneda:["Elige cara o cruz. Si aciertas, eliges quién recibe la penalización. Si fallas, la recibes tú."],
-  dados:["Lanzad un dado por persona en el orden indicado.","Pierde el número más bajo. Si empatáis, repetid la tirada."],
-  dadoSolo:["Elige un número del 1 al 6. Al tocarlo se lanza el dado. Solo pierdes si sale tu número."],
+  dados:["Pulsad una vez para lanzar los dos dados.","Pierde el número más bajo. Si empatáis, repetid la tirada."],
   dadoGrupo:["Mostrad a la vez del 1 al 6 con los dedos. No cambiéis de número.","Lanzad el dado. Pierden quienes coincidan con el resultado."],
+  maldita:["Elige una de las seis cartas. Si te salvas, pasa el móvil a quien quieras.","Quien descubra la maldita recibe el máximo de la intensidad actual."],
   naipes:["Adivina si la próxima carta es mayor o menor. El as vale 1 y el rey 13.",
-    "Si empatas, repites. Si aciertas, el bote sube uno y sigue la persona de al lado.",
+    "Si empatas, repites. Cada acierto suma uno al bote. Vosotros decidís quién sigue.",
     "Quien falle recibe todo el bote. El bote se detiene en el máximo de la intensidad actual."]
 };
 
@@ -293,10 +294,10 @@ export function iniciarInterfaz(DATA, motor) {
       const id = par[i];
       uso.setAttribute("href",rutaSimbolo(id));
     });
-    const nombre = subcategorias[datos.subcategoria ?? datos.juego];
+    const nombre = ({maldita:"La carta maldita",dados:"Duelo de dados",dadoGrupo:"Número maldito"})[datos.juego] ?? subcategorias[datos.subcategoria ?? datos.juego];
     const rotulo = $("etiquetaCarta");
     rotulo.classList.toggle("subcategoria",especial || !!nombre);
-    let etiqueta = cierre ? datos.etiqueta : nombre || "";
+    let etiqueta = cierre ? datos.etiqueta : nombre || (especial ? "Juegos mentales" : "");
     if (cierre && !especial && !nombre) etiqueta = "ϟ " + etiqueta;
     $("cabeceraCarta").hidden = !etiqueta;
     rotulo.textContent = etiqueta;

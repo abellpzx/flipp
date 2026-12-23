@@ -23,6 +23,17 @@ export function leerSesion() {
         Array.isArray(s.estadoJuego?.pasos) && Array.isArray(s.estadoJuego.azar) &&
         s.motor?.turno>0 && s.motor.turno===s.pantalla?.turno &&
         Array.isArray(s.stats?.personas) && Array.isArray(s.resultados)) {
+      // Los duelos antiguos guardaban dos lanzamientos y un botón de repetición.
+      if (s.pantalla.juego==="dados" && !s.estadoJuego.simultaneo) {
+        s.estadoJuego.pasos=Array(Math.ceil(s.estadoJuego.pasos.length/3)).fill(0);
+        s.estadoJuego.simultaneo=true;
+      }
+      if (s.pantalla.juego==="dadoSolo") {
+        delete s.pantalla.juego;
+        delete s.pantalla.subcategoria;
+        s.pantalla.texto="Esta carta se ha retirado. Podéis continuar sin penalización.";
+        s.pantalla.fragmentos=[];
+      }
       // Hasta la 1.9.1 había una opción extra tras los candidatos. Reconstruir
       // desde el motor también conserva a un jugador que se llame «Pasar».
       const candidatos = s.motor.decidir?.candidatos;
@@ -45,7 +56,7 @@ const claveNombre = nombre=>nombre.normalize("NFC").toLocaleLowerCase("es");
 function persona(s,nombre) {
   const encontrada = s.personas.find(p=>claveNombre(p.nombre)===claveNombre(nombre));
   if (encontrada) return encontrada;
-  const nueva = {nombre,rondas:0,apariciones:0,virus:0,logros:0,traiciones:0,policia:0};
+  const nueva = {nombre,rondas:0,apariciones:0,virus:0,logros:0,traiciones:0};
   s.personas.push(nueva);
   return nueva;
 }
@@ -99,7 +110,6 @@ function contarCarta(s,c,jugadores,delta) {
   for (const j of nombres) {
     const participante=persona(s,j);
     participante.apariciones+=delta;
-    if (c.subcategoria==="policia") participante.policia+=delta;
   }
   if (c.categoriaPrincipal==="virus" && c.juego!=="mision") {
     s.virus+=delta;
@@ -123,7 +133,7 @@ export function registrarResultado(s,c,evento={}) {
     } else sumar(s,c.fragmentos.find(f=>f.tipo==="jugador").valor,"fallos");
   }
   if (c.juego==="sacrificio") sumar(s,c.protagonistas[0],evento.acepta ? "sacrificios" : "rechazos");
-  if (["moneda","dados","dadoSolo"].includes(c.juego)) {
+  if (["moneda","dados"].includes(c.juego)) {
     for (const j of c.protagonistas.filter(Boolean)) sumar(s,j,"casino");
     if (evento.perdedor) sumar(s,evento.perdedor,"derrotas");
   }

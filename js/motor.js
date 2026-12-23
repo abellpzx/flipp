@@ -5,7 +5,7 @@ import { maxJugadores } from "./jugadores.js";
 
 // Motor de partida independiente de la interfaz y del almacenamiento.
 export function crearMotor(DATA, selector) {
-  const casino = new Set(["ruleta","dados","moneda","naipes","dadoSolo","dadoGrupo"]);
+  const casino = new Set(["ruleta","dados","moneda","naipes","maldita","dadoGrupo"]);
   let tipo_castigo;
   let objetivo, progresivo, nivel, mazoExtra, soloReglas;
   const seleccionar = selector ? selector(extraerCarta) : extraerCarta;
@@ -168,11 +168,11 @@ export function crearMotor(DATA, selector) {
   // Solo se reconocen marcadores completos. Los valores no se vuelven a interpretar.
   const patron = /(\{[^{}\r\n]+\})/g;
   const participante = /^\{J[1-4]\}$/;
-  const castigos = new Set(["{cantidad_castigo}","{tipo_castigo}","{tipo_castigo_plural}","{castigo_maximo}"]);
+  const castigos = new Set(["{cantidad_castigo}","{tipo_castigo}","{tipo_castigo_plural}","{castigo_bajo}","{castigo_medio}","{tope_numerico}","{castigo_maximo}"]);
 
   function marcadores(carta) {
     if (!tokens.has(carta)) {
-      const textos = [carta.texto, carta.detalle || "", carta.textoFin || "", carta.pista || ""];
+      const textos = [carta.texto, carta.detalle || "", carta.textoFin || "", ...(carta.giros ?? []), carta.pista || ""];
       tokens.set(carta,new Set(textos.flatMap(t => t.match(patron) || [])));
     }
     return tokens.get(carta);
@@ -231,6 +231,9 @@ export function crearMotor(DATA, selector) {
       ["{cantidad_castigo}",String(cantidad)],
       ["{tipo_castigo}",unidadCastigo(tipo_castigo,cantidad)],
       ["{tipo_castigo_plural}",unidadCastigo(tipo_castigo,2)],
+      ["{castigo_bajo}",formatoCastigo(tipo_castigo,nivel.min)],
+      ["{castigo_medio}",formatoCastigo(tipo_castigo,Math.floor((nivel.min+nivel.max)/2))],
+      ["{tope_numerico}",formatoCastigo(tipo_castigo,nivel.max)],
       ["{castigo_maximo}",maximo]
     ]);
     const disponibles = new Map();
@@ -276,12 +279,14 @@ export function crearMotor(DATA, selector) {
       carta.categorias.includes("virus") ? "FIN DE VIRUS" :
       carta.categorias.includes("regla_global") ? "FIN DE REGLA" : "GIRO DE GUIÓN"
     );
+    const finales = [carta.textoFin,...(carta.giros ?? [])];
     const efecto = {
-      id:carta.id, categorias:carta.categorias, etiquetaFin, juego:carta.juego,
+      id:carta.id, categorias:carta.categorias, etiquetaFin, juego:carta.juegoFin ?? carta.juego,
       hasta:turno + duracion - 1, prioridad:duracion === 1 ? 2 : carta.cierrePrioritario ? 1 : 0,
-      penalizacion:contenido.penalizacion,
+      penalizacion:carta.juegoFin ? nombres.get("{castigo_maximo}") : contenido.penalizacion,
+      costeLealtad:carta.juegoFin ? formatoCastigo(tipo_castigo,nivel.min) : undefined,
       afectados:carta.afectados === 2 ? [nombres.get("{J1}"),nombres.get("{J2}")] : [nombres.get("{J1}")],
-      textoFin:carta.textoFin, valores:[...nombres]
+      textoFin:finales.length===1 ? finales[0] : finales[entero(0,finales.length-1)], valores:[...nombres]
     };
     if (carta.juego === "mision") {
       contenido.pista += "\nTienes " + duracion + " rondas contando esta. No vale pedirlo directamente. Si adivinan tu misión, pierdes.";
@@ -345,10 +350,12 @@ export function crearMotor(DATA, selector) {
 
   function pantallaCierre(efecto) {
     const categoriaPrincipal = efecto.categorias[0];
+    const valores = new Map(efecto.valores);
     return {
       id:efecto.id + "_fin_" + turno, tipo:"cierre", categorias:[...efecto.categorias],
       categoriaPrincipal, etiqueta:efecto.etiquetaFin, color:DATA.categorias[categoriaPrincipal].color,
-      ...sustituirVariables(efecto.textoFin,new Map(efecto.valores)), juego:efecto.juego, penalizacion:efecto.penalizacion, turno, intensidad:nivel.id,
+      ...(efecto.juego==="confianza" ? {protagonistas:[valores.get("{J1}"),valores.get("{J2}")],costeLealtad:efecto.costeLealtad} : {}),
+      ...sustituirVariables(efecto.textoFin,valores), juego:efecto.juego, penalizacion:efecto.penalizacion, turno, intensidad:nivel.id,
       efectosVisibles:efectosVisibles()
     };
   }
@@ -386,7 +393,8 @@ export function crearMotor(DATA, selector) {
     const categoria = DATA.categorias[categoriaPrincipal];
     const perfil = carta.perfilCastigo ?? categoria.perfilCastigo ?? "normal";
     // Un único sorteo para todas las alternativas, pistas y cierres de la carta.
-    const sorteo = entero(...rangoCastigo(nivel,perfil));
+      const sorteo = carta.juego==="ruleta" ? Math.min(3,Math.floor((nivel.min+nivel.max)/2))
+        : entero(...rangoCastigo(nivel,perfil));
     const traidor = carta.juego === "traidor" ? importesTraidor(sorteo) : null;
     const cantidad = traidor?.completo ?? sorteo;
     const nombres = asignarVariables(opcion,cantidad,estado);
@@ -412,6 +420,10 @@ export function crearMotor(DATA, selector) {
       contenido.penalizacion = carta.texto.includes("{castigo_maximo}")
         ? nombres.get("{castigo_maximo}")
         : formatoCastigo(tipo_castigo,cantidad);
+      if (carta.juego === "egoista") {
+        contenido.solidario = nombres.get("{castigo_bajo}");
+        contenido.penalizacion = nombres.get("{castigo_medio}");
+      }
       if (carta.juego === "naipes") contenido.limiteBote = nivel.max;
       if (traidor) {
         contenido.pacto = formatoCastigo(tipo_castigo,traidor.pacto);
@@ -428,7 +440,7 @@ export function crearMotor(DATA, selector) {
       id:carta.id, tipo:"normal", soloReglas, intensidad:nivel.id, humor, hot:carta.hot, categorias:[...carta.categorias],
       categoriaPrincipal, familia:carta.familia, etiqueta:categoria.nombre,
       subcategoria:["tabu","mimica"].includes(categoriaPrincipal) ? categoriaPrincipal :
-        casino.has(carta.juego) ? "casino" : carta.policia ? "policia" : carta.juego ?? carta.familia,
+        casino.has(carta.juego) ? "casino" : carta.juego ?? carta.familia,
       afectados:categoriaPrincipal==="virus" ? activos.get(carta.id)?.afectados : undefined,
       color:categoria.color, ...contenido, turno, efectosVisibles:efectosVisibles()
     };

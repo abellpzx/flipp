@@ -19,6 +19,7 @@ body {
 :root:has(#partida.cierre) {--fondo-carta:var(--tinta)}
 :root:has(#partida.especial) {--fondo-carta:#200940}
 :root:has(#partida.maximo) {--fondo-carta:#760415}
+:root:has(#partida .mecha.explosion) {--fondo-carta:#870e21}
 :is(html,body):has(#partida:not([hidden])) {
   background:var(--fondo-carta);transition:background-color .22s
 }
@@ -374,29 +375,122 @@ h3 {display:flex;gap:9px;align-items:center;margin:0}
 .mandos button+button {background:#fffaf0}
 .cierre .mandos button {background:var(--tema);color:var(--tinta)}
 .mandos button:disabled {opacity:.55}
-.mecha {font-size:calc(var(--ficha)*.86);line-height:1.12}
-.rueda,.moneda {width:var(--ficha);height:var(--ficha);border-radius:50%;box-shadow:0 5px 16px #16082f70}
-.rueda {position:relative}
-.rueda::before {content:"";position:absolute;z-index:1;left:40%;top:-6%;width:20%;height:25%;background:white;clip-path:polygon(0 0,100% 0,50% 100%)}
-.rotor {height:100%;border:4px solid var(--oro);border-radius:50%;background:radial-gradient(circle,#fff6c1 10%,#c68727 11% 22%,transparent 23%),conic-gradient(from -20deg,#00855e 40deg,transparent 40deg),repeating-conic-gradient(from 20deg,#ee2643 0 40deg,#181127 40deg 80deg)}
-.moneda {display:grid;place-items:center;color:#663411;font-size:calc(var(--ficha)*.26);background:linear-gradient(125deg,#df9223,#fff5c3,#f9b436);border:4px solid #e8ad41;outline:2px dashed #aa6d20;outline-offset:-9px}
-.tirador {flex-direction:column;gap:2px;max-width:36dvmax;overflow-wrap:anywhere}
-.dado {font-family:"Segoe UI Symbol",sans-serif;font-size:calc(var(--ficha)*.86);line-height:1;color:var(--oro)}
-.naipe {display:grid;place-items:center;line-height:1;height:var(--ficha);width:calc(var(--ficha)*.76);background:#fffdf6;color:#171525;border-radius:10%;box-shadow:0 4px 0 #25113077;font-size:calc(var(--ficha)*.33);letter-spacing:-.05em}
-.naipe.roja {color:#c11237}
-.naipe.previa {opacity:.74;transform:scale(.86)}
+.mecha {font-size:calc(var(--ficha)*.86);line-height:1.12;--ritmo:850ms;--brillo:8px}
+.mecha.encendida {filter:drop-shadow(0 0 var(--brillo) #ff563e)}
+.mecha.peligro {filter:drop-shadow(0 0 var(--brillo) #ff3a22)}
+.mecha.explosion {filter:drop-shadow(0 0 14px #ff9a42)}
+#minijuego:has(.moneda,.cartaCasino) {
+  --pieza:min(36dvmin,20dvmax,190px);
+  grid-template-columns:1.2fr 1fr;width:min(100%,800px);margin:3dvmin auto 0;
+}
+#minijuego:has(.moneda,.cartaCasino) .escena {grid-area:1/1/3/2;perspective:700px;gap:1.5dvmax}
+#minijuego:has(.moneda,.cartaCasino) .ayuda {align-self:end}
+#minijuego:has(.moneda,.cartaCasino) .mandos {align-self:start;gap:8px}
+#minijuego:has(.moneda,.cartaCasino) button {padding-inline:clamp(10px,2.4dvmax,32px)}
+#minijuego:has(.moneda,.cartaCasino):has(.mandos:empty) .ayuda {grid-row:1/3;align-self:center}
+.moneda,.cartaCasino {position:relative;transform-style:preserve-3d;flex:none}
+.moneda {width:var(--pieza);aspect-ratio:1}
+.ladoMoneda,.anversoCasino,.cartaCasino .dorsoCasino {
+  position:absolute;inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden
+}
+.ladoMoneda {
+  display:grid;place-content:center;border-radius:50%;color:#783907;
+  background:linear-gradient(135deg,#bd6916,#ffda70 28%,#fff3b1 42%,#eda52c 68%,#ffdb71);
+  border:3px solid #ffdc80;outline:2px dashed #a85e19;outline-offset:-8px;
+  box-shadow:inset 0 0 0 6px #b6691a44,0 4px 0 #9c5115,0 10px 18px #13082466;
+  text-shadow:0 1px 0 #ffedaa;transform:translateZ(1px)
+}
+.ladoMoneda b {font-size:calc(var(--pieza)*.44);font-style:italic;line-height:1;letter-spacing:-.08em}
+.ladoMoneda small {font-size:calc(var(--pieza)*.096);letter-spacing:.16em;text-transform:uppercase;margin-top:4px}
+.ladoMoneda:last-child {transform:rotateX(180deg) translateZ(1px)}
+.ladoMoneda:last-child b {font-style:normal;letter-spacing:0}
+#minijuego.casinoRuleta {
+  --diametro:min(49dvmin,32dvmax,256px);
+  grid-template-columns:var(--diametro) minmax(0,1fr);
+  width:min(100%,760px);margin:3dvmin auto 0;column-gap:4dvmax;row-gap:12px;
+}
+.casinoRuleta .escena {grid-area:1/1/3/2}
+.casinoRuleta .ayuda {align-self:end}
+.casinoRuleta .mandos {align-self:start;gap:6px}
+.casinoRuleta .mandos button {padding:8px clamp(10px,2dvmax,24px);color:white;border:1px solid #fff5}
+.casinoRuleta .mandos button:first-child {background:#bb1431}
+.casinoRuleta .mandos button:nth-child(2) {background:#161420}
+.casinoRuleta .mandos button:nth-child(3) {background:#08664c}
+.rueda {
+  position:relative;width:var(--diametro);aspect-ratio:1;border-radius:50%;
+  background:linear-gradient(145deg,#fff1ad,#9a541b 38%,#ffdb76 66%,#703716);
+  box-shadow:0 6px 0 #57260f,0 12px 24px #100521a6,inset 0 0 0 2px #fff3bb;
+}
+.rueda::before {
+  content:"";position:absolute;z-index:1;left:43%;top:-4%;width:14%;height:19%;
+  background:linear-gradient(90deg,#ffefae 50%,#e69b36 50%);clip-path:polygon(0 0,100% 0,50% 100%);
+}
+.rotor {position:absolute;inset:5%;border-radius:50%;box-shadow:0 0 0 2px #522409,inset 0 0 10px #000b}
+.numeroRuleta {position:absolute;inset:0;padding-top:6%;color:white;font-size:calc(var(--diametro)*.093);text-shadow:0 1px 3px #000}
+.ejeRuleta {
+  position:absolute;inset:28%;border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle at 35% 20%,#955233,#3b160e 70%);border:3px solid #f6cf73;
+  box-shadow:0 2px 6px #0009,inset 0 0 0 3px #672915,inset 0 0 0 4px #dca855;
+  font-size:calc(var(--diametro)*.21);font-style:italic;color:#ffe395;
+}
+@media (max-aspect-ratio: 3/2) and (min-aspect-ratio: 2/3) {
+  #minijuego.casinoRuleta {--diametro:min(39dvmin,200px);column-gap:12px}
+}
+.escena:has(.cubo) {--lado-dado:min(22dvmin,12dvmax,110px);gap:6dvmax;padding:1dvmin 0}
+.tirador {
+  --material:#fff9e9;--sombra:#d5c6ae;
+  flex-direction:column;gap:calc(var(--lado-dado)*.53);min-width:16dvmax;max-width:31dvmax;perspective:700px;
+  padding-bottom:2dvmin;font-size:clamp(14px,4dvmin,22px);overflow-wrap:anywhere
+}
+.tirador:only-child {--lado-dado:min(32dvmin,17dvmax,155px);padding-top:2dvmin}
+.tirador:nth-child(2) {--material:#ffde86;--sombra:#d29131}
+.cubo {
+  width:var(--lado-dado);height:var(--lado-dado);position:relative;
+  transform-style:preserve-3d;transform:rotateX(-15deg) rotateY(22deg)
+}
+.interiorDado {
+  position:absolute;inset:calc(2% - .5px);background:var(--sombra);
+  backface-visibility:hidden
+}
+.caraDado {
+  position:absolute;inset:-.35px;border-radius:8%;display:grid;
+  grid-template:repeat(3,1fr)/repeat(3,1fr);place-items:center;padding:10%;
+  background:linear-gradient(145deg,white -35%,var(--material) 47%,var(--sombra) 135%);
+  box-shadow:inset 1px 2px 2px #fff9,inset -2px -3px 4px #49200030;
+  backface-visibility:hidden;color:#351656
+}
+.caraDado:first-child {display:flex;justify-content:center;align-items:center;font-size:calc(var(--lado-dado)*.59);font-style:italic;letter-spacing:-.08em}
+.caraDado i {width:69%;aspect-ratio:1;border-radius:50%;background:#391758;box-shadow:inset 0 2px 3px #140528,0 1px 1px #fff9}
+.tirador.ganador {color:var(--acento)}
+.tirador.perdedor {color:#ffb5bd}
+.tirador.ganador .cubo {box-shadow:0 0 22px #d0fa5466;border-radius:8%}
+.cartaCasino,.escena>.dorsoCasino {height:var(--pieza);aspect-ratio:5/7}
+.anversoCasino,.dorsoCasino {display:grid;border-radius:9%;box-shadow:0 4px 0 #25113077,0 6px 12px #16082f55}
+.anversoCasino {grid-template-rows:auto 1fr auto;padding:8%;background:#fffaf0;color:#171525;line-height:1}
+.anversoCasino.roja {color:#be1435}
+.anversoCasino b {place-self:center;font-size:calc(var(--pieza)*.36)}
+.anversoCasino small {justify-self:start;font-size:calc(var(--pieza)*.16);font-weight:850}
+.anversoCasino small:last-child {justify-self:end;transform:rotate(180deg)}
+.dorsoCasino {
+  place-items:center;background:repeating-linear-gradient(45deg,#55229c 0 5px,#602da7 5px 9px);
+  border:3px solid #fff3cc;outline:1px solid #ffe394;outline-offset:-8px;
+  color:#ffe394;font-size:calc(var(--pieza)*.34);font-style:italic;letter-spacing:-.07em
+}
+.cartaCasino .dorsoCasino {transform:rotateY(180deg)}
+.cartaCasino.previa {transform:scale(.88) rotate(-5deg)}
+.valoresNaipes {display:block;margin-top:8px;color:#e3d5ff;font-size:.82em;white-space:pre}
 .flecha {color:var(--oro);font-size:32px}
 @media (max-height:380px),(max-width:380px) {
   #minijuego {--ficha:clamp(45px,16dvmin,60px);gap:4px;margin-top:3px}
   #carta:has(#minijuego:not([hidden])) #textoCarta {margin-top:4px}
-  .tirador {flex-direction:row;font-size:13px}
+  .tirador {font-size:13px}
 }
 @media (prefers-reduced-motion:no-preference) {
-  .encendida {animation:tic .7s ease-in-out infinite}
-  .explosion {animation:estallido .55s ease-out}
+  .encendida {animation:tic var(--ritmo) ease-in-out infinite}
+  .explosion {animation:estallido .8s cubic-bezier(.15,.7,.25,1) both}
 }
-@keyframes tic {50%{transform:rotate(9deg) scale(1.1);filter:drop-shadow(0 0 12px #ff563e)}}
-@keyframes estallido {0%{transform:scale(.2)}45%{transform:scale(1.9)}100%{transform:scale(1)}}
+@keyframes tic {50%{transform:rotate(9deg) scale(1.12)}}
+@keyframes estallido {0%{transform:scale(.45)}35%{transform:scale(1.65)}100%{transform:scale(1)}}
 
 #partida.especial {
   --oro:#ffe394;
@@ -416,6 +510,11 @@ h3 {display:flex;gap:9px;align-items:center;margin:0}
 .especial #btnSiguiente,.especial .nombre-destacado {color:#261038;background:var(--oro)}
 #partida.especial footer {opacity:.9}
 .especial #progreso {color:var(--oro)}
+#partida.especial:has(.mecha.explosion) {
+  --oro:#fff0ac;
+  background-image:radial-gradient(ellipse at 50% 40%,#c82b36,#870e21 68%,#5f0e20);
+}
+#partida:has(.mecha.explosion) #textoCarta {color:#fff6e8}
 @media (prefers-reduced-motion:no-preference) {
   .especial .entrando #textoCarta {animation:revelar .65s ease-out both}
 }
@@ -608,3 +707,31 @@ html.instalada #carrusel,html.instalada #carrusel *,#carrusel {touch-action:pan-
   #partida header{top:6px}#zonaCarta{top:54px;bottom:30px}#textoCarta{margin-top:9px}
 }
 @media (prefers-reduced-motion:reduce) {*{animation:none!important;transition:none!important}}
+
+/* Carta maldita: el tablero se juega en horizontal, también con el móvil girado por CSS. */
+#zonaCarta:has(.mazoMaldito) {inset-inline:var(--espacio);scrollbar-gutter:auto}
+#carta:has(#minijuego .mazoMaldito) #textoCarta {font-size:clamp(17px,5.4dvmin,36px);margin-top:1dvmin}
+#minijuego:has(.mazoMaldito) {grid-template-columns:100%;margin-top:4dvmin;gap:3dvmin}
+#minijuego .mazoMaldito {
+  display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1.45dvmax;
+  width:min(100%,196dvmin);align-items:stretch
+}
+#minijuego .mazoMaldito button {
+  --papel:#b79bff;--canto:#8561da;--brillo:#fff3bf;
+  width:100%;min-width:0;aspect-ratio:100/124;padding:0;position:relative;
+  border:clamp(2px,.85dvmin,5px) solid #13101e;border-radius:17% / 14%;
+  background:linear-gradient(145deg,#fff3,transparent 58%),var(--papel);
+  box-shadow:inset 0 2px #fff5,0 1.15dvmin var(--canto),0 1.85dvmin #13101e;
+  opacity:1;transition:none
+}
+.mazoMaldito svg {display:block;width:100%;height:100%;fill:var(--brillo);pointer-events:none}
+.mazoMaldito .gesto {fill:none;stroke:#13101e;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+#minijuego .mazoMaldito .segura {--papel:#d0fa54;--canto:#83ab20;--brillo:white}
+#minijuego .mazoMaldito .maldita {
+  --papel:#ff5374;--canto:#ac2047;--brillo:#ffe399;
+  filter:drop-shadow(0 0 2.4dvmin #ff345a99)
+}
+#minijuego:has(.mazoMaldito) .ayuda {order:1}
+@media (max-height:350px),(max-width:350px) {
+  #minijuego .mazoMaldito {width:min(100%,180dvmin)}
+}

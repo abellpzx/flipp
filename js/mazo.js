@@ -14,9 +14,9 @@ globalThis.leerCartas = function leerCartas(fuente, inspeccionar) {
   const rondas = n => Number.isSafeInteger(n) && n > 0;
   const duracionValida = d => rondas(d) ||
     (Array.isArray(d) && d.length === 2 && d.every(rondas) && d[0] <= d[1]);
-  const juegos = new Set(["bomba","mision","ruleta","dados","moneda","naipes",
-    "dadoSolo","dadoGrupo","sacrificio","traidor"]);
-  const reservados = new Set(["cantidad_castigo","tipo_castigo","tipo_castigo_plural","castigo_maximo"]);
+  const juegos = new Set(["bomba","mision","ruleta","dados","moneda","naipes","maldita",
+    "dadoGrupo","egoista","sacrificio","traidor"]);
+  const reservados = new Set(["cantidad_castigo","tipo_castigo","tipo_castigo_plural","castigo_bajo","castigo_medio","tope_numerico","castigo_maximo"]);
   const perfilValido = perfil => perfil === undefined || ["acumulativo","bajo","normal","alto"].includes(perfil);
   for (const [id,categoria] of Object.entries(datos.categorias)) {
     if (!categoria || typeof categoria !== "object") throw new Error("Categoría incorrecta: " + id);
@@ -48,7 +48,7 @@ globalThis.leerCartas = function leerCartas(fuente, inspeccionar) {
   // El informe de desarrollo recibe los mismos marcadores que se validan en la PWA.
   function revisarTexto(carta, principal) {
     const listas = new Map(), personas = new Set(), vistos = new Set();
-    for (const campo of [principal,carta.detalle,carta.pista,carta.textoFin]) {
+    for (const campo of [principal,carta.detalle,carta.pista,carta.textoFin,...(carta.giros ?? [])]) {
       if (!campo) continue;
       for (const token of campo.match(/\{[^{}\r\n]*\}/g) ?? []) {
         if (vistos.has(token)) continue;
@@ -107,6 +107,13 @@ globalThis.leerCartas = function leerCartas(fuente, inspeccionar) {
       if (!duracionValida(c.duracion) || !texto(c.textoFin)) {
         throw new Error("Revisa duracion y textoFin en " + c.id);
       }
+    }
+    if (c.giros !== undefined && (!c.textoFin || !Array.isArray(c.giros) || !c.giros.length ||
+        c.giros.some(g=>!texto(g) || (c.eleccion && !g.includes("{J2}"))))) {
+      throw new Error("Revisa los giros en " + c.id);
+    }
+    if (c.juegoFin !== undefined && (c.juegoFin !== "confianza" || !c.eleccion || c.juego)) {
+      throw new Error("Revisa el juego final en " + c.id);
     }
     if (c.soloGestos !== undefined && (typeof c.soloGestos !== "boolean" || !c.actuacion)) {
       throw new Error("Revisa soloGestos en " + c.id);

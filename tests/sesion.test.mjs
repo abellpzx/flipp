@@ -35,25 +35,24 @@ test("un guardado conserva efectos, barajas y reparto en 150 rondas",t=>{
   }
 });
 
-test("el policía cuenta como autoridad sin persistir como estado de la partida",()=>{
-  const m=partida("especial_007");
+test("los papeles de autoridad cuentan para el premio a partir de tres apariciones",()=>{
+  const m=partida("especial_008");
   const s=crearEstadisticas();
   const c=m.siguienteCarta();
   registrarCarta(s,c,config.jugadores);
   const siguiente=m.siguienteCarta();
   registrarCarta(s,siguiente,config.jugadores);
-  assert.equal(s.personas.reduce((total,p)=>total+p.policia,0),1);
+  assert.equal(s.personas.reduce((total,p)=>total+(p.autoridad??0),0),1);
   assert(!premios(s).some(p=>p.id==="autoridad"));
   registrarCarta(s,{...c,turno:3},config.jugadores);
   assert(!premios(s).some(p=>p.id==="autoridad"));
   registrarCarta(s,{...c,turno:4},config.jugadores);
   registrarCarta(s,{tipo:"normal",fragmentos:[],turno:5},config.jugadores);
   assert(premios(s).some(p=>p.id==="autoridad"));
-  for(const estado of [c,siguiente,m.exportar()]) assert(!("policia" in estado));
 });
 
 test("saltar cancela la carta actual y conserva los efectos anteriores sin inventar resultados",()=>{
-  for (const id of ["virus_001","virus_066","accion_002","especial_021","especial_014","especial_007","cultura_general_016"]) {
+  for (const id of ["virus_001","virus_066","accion_002","especial_021","especial_014","especial_008","cultura_general_016"]) {
     const m=partida("regla_global_002",id);
     const s=crearEstadisticas();
     registrarCarta(s,m.siguienteCarta(),config.jugadores);
@@ -72,7 +71,7 @@ test("saltar cancela la carta actual y conserva los efectos anteriores sin inven
     for (const [i,p] of s.personas.entries()) {
       assert.equal(p.apariciones,antes.personas[i].apariciones);
       assert.equal(p.rondas,2);
-      assert(!p.policia && !p.virus && !p.encargos && !p.exposiciones);
+      assert(!p.autoridad && !p.virus && !p.encargos && !p.exposiciones);
     }
   }
 });

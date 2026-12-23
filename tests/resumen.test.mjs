@@ -36,7 +36,7 @@ test("se cuentan decisiones reveladas, sacrificios, misiones y casino individual
   resultado("sacrificio",{acepta:false});
   resultado("sacrificio",{acepta:true});
   resultado("dados",{perdedor:"Leo"});
-  resultado("dadoSolo",{perdedor:"Ana"});
+  resultado("moneda",{perdedor:"Ana"});
   resultado("moneda",{perdedor:null});
   resultado("dadoGrupo",{});
   registrarResultado(s,{juego:"mision",fragmentos:[{tipo:"jugador",valor:"Leo"}]});
@@ -77,7 +77,7 @@ test("catálogo completo, mínimos y frases disponibles en todos los niveles",t=
 
 test("hasta seis premios, dos por persona y sin sustituir a un ganador por el segundo",()=>{
   const s=grupo(120);
-  Object.assign(s.personas[0],{logros:4,virus:3,traiciones:5,policia:4});
+  Object.assign(s.personas[0],{logros:4,virus:3,traiciones:5});
   Object.assign(s.personas[1],{logros:2,elecciones:3,sacrificios:2});
   Object.assign(s.personas[2],{actor:3,hater:3});
   Object.assign(s.personas[3],{casino:4,derrotas:3});

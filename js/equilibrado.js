@@ -5,7 +5,7 @@ export const equilibrio = {
   maxMisiones:n => Math.ceil(n / 2),
   maxReglas:1,
   variantes:{normal:80, mision:20},
-  especiales:{normal:45, bomba:30, casino:25}
+  especiales:{normal:1, bomba:1, casino:1}
 };
 
 const esperas = {normal:650, especial:900, hardcore:1200, fin:350, resultado:500};
