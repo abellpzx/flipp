@@ -46,12 +46,14 @@ test("se cuentan decisiones reveladas, sacrificios, misiones y casino individual
   assert.deepEqual([a.casino,a.derrotas,b.derrotas],[3,1,1]);
 });
 
-test("solo cuentan las elecciones manuales confirmadas, nunca Pasar o el cierre de un efecto",()=>{
-  const s=grupo(), c={tipo:"normal",opciones:["Elegir","Ana","Leo","Pasar"]};
+test("cuenta el último candidato y se ignoran índices inválidos y cierres de efectos",()=>{
+  const s=grupo(), c={tipo:"normal",opciones:["Elegir","Ana","Leo"]};
   for(const i of [1,1,3,0]) registrarEleccion(s,c,i);
   registrarEleccion(s,{...c,tipo:"limite"},2);
   assert.deepEqual(premio(s,"elecciones").nombres,["Ana"]);
   assert.equal(s.personas[1].elecciones,undefined);
+  registrarEleccion(s,c,2);
+  assert.equal(s.personas[1].elecciones,1);
 });
 
 test("catálogo completo, mínimos y frases disponibles en todos los niveles",t=>{

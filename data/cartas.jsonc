@@ -9,9 +9,6 @@
   // Las listas se sortean por separado. No vinculan países y capitales, por ejemplo.
   // {objeto1} y {objeto2} sortean valores distintos. Cada índice se conserva en textoFin.
   "variables": {
-    "color_ruleta": {"0": ["VERDE","ROJO","NEGRO"]},
-    "dado": {"0": ["1","2","3","4","5","6"]},
-
     // Básica
     "dinero": {
       "0": ["1 euro","20 euros","100 euros","1.000 euros","10.000 euros","un millón de euros","un kebab y una Coca-Cola"],
@@ -321,29 +318,36 @@
       "2": ["marcas de alcohol","insultos originales","motivos para dejar a tu pareja","formas de decir que estás borracho","red flags de una pareja","cosas que nunca le dirías a tu suegra","cosas que huelen fatal","mentiras del currículum","cosas que no debes decir en una boda","motivos para echar a un compañero de piso"]
     },
     "letra": {"0": ["A","B","C","D","E","F","G","L","M","P","R","S","T"]},
-    // El motor ajusta la cantidad y la unidad según los ajustes de la partida.
-    "cantidad_castigo": {"0": ["1"]},
-    "tipo_castigo": {"0": ["castigo","trago"]},
-    "tipo_castigo_plural": {"0": ["castigos","tragos"]},
     "tiempo": {"0": ["5 segundos","10 segundos","15 segundos","20 segundos","30 segundos"]}
 
 },
   // 2. CARTAS. Usa el nombre de la primera categoría y un número consecutivo de tres cifras desde 001.
   // Añade las cartas nuevas al final de su categoría con el siguiente número libre.
-  // Un virus afecta a J1 salvo que afectados sea 2 (J1 y J2). textoSoloReglas omite la duración de la regla.
-  // minJugadores evita repartir papeles simultáneos a una misma persona.
+  // Campos obligatorios: id, categorias, humor, hot y texto. detalle añade una segunda línea.
+  // La primera categoría decide el color y el mazo. Se deben activar todas las categorías indicadas.
+  // familia agrupa variantes para evitar repeticiones. juego activa una mecánica interactiva.
+  // minJugadores incluye los papeles distintos y el público necesario. El mínimo por defecto es 2.
+  // Mímica con pista: actuacion admite "individual" o "pareja". soloGestos prohíbe hablar.
+  // Con textoFin, duracion es un entero positivo o [mínimo,máximo] en rondas contando la actual.
+  // duracion 1 produce un giro inmediato. Los cierres y giros no consumen ronda.
+  // etiquetaFin titula el cierre y cierrePrioritario lo adelanta frente a otros cierres ordinarios.
+  // eleccion permite que J1 elija a J2 para textoFin. Saltar cancela el giro.
+  // Un virus afecta a J1 salvo que afectados sea 2 (J1 y J2). Las misiones son virus con
+  // juego "mision", una pista privada y un veredicto al cierre.
+  // Solo con reglas globales, textoSoloReglas sustituye a texto si existe y no se programan cierres.
   // humor: 0 neutro, 1 Básica, 2 Gamberra, 3 Sin filtro, 4 Cancelable.
   // hot: 0 sin contenido picante, 1 Hot, 2 Muy Hot. Ambos límites son acumulativos.
   // Clasifica también la pista y el giro. Los valores dinámicos pueden elevar el humor de una carta.
-  // {cantidad_castigo} {tipo_castigo} conserva la cantidad y ajusta el plural en toda la carta.
-  // {castigo_maximo} incluye el artículo en «el castigo máximo» para el mazo o modo Hardcore.
-  // En las demás cartas se usa el límite del nivel actual.
+  // El motor reserva estos cuatro marcadores. No se declaran como listas:
+  // {cantidad_castigo} y {tipo_castigo} mantienen la cantidad y la unidad en toda la carta.
+  // {tipo_castigo_plural} fuerza el plural. {castigo_maximo} usa el máximo del nivel actual
+  // o «el castigo máximo» en cartas Hardcore o con intensidad actual Hardcore.
+  // Las cartas Hardcore solo pueden salir en Fuerte o Hardcore y nunca en el modo de solo reglas.
   // perfilCastigo opcional en cartas y categorías. La carta tiene prioridad y el valor por defecto es "normal".
   // "bajo" y "alto" usan los dos valores inferiores o superiores. "acumulativo" limita cada fallo y el total por persona.
   // Separa los objetos con coma. Las líneas que empiezan por // son comentarios.
   // Plantilla inactiva para copiar (quita // y cambia el id):
   // {"id":"basica_080","categorias":["basica"],"humor":1,"hot":0,"texto":"{J1}, ¿qué harías en {lugar} con {objeto}?"},
-  // Si incluyes varias categorías se deben activar todas. La primera decide el color.
   "cartas": [
 
     // ══ CLÁSICAS ══

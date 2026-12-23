@@ -43,7 +43,7 @@ test("el reparto prioriza al menos reciente, desempata al azar y se reinicia",t=
   assert.equal(lista[0],lista[4]);
 });
 
-test("la elección manual cuenta para el reparto y Pasar cancela el giro sin gastar turno",t=>{
+test("la elección solo ofrece jugadores y Saltar cancela el giro sin gastar turno extra",t=>{
   t.mock.method(Math,"random",()=>0);
   const m=partida([base,fija("accion_002",1)]);
   const inicio=m.siguienteCarta();
@@ -54,7 +54,8 @@ test("la elección manual cuenta para el reparto y Pasar cancela el giro sin gas
   assert.equal(m.siguienteCarta().texto,"Ana");
   const otro=partida([base,fija("accion_002",1)]);
   const opcion=otro.siguienteCarta();
-  const nueva=otro.siguienteCarta(opcion.opciones.length-1);
+  assert.deepEqual(opcion.opciones.slice(1),jugadores.slice(1));
+  const nueva=otro.saltarCarta(opcion);
   assert.equal(nueva.turno,2);
   assert.equal(nueva.texto,"Leo");
 });

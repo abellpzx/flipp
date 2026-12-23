@@ -1,6 +1,6 @@
 // Funciona tanto en la página como en el service worker.
 // Respeta textos entre comillas, incluidos enlaces, barras y comillas escapadas.
-globalThis.leerCartas = function leerCartas(fuente) {
+globalThis.leerCartas = function leerCartas(fuente, inspeccionar) {
   const json = fuente.replace(/^\uFEFF/,"")
     .replace(/"(?:\\.|[^"\\])*"|\/\/[^\r\n]*|\/\*[\s\S]*?\*\//g,
       parte => parte.startsWith('"') ? parte : parte.replace(/[^\r\n]/g," "))
@@ -10,11 +10,22 @@ globalThis.leerCartas = function leerCartas(fuente) {
     throw new Error("Faltan cartas o categorías.");
   }
   const nivelValido = (n,max) => Number.isInteger(n) && n >= 0 && n <= max;
+  const texto = valor => typeof valor === "string" && valor.trim().length > 0;
+  const rondas = n => Number.isSafeInteger(n) && n > 0;
+  const duracionValida = d => rondas(d) ||
+    (Array.isArray(d) && d.length === 2 && d.every(rondas) && d[0] <= d[1]);
+  const juegos = new Set(["bomba","mision","ruleta","dados","moneda","naipes",
+    "dadoSolo","dadoGrupo","sacrificio","traidor"]);
+  const reservados = new Set(["cantidad_castigo","tipo_castigo","tipo_castigo_plural","castigo_maximo"]);
   const perfilValido = perfil => perfil === undefined || ["acumulativo","bajo","normal","alto"].includes(perfil);
   for (const [id,categoria] of Object.entries(datos.categorias)) {
+    if (!categoria || typeof categoria !== "object") throw new Error("Categoría incorrecta: " + id);
     if (!perfilValido(categoria.perfilCastigo)) throw new Error("Revisa el perfil de castigo de " + id);
     if (categoria.peso !== undefined && (!Number.isFinite(categoria.peso) || categoria.peso <= 0)) {
       throw new Error("Revisa el peso de " + id);
+    }
+    if (!texto(categoria.nombre) || !texto(categoria.color)) {
+      throw new Error("Falta el nombre o color de " + id);
     }
   }
   for (const [id,grupos] of Object.entries(datos.variables || {})) {
@@ -34,6 +45,33 @@ globalThis.leerCartas = function leerCartas(fuente) {
       }
     }
   }
+  // El informe de desarrollo recibe los mismos marcadores que se validan en la PWA.
+  function revisarTexto(carta, principal) {
+    const listas = new Map(), personas = new Set(), vistos = new Set();
+    for (const campo of [principal,carta.detalle,carta.pista,carta.textoFin]) {
+      if (!campo) continue;
+      for (const token of campo.match(/\{[^{}\r\n]*\}/g) ?? []) {
+        if (vistos.has(token)) continue;
+        vistos.add(token);
+        const id = token.slice(1,-1);
+        if (reservados.has(id)) continue;
+        if (/^J[1-4]$/.test(id)) {
+          personas.add(id);
+          continue;
+        }
+        const existe = clave => Object.prototype.hasOwnProperty.call(datos.variables ?? {},clave);
+        const clave = existe(id) ? id : id.replace(/[1-9]\d*$/,"");
+        if (!existe(clave)) throw new Error(carta.id + " contiene un marcador desconocido: " + token);
+        const nombre = "{" + clave + "}";
+        listas.set(nombre,(listas.get(nombre) ?? 0) + 1);
+      }
+      if (/[{}]/.test(campo.replace(/\{[^{}\r\n]*\}/g,""))) {
+        throw new Error("Llaves incorrectas en " + carta.id);
+      }
+    }
+    if (personas.size > (carta.minJugadores ?? 2)) throw new Error("Revisa minJugadores en " + carta.id);
+    inspeccionar?.(carta,listas);
+  }
   const ids = new Set();
   for (const c of datos.cartas) {
     if (!c?.id || ids.has(c.id) || typeof c.texto !== "string" || !c.texto.trim() ||
@@ -52,6 +90,29 @@ globalThis.leerCartas = function leerCartas(fuente) {
         (c.textoFin !== undefined && typeof c.textoFin !== "string")) {
       throw new Error("Carta incorrecta o repetida: " + c?.id);
     }
+    if (typeof c.id !== "string" || !c.id.startsWith(c.categorias[0]+"_") ||
+        !/^(?!000$)\d{3}$/.test(c.id.slice(c.categorias[0].length+1))) {
+      throw new Error("Identificador incorrecto: " + c.id);
+    }
+    if (c.juego !== undefined && !juegos.has(c.juego)) throw new Error("Juego desconocido en " + c.id);
+    if (c.duracion !== undefined || c.textoFin !== undefined) {
+      if (!duracionValida(c.duracion) || !texto(c.textoFin)) {
+        throw new Error("Revisa duracion y textoFin en " + c.id);
+      }
+    }
+    if (c.soloGestos !== undefined && (typeof c.soloGestos !== "boolean" || !c.actuacion)) {
+      throw new Error("Revisa soloGestos en " + c.id);
+    }
+    if (c.eleccion !== undefined && (!texto(c.eleccion) || !c.texto.includes("{J1}") ||
+        !c.textoFin?.includes("{J2}") || c.texto.includes("{J2}"))) {
+      throw new Error("Revisa la elección en " + c.id);
+    }
+    if (c.juego === "mision" && (c.categorias[0] !== "virus" || !c.pista || !c.textoFin ||
+        !c.texto.includes("{J1}") || !c.textoFin.includes("{J1}"))) {
+      throw new Error("Revisa la misión en " + c.id);
+    }
+    revisarTexto(c,c.texto);
+    if (c.textoSoloReglas) revisarTexto(c,c.textoSoloReglas);
     ids.add(c.id);
   }
   return datos;

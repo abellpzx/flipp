@@ -2,7 +2,7 @@ import { $, abrirDialogo, duracion } from "./interfaz.js";
 import { pintarJugadores } from "./menu.js";
 
 export function prepararPausa({jugadores,limpiar,existe},{alPausar,alContinuar,guardarGrupo,finalizarConResumen}) {
-  const dialogo = $("dialogoSalir");
+  const dialogo = $("dialogoPausa");
   let borrador;
   function seccion(id) {
     for (const k of ["pausa","gestion","confirmacion"]) $(k).hidden=k!==id;
@@ -61,9 +61,9 @@ export function prepararPausa({jugadores,limpiar,existe},{alPausar,alContinuar,g
     if (borrador.length>=2) guardarGrupo(borrador);
   };
   $("cancelarGestion").onclick=()=>seccion("pausa");
-  $("salirMenu").onclick=()=>seccion("confirmacion");
-  $("btnCancelarSalir").onclick=continuar;
-  $("btnConfirmarSalir").onclick=finalizarConResumen;
+  $("finalizarPartida").onclick=()=>seccion("confirmacion");
+  $("cancelarFinalizacion").onclick=continuar;
+  $("confirmarFinalizacion").onclick=finalizarConResumen;
   dialogo.oncancel=e=>{
     e.preventDefault();
     if ($("pausa").hidden) seccion("pausa");

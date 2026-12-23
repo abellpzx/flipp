@@ -117,6 +117,7 @@ test("al cambiar el grupo y restaurar se conserva la elección del giro",()=>{
   const c=m.siguienteCarta();
   const opciones={...config,jugadores:[...config.jugadores,"Bea"]};
   m.cambiarJugadores(opciones,c,[]);
+  assert.equal(c.opciones.at(-1),"Bea");
   m.restaurar(opciones,copia(m.exportar()));
   m.siguienteCarta(c.opciones.indexOf("Bea"));
   for(let i=3;i<=5;i++) m.siguienteCarta();
@@ -138,6 +139,18 @@ test("los cierres y las recargas no duplican estadísticas y se reconoce al rein
   assert.equal(s.personas[0].apariciones,6);
   assert(!premios(s).some(p=>p.id==="ausencias"));
   assert.deepEqual(premios(s).find(p=>p.id==="logros").nombres,["leo"]);
+});
+
+test("la recuperación elimina la opción antigua sin perder a un jugador llamado Pasar",t=>{
+  const s={config,stats:crearEstadisticas(),motor:{turno:1,colas:[],decidir:{candidatos:["Leo","Pasar"]}},
+    pantalla:{turno:1,tipo:"normal",opciones:["Elige","Leo","Pasar","Pasar"]},fecha:Date.now(),
+    tiempo:0,estadoJuego:{pasos:[],azar:[]},resultados:[],eleccion:3};
+  Object.defineProperty(globalThis,"localStorage",{configurable:true,value:{getItem:()=>JSON.stringify(s)}});
+  t.after(()=>delete globalThis.localStorage);
+  assert.deepEqual(leerSesion().pantalla.opciones,["Elige","Leo","Pasar"]);
+  assert.equal(leerSesion().eleccion,0);
+  s.eleccion=2;
+  assert.equal(leerSesion().eleccion,2);
 });
 
 test("caducidad de doce horas, borrado y almacenamiento no disponible",t=>{

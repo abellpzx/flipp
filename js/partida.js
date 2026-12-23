@@ -14,7 +14,7 @@ import { mostrarResumen } from "./finPartida.js";
 const subcategorias = {
   juicio:"El juicio", sincronizados:"Sincronizados", roast:"Roast", herencia:"La herencia",
   mision:"Misión secreta", traidor:"El traidor", sacrificio:"El sacrificio", bomba:"Bomba",
-  casino:"Casino", policia:"El policía", mimica:"Mímica", tabu:"Tabú"
+  casino:"Casino", mimica:"Mímica", tabu:"Tabú"
 };
 
 const instrucciones = {
@@ -74,7 +74,7 @@ export function iniciarInterfaz(DATA, motor) {
     guardarGrupo,finalizarConResumen
   });
 
-  function solicitarSalida() {
+  function abrirPausa() {
     if (enPartida) abrir(stats.rondas,ahora());
   }
 
@@ -488,7 +488,7 @@ export function iniciarInterfaz(DATA, motor) {
       delete actual.juego;
       delete actual.subcategoria;
       delete actual.pista;
-      actual.detalle={texto:"El grupo ha cambiado. Podéis pasar sin penalización."};
+      actual.detalle={texto:"El grupo ha cambiado. Podéis continuar sin penalización."};
       mostrarCarta(actual);
     }
     continuar();
@@ -558,13 +558,13 @@ export function iniciarInterfaz(DATA, motor) {
       pantallaEncendida(enPartida);
       if (document.hidden) guardarPartida();
     });
-    $("btnVolver").onclick = solicitarSalida;
+    $("btnPausa").onclick = abrirPausa;
     recuperar();
     window.addEventListener("pagehide",()=>{ guardarPartida(); pantallaEncendida(false); });
     window.addEventListener("pageshow",()=>pantallaEncendida(enPartida));
     document.addEventListener("keydown",evento => {
       if (!enPartida || document.querySelector("dialog[open]") || evento.repeat) return;
-      if (evento.key === "Escape") { evento.preventDefault(); solicitarSalida(); }
+      if (evento.key === "Escape") { evento.preventDefault(); abrirPausa(); }
       if (evento.key === "ArrowRight" && evento.target !== decision) iniciarEspera();
     });
     if ("ResizeObserver" in window) new ResizeObserver(ajustarTexto).observe($("zonaCarta"),{box:"border-box"});

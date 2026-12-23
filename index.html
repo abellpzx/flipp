@@ -186,7 +186,7 @@
     <svg class="simbolo-fondo" viewBox="0 0 100 100" aria-hidden="true"><use href="#spark"/></svg>
     <header>
       <div class="controles-partida">
-        <button id="btnVolver" aria-haspopup="dialog"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke-width="4"/></svg>Pausa</button>
+        <button id="btnPausa" aria-haspopup="dialog"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke-width="4"/></svg>Pausa</button>
         <button id="btnEfectos" aria-haspopup="dialog" title="Ver efectos activos" hidden>
           <svg viewBox="0 0 100 100" aria-hidden="true"><use href="./icons/fondos.svg#virus"/></svg>
           <span id="cuentaEfectos"></span>
@@ -216,7 +216,7 @@
         <button id="decision" aria-haspopup="dialog" hidden></button>
       </article>
     </div>
-    <footer class="fila" id="piePartida">
+    <footer class="fila">
       <span><span id="numeroTurno"></span><span id="nivelActual" role="status"></span></span>
       <span id="firma">@abelpzz</span>
     </footer>
@@ -243,7 +243,7 @@
     <details id="acerca" hidden>
       <summary>Acerca de Flipp <span id="versionAcerca"></span></summary>
       <h3>Novedades de la versión</h3>
-      <p>Pulsa los indicadores del menú para personalizar la partida. Consulta las explicaciones de cada nivel y la guía de categorías antes de jugar.</p>
+      <p>Hemos actualizado la guía de categorías. En las cartas de elección, usa «Saltar» para continuar sin elegir a nadie.</p>
       <h3>Instalación</h3>
       <p id="instalacion">En iPhone, abre Flipp en Safari y elige Compartir y Añadir a pantalla de inicio. En Android, abre el menú del navegador y elige Instalar aplicación o Añadir a pantalla de inicio.</p>
       <button type="button" id="borrarDatos" aria-haspopup="dialog">Borrar datos locales</button>
@@ -303,14 +303,14 @@
     <button id="ocultarPista" value="jugar" autofocus>Ocultar y jugar</button>
   </form>
 </dialog>
-<dialog id="dialogoSalir" class="dePartida" aria-labelledby="tituloDialogo">
+<dialog id="dialogoPausa" class="dePartida" aria-labelledby="tituloPausa">
   <section id="pausa">
-    <h2 id="tituloDialogo">Partida en pausa</h2>
+    <h2 id="tituloPausa">Partida en pausa</h2>
     <p id="datosPausa"></p>
     <div class="opcionesPausa">
       <button id="continuar" class="principal" autofocus>Continuar jugando</button>
       <button id="gestionar">Gestionar jugadores</button>
-      <button id="salirMenu">Finalizar partida</button>
+      <button id="finalizarPartida">Finalizar partida</button>
     </div>
   </section>
   <section id="gestion" hidden>
@@ -324,11 +324,11 @@
     <div class="acciones"><button id="cancelarGestion">Cancelar</button><button id="guardarGestion">Guardar cambios</button></div>
   </section>
   <section id="confirmacion" hidden>
-  <h2 id="tituloSalir">¿Finalizar partida?</h2>
+  <h2 id="tituloFinalizacion">¿Finalizar partida?</h2>
   <p>Volverás al menú con tus jugadores y ajustes guardados.</p>
   <div class="acciones">
-    <button id="btnCancelarSalir">Seguir jugando</button>
-    <button id="btnConfirmarSalir">Finalizar partida</button>
+    <button id="cancelarFinalizacion">Seguir jugando</button>
+    <button id="confirmarFinalizacion">Finalizar partida</button>
   </div>
   </section>
 </dialog>

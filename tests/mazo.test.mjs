@@ -1,0 +1,59 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import "../js/mazo.js";
+import {nivelesHumor,prepararListas,opcionesHumor} from "../js/humor.js";
+
+const basica = {nombre:"Básica",color:"#D0FA54"};
+const carta = {id:"basica_001",categorias:["basica"],texto:"{J1}, elige.",humor:1,hot:0};
+const leer = (cambios={},extra={}) => leerCartas(JSON.stringify({
+  categorias:{basica},cartas:[{...carta,...cambios}],...extra
+}));
+
+test("se rechazan identificadores incorrectos o repetidos y categorías incompletas",()=>{
+  assert.throws(()=>leer({id:"virus_001"}),/Identificador/);
+  assert.throws(()=>leer({id:"basica_000"}),/Identificador/);
+  assert.throws(()=>leer({},{cartas:[carta,carta]}),/repetida/);
+  for (const campo of ["nombre","color"]) {
+    assert.throws(()=>leer({},{categorias:{basica:{...basica,[campo]:" "}}}),/nombre o color/);
+  }
+});
+
+test("las cartas interactivas y los giros requieren parámetros válidos",()=>{
+  assert.throws(()=>leer({juego:"inventado"}),/Juego/);
+  assert.throws(()=>leer({soloGestos:"sí"}),/soloGestos/);
+  assert.throws(()=>leer({eleccion:"Elegir"}),/elección/);
+  assert.throws(()=>leer({juego:"mision"}),/misión/);
+  assert.throws(()=>leer({duracion:1}),/textoFin/);
+  for (const duracion of [undefined,0,-1,1.5,[1],[0,2],[5,1]]) {
+    assert.throws(()=>leer({duracion,textoFin:"Fin"}),/duracion/);
+  }
+  assert.doesNotThrow(()=>leer({duracion:[1,3],textoFin:"Fin"}));
+});
+
+test("los marcadores reservados, indexados y de jugadores se validan en todos los textos",()=>{
+  const texto="{J1} recibe {cantidad_castigo} {tipo_castigo}, {tipo_castigo_plural} o {castigo_maximo}.";
+  assert.doesNotThrow(()=>leer({texto}));
+  assert.doesNotThrow(()=>leer({texto:"{objeto1} y {objeto2}"},{variables:{objeto:{1:["a","b"]}}}));
+  assert.throws(()=>leer({texto:"{J1} {J2} {J3}"}),/minJugadores/);
+  assert.throws(()=>leer({texto:"{J5}"}),/desconocido/);
+  assert.throws(()=>leer({texto:"{lugar"}),/Llaves/);
+  for (const campo of ["texto","detalle","pista","textoFin"]) {
+    assert.throws(()=>leer({[campo]:"{inexistente}",...(campo==="textoFin"?{duracion:1}:{})}),/inexistente/);
+  }
+});
+
+test("el mazo publicado solo contiene listas reales y cada carta tiene un nivel viable",()=>{
+  const variantes=[];
+  const datos=leerCartas(readFileSync(new URL("../data/cartas.jsonc",import.meta.url),"utf8"),
+    (carta,variables)=>variantes.push({carta,variables}));
+  for (const id of ["color_ruleta","dado","cantidad_castigo","tipo_castigo","tipo_castigo_plural"]) {
+    assert.ok(!(id in datos.variables),id);
+  }
+  const limite=nivelesHumor.length;
+  const listas=prepararListas(datos.variables,limite);
+  assert.ok(variantes.length>=datos.cartas.length);
+  for (const {carta,variables} of variantes) {
+    assert.ok(opcionesHumor(carta,variables,listas,limite).length,carta.id);
+  }
+});

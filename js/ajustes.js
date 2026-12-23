@@ -14,18 +14,18 @@ const descripcion = {
   dilema:"Elegid entre dos opciones difíciles.",
   redes:"Retos sobre mensajes, perfiles y redes sociales.",
   accion:"Cumple el reto que propone la carta.",
-  mimica:"Imita a alguien o representa una escena. En algunas cartas puedes hablar y en otras solo puedes hacer gestos.",
+  mimica:"Imita a alguien o representa una escena.",
   tabu:"Da pistas sin usar las palabras prohibidas.",
   duelo:"Enfréntate a otro jugador en una prueba.",
-  virus:"Un efecto individual te acompaña durante varias rondas.",
+  virus:"Efectos y misiones secretas que afectan a uno o varios jugadores durante varias rondas.",
   regla_global:"Todo el grupo sigue una regla mientras esté activa.",
   cultura_general:"Pon a prueba tus conocimientos sobre temas variados.",
   cultura_musica:"Preguntas sobre artistas, canciones y grupos.",
   cultura_cine:"Adivina títulos y recuerda personajes de películas y series.",
   cultura_deportes:"Preguntas sobre deportes, competiciones y deportistas.",
   caos:"Giros inesperados que cambian lo que ocurre en la partida.",
-  especial:"Minijuegos, misiones secretas y retos con reglas propias.",
-  castigo_maximo:"Aparece automáticamente solo cuando la intensidad actual es Fuerte o Hardcore."
+  especial:"Minijuegos, decisiones secretas y retos con reglas propias.",
+  castigo_maximo:"Cartas de castigo máximo que pueden aparecer en intensidad Fuerte o Hardcore."
 };
 
 const humor = {

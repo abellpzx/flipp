@@ -7,7 +7,7 @@ const CLAVE_BIENVENIDA = "flipp_bienvenida_v1";
 function prepararAcerca() {
   const version = "v"+globalThis.FLIPP_VERSION;
   $("version").textContent = version;
-  $("versionAcerca").textContent = version;
+  $("versionAcerca").textContent = version + " · r" + globalThis.FLIPP_REVISION;
   if (document.documentElement.classList.contains("instalada")) {
     $("instalacion").textContent = "Estás usando Flipp desde la pantalla de inicio.";
   }

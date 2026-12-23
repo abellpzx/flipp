@@ -22,7 +22,16 @@ export function leerSesion() {
         Number.isFinite(s.tiempo) && s.tiempo>=0 && Array.isArray(s.motor?.colas) &&
         Array.isArray(s.estadoJuego?.pasos) && Array.isArray(s.estadoJuego.azar) &&
         s.motor?.turno>0 && s.motor.turno===s.pantalla?.turno &&
-        Array.isArray(s.stats?.personas) && Array.isArray(s.resultados)) return s;
+        Array.isArray(s.stats?.personas) && Array.isArray(s.resultados)) {
+      // Hasta la 1.9.1 había una opción extra tras los candidatos. Reconstruir
+      // desde el motor también conserva a un jugador que se llame «Pasar».
+      const candidatos = s.motor.decidir?.candidatos;
+      if (Array.isArray(candidatos) && s.pantalla.tipo === "normal" && s.pantalla.opciones) {
+        s.pantalla.opciones = [s.pantalla.opciones[0], ...candidatos];
+        if (s.eleccion > candidatos.length) s.eleccion = 0;
+      }
+      return s;
+    }
   } catch {}
   borrarSesion();
   return null;
@@ -48,7 +57,7 @@ function sumar(s,nombre,campo,delta=1) {
 }
 
 export function registrarEleccion(s,c,indice) {
-  if (c?.tipo==="normal" && indice>0 && indice<c.opciones?.length-1) {
+  if (c?.tipo==="normal" && indice>0 && indice<c.opciones?.length) {
     sumar(s,c.opciones[indice],"elecciones");
   }
 }
@@ -57,7 +66,7 @@ export function registrarCarta(s,c,jugadores) {
   if (c.tipo!=="normal" || c.turno<=s.rondas) return;
   s.rondas=c.turno;
   s.intensidad=c.intensidad;
-  // Una aparición por ronda, incluso si se salta o requiere varias categorías.
+  // Cada ronda cuenta una vez para su categoría principal, incluso si se salta.
   const id=c.categoriaPrincipal;
   const conteo=s.porCategoria ??= {};
   if (id) conteo[id]=(conteo[id]??0)+1;

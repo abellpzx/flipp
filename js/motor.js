@@ -2,8 +2,7 @@ import { nivelHumor, nivelesHot, prepararListas, opcionesHumor } from "./humor.j
 import { nivelCastigo, nivelEnTurno, rangoCastigo, unidadCastigo, formatoCastigo, castigoPersonalizado } from "./castigos.js";
 import { equilibrio, elegirJugador, importesTraidor } from "./equilibrado.js";
 
-// 02. Motor local. No depende del DOM ni del almacenamiento.
-// ================================================================
+// Motor de partida independiente de la interfaz y del almacenamiento.
 export function crearMotor(DATA, selector) {
   const casino = new Set(["ruleta","dados","moneda","naipes","dadoSolo","dadoGrupo"]);
   let tipo_castigo;
@@ -292,7 +291,7 @@ export function crearMotor(DATA, selector) {
     }
     if (carta.eleccion) {
       const candidatos = jugadores.filter(j => j !== nombres.get("{J1}"));
-      contenido.opciones = [carta.eleccion, ...candidatos, "Pasar"];
+      contenido.opciones = [carta.eleccion, ...candidatos];
       decidir = {id:carta.id,candidatos};
     }
     activos.set(carta.id,efecto);
@@ -474,7 +473,7 @@ export function crearMotor(DATA, selector) {
       if (efecto) {
         const uno = new Map(efecto.valores).get("{J1}");
         decidir = {id:efecto.id,candidatos:grupo.filter(j=>j!==uno)};
-        pantalla.opciones = [pantalla.opciones[0],...decidir.candidatos,"Pasar"];
+        pantalla.opciones = [pantalla.opciones[0],...decidir.candidatos];
       } else {
         decidir = null;
         delete pantalla.opciones;

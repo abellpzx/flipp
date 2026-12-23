@@ -48,7 +48,7 @@ button {justify-content:center}
 }
 .instalada #app {height:100%}
 .menu {
-  --margen:clamp(16px,5.4vmin,30px);--vertical:20px;--vh-menu:1dvh;
+  --margen:clamp(16px,5.4vmin,30px);--vertical:20px;
   display:flex;flex-direction:column;width:min(100%,520px);height:100%;container-type:size;
   padding:var(--vertical) var(--margen);
   overflow-y:auto;overscroll-behavior:contain
@@ -85,14 +85,14 @@ button {justify-content:center}
 #borrarDatos {background:transparent;padding:0;min-height:48px;font-size:14px;font-weight:700}
 #borrarDatos,#confirmarDatos,#errorBorrado {color:#ffafbb}
 #actualizacion button:disabled {opacity:.55}
-.participantes {display:flex;flex-direction:column;flex:1;min-height:200px;margin:clamp(18px,5 * var(--vh-menu),52px) 0 16px}
+.participantes {display:flex;flex-direction:column;flex:1;min-height:200px;margin:clamp(18px,5dvh,52px) 0 16px}
 h2 {font-size:clamp(24px,6.6vmin,30px);letter-spacing:-.045em;font-weight:800}
 .contador {background:#ffffff12;color:#c3bbdc;padding:5px 12px;border-radius:30px;font-size:14px;letter-spacing:0;font-weight:800}
 .valido {color:var(--acento);background:#d0fa541a}
-#formJugador {gap:10px;margin-top:16px;--lado:clamp(50px,7 * var(--vh-menu),58px)}
+#formJugador {gap:10px;margin-top:16px;--lado:clamp(50px,7dvh,58px)}
 #nombreJugador,#nombrePausa {flex:1;min-width:0;height:var(--lado);padding:0 16px;border:1px solid #49425f;border-radius:16px;background:#242035;font-size:17px}
 #nombreJugador::placeholder {color:#ada6c5}
-#btnAnadir,.principal,#btnConfirmarSalir,#actualizar {background:var(--acento);color:var(--tinta);font-weight:850}
+#btnAnadir,.principal,#confirmarFinalizacion,#actualizar {background:var(--acento);color:var(--tinta);font-weight:850}
 #btnAnadir {width:var(--lado);height:var(--lado);border-radius:16px}
 #btnAnadir svg,.principal svg {width:26px;height:26px;stroke-width:2.6}
 #mensajeJugadores,#avisoCategorias {color:#b7afcd;font-size:13px;line-height:1.35;margin:8px 2px 0}
@@ -114,10 +114,10 @@ h2 {font-size:clamp(24px,6.6vmin,30px);letter-spacing:-.045em;font-weight:800}
 #btnPersonalizar {min-height:54px;background:#272338;border:1px solid #504865;font-size:17px;font-weight:700;gap:12px;padding:0 16px;justify-content:flex-start}
 #btnPersonalizar svg:first-child {color:#c3a9ff}
 #btnPersonalizar svg:last-child {margin-left:auto;color:var(--secundario)}
-#resumen {width:100%;gap:0;background:transparent;border-radius:12px;min-height:clamp(46px,7 * var(--vh-menu),64px);font-size:16px;letter-spacing:-.06em}
+#resumen {width:100%;gap:0;background:transparent;border-radius:12px;min-height:clamp(46px,7dvh,64px);font-size:16px;letter-spacing:-.06em}
 #resumen span {display:flex;align-items:center}
 #resumen span+span:before {content:"";width:4px;height:4px;border-radius:50%;background:#766e8f;margin:0 13px}
-.principal {min-height:clamp(58px,8.5 * var(--vh-menu),74px);font-size:clamp(20px,5.8vmin,25px);gap:14px;box-shadow:0 4px 0 #91b42b;margin-bottom:4px}
+.principal {min-height:clamp(58px,8.5dvh,74px);font-size:clamp(20px,5.8vmin,25px);gap:14px;box-shadow:0 4px 0 #91b42b;margin-bottom:4px}
 .principal:disabled {background:#393449;color:#aca5bd;box-shadow:none}
 
 /* Ajustes */
@@ -264,7 +264,7 @@ h3 {display:flex;gap:9px;align-items:center;margin:0}
 .mini {font-size:29px;opacity:.65}
 #decision {display:block;overflow-wrap:anywhere;margin:10px auto 0;max-width:100%;padding:9px 16px;border-radius:20px;font:inherit;font-weight:700;color:var(--tinta);background:white}
 #partida button {min-height:44px;border-radius:100px;font-weight:750;outline-color:currentColor}
-#btnVolver {justify-self:start;background:#17152514;padding:0 13px;font-size:14px}
+#btnPausa {justify-self:start;background:#17152514;padding:0 13px;font-size:14px}
 .controles-partida {display:flex;align-items:center;gap:6px;justify-self:start}
 #btnEfectos {background:transparent;gap:5px;padding:0 7px;min-width:44px;font-size:14px}
 #btnEfectos svg {width:20px;height:20px;fill:currentColor}
@@ -280,11 +280,11 @@ h3 {display:flex;gap:9px;align-items:center;margin:0}
 #tituloPista {font-size:14px;text-transform:uppercase;letter-spacing:.08em;color:var(--secundario)}
 #textoPista {color:var(--texto);font-weight:750;font-size:clamp(19px,6dvmin,30px);line-height:1.2;overflow-wrap:anywhere}
 #dialogoPista button {background:#ffcb69;color:var(--tinta)}
-.cierre #btnVolver {background:#ffffff10}
+.cierre #btnPausa {background:#ffffff10}
 #progreso {position:absolute;inset:0 0 auto;height:5px;background:#17152518;z-index:5}
 #barraProgreso {height:100%;background:currentColor;transform-origin:left;transform:scaleX(0)}
 /* El ancho de la carta se mantiene al medir el texto y durante la animación de entrada. */
-#zonaCarta {position:absolute;inset:64px max(6dvmax,var(--espacio)) max(35px,calc(var(--distintivo,0px) + 24px));display:flex;overflow:auto;scrollbar-gutter:stable both-edges}
+#zonaCarta {position:absolute;inset:64px max(6dvmax,var(--espacio)) 35px;display:flex;overflow:auto;scrollbar-gutter:stable both-edges}
 #carta {text-align:center;margin:auto;width:100%;min-width:0;max-width:1250px}
 #etiquetaCarta {display:inline-flex;align-items:center;gap:7px;border-radius:100px;border:1.5px solid currentColor;padding:7px 15px;font-size:clamp(11px,2.5dvmin,17px);font-weight:850;letter-spacing:.11em;text-transform:uppercase}
 #cabeceraCarta {display:flex;justify-content:center;align-items:center}
@@ -313,13 +313,9 @@ h3 {display:flex;gap:9px;align-items:center;margin:0}
 }
 @keyframes resaltar {0%{transform:scale(.94)}60%{transform:scale(1.035)}100%{transform:scale(1)}}
 .cierre #btnSiguiente,.cierre .nombre-destacado,.cierre #etiquetaCarta {color:var(--tinta);background:var(--tema);border-color:var(--tema)}
-#partida footer {bottom:max(10px,var(--distintivo,0px));opacity:.65;font-size:12px;letter-spacing:.07em;text-transform:uppercase;font-weight:750;
+#partida footer {bottom:10px;opacity:.65;font-size:12px;letter-spacing:.07em;text-transform:uppercase;font-weight:750;
   display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
 #firma {grid-column:2;justify-self:center;text-transform:none;font-size:11px;letter-spacing:.02em}
-/* Deja libre la franja inferior si el alojamiento añade su distintivo. */
-body:has(#netlify-badge, #netlify-drawer, #netlify-toolbar, [data-netlify-badge], iframe[src*="netlify"]) #partida {
-  --distintivo:48px;
-}
 #textoPista {white-space:pre-line}
 #dialogoPista.tabu #textoPista::first-line {color:#63e5cb;font-size:1.25em;line-height:1.6}
 #reloj {font-size:clamp(22px,6dvmin,36px);font-weight:850;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
@@ -337,7 +333,7 @@ body:has(#netlify-badge, #netlify-drawer, #netlify-toolbar, [data-netlify-badge]
   background:repeating-linear-gradient(-55deg,#270711 0 11px,#ff7468 11px 22px);
 }
 .maximo::after {top:auto;bottom:0}
-.maximo #btnVolver {background:#54041488}
+.maximo #btnPausa {background:#54041488}
 .maximo #btnSiguiente,.maximo .nombre-destacado {background:white;color:#9e081c}
 .maximo #progreso {background:#650719}
 #partida.maximo footer {opacity:.9}
@@ -396,7 +392,7 @@ body:has(#netlify-badge, #netlify-drawer, #netlify-toolbar, [data-netlify-badge]
   font-size:clamp(12px,3.2dvmin,17px);font-weight:750;letter-spacing:.08em
 }
 .especial #etiquetaCarta.subcategoria {color:var(--oro)}
-.especial #btnVolver {background:#13052652}
+.especial #btnPausa {background:#13052652}
 .especial #btnSiguiente,.especial .nombre-destacado {color:#261038;background:var(--oro)}
 #partida.especial footer {opacity:.9}
 .especial #progreso {color:var(--oro)}
@@ -443,7 +439,7 @@ dialog {
 #tituloDecision {font-size:clamp(18px,5dvmin,24px)}
 #candidatos {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:16px 0 6px}
 #dialogoDecision button {width:100%;min-height:44px;background:var(--superficie);border-radius:12px;font-weight:700;overflow-wrap:anywhere}
-#candidatos:not(.fin-efecto) button:last-child {color:var(--acento)}
+#candidatos button:only-child {grid-column:1/-1}
 #candidatos.fin-efecto {grid-template-columns:1fr}
 #dialogoDecision #cancelarDecision {background:transparent;color:var(--secundario)}
 dialog::backdrop {background:#0c0a18a8;backdrop-filter:blur(5px)}
@@ -457,10 +453,10 @@ dialog p {margin:10px 0 22px;color:var(--secundario);line-height:1.45}
 .opcionesPausa {display:grid;gap:8px}
 .opcionesPausa button,#finPartida button,#btnBienvenida {min-height:46px;font-size:16px;border-radius:14px;font-weight:750}
 .opcionesPausa button:not(.principal) {background:var(--superficie)}
-#salirMenu,#descartar {background:transparent;color:#ffafbb}
-#dialogoSalir {width:min(440px,90dvmax);padding:clamp(14px,4dvmin,25px)}
-#dialogoSalir:has(#gestion:not([hidden])) {width:min(560px,90dvmax)}
-#dialogoSalir h2,.menuModal h2 {font-size:clamp(21px,6dvmin,27px)}
+#finalizarPartida,#descartar {background:transparent;color:#ffafbb}
+#dialogoPausa {width:min(440px,90dvmax);padding:clamp(14px,4dvmin,25px)}
+#dialogoPausa:has(#gestion:not([hidden])) {width:min(560px,90dvmax)}
+#dialogoPausa h2,.menuModal h2 {font-size:clamp(21px,6dvmin,27px)}
 #formPausa {--lado:44px;margin-top:12px}
 #anadirPausa {height:44px;width:44px;border-radius:14px;font-size:26px}
 #anadirPausa,#guardarGestion {color:var(--tinta);background:var(--acento);font-weight:800}
@@ -555,6 +551,6 @@ dialog.menuModal {width:430px;max-height:var(--disponible-y)}
   #btnBienvenida {min-height:42px}
 }
 @media (max-height:310px),(max-width:310px) {
-  #partida header{top:6px}#zonaCarta{top:54px;bottom:max(30px,calc(var(--distintivo,0px) + 24px))}#textoCarta{margin-top:9px}
+  #partida header{top:6px}#zonaCarta{top:54px;bottom:30px}#textoCarta{margin-top:9px}
 }
 @media (prefers-reduced-motion:reduce) {*{animation:none!important;transition:none!important}}

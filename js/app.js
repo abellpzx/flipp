@@ -1,6 +1,6 @@
 import "./mazo.js";
 import { crearMotor } from "./motor.js";
-import { iniciarInterfaz } from "./ui.js";
+import { iniciarInterfaz } from "./partida.js";
 import { prepararBienvenida } from "./bienvenida.js";
 import { vigilarActualizaciones } from "./actualizaciones.js";
 
