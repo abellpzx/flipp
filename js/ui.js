@@ -643,12 +643,11 @@ export function iniciarInterfaz(DATA, motor) {
     const cierre = datos.tipo === "cierre";
     const maximo = datos.categoriaPrincipal === "castigo_maximo";
     const especial = datos.categoriaPrincipal === "especial";
-    const fondo = datos.color;
     const cierreNormal = cierre && !maximo && !especial;
     $("partida").classList.toggle("especial",especial);
     $("partida").classList.toggle("maximo",maximo);
     $("partida").classList.toggle("cierre",cierreNormal);
-    $("partida").style.setProperty("--tema",fondo);
+    document.documentElement.style.setProperty("--tema",datos.color);
     const par = fondos[datos.categoriaPrincipal] ?? fondos.basica;
     simbolos.forEach((uso,i) => {
       const id = par[i];
@@ -809,6 +808,7 @@ export function iniciarInterfaz(DATA, motor) {
     if (dialogo.open) dialogo.close();
     motor.finalizar();
     $("partida").hidden = true;
+    document.documentElement.style.removeProperty("--tema");
     $("lobby").hidden = false;
     actualizarControles();
     mensaje();
