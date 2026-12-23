@@ -47,15 +47,6 @@ button {justify-content:center}
   display:grid;grid-template:100% / 100%;place-items:center;container-type:size
 }
 .instalada #app {height:100%}
-#girarMenu {display:none}
-@media (orientation:landscape) and (any-pointer:coarse) {
-  #lobby {display:none}
-  #lobby:not([hidden]) + #girarMenu {
-    display:grid;justify-items:center;gap:14px;padding:20px;
-    text-align:center;font-size:clamp(18px,5vmin,24px);font-weight:750
-  }
-  #girarMenu svg {color:var(--acento)}
-}
 .menu {
   --margen:clamp(16px,5.4vmin,30px);--vertical:20px;--vh-menu:1dvh;
   display:flex;flex-direction:column;width:min(100%,520px);height:100%;container-type:size;
@@ -384,7 +375,7 @@ dialog {
 /* Con el sistema en vertical solo giran las cartas y sus diálogos. */
 @media (orientation:portrait) {
   #partida {width:100cqh;height:100cqw;transform:rotate(90deg)}
-  dialog.dePartida:not(:has(#gestion:not([hidden]))) {
+  dialog.dePartida {
     --ancho:100dvh;--alto:100dvw;
     inset:50% auto auto 50%;margin:0;
     transform:translate(-50%,-50%) rotate(90deg)
@@ -424,12 +415,13 @@ dialog p {margin:10px 0 22px;color:var(--secundario);line-height:1.45}
 .opcionesPausa button:not(.principal) {background:var(--superficie)}
 #salirMenu,#descartar {background:transparent;color:#ffafbb}
 #dialogoSalir {width:min(440px,90dvmax);padding:clamp(14px,4dvmin,25px)}
+#dialogoSalir:has(#gestion:not([hidden])) {width:min(560px,90dvmax)}
 #dialogoSalir h2,.menuModal h2 {font-size:clamp(21px,6dvmin,27px)}
 #formPausa {--lado:44px;margin-top:12px}
 #anadirPausa {height:44px;width:44px;border-radius:14px;font-size:26px}
 #anadirPausa,#guardarGestion {color:var(--tinta);background:var(--acento);font-weight:800}
 #errorPausa {margin:5px 0;color:#ffafbb;font-size:13px}
-#listaPausa {max-height:35dvmin;margin:8px 0 14px}
+#listaPausa {max-height:clamp(54px,calc(var(--alto) * .9 - 210px),160px);margin:8px 0 14px}
 #guardarGestion:disabled {opacity:.45}
 dialog.menuModal {width:430px;max-height:var(--disponible-y)}
 #finPartida[open] {
@@ -469,6 +461,28 @@ dialog.menuModal {width:430px;max-height:var(--disponible-y)}
 #compartirFin svg {width:19px;height:19px;stroke-width:2}
 #compartirFin:disabled {opacity:.55}
 #avisoCompartir {grid-column:1/-1;color:var(--secundario);text-align:center}
+
+/* El resumen sigue abierto mientras se gira el móvil. */
+.avisoGiro {display:none}
+@media (orientation:landscape) and (any-pointer:coarse) {
+  #lobby,#finPartida[open] > :is(#detalleFin,#accionesFin) {display:none}
+  #lobby:not([hidden]) + #girarMenu,#finPartida[open] .avisoGiro {
+    display:grid;justify-items:center;gap:8px;padding:16px;
+    text-align:center;text-wrap:balance
+  }
+  .avisoGiro svg {
+    width:clamp(64px,25dvmin,102px);aspect-ratio:1;color:var(--acento);
+    filter:drop-shadow(0 4px 18px #b79bff42)
+  }
+  .avisoGiro h2 {font-size:clamp(24px,8dvmin,34px)}
+  .avisoGiro p {max-width:38ch;margin:0;color:#d2cbe4;line-height:1.45;font-size:clamp(15px,4.5dvmin,18px)}
+  #finPartida[open] {width:500px;background:transparent;border:0;box-shadow:none;overflow:auto}
+  #finPartida::backdrop {background:radial-gradient(ellipse at 50% 0%,var(--inicio-menu),var(--fondo) 75%);backdrop-filter:none}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .avisoGiro svg {animation:girarMovil 1s ease-in-out}
+}
+@keyframes girarMovil {from{transform:rotate(-90deg)}to{transform:rotate(0)}}
 
 /* La bienvenida sigue la orientación del menú. Solo se desplaza el texto. */
 #dialogoBienvenida {
