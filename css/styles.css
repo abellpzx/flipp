@@ -317,9 +317,19 @@ h3 {display:flex;gap:9px;align-items:center;margin:0}
   line-height:1.38;text-wrap:balance;overflow-wrap:anywhere
 }
 #textoCarta {margin-top:clamp(12px,3.8dvmin,30px);font-size:clamp(26px,min(5.2dvmax,10dvmin),78px);font-weight:850;line-height:1.17;letter-spacing:-.045em;overflow-wrap:anywhere;white-space:pre-line;text-wrap:balance}
-.nombre-destacado {background:var(--tinta);color:var(--tema);padding:0 .12em .04em;border-radius:.15em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+#detalleCarta,.ayuda {white-space:pre-line;text-wrap:balance}
+/* Una unidad para la línea exterior. Solo se estrecha en una línea completa. */
+.grupo-destacado {
+  display:inline-flex;align-items:baseline;width:max-content;max-width:100%;
+  white-space:normal;overflow-wrap:normal;text-wrap:wrap
+}
+.cierre-destacado {flex:none;align-self:flex-end;white-space:nowrap}
+.grupo-destacado > :not(.cierre-destacado),.grupo-destacado svg + span {
+  min-width:0;overflow-wrap:break-word;overflow-wrap:anywhere;word-break:normal
+}
+.nombre-destacado {background:var(--tinta);color:var(--tema);padding:0 .12em .04em;border-radius:.15em;line-height:1.04}
 .tiempo-destacado,.castigo-destacado {
-  display:inline-flex;align-items:center;gap:.12em;white-space:nowrap;vertical-align:-.05em;
+  display:inline-flex;align-items:center;gap:.12em;white-space:normal;vertical-align:-.05em;
   padding:.045em .24em .15em .16em;border-radius:.2em;
   font-size:.88em;font-weight:850;line-height:1.04;letter-spacing:-.035em;
 }

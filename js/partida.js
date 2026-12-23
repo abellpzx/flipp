@@ -163,16 +163,20 @@ export function iniciarInterfaz(DATA, motor) {
     const zona = $("zonaCarta"), carta = $("carta"), texto = $("textoCarta");
     if (!enPartida || !zona.clientHeight) return;
     texto.style.fontSize = "";
-    const cabe = () => carta.offsetHeight <= zona.clientHeight - 4 && texto.scrollWidth <= zona.clientWidth;
+    // Medidas locales, también cuando la PWA gira la partida con CSS.
+    const cabe = () => carta.offsetHeight <= zona.clientHeight - 4 &&
+      texto.scrollWidth <= texto.clientWidth && carta.scrollWidth <= carta.clientWidth;
     if (cabe()) return;
-    let min = 16, max = Math.floor(parseFloat(getComputedStyle(texto).fontSize));
+    // Buscar en medios píxeles sin ampliar el tamaño que fijó el diseño.
+    let max = Math.floor(parseFloat(getComputedStyle(texto).fontSize)*2);
+    let min = Math.min(32,max);
     while (min < max) {
       const medio = Math.ceil((min + max) / 2);
-      texto.style.fontSize = medio + "px";
+      texto.style.fontSize = medio/2 + "px";
       if (cabe()) min = medio;
       else max = medio - 1;
     }
-    texto.style.fontSize = min + "px";
+    texto.style.fontSize = min/2 + "px";
   }
 
   // El selector nativo se abriría en la orientación del móvil, incluso con la carta girada.
@@ -563,7 +567,10 @@ export function iniciarInterfaz(DATA, motor) {
     $("btnPausa").onclick = abrirPausa;
     recuperar();
     window.addEventListener("pagehide",()=>{ guardarPartida(); pantallaEncendida(false); });
-    window.addEventListener("pageshow",()=>pantallaEncendida(enPartida));
+    window.addEventListener("pageshow",()=>{
+      pantallaEncendida(enPartida);
+      ajustarTexto();
+    });
     document.addEventListener("keydown",evento => {
       if (!enPartida || document.querySelector("dialog[open]") || evento.repeat) return;
       if (evento.key === "Escape") { evento.preventDefault(); abrirPausa(); }

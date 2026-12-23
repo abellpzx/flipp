@@ -14,7 +14,9 @@ function destacarTexto(destino,texto,unidades) {
     uso.setAttribute("href",tiempo ? "#cronometro" : "#llama");
     icono.setAttribute("aria-hidden","true");
     icono.append(uso);
-    marca.append(icono,match[0]);
+    const etiqueta = document.createElement("span");
+    etiqueta.textContent = match[0];
+    marca.append(icono,etiqueta);
     destino.append(texto.slice(inicio,match.index),marca);
     inicio = match.index + match[0].length;
   }
@@ -28,6 +30,32 @@ export function crearDestacador(personalizado) {
     unidades.add(personalizado.plural);
   }
   return (nodo,texto,fragmentos) => escribirDestacados(nodo,texto,fragmentos,unidades);
+}
+
+// Agrupar en el DOM conserva la puntuación fuera del color del destacado.
+// No insertar caracteres invisibles ni atravesar saltos de línea del mazo.
+function agruparSignos(salida) {
+  salida.normalize();
+  for (const marca of Array.from(salida.children)) {
+    const antes = marca.previousSibling, despues = marca.nextSibling;
+    const apertura = antes?.data?.match(/[¿¡«“‘"'([{]+$/u)?.[0];
+    const cierre = despues?.data?.match(/^[ \t]*[.,;:!?…»”’"')\]}]+/u)?.[0];
+    const grupo = document.createElement("span");
+    grupo.className = "grupo-destacado";
+    marca.replaceWith(grupo);
+    if (apertura) {
+      antes.data = antes.data.slice(0,-apertura.length);
+      grupo.append(apertura);
+    }
+    grupo.append(marca);
+    if (cierre) {
+      despues.data = despues.data.slice(cierre.length);
+      const signos = document.createElement("span");
+      signos.className = "cierre-destacado";
+      signos.textContent = cierre;
+      grupo.append(signos);
+    }
+  }
 }
 
 function escribirDestacados(nodo,texto,fragmentos,unidades) {
@@ -47,5 +75,6 @@ function escribirDestacados(nodo,texto,fragmentos,unidades) {
     salida.append(jugador);
   }
   destacarTexto(salida,pendiente,unidades);
+  agruparSignos(salida);
   nodo.replaceChildren(salida);
 }
