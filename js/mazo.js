@@ -16,7 +16,7 @@ globalThis.leerCartas = function leerCartas(fuente, inspeccionar) {
     (Array.isArray(d) && d.length === 2 && d.every(rondas) && d[0] <= d[1]);
   const juegos = new Set(["bomba","mision","ruleta","dados","moneda","naipes","maldita",
     "dadoGrupo","egoista","sacrificio","traidor"]);
-  const reservados = new Set(["cantidad_castigo","tipo_castigo","tipo_castigo_plural","castigo_bajo","castigo_medio","tope_numerico","castigo_maximo"]);
+  const reservados = new Set(["record_partida","manos_grupo","cantidad_castigo","tipo_castigo","tipo_castigo_plural","castigo_bajo","castigo_medio","tope_numerico","castigo_maximo"]);
   const perfilValido = perfil => perfil === undefined || ["acumulativo","bajo","normal","alto"].includes(perfil);
   for (const [id,categoria] of Object.entries(datos.categorias)) {
     if (!categoria || typeof categoria !== "object") throw new Error("Categoría incorrecta: " + id);
@@ -82,6 +82,7 @@ globalThis.leerCartas = function leerCartas(fuente, inspeccionar) {
           c.afectados !== 2 || !c.texto.includes("{J1}") || !c.texto.includes("{J2}"))) ||
         (c.textoSoloReglas !== undefined && (c.categorias[0] !== "regla_global" ||
           typeof c.textoSoloReglas !== "string" || !c.textoSoloReglas.trim())) ||
+        (c.soloImpares !== undefined && typeof c.soloImpares !== "boolean") ||
         (c.minJugadores !== undefined && (!Number.isInteger(c.minJugadores) || c.minJugadores < 2)) ||
         (c.pista !== undefined && (typeof c.pista !== "string" || !c.pista.trim())) ||
         (c.detalle !== undefined && (typeof c.detalle !== "string" || !c.detalle.trim())) ||

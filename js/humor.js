@@ -6,6 +6,7 @@ export const nivelesHumor = [
   {id:"cancelable", nombre:"Cancelable", icono:"😈", pesos:[5,20,30,45]}
 ];
 
+export const hotDisponible = false; // Beta
 export const nivelesHot = [
   {id:"no", nombre:"No", icono:"🧊"},
   {id:"hot", nombre:"Hot", icono:"🌶️"},

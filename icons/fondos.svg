@@ -171,4 +171,14 @@
   <symbol id="alerta" viewBox="0 0 100 100">
     <path fill-rule="evenodd" d="M42 11Q50-2 58 11L97 80Q102 92 87 92H13Q-2 92 3 80ZM43 37L45 59Q50 65 55 59L57 37C58 27 42 27 43 37ZM43 75a7 7 0 1 0 14 0 7 7 0 1 0-14 0Z"/>
   </symbol>
+  <!-- Roast -->
+  <symbol id="diablo" viewBox="0 0 100 100">
+    <path fill-rule="evenodd" d="M7 6Q19 22 32 19Q50 12 68 19Q81 22 93 6Q98 25 88 40A41 41 0 1 1 12 40Q2 25 7 6ZM23 36L44 46Q28 58 23 36ZM77 36L56 46Q72 58 77 36ZM28 61Q50 74 72 61Q50 97 28 61Z"/>
+  </symbol>
+  <symbol id="microfono" viewBox="0 0 100 100">
+    <g transform="rotate(36 50 50)">
+      <path d="M26 27a24 24 0 0 1 48 0ZM26 32a24 24 0 0 0 48 0Z"/>
+      <path fill-rule="evenodd" d="M34 55Q50 65 66 55L59 93Q50 99 41 93ZM47 65v12h6V65Z"/>
+    </g>
+  </symbol>
 </svg>

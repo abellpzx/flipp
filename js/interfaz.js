@@ -50,6 +50,7 @@ export const fondos = {
   cultura_musica:["notas","auriculares"],
   cultura_cine:["claqueta","palomitas"],
   cultura_deportes:["balon","trofeo"],
+  roast:["diablo","microfono"],
   caos:["espiral","bomba"],
   especial:["diamante","corona"],
   castigo_maximo:["calavera","alerta"]

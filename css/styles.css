@@ -154,6 +154,7 @@ h3 {display:flex;gap:9px;align-items:center;margin:0}
   font-size:clamp(11px,3.7cqw,15px);font-weight:700;letter-spacing:-.035em;color:#bbb5ce;
   white-space:nowrap;transition:color .16s
 }
+fieldset:disabled #hot {opacity:.55;pointer-events:none}
 .escala small {font-size:clamp(16px,5cqw,21px);line-height:1.2;letter-spacing:-.09em;opacity:.65;transition:opacity .16s}
 .escala button[aria-pressed=true] {color:var(--acento)}
 .escala button[aria-pressed=true] small {opacity:1}

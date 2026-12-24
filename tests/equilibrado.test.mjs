@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import "../js/mazo.js";
 import {crearEscenario} from "./escenarios.mjs";
-import {crearPreferencias} from "../js/storage.js";
+import {crearPreferencias,separarRoast} from "../js/storage.js";
 import {elegirJugador, esperaPantalla, importesTraidor} from "../js/equilibrado.js";
 import {reglasTraidor, resultadoTraidor} from "../js/juegos.js";
 
@@ -63,7 +63,7 @@ test("la elección solo ofrece jugadores y Saltar cancela el giro sin gastar tur
 test("pesos relativos y categorías bloqueadas, con las variantes de Especial intactas",t=>{
   semilla(t);
   const {disponibles}=crearPreferencias(datos);
-  assert.equal(disponibles.length,16);
+  assert.equal(disponibles.length,17);
   assert(!disponibles.includes("cartas_personalizadas"));
   assert(!("cartas_personalizadas" in datos.categorias));
   const anterior={...datos,categorias:{...datos.categorias,cartas_personalizadas:{}}};
@@ -284,4 +284,44 @@ test("la espera depende de la pantalla que se deja",()=>{
     assert.equal(esperaPantalla({tipo:"cierre",categoriaPrincipal}),["virus","regla_global"].includes(categoriaPrincipal)?350:500);
   }
   assert.equal(esperaPantalla({categoriaPrincipal:"especial"},true),500);
+});
+
+test("Roast y Caos se eligen por separado y comparten peso cuando coinciden",t=>{
+  semilla(t);
+  const anterior={categorias:["caos"]};
+  separarRoast(anterior);
+  assert.deepEqual(anterior.categorias,["caos","roast"]);
+  anterior.categorias=["caos"];
+  separarRoast(anterior);
+  assert.deepEqual(anterior.categorias,["caos"]);
+  const cartas=[base,buscar("caos_001"),buscar("roast_009")];
+  const roast=partida(cartas,{categorias:["roast"]}).siguienteCarta();
+  assert.equal(roast.categoriaPrincipal,"roast");
+  assert.match(roast.detalle.texto,/público/);
+  const pareja=partida(cartas,{categorias:["roast"],jugadores:jugadores.slice(0,2)}).siguienteCarta();
+  assert.ok(pareja.detalle.texto.includes("reír a "+pareja.papeles.objetivo[0]));
+  assert.notEqual(roast.papeles.hater[0],roast.papeles.objetivo[0]);
+  assert.equal(partida(cartas,{categorias:["caos"]}).siguienteCarta().categoriaPrincipal,"caos");
+  const motor=partida(cartas,{categorias:["basica","caos","roast"]});
+  const recuento={basica:0,caos:0,roast:0};
+  for(let i=0;i<4000;i++) recuento[motor.siguienteCarta().categoriaPrincipal]++;
+  for(const id of ["caos","roast"]) assert.ok(Math.abs(recuento[id]-1000)<130);
+});
+
+test("Caos adapta parejas, susurros, teléfono y manos al tamaño del grupo",()=>{
+  for(let n=2;n<=20;n++){
+    const ajustes={categorias:["caos"],jugadores:Array.from({length:n},(_,i)=>"Jugador "+i)};
+    for(const [id,admitida] of [["caos_028",n>=5&&n%2===1],["caos_043",n>=4],["caos_051",n>=6],["caos_052",n>=4]]){
+      const iniciar=()=>partida([buscar(id)],ajustes);
+      if(!admitida){
+        assert.throws(iniciar,/categoría con cartas disponibles/);
+        continue;
+      }
+      const c=iniciar().siguienteCarta();
+      assert.equal(c.id,id);
+      assert.doesNotMatch(c.texto,/[{}]/);
+      if(id==="caos_043") assert.ok(c.texto.includes("exactamente "+Math.ceil(n/2)+" manos"));
+      if(id==="caos_052") assert.ok(c.detalle.texto.includes("5 castigos"));
+    }
+  }
 });

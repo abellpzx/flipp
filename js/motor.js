@@ -53,7 +53,11 @@ export function crearMotor(DATA, selector) {
     const grupos = new Map(activas.map(id => [id, new Map()]));
     for (const original of DATA.cartas) {
       if (soloReglas && original.categorias[0] !== "regla_global") continue;
-      const carta = soloReglas && original.textoSoloReglas ? {...original,texto:original.textoSoloReglas} : original;
+      let carta = soloReglas && original.textoSoloReglas ? {...original,texto:original.textoSoloReglas} : original;
+      if (carta.familia==="roast" && jugadores.length===2) {
+        carta = {...carta,detalle:"Si no haces reír a {J2}, recibes {cantidad_castigo} {tipo_castigo}."};
+      }
+      if (carta.soloImpares && jugadores.length % 2 === 0) continue;
       if (carta.hot > hot || carta.humor > limite || jugadores.length < (carta.minJugadores ?? 2)) continue;
       if (!carta.categorias.every(c => grupos.has(c))) continue;
       const opciones = opcionesHumor(carta,contarVariables(carta),listas,limite);
@@ -83,6 +87,9 @@ export function crearMotor(DATA, selector) {
       if (id === "castigo_maximo") mazoExtra = mazo;
       else mazos.push(mazo);
     }
+    // Solo comparten el peso si ambas categorías tienen cartas jugables.
+    const separadas = mazos.filter(m => m.id==="caos" || m.id==="roast");
+    if (separadas.length===2) for (const m of separadas) m.peso /= 2;
     if (!mazos.length) throw new Error("Selecciona al menos una categoría con cartas disponibles.");
   }
 
@@ -131,7 +138,7 @@ export function crearMotor(DATA, selector) {
   }
 
   // Calcular una sola vez por reparto las plazas y las personas disponibles.
-  function disponibilidad() {
+  function disponibilidad(memoria={}) {
     const virus = new Set(), misiones = new Set();
     let totalVirus = 0, reglas = 0;
     for (const e of activos.values()) {
@@ -143,6 +150,7 @@ export function crearMotor(DATA, selector) {
     }
     const n = jugadores.length;
     function libre({carta}) {
+      if (carta.memoria && !memoria[carta.memoria]) return false;
       if (activos.has(carta.id)) return false;
       if (carta.juego === "mision") return misiones.size < equilibrio.maxMisiones(n);
       if (carta.categorias[0] === "virus") {
@@ -168,7 +176,7 @@ export function crearMotor(DATA, selector) {
   // Solo se reconocen marcadores completos. Los valores no se vuelven a interpretar.
   const patron = /(\{[^{}\r\n]+\})/g;
   const participante = /^\{J[1-4]\}$/;
-  const castigos = new Set(["{cantidad_castigo}","{tipo_castigo}","{tipo_castigo_plural}","{castigo_bajo}","{castigo_medio}","{tope_numerico}","{castigo_maximo}"]);
+  const castigos = new Set(["{record_partida}","{manos_grupo}","{cantidad_castigo}","{tipo_castigo}","{tipo_castigo_plural}","{castigo_bajo}","{castigo_medio}","{tope_numerico}","{castigo_maximo}"]);
 
   function marcadores(carta) {
     if (!tokens.has(carta)) {
@@ -236,6 +244,7 @@ export function crearMotor(DATA, selector) {
       ["{tope_numerico}",formatoCastigo(tipo_castigo,nivel.max)],
       ["{castigo_maximo}",maximo]
     ]);
+    if (marcadores(carta).has("{manos_grupo}")) valores.set("{manos_grupo}",String(Math.ceil(jugadores.length/2)));
     const disponibles = new Map();
     repartirJugadores(carta,valores,estado);
     for (const token of marcadores(carta)) {
@@ -255,10 +264,18 @@ export function crearMotor(DATA, selector) {
   }
 
   function sustituirVariables(texto,valores) {
-    const fragmentos = texto.split(patron).filter(Boolean).map(parte => ({
-      tipo: participante.test(parte) ? "jugador" : "texto",
-      valor: valores.get(parte) ?? parte
-    }));
+    const fragmentos = texto.split(patron).filter(Boolean).flatMap(parte => {
+      const valor = valores.get(parte) ?? parte;
+      if (parte==="{record_partida}" && Array.isArray(valor)) {
+        const lista = [];
+        valor.forEach((nombre,i)=>{
+          if (i) lista.push({tipo:"texto",valor:i===valor.length-1 ? " y " : ", "});
+          lista.push({tipo:"jugador",valor:nombre});
+        });
+        return lista;
+      }
+      return {tipo:participante.test(parte) ? "jugador" : "texto",valor};
+    });
     return {texto:fragmentos.map(p => p.valor).join(""),fragmentos};
   }
 
@@ -368,7 +385,7 @@ export function crearMotor(DATA, selector) {
     return siguienteCarta();
   }
 
-  function siguienteCarta(indice) {
+  function siguienteCarta(indice,memoria={}) {
     if (!mazos.length) throw new Error("No hay partida en curso.");
     const anticipado = activos.get(decidir?.efectos?.[indice-1]);
     if (decidir?.id) {
@@ -382,7 +399,7 @@ export function crearMotor(DATA, selector) {
     const [primero,...resultados] = cerrarEfectos(anticipado);
     if (primero) return {...primero,resultados};
     // Solo consumir una ronda cuando ya haya una nueva carta que mostrar.
-    const estado = disponibilidad();
+    const estado = disponibilidad(memoria);
     const proximo = nivelEnTurno(objetivo,progresivo,turno + 1);
     const opcion = seleccionar(proximo,estado.libre,turno + 1);
     if (!opcion) return elegirFin();
@@ -398,6 +415,7 @@ export function crearMotor(DATA, selector) {
     const traidor = carta.juego === "traidor" ? importesTraidor(sorteo) : null;
     const cantidad = traidor?.completo ?? sorteo;
     const nombres = asignarVariables(opcion,cantidad,estado);
+    if (carta.memoria) nombres.set("{record_partida}",memoria[carta.memoria]);
     const contenido = sustituirVariables(carta.texto,nombres);
     if (perfil === "acumulativo") {
       const limite = " Hasta " + formatoCastigo(tipo_castigo,nivel.max) + " en total por persona.";

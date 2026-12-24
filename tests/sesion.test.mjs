@@ -5,7 +5,7 @@ import "../js/mazo.js";
 import {crearMotor} from "../js/motor.js";
 import {crearEscenario} from "./escenarios.mjs";
 import {premios} from "../js/resumen.js";
-import {crearEstadisticas,registrarCarta,registrarResultado,registrarSalto,crearBloqueo,
+import {memoriaCaos,adaptarHotBeta,crearEstadisticas,registrarCarta,registrarEleccion,registrarResultado,registrarSalto,crearBloqueo,
   leerSesion,guardarSesion,borrarSesion} from "../js/sesion.js";
 
 const datos=leerCartas(readFileSync(new URL("../data/cartas.jsonc",import.meta.url),"utf8"));
@@ -236,4 +236,64 @@ test("el juicio incluye al defensor y al juez del detalle sin duplicar menciones
     assert.equal(p[rol],1);
     assert.equal(p.apariciones,1);
   }
+});
+
+test("Roast registra la elección del funeral, los piques y los saltos sin inventar votos",()=>{
+  for (const id of ["roast_048","roast_049","roast_050","roast_051","roast_052","roast_066"]) {
+    const m=crearMotor({...datos,cartas:[buscar(id)]});
+    m.iniciar({...config,categorias:["roast"]});
+    const c=m.siguienteCarta(), s=crearEstadisticas();
+    const contar=rol=>s.personas.reduce((total,p)=>total+(p[rol]??0),0);
+    registrarCarta(s,c,config.jugadores);
+    registrarCarta(s,c,config.jugadores);
+    if(c.opciones) {
+      registrarEleccion(s,c,1);
+      assert.equal(s.personas.find(p=>p.nombre===c.opciones[1]).hater,1);
+    }
+    if(c.id==="roast_048"||c.id==="roast_049") {
+      registrarCarta(s,m.siguienteCarta(1),config.jugadores);
+    }
+    const total=id==="roast_052"?0:["roast_051","roast_066"].includes(id)?2:1;
+    assert.equal(contar("hater"),total,id);
+    assert.equal(contar("objetivo"),total,id);
+    const salto=crearEstadisticas();
+    registrarCarta(salto,c,config.jugadores);
+    registrarSalto(salto,c,config.jugadores);
+    assert.ok(salto.personas.every(p=>!p.hater&&!p.objetivo));
+  }
+});
+
+test("Caos revela empates guardados y reinicia la ausencia al reaparecer",()=>{
+  const s=crearEstadisticas(), grupo=config.jugadores;
+  for(let turno=1;turno<=5;turno++) {
+    const j=grupo[turno===1?2:turno%2];
+    registrarCarta(s,{turno,tipo:"normal",fragmentos:[{tipo:"jugador",valor:j}],
+      familia:turno>3?"juicio":"otra",papeles:{acusado:[j]}},grupo);
+    if(turno<5) assert.deepEqual(memoriaCaos(s,grupo),{});
+  }
+  const respuestas=memoriaCaos(s,grupo);
+  assert.deepEqual(respuestas,{ausente:["Sara"],protagonista:["Ana","Leo"],juicio:["Ana","Leo"]});
+  for(const id of ["caos_053","caos_054","caos_055"]){
+    const m=crearMotor({...datos,cartas:[buscar(id)]}), cfg={...config,categorias:["caos"]};
+    m.iniciar(cfg);
+    const c=m.siguienteCarta(0,respuestas);
+    if(id==="caos_053"){
+      assert.match(c.texto,/Sara/);
+      const anterior=copia(s);
+      registrarCarta(anterior,{...c,turno:6},grupo);
+      assert.deepEqual(memoriaCaos(anterior,grupo).ausente,["Cris"]);
+    } else {
+      assert.doesNotMatch(c.texto,/Ana|Leo/);
+      m.restaurar(cfg,copia(m.exportar()));
+      assert.match(m.siguienteCarta().texto,/Ana y Leo/);
+    }
+  }
+});
+test("la beta descarta solo las pantallas y efectos Hot pendientes",()=>{
+  const s={config:{hot:"muy_hot"},motor:{activos:[["a",{}],["b",{}]]},pantalla:{id:"a"},resultados:[{id:"a_fin_4"},{id:"b"}]};
+  adaptarHotBeta(s,[{id:"a",hot:2},{id:"b",hot:0}]);
+  assert.equal(s.config.hot,"no");
+  assert.equal(s.pantalla,null);
+  assert.deepEqual(s.motor.activos,[["b",{}]]);
+  assert.deepEqual(s.resultados,[{id:"b"}]);
 });

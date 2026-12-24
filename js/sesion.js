@@ -1,3 +1,4 @@
+import { hotDisponible } from "./humor.js";
 export const CLAVE_PARTIDA = "flipp_partida_v1";
 const caducidad = 12 * 60 * 60 * 1000;
 
@@ -70,6 +71,7 @@ function sumar(s,nombre,campo,delta=1) {
 export function registrarEleccion(s,c,indice) {
   if (c?.tipo==="normal" && indice>0 && indice<c.opciones?.length) {
     sumar(s,c.opciones[indice],"elecciones");
+    if (c.familia==="despedida") sumar(s,c.opciones[indice],"hater");
   }
 }
 
@@ -110,6 +112,11 @@ function contarCarta(s,c,jugadores,delta) {
   for (const j of nombres) {
     const participante=persona(s,j);
     participante.apariciones+=delta;
+    if (delta>0) {
+      participante.anterior = participante.ultimaAparicion;
+      participante.ultimaAparicion = c.turno;
+    } else participante.ultimaAparicion = participante.anterior;
+    if (c.familia==="juicio" && c.papeles?.acusado?.includes(j)) sumar(s,j,"juicios",delta);
   }
   if (c.categoriaPrincipal==="virus" && c.juego!=="mision") {
     s.virus+=delta;
@@ -172,4 +179,35 @@ export function crearBloqueo() {
     }
   }
   return actualizar;
+}
+
+// Solo cuentan rondas ya jugadas y personas que siguen en la partida.
+export function memoriaCaos(s,jugadores) {
+  const respuestas = {};
+  if (s.rondas<5 || jugadores.length<3) return respuestas;
+  const grupo = jugadores.map(nombre=>({nombre,p:s.personas.find(p=>claveNombre(p.nombre)===claveNombre(nombre))}));
+  function record(id,medida,minimo) {
+    const max = Math.max(...grupo.map(({p})=>medida(p)));
+    if (max<minimo) return;
+    const ganadores = grupo.filter(({p})=>medida(p)===max).map(j=>j.nombre);
+    if (ganadores.length<grupo.length) respuestas[id]=ganadores;
+  }
+  record("ausente",p=>p?.ultimaAparicion ? s.rondas-p.ultimaAparicion : p?.apariciones===0 ? p.rondas : 0,3);
+  record("protagonista",p=>p?.apariciones ?? 0,2);
+  if (grupo.reduce((n,{p})=>n+(p?.juicios ?? 0),0)>=2) record("juicio",p=>p?.juicios ?? 0,1);
+  return respuestas;
+}
+
+// Un efecto ya sorteado conserva su texto aunque cambie la configuración.
+export function adaptarHotBeta(s,cartas) {
+  if (hotDisponible) return;
+  s.config.hot="no";
+  const hot = new Set(cartas.filter(c=>c.hot>0).map(c=>c.id));
+  const bloqueada = c=>c.hot>0 || hot.has(c.id?.split("_fin_")[0]);
+  s.motor.activos=s.motor.activos.filter(([id])=>!hot.has(id));
+  s.resultados=s.resultados.filter(c=>!bloqueada(c));
+  if (bloqueada(s.pantalla)) {
+    s.motor.decidir=null;
+    s.pantalla=null;
+  }
 }

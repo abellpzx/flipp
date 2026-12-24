@@ -1,6 +1,6 @@
 import { $, crear, fondos, rutaSimbolo, abrirDialogo, animar, pulso } from "./interfaz.js";
 import { tiposCastigo } from "./storage.js";
-import { nivelesHumor, nivelesHot } from "./humor.js";
+import { nivelesHumor, nivelesHot, hotDisponible } from "./humor.js";
 import { nivelesCastigo, turnosPorNivel, limitesCastigo, palabraCastigo, sugerirPlural, castigoPersonalizado } from "./castigos.js";
 
 // Los botones de futuras categorías no forman parte del mazo jugable.
@@ -23,7 +23,8 @@ const descripcion = {
   cultura_musica:"Preguntas sobre artistas, canciones y grupos.",
   cultura_cine:"Adivina títulos y recuerda personajes de películas y series.",
   cultura_deportes:"Preguntas sobre deportes, competiciones y deportistas.",
-  caos:"Giros inesperados que cambian lo que ocurre en la partida.",
+  caos:"Juegos colectivos de reflejos, coordinación y confusión.",
+  roast:"Pullas y verdades que nadie te ha pedido. Aquí pilláis todos.",
   especial:"Minijuegos, decisiones secretas y retos con reglas propias.",
   castigo_maximo:"Cartas de castigo máximo que pueden aparecer en intensidad Fuerte o Hardcore."
 };
@@ -164,7 +165,7 @@ export function prepararAjustes(DATA,{ajustes,disponibles,guardar,jugadores},men
       ["Retos y juegos","accion","mimica","tabu","duelo"],
       ["Efectos","virus","regla_global"],
       ["Cultura y trivial","cultura_general","cultura_musica","cultura_cine","cultura_deportes"],
-      ["Descontrol","caos","especial"],
+      ["Descontrol","caos","roast","especial"],
       ["Personalizadas","cartas_personalizadas"]
     ];
     for (const [titulo,...ids] of grupos) {
@@ -286,6 +287,13 @@ export function prepararAjustes(DATA,{ajustes,disponibles,guardar,jugadores},men
   escala("cantidadCastigo","cantidad_castigo",intensidades,$("ayudaProgresivo"),actualizarProgresivo);
   selectorTipo();
   escala("humor","humor",nivelesHumor,$("ayudaHumor"),nivel=>humor[nivel.id]);
+  if (!hotDisponible) {
+    const campo = $("hot").closest("fieldset");
+    campo.disabled = true;
+    campo.querySelector("legend").textContent = "Nivel Hot · Próximamente";
+    campo.querySelector(".explicacion").textContent = "Desactivado durante la beta.";
+    ajustes.hot = "no";
+  }
   escala("hot","hot",nivelesHot,$("ayudaHot"),nivel=>hot[nivel.id]);
   mostrarCategorias();
   resumen();

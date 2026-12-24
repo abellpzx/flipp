@@ -1,6 +1,6 @@
-import { crearEstadisticas, registrarCarta, registrarResultado, registrarEleccion, registrarSalto, crearBloqueo,
+import { adaptarHotBeta, memoriaCaos, crearEstadisticas, registrarCarta, registrarResultado, registrarEleccion, registrarSalto, crearBloqueo,
   leerSesion, guardarSesion, borrarSesion } from "./sesion.js";
-import { crearPreferencias } from "./storage.js";
+import { crearPreferencias, separarRoast } from "./storage.js";
 import { maxJugadores } from "./jugadores.js";
 import { montarJuego, reglasTraidor } from "./juegos.js";
 import { esperaPantalla } from "./equilibrado.js";
@@ -13,7 +13,7 @@ import { prepararPausa } from "./pausa.js";
 import { mostrarResumen } from "./finPartida.js";
 
 const subcategorias = {
-  juicio:"El juicio", sincronizados:"Sincronizados", roast:"Roast", herencia:"La herencia",
+  juicio:"El juicio", sincronizados:"Sincronizados", roast:"Roast", senala:"Señala al culpable", herencia:"La herencia",
   mision:"Misión secreta", traidor:"El traidor", sacrificio:"El sacrificio", bomba:"Bomba",
   casino:"Casino", mimica:"Mímica", tabu:"Tabú"
 };
@@ -47,6 +47,7 @@ const instrucciones = {
     "La defensa tiene 15 segundos para inventar una excusa.",
     "El juez decide si absuelve o condena. Solo paga la persona acusada si hay condena."
   ],
+  senala:["Señalad a otra persona a la vez. Si hay empate en cabeza, la penalización se aplica a cada persona empatada."],
   roast:[
     "Improvisa una pulla sobre la persona de la carta siguiendo el tema.",
     "El público decide si ha tenido gracia. Si no le convences, te toca a ti."
@@ -240,6 +241,9 @@ export function iniciarInterfaz(DATA, motor) {
   function prepararAyuda(datos) {
     const clave = datos.subcategoria;
     let pasos = instrucciones[clave === "casino" ? datos.juego : clave];
+    if (clave === "roast" && jugadores.length===2) {
+      pasos = ["Improvisa una pulla sobre la otra persona. Si no consigues que se ría, te toca a ti."];
+    }
     if (clave === "traidor") {
       pasos = ["Decidid por separado y en privado. Revelad ambas decisiones al grupo al final.",...reglasTraidor(datos)];
     }
@@ -356,7 +360,7 @@ export function iniciarInterfaz(DATA, motor) {
       if (resultados.length) {
         mostrarCarta(resultados.shift());
       } else {
-        const datos = descartar ? motor.saltarCarta(pantallaActual) : motor.siguienteCarta(eleccion);
+        const datos = descartar ? motor.saltarCarta(pantallaActual) : motor.siguienteCarta(eleccion,memoriaCaos(stats,jugadores));
         if (descartar) registrarSalto(stats,pantallaActual,estadoJuego.grupo ?? jugadores);
         else registrarEleccion(stats,pantallaActual,eleccion);
         resultados = datos.resultados;
@@ -406,7 +410,7 @@ export function iniciarInterfaz(DATA, motor) {
     $("nombreJugador").blur();
     guardar();
     try {
-      if (sesion) motor.restaurar(sesion.config,sesion.motor,[sesion.pantalla,...sesion.resultados]);
+      if (sesion) motor.restaurar(sesion.config,sesion.motor,[sesion.pantalla,...sesion.resultados].filter(Boolean));
       else motor.iniciar({jugadores,...ajustes});
     }
     catch (error) {
@@ -433,6 +437,7 @@ export function iniciarInterfaz(DATA, motor) {
       return;
     }
     resultados=sesion.resultados;
+    if (!sesion.pantalla) return avanzar();
     mostrarCarta(sesion.pantalla,sesion);
     actualizarControles();
     guardarPartida();
@@ -519,6 +524,8 @@ export function iniciarInterfaz(DATA, motor) {
     $("recuperar").onclick=()=>{
       aviso.close();
       try {
+        adaptarHotBeta(sesion,DATA.cartas);
+        separarRoast(sesion.config);
         const {jugadores:grupo,...opciones}=sesion.config;
         jugadores.splice(0,jugadores.length,...grupo);
         Object.assign(ajustes,opciones);

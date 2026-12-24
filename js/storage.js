@@ -1,5 +1,5 @@
 import { nivelCastigo, castigoPersonalizado } from "./castigos.js";
-import { nivelHumor, nivelesHot } from "./humor.js";
+import { nivelHumor, nivelesHot, hotDisponible } from "./humor.js";
 import { maxJugadores, limpiarNombre as limpiar } from "./jugadores.js";
 
 export const CLAVE_STORAGE = "flipp_fase1_configuracion_v1";
@@ -10,6 +10,15 @@ export const tiposCastigo = [
   {id:"trago", nombre:"Tragos"},
   {id:"personalizado", nombre:"Personalizado"}
 ];
+
+// Antes de la separación, activar Caos incluía también los roasts.
+export function separarRoast(config) {
+  if (!config.roastSeparado && Array.isArray(config.categorias) &&
+      config.categorias.includes("caos") && !config.categorias.includes("roast")) {
+    config.categorias = [...config.categorias,"roast"];
+  }
+  config.roastSeparado = true;
+}
 
 export function crearPreferencias(DATA) {
   const jugadores = [];
@@ -27,6 +36,7 @@ export function crearPreferencias(DATA) {
   }
   const jugables = new Set(DATA.cartas.map(c => c.categorias[0]));
   const disponibles = Object.keys(DATA.categorias).filter(id => jugables.has(id) && id !== "castigo_maximo");
+  if (Array.isArray(datos.categorias) && disponibles.includes("roast")) separarRoast(datos);
   const previas = Array.isArray(datos.categorias) ? datos.categorias : null;
   const categorias = disponibles.filter(id => !previas || previas.includes(id));
   // Antes Hot era una categoría y podía ser la única seleccionada.
@@ -34,6 +44,7 @@ export function crearPreferencias(DATA) {
   const personalizado = castigoPersonalizado(datos.personalizado);
   const intensidad = nivelCastigo(datos.cantidad_castigo).id;
   const ajustes = {
+    roastSeparado:true,
     categorias,
     cantidad_castigo:intensidad,
     progresivo:intensidad !== "suave" && datos.progresivo === true,
@@ -41,7 +52,7 @@ export function crearPreferencias(DATA) {
     tipo_castigo:datos.tipo_castigo === "personalizado" && personalizado
       ? "personalizado" : datos.tipo_castigo === "trago" ? "trago" : "castigo",
     humor:nivelHumor(datos.humor).id,
-    hot:nivelesHot.find(n => n.id === datos.hot)?.id ?? (previas?.includes("hot") ? "muy_hot" : "no")
+    hot:hotDisponible ? nivelesHot.find(n => n.id === datos.hot)?.id ?? (previas?.includes("hot") ? "muy_hot" : "no") : "no"
   };
 
   function guardar() {
