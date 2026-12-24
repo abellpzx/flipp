@@ -555,8 +555,7 @@ dialog {
 #dialogoEfectos button {background:transparent;width:44px;height:44px;border-radius:50%;font-size:26px}
 #listaEfectos {padding-right:6px}
 #listaEfectos ul {list-style:none}
-#listaEfectos .cabeceraRegla {display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--tema)}
-#listaEfectos .cabeceraRegla button {width:auto;padding:0 10px;font-size:14px;color:var(--texto);border-radius:12px;background:var(--superficie)}
+#listaEfectos .cabeceraRegla {display:block;margin-bottom:5px;color:var(--tema)}
 #listaEfectos h3 {margin-top:12px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--tema)}
 #listaEfectos li {padding:10px 0;overflow-wrap:anywhere;font-size:clamp(16px,4.6dvmin,21px);line-height:1.35;font-weight:650}
 #listaEfectos li+li {border-top:1px solid var(--borde)}

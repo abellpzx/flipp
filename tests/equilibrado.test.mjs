@@ -256,7 +256,7 @@ test("familias, carga e incompatibilidades se aplican en ambos sentidos",()=>{
   assert.equal(m.siguienteCarta().id,base.id);
 });
 
-test("se conservan tres reglas tras recargar y se puede retirar una sin consumir turno",()=>{
+test("al recargar se conservan las tres reglas hasta su cierre automático",()=>{
   const ids=["regla_global_097","regla_global_085","regla_global_002"];
   const cartas=[base,...ids.map((id,i)=>fija(id,i+1,10)),fija("regla_global_111",4,10)];
   const m=partida(cartas);
@@ -266,9 +266,14 @@ test("se conservan tres reglas tras recargar y se puede retirar una sin consumir
   const nuevo=partida([base,...ids.map(buscar),fija("regla_global_111",4,10)]);
   nuevo.restaurar(config,estado);
   assert.equal(nuevo.siguienteCarta().id,base.id);
-  assert.deepEqual(nuevo.terminarRegla(ids[1]).map(e=>e.id),[ids[0],ids[2]]);
-  assert.equal(nuevo.exportar().turno,4);
-  assert.equal(nuevo.siguienteCarta().efectosVisibles.length,2);
+  for(let turno=5;turno<=10;turno++){
+    const c=nuevo.siguienteCarta();
+    assert.equal(c.turno,turno);
+    assert.deepEqual(c.efectosVisibles.map(e=>e.id),ids);
+  }
+  const cierre=nuevo.siguienteCarta();
+  assert.equal(cierre.id,ids[0]+"_fin_10");
+  assert.deepEqual(cierre.efectosVisibles.map(e=>e.id),ids.slice(1));
 });
 
 test("los límites por persona y por grupo se mantienen en partidas largas de efectos",t=>{

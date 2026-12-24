@@ -20,9 +20,9 @@ const subcategorias = {
 
 const instrucciones = {
   regla_global:[
-    "Pueden coincidir hasta tres reglas. Consulta los efectos activos para verlas o terminar una.",
+    "Pueden coincidir hasta tres reglas. Consulta los efectos activos para verlas.",
     "Si hay conflicto, manda la carta actual, después el Virus o misión y luego la regla global. Las normas inventadas van al final.",
-    "Una misma acción solo se penaliza una vez. Cumplir un castigo no provoca otro. Respeta el máximo por persona de cada regla."
+    "Una misma acción solo se penaliza una vez. Cumplir un castigo no provoca otro."
   ],
   mimica:[
     "Solo quienes actúan pueden ver la pista. Al abrirla empieza el tiempo.",
@@ -229,29 +229,13 @@ export function iniciarInterfaz(DATA, motor) {
       const grupo = crear("section");
       grupo.style.setProperty("--tema",DATA.categorias[id].color);
       const items = crear("ul");
-      for (const {texto,fragmentos,rondas,id:clave,titulo:nombre,familia} of activos) {
+      for (const {texto,fragmentos,rondas,titulo:nombre,familia} of activos) {
         const item = crear("li");
         const regla = crear("div");
         escribirDestacados(regla,texto,fragmentos);
         if (id==="regla_global") {
           const iconos = {bebida:"🥂",musica:"🎧",convivencia:"🚪",lenguaje:"💬",comportamiento:"🎭",autoridad:"👑",castigos:"⚖️"};
-          const cabecera = crear("div","cabeceraRegla");
-          cabecera.append(crear("strong","",(iconos[familia] ?? "⚖️")+" "+(nombre ?? "Regla global")));
-          if (clave && pantallaActual.tipo!=="limite") {
-            const fin = crear("button","","Finalizar");
-            fin.type = "button";
-            fin.setAttribute("aria-label","Finalizar "+nombre);
-            fin.onclick = () => {
-              const restantes = motor.terminarRegla(clave);
-              for (const pantalla of [pantallaActual,...resultados]) pantalla.efectosVisibles = restantes;
-              actualizarEfectos(restantes);
-              guardarPartida();
-              if (restantes.length) mostrarEfectos(restantes);
-              else efectos.close();
-            };
-            cabecera.append(fin);
-          }
-          item.append(cabecera,regla);
+          item.append(crear("strong","cabeceraRegla",(iconos[familia] ?? "⚖️")+" "+(nombre ?? "Regla global")),regla);
         } else item.append(regla,crear("small","",rondas === 1 ? "Última ronda" : "Quedan " + rondas + " rondas"));
         items.append(item);
       }
@@ -263,8 +247,12 @@ export function iniciarInterfaz(DATA, motor) {
   }
 
   function prepararAyuda(datos) {
-    const clave = datos.categoriaPrincipal==="regla_global" && datos.tipo==="normal" && !datos.soloReglas ? "regla_global" : datos.subcategoria;
+    const clave = datos.categoriaPrincipal==="regla_global" && datos.tipo==="normal" ? "regla_global" : datos.subcategoria;
     let pasos = instrucciones[clave === "casino" ? datos.juego : clave];
+    if (clave==="regla_global") {
+      if (datos.soloReglas) pasos = ["Cada nueva regla sustituye a la anterior.",pasos.at(-1)];
+      if (datos.limiteRegla) pasos = [...pasos,"Cada persona puede recibir como máximo " + datos.limiteRegla + " mientras dure esta regla."];
+    }
     if (clave === "roast" && jugadores.length===2) {
       pasos = ["Improvisa una pulla sobre la otra persona. Si no consigues que se ría, te toca a ti."];
     }
@@ -330,7 +318,7 @@ export function iniciarInterfaz(DATA, motor) {
     const rotulo = $("etiquetaCarta");
     rotulo.classList.toggle("subcategoria",especial || !!nombre);
     let etiqueta = cierre ? datos.etiqueta : nombre || (especial ? "Juegos mentales" : "");
-    if (!cierre && datos.categoriaPrincipal==="regla_global" && datos.tipo==="normal" && !datos.soloReglas) etiqueta = datos.etiqueta;
+    if (datos.categoriaPrincipal==="regla_global" && datos.tipo==="normal") etiqueta = datos.etiqueta;
     if (cierre && !especial && !nombre) etiqueta = "ϟ " + etiqueta;
     $("cabeceraCarta").hidden = !etiqueta;
     rotulo.textContent = etiqueta;

@@ -72,9 +72,15 @@ test("Hacienda y los fallos repetidos reducen la cantidad y anuncian el tope por
     const max = [3,5,7,9][i];
     for (let n=0;n<3;n++) {
       const c = motor.siguienteCarta();
-      if (n===2) assert.ok(c.texto.includes(["1 reto","2 retos","3 retos","4 retos"][i]));
-      else assert.match(c.texto,i<2 ? /\b1 reto\b/ : /\b2 retos\b/);
-      assert.ok(c.texto.endsWith("Hasta "+max+" retos en total por persona."));
+      if (n===2) {
+        assert.ok(c.texto.includes(["1 reto","2 retos","3 retos","4 retos"][i]));
+        assert.equal(c.limiteRegla,max+" retos");
+        assert.doesNotMatch(c.texto,/en total por persona/);
+        assert.equal(c.efectosVisibles.find(e=>e.id===c.id).texto,c.texto);
+      } else {
+        assert.match(c.texto,i<2 ? /\b1 reto\b/ : /\b2 retos\b/);
+        assert.ok(c.texto.endsWith("Hasta "+max+" retos en total por persona."));
+      }
       assert.equal(c.fragmentos.map(f=>f.valor).join(""),c.texto);
     }
     const finRegla = motor.siguienteCarta();

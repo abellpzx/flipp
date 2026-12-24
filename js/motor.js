@@ -374,11 +374,6 @@ export function crearMotor(DATA, selector) {
     return visibles;
   }
 
-  function terminarRegla(id) {
-    if (!decidir?.efectos && reglasPorId.has(id)) activos.delete(id);
-    return efectosVisibles();
-  }
-
   // El grupo solo puede terminar virus ordinarios y reglas, nunca misiones.
   function elegirFin() {
     const opciones = [...activos.values()].filter(e => e.publico);
@@ -446,7 +441,9 @@ export function crearMotor(DATA, selector) {
     const nombres = asignarVariables(opcion,cantidad,estado);
     if (carta.memoria) nombres.set("{record_partida}",memoria[carta.memoria]);
     const contenido = sustituirVariables(carta.texto,nombres);
-    if (perfil === "acumulativo") {
+    if (perfil === "acumulativo" && categoriaPrincipal === "regla_global") {
+      contenido.limiteRegla = formatoCastigo(tipo_castigo,nivel.max);
+    } else if (perfil === "acumulativo") {
       const limite = " Hasta " + formatoCastigo(tipo_castigo,nivel.max) + " en total por persona.";
       contenido.texto += limite;
       contenido.fragmentos.push({tipo:"texto",valor:limite});
@@ -506,6 +503,16 @@ export function crearMotor(DATA, selector) {
     return {turno,decidir,ultima:[...ultima],activos:[...activos],curados:[...recienCurados],colas};
   }
 
+  // Las sesiones anteriores guardaban el límite como último fragmento de la regla.
+  function separarLimiteRegla(regla) {
+    const ultimo = regla?.fragmentos?.at(-1);
+    const coincidencia = ultimo?.valor?.match(/^ Hasta (.+) en total por persona\.$/);
+    if (!coincidencia || !regla.texto.endsWith(ultimo.valor)) return;
+    regla.limiteRegla = coincidencia[1];
+    regla.texto = regla.texto.slice(0,-ultimo.valor.length);
+    regla.fragmentos = regla.fragmentos.slice(0,-1);
+  }
+
   function restaurar(config,estado,pantallas=[]) {
     iniciar(config);
     turno = estado.turno;
@@ -513,9 +520,15 @@ export function crearMotor(DATA, selector) {
     decidir = estado.decidir;
     for (const [j,t] of estado.ultima) ultima.set(j,t);
     for (const j of estado.curados) recienCurados.add(j);
-    for (const [id,e] of estado.activos) activos.set(id,e);
+    for (const [id,e] of estado.activos) {
+      if (e.publico?.categoria==="regla_global") separarLimiteRegla(e.publico);
+      activos.set(id,e);
+    }
     // Los guardados anteriores no incluían las misiones en la lista visible.
-    for (const pantalla of pantallas) pantalla.efectosVisibles = efectosVisibles();
+    for (const pantalla of pantallas) {
+      if (pantalla.categoriaPrincipal==="regla_global") separarLimiteRegla(pantalla);
+      pantalla.efectosVisibles = efectosVisibles();
+    }
     const grupos = new Map(variantes());
     for (const [id,anterior,filas] of estado.colas) {
       const v = grupos.get(id);
@@ -554,5 +567,5 @@ export function crearMotor(DATA, selector) {
     }
     return pantalla;
   }
-  return Object.freeze({iniciar,siguienteCarta,saltarCarta,terminarRegla,finalizar,exportar,restaurar,cambiarJugadores});
+  return Object.freeze({iniciar,siguienteCarta,saltarCarta,finalizar,exportar,restaurar,cambiarJugadores});
 }
