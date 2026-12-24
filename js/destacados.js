@@ -1,6 +1,23 @@
 // El mazo usa «15 s» para los plazos de juego y escribe las duraciones narrativas con palabras.
 const patron = /\b(?:(\d+ +s)|\d+ +(\p{L}+)|castigo máximo)(?![\p{L}\d_])/giu;
+const cifra = String.raw`[+-]?\d+(?:[.,]\d+)*`;
+const unidad = /(?:\p{Sc}|[%‰]|°[CF]?|(?:euros?|dólares?|céntimos?|segundos?|minutos?|horas?|días?|semanas?|mes(?:es)?|años?|metros?|centímetros?|kilómetros?|kilos?|litros?|km\/h|m\/s|[kcm]?m[²³]?|kg|mg|g|ml|cl|l|ms|s|min|h|kcal|MB|GB)(?![\p{L}\d_]))/iu;
+const medida = String.raw`(?:\p{Sc}[ \t]*${cifra}|${cifra}[ \t]*${unidad.source})`;
+const antesDeCierre = /[\p{L}\p{M}\d]+(?=[ \t]*[.,;:!?…»”’)\]}]+(?:\s|$))/u;
+const grupos = new RegExp(`${medida}|${antesDeCierre.source}`,"giu");
 const svg = "http://www.w3.org/2000/svg";
+
+// Reutilizar la agrupación de signos sin añadir color ni iconos al texto normal.
+function agregarTexto(destino,texto) {
+  let inicio = 0;
+  for (const match of texto.matchAll(grupos)) {
+    const tramo = document.createElement("span");
+    tramo.textContent = match[0];
+    destino.append(texto.slice(inicio,match.index),tramo);
+    inicio = match.index + match[0].length;
+  }
+  destino.append(texto.slice(inicio));
+}
 
 function destacarTexto(destino,texto,unidades) {
   let inicio = 0;
@@ -17,10 +34,11 @@ function destacarTexto(destino,texto,unidades) {
     const etiqueta = document.createElement("span");
     etiqueta.textContent = match[0];
     marca.append(icono,etiqueta);
-    destino.append(texto.slice(inicio,match.index),marca);
+    agregarTexto(destino,texto.slice(inicio,match.index));
+    destino.append(marca);
     inicio = match.index + match[0].length;
   }
-  destino.append(texto.slice(inicio));
+  agregarTexto(destino,texto.slice(inicio));
 }
 
 export function crearDestacador(personalizado) {
