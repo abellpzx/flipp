@@ -64,7 +64,7 @@ test("Hacienda y los fallos repetidos reducen la cantidad y anuncian el tope por
   t.mock.method(Math,"random",()=>0.999);
   const cartas = ["caos_008","virus_053","regla_global_004","regla_global_003","especial_021","especial_020"]
     .map((id,i)=>({...buscar(id),turnoFijo:i+1}));
-  // La segunda regla solo puede entrar después de finalizar la primera.
+  // Forzar el cierre antes de la siguiente regla para comprobar el orden.
   cartas[2].duracion = 1;
   const motor = crearEscenario({...datos,cartas:[basica,...cartas]});
   for (const [i,id] of niveles.entries()) {
@@ -72,14 +72,15 @@ test("Hacienda y los fallos repetidos reducen la cantidad y anuncian el tope por
     const max = [3,5,7,9][i];
     for (let n=0;n<3;n++) {
       const c = motor.siguienteCarta();
-      assert.match(c.texto,i<2 ? /\b1 reto\b/ : /\b2 retos\b/);
+      if (n===2) assert.ok(c.texto.includes(["1 reto","2 retos","3 retos","4 retos"][i]));
+      else assert.match(c.texto,i<2 ? /\b1 reto\b/ : /\b2 retos\b/);
       assert.ok(c.texto.endsWith("Hasta "+max+" retos en total por persona."));
       assert.equal(c.fragmentos.map(f=>f.valor).join(""),c.texto);
     }
     const finRegla = motor.siguienteCarta();
     assert.equal(finRegla.etiqueta,"FIN DE REGLA");
     assert.equal(finRegla.turno,3);
-    assert.ok(motor.siguienteCarta().texto.includes([2,3,4,5][i]+" retos"));
+    assert.ok(motor.siguienteCarta().texto.includes(["1 reto","2 retos","3 retos","4 retos"][i]));
     assert.equal(motor.siguienteCarta().penalizacion,max+" retos");
     assert.equal(motor.siguienteCarta().limiteBote,max);
   }

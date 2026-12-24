@@ -131,5 +131,14 @@ globalThis.leerCartas = function leerCartas(fuente, inspeccionar) {
     if (c.textoSoloReglas) revisarTexto(c,c.textoSoloReglas);
     ids.add(c.id);
   }
+  const familias = new Set(["bebida","musica","convivencia","lenguaje","comportamiento","autoridad","castigos"]);
+  for (const c of datos.cartas) {
+    if (c.categorias[0] !== "regla_global") continue;
+    if (!familias.has(c.familia) || !texto(c.titulo) || ![1,2,3].includes(c.carga) ||
+        (c.incompatibles !== undefined && (!Array.isArray(c.incompatibles) ||
+          c.incompatibles.some(id=>id===c.id || !ids.has(id))))) {
+      throw new Error("Revisa la familia, carga o incompatibilidades de " + c.id);
+    }
+  }
   return datos;
 };

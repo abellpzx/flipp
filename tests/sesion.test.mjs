@@ -53,7 +53,7 @@ test("los papeles de autoridad cuentan para el premio a partir de tres aparicion
 
 test("saltar cancela la carta actual y conserva los efectos anteriores sin inventar resultados",()=>{
   for (const id of ["virus_001","virus_066","accion_002","especial_021","especial_014","especial_008","cultura_general_016"]) {
-    const m=partida("regla_global_002",id);
+    const m=partida("regla_global_085",id);
     const s=crearEstadisticas();
     registrarCarta(s,m.siguienteCarta(),config.jugadores);
     const antes=copia(s);
@@ -64,7 +64,7 @@ test("saltar cancela la carta actual y conserva los efectos anteriores sin inven
     assert.deepEqual(nueva.efectosVisibles.map(e=>e.categoria),["regla_global"]);
     registrarSalto(s,carta,config.jugadores);
     assert.equal(nueva.turno,3);
-    assert.deepEqual(m.exportar().activos.map(([id])=>id),["regla_global_002"]);
+    assert.deepEqual(m.exportar().activos.map(([id])=>id),["regla_global_085"]);
     assert.equal(m.exportar().decidir,null);
     assert.equal(s.rondas,2);
     assert.equal(s.virus+s.traiciones+s.bombas+s.misiones,0);

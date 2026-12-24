@@ -10,6 +10,7 @@ export function crearMotor(DATA, selector) {
   let objetivo, progresivo, nivel, mazoExtra, soloReglas;
   const seleccionar = selector ? selector(extraerCarta) : extraerCarta;
   const activos = new Map();
+  const reglasPorId = new Map(DATA.cartas.filter(c=>c.categorias[0]==="regla_global").map(c=>[c.id,c]));
   const ultima = new Map();
   const recienCurados = new Set();
   const tokens = new WeakMap();
@@ -140,23 +141,33 @@ export function crearMotor(DATA, selector) {
   // Calcular una sola vez por reparto las plazas y las personas disponibles.
   function disponibilidad(memoria={}) {
     const virus = new Set(), misiones = new Set();
-    let totalVirus = 0, reglas = 0;
+    const familias = new Set(), vetos = new Set();
+    let totalVirus = 0, reglas = 0, carga = 0;
     for (const e of activos.values()) {
       if (e.juego === "mision") misiones.add(e.afectados[0]);
       else if (e.categorias[0] === "virus") {
         totalVirus++;
         for (const nombre of e.afectados) virus.add(nombre);
-      } else if (e.categorias[0] === "regla_global") reglas++;
+      } else if (e.categorias[0] === "regla_global") {
+        const regla = reglasPorId.get(e.id);
+        reglas++;
+        familias.add(regla?.familia);
+        carga += regla?.carga ?? 3;
+        for (const id of regla?.incompatibles ?? []) vetos.add(id);
+      }
     }
     const n = jugadores.length;
     function libre({carta}) {
       if (carta.memoria && !memoria[carta.memoria]) return false;
-      if (activos.has(carta.id)) return false;
+      if (activos.has(carta.id) || vetos.has(carta.id)) return false;
       if (carta.juego === "mision") return misiones.size < equilibrio.maxMisiones(n);
       if (carta.categorias[0] === "virus") {
         return totalVirus < equilibrio.maxVirus(n) && n - virus.size >= (carta.afectados ?? 1);
       }
-      return carta.categorias[0] !== "regla_global" || reglas < equilibrio.maxReglas;
+      if (carta.categorias[0] !== "regla_global") return true;
+      return reglas < equilibrio.maxReglas && !familias.has(carta.familia) &&
+        carga + carta.carga <= equilibrio.cargaMaxima &&
+        !carta.incompatibles?.some(id=>activos.has(id));
     }
     return {libre,virus,misiones};
   }
@@ -290,7 +301,16 @@ export function crearMotor(DATA, selector) {
 
   function registrarEfecto(carta,nombres,contenido) {
     if (soloReglas || !carta.textoFin) return;
-    const duracion = resolverDuracion(carta.duracion);
+    let duracion = resolverDuracion(carta.duracion);
+    if (carta.categorias[0]==="regla_global" && Array.isArray(carta.duracion)) {
+      // Repartir los cierres sin salir del intervalo de la carta.
+      const ocupadas = new Set([...activos.values()].filter(e=>reglasPorId.has(e.id)).map(e=>e.hasta-turno+1));
+      if (ocupadas.has(duracion)) {
+        const libres = [];
+        for (let d=carta.duracion[0]; d<=carta.duracion[1]; d++) if (!ocupadas.has(d)) libres.push(d);
+        if (libres.length) duracion = libres[entero(0,libres.length-1)];
+      }
+    }
     if (!duracion) return;
     const etiquetaFin = carta.etiquetaFin || (
       carta.categorias.includes("virus") ? "FIN DE VIRUS" :
@@ -310,6 +330,7 @@ export function crearMotor(DATA, selector) {
     }
     // Conservar solo la parte pública, sin volver a sortear jugadores ni castigos.
     const categoria = carta.categorias[0];
+    if (categoria === "regla_global") reglasPorId.set(carta.id,carta);
     if ((categoria === "virus" && carta.juego !== "mision") || categoria === "regla_global") {
       efecto.publico = {categoria, texto:contenido.texto, fragmentos:contenido.fragmentos};
     }
@@ -345,9 +366,17 @@ export function crearMotor(DATA, selector) {
         const aviso = " tiene una misión secreta.";
         visibles.push({categoria:"virus",rondas,texto:nombre + aviso,
           fragmentos:[{tipo:"jugador",valor:nombre},{tipo:"texto",valor:aviso}]});
-      } else if (e.publico) visibles.push({...e.publico,rondas});
+      } else if (e.publico) {
+        const regla = reglasPorId.get(e.id);
+        visibles.push({...e.publico,rondas,...(regla ? {id:e.id,titulo:regla.titulo,familia:regla.familia} : {})});
+      }
     }
     return visibles;
+  }
+
+  function terminarRegla(id) {
+    if (!decidir?.efectos && reglasPorId.has(id)) activos.delete(id);
+    return efectosVisibles();
   }
 
   // El grupo solo puede terminar virus ordinarios y reglas, nunca misiones.
@@ -360,7 +389,7 @@ export function crearMotor(DATA, selector) {
       categoriaPrincipal:opciones[0].publico.categoria, color:DATA.categorias[opciones[0].publico.categoria].color,
       texto:"Todos los efectos disponibles están en juego. Elegid uno para terminarlo y seguir jugando.",
       opciones:["Finalizar efecto",...opciones.map(e => e.publico.categoria === "regla_global"
-        ? "Regla global" : "Virus · " + e.afectados.join(" y "))],
+        ? reglasPorId.get(e.id)?.titulo ?? "Regla global" : "Virus · " + e.afectados.join(" y "))],
       efectosVisibles:efectosVisibles()
     };
   }
@@ -525,5 +554,5 @@ export function crearMotor(DATA, selector) {
     }
     return pantalla;
   }
-  return Object.freeze({iniciar,siguienteCarta,saltarCarta,finalizar,exportar,restaurar,cambiarJugadores});
+  return Object.freeze({iniciar,siguienteCarta,saltarCarta,terminarRegla,finalizar,exportar,restaurar,cambiarJugadores});
 }

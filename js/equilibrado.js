@@ -3,7 +3,8 @@ export const equilibrio = {
   candidatos:2,
   maxVirus:n => Math.floor(n / 2) + 1,
   maxMisiones:n => Math.ceil(n / 2),
-  maxReglas:1,
+  maxReglas:3,
+  cargaMaxima:6,
   variantes:{normal:80, mision:20},
   especiales:{normal:1, bomba:1, casino:1}
 };

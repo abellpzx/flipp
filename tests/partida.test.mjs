@@ -81,7 +81,7 @@ test("Virus incluye al titular de la misión sin revelar el objetivo ni los giro
   const buscar = id => datos.cartas.find(c => c.id === id);
   const motor = partida([
     {...buscar("virus_001"),duracion:4},
-    {...buscar("regla_global_002"),duracion:3},
+    {...buscar("regla_global_085"),duracion:3},
     {...buscar("virus_066"),duracion:5},
     {...buscar("accion_001"),duracion:3}
   ]);

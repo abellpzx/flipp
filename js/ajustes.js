@@ -18,7 +18,7 @@ const descripcion = {
   tabu:"Da pistas sin usar las palabras prohibidas.",
   duelo:"Enfréntate a otro jugador en una prueba.",
   virus:"Efectos y misiones secretas que afectan a uno o varios jugadores durante varias rondas.",
-  regla_global:"Todo el grupo sigue una regla mientras esté activa.",
+  regla_global:"Hasta tres reglas compatibles durante 4 a 10 rondas. Si solo jugáis con reglas, cada una sustituye a la anterior.",
   cultura_general:"Pon a prueba tus conocimientos sobre temas variados.",
   cultura_musica:"Preguntas sobre artistas, canciones y grupos.",
   cultura_cine:"Adivina títulos y recuerda personajes de películas y series.",

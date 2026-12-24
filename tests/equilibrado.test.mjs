@@ -223,6 +223,54 @@ test("al saturarse solo los efectos, el grupo elige un cierre público sin avanz
   assert.equal(m.siguienteCarta().turno,3);
 });
 
+test("las reglas son neutras y conservan sus siete familias en todos los niveles",()=>{
+  const reglas=datos.cartas.filter(c=>c.categorias[0]==="regla_global");
+  assert.equal(reglas.length,40);
+  assert.equal(new Set(reglas.map(c=>c.familia)).size,7);
+  for(const regla of reglas){
+    assert.equal(regla.humor,0);
+    assert.deepEqual(regla.duracion,[4,10]);
+    assert.doesNotMatch(regla.texto,/\{cantidad_castigo\}/);
+    if(regla.perfilCastigo==="acumulativo") assert.match(regla.texto,/\{castigo_bajo\}/);
+  }
+  for(const humor of ["basica","gamberra","sin_filtro","cancelable"]){
+    const m=partida(reglas,{categorias:["regla_global"],humor});
+    const ciclo=Array.from({length:40},()=>m.siguienteCarta());
+    assert.equal(new Set(ciclo.map(c=>c.id)).size,40);
+    assert(ciclo.every(c=>c.humor===0));
+  }
+});
+
+test("familias, carga e incompatibilidades se aplican en ambos sentidos",()=>{
+  for(const par of [["085","090"],["002","158"],["142","153"],["025","093"],["021","virus_006"],["002","virus_001"]]){
+    const ids=par.map(id=>id.startsWith("virus")?id:"regla_global_"+id);
+    for(const [a,b] of [ids,[...ids].reverse()]){
+      const m=partida([base,fija(a,1),fija(b,2)]);
+      assert.equal(m.siguienteCarta().id,a);
+      assert.equal(m.siguienteCarta().id,base.id);
+    }
+  }
+  const m=partida([base,fija("regla_global_002",1),fija("regla_global_001",2),fija("regla_global_097",3)]);
+  assert.equal(m.siguienteCarta().efectosVisibles.length,1);
+  assert.equal(m.siguienteCarta().efectosVisibles.length,2);
+  assert.equal(m.siguienteCarta().id,base.id);
+});
+
+test("se conservan tres reglas tras recargar y se puede retirar una sin consumir turno",()=>{
+  const ids=["regla_global_097","regla_global_085","regla_global_002"];
+  const cartas=[base,...ids.map((id,i)=>fija(id,i+1,10)),fija("regla_global_111",4,10)];
+  const m=partida(cartas);
+  for(const id of ids) assert.equal(m.siguienteCarta().id,id);
+  const estado=JSON.parse(JSON.stringify(m.exportar()));
+  // El escenario retira del mazo las cartas de turno fijo. Al recargar se usa el mazo real.
+  const nuevo=partida([base,...ids.map(buscar),fija("regla_global_111",4,10)]);
+  nuevo.restaurar(config,estado);
+  assert.equal(nuevo.siguienteCarta().id,base.id);
+  assert.deepEqual(nuevo.terminarRegla(ids[1]).map(e=>e.id),[ids[0],ids[2]]);
+  assert.equal(nuevo.exportar().turno,4);
+  assert.equal(nuevo.siguienteCarta().efectosVisibles.length,2);
+});
+
 test("los límites por persona y por grupo se mantienen en partidas largas de efectos",t=>{
   semilla(t);
   for(const n of [2,3,4,5,6,8,15,20]){
@@ -242,7 +290,14 @@ test("los límites por persona y por grupo se mantienen en partidas largas de ef
           if(c.juego==="mision")misiones.set(c.id,nombres(c)[0]);
           else virus.set(c.id,nombres(c).slice(0,buscar(c.id).afectados??1));
         }
-        assert(c.efectosVisibles.filter(e=>e.categoria==="regla_global").length<=1);
+        const reglas=c.efectosVisibles.filter(e=>e.categoria==="regla_global");
+        assert(reglas.length<=3);
+        assert.equal(new Set(reglas.map(r=>r.familia)).size,reglas.length);
+        assert.equal(new Set(reglas.map(r=>r.rondas)).size,reglas.length);
+        assert(reglas.reduce((s,r)=>s+buscar(r.id).carga,0)<=6);
+        for(const r of reglas) for(const id of buscar(r.id).incompatibles??[]) {
+          assert(!virus.has(id) && !reglas.some(otra=>otra.id===id));
+        }
         assert(c.efectosVisibles.every(e=>e.categoria==="regla_global" || e.categoria==="virus"));
         const personas=[...virus.values()].flat();
         assert.equal(new Set(personas).size,personas.length);
