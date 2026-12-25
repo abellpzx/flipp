@@ -6,12 +6,48 @@ export const nivelesHumor = [
   {id:"cancelable", nombre:"Cancelable", icono:"😈", pesos:[5,20,30,45]}
 ];
 
-export const hotDisponible = false; // Beta
+export const hotDisponible = true;
 export const nivelesHot = [
-  {id:"no", nombre:"No", icono:"🧊"},
-  {id:"hot", nombre:"Hot", icono:"🌶️"},
-  {id:"muy_hot", nombre:"Muy Hot", icono:"🌶️🌶️🌶️"}
+  {id:"no", nombre:"No", icono:"🧊", pesos:[100]},
+  {id:"hot", nombre:"Hot", icono:"🌶️", pesos:[35,65]},
+  {id:"muy_hot", nombre:"Muy Hot", icono:"🌶️🌶️🌶️", pesos:[10,25,65]}
 ];
+
+// Proyección sobre las celdas viables. Se minimiza la suma de los errores
+// marginales al cuadrado, con igual importancia para Humor y Hot.
+// El producto normalizado inicial determina el reparto entre soluciones
+// equivalentes. Con Hot 0 se conserva el reparto proporcional original.
+export function pesosCombinados(celdas,humor,hot) {
+  const inicial = celdas.map(c => humor[c.humor-1] * hot[c.hot]);
+  const total = inicial.reduce((s,p) => s+p,0);
+  if (hot.length === 1 || total === 10000) return inicial;
+
+  let pesos = inicial.map(p => p/total);
+  const paso = 1/(humor.length+hot.length);
+  for (let iteracion=0; iteracion<1024; iteracion++) {
+    const filas = humor.map(p => -p/100);
+    const columnas = hot.map(p => -p/100);
+    celdas.forEach(({humor:h,hot:z},i) => {
+      filas[h-1] += pesos[i];
+      columnas[z] += pesos[i];
+    });
+    const candidatos = celdas.map(({humor:h,hot:z},i) =>
+      pesos[i]-paso*(filas[h-1]+columnas[z]));
+    // Proyección sobre probabilidades no negativas que suman uno.
+    const orden = [...candidatos].sort((a,b) => b-a);
+    let suma = 0, umbral = 0;
+    for (const [i,p] of orden.entries()) {
+      suma += p;
+      const corte = (suma-1)/(i+1);
+      if (p <= corte) break;
+      umbral = corte;
+    }
+    const siguientes = candidatos.map(p => Math.max(0,p-umbral));
+    if (siguientes.every((p,i) => Math.abs(p-pesos[i]) < 1e-12)) return siguientes;
+    pesos = siguientes;
+  }
+  return pesos;
+}
 
 export function nivelHumor(id) {
   const clave = id === "negro" ? "cancelable" : id;
@@ -50,7 +86,7 @@ export function opcionesHumor(carta, cantidades, listas, limite) {
       }
       if (lista.niveles[h].propias.length) elevan.push(clave);
     }
-    if (viable && (h === carta.humor || elevan.length)) opciones.push({carta,humor:h,elevan});
+    if (viable && (h === carta.humor || elevan.length)) opciones.push({carta,humor:h,hot:carta.hot,elevan});
     if (carta.humor === 0) break;
   }
   return opciones;

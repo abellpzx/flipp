@@ -289,11 +289,9 @@ test("Caos revela empates guardados y reinicia la ausencia al reaparecer",()=>{
     }
   }
 });
-test("la beta descarta solo las pantallas y efectos Hot pendientes",()=>{
+test("al recuperar la partida se conservan el nivel Hot y las pantallas y efectos pendientes",()=>{
   const s={config:{hot:"muy_hot"},motor:{activos:[["a",{}],["b",{}]]},pantalla:{id:"a"},resultados:[{id:"a_fin_4"},{id:"b"}]};
+  const esperado=copia(s);
   adaptarHotBeta(s,[{id:"a",hot:2},{id:"b",hot:0}]);
-  assert.equal(s.config.hot,"no");
-  assert.equal(s.pantalla,null);
-  assert.deepEqual(s.motor.activos,[["b",{}]]);
-  assert.deepEqual(s.resultados,[{id:"b"}]);
+  assert.deepEqual(s,esperado);
 });

@@ -1,4 +1,4 @@
-import { nivelHumor, nivelesHot, prepararListas, opcionesHumor } from "./humor.js";
+import { nivelHumor, nivelesHot, prepararListas, opcionesHumor, pesosCombinados } from "./humor.js";
 import { nivelCastigo, nivelEnTurno, rangoCastigo, unidadCastigo, formatoCastigo, castigoPersonalizado } from "./castigos.js";
 import { equilibrio, elegirJugador, importesTraidor } from "./equilibrado.js";
 import { maxJugadores } from "./jugadores.js";
@@ -15,6 +15,8 @@ export function crearMotor(DATA, selector) {
   const recienCurados = new Set();
   const tokens = new WeakMap();
   let listas;
+  let pesosHumor, pesosHot;
+  const distribuciones = new Map();
   let jugadores, mazos, turno, decidir;
   function finalizar() {
     decidir = null;
@@ -40,9 +42,11 @@ export function crearMotor(DATA, selector) {
       tipo_castigo = castigoPersonalizado(configuracion.personalizado);
       if (!tipo_castigo) throw new Error("Revisa el castigo personalizado en los ajustes.");
     }
-    const pesosHumor = nivelHumor(configuracion.humor).pesos;
+    pesosHumor = nivelHumor(configuracion.humor).pesos;
     const limite = pesosHumor.length;
     const hot = Math.max(0,nivelesHot.findIndex(n => n.id === configuracion.hot));
+    pesosHot = nivelesHot[hot].pesos;
+    distribuciones.clear();
     listas = prepararListas(DATA.variables ?? {},limite);
     const activas = Object.keys(DATA.categorias).filter(id => {
       if (id === "castigo_maximo") return objetivo.probabilidadHardcore > 0;
@@ -69,16 +73,18 @@ export function crearMotor(DATA, selector) {
         ["bomba","mision"].includes(carta.juego) ? carta.juego : "normal";
       if (!variantes.has(tipo)) {
         const pesos = id === "especial" ? equilibrio.especiales : equilibrio.variantes;
-        variantes.set(tipo,{tipo,peso:pesos[tipo] || 1,niveles:new Map(),total:0,ultima:null});
+        variantes.set(tipo,{tipo,peso:pesos[tipo] || 1,niveles:new Map(),total:0,ultima:null,
+          usadas:pesosHot.length > 1 ? new Set() : null});
       }
       const variante = variantes.get(tipo);
       variante.total++;
       for (const opcion of opciones) {
-        const h = opcion.humor;
-        if (!variante.niveles.has(h)) {
-          variante.niveles.set(h,{humor:h,peso:pesosHumor[h-1],cartas:[],pendientes:[]});
+        const {humor,hot} = opcion;
+        const clave = humor*nivelesHot.length+hot;
+        if (!variante.niveles.has(clave)) {
+          variante.niveles.set(clave,{clave,humor,hot,peso:pesosHumor[humor-1],cartas:[],pendientes:[]});
         }
-        variante.niveles.get(h).cartas.push(opcion);
+        variante.niveles.get(clave).cartas.push(opcion);
       }
     }
     for (const [id,variantes] of grupos) {
@@ -112,19 +118,42 @@ export function crearMotor(DATA, selector) {
     return opciones.find(v => (azar -= v.peso) < 0);
   }
 
+  function sortearNivel(celdas) {
+    if (pesosHot.length === 1) return ponderar(celdas);
+    const clave = celdas.map(c => c.clave).join(",");
+    if (!distribuciones.has(clave)) {
+      distribuciones.set(clave,pesosCombinados(celdas,pesosHumor,pesosHot));
+    }
+    const pesos = distribuciones.get(clave);
+    let azar = Math.random()*pesos.reduce((s,p) => s+p,0);
+    const indice = pesos.findIndex(p => (azar -= p) < 0);
+    return celdas[indice < 0 ? pesos.findLastIndex(p => p > 0) : indice];
+  }
+
   function extraerDeVariante(variante,libre) {
     const niveles = variante.niveles;
     // El mismo id puede alcanzar varios niveles según sus variables.
     const distinta = opcion => libre(opcion) && opcion.carta !== variante.ultima;
     const hayOtra = niveles.some(n => n.cartas.some(distinta));
-    const valida = hayOtra ? distinta : libre;
-    const disponibles = niveles.filter(n => n.cartas.some(valida));
+    const elegible = hayOtra ? distinta : libre;
+    const disponibles = niveles.filter(n => n.cartas.some(elegible));
     if (!disponibles.length) throw new Error("No quedan cartas libres en esta variante.");
-    const neutro = disponibles.find(n => n.humor === 0);
+    const neutros = disponibles.filter(n => n.humor === 0);
     const conHumor = disponibles.filter(n => n.humor !== 0);
     // El peso neutral depende del número de cartas únicas, no de sus combinaciones.
-    const neutral = neutro && (!conHumor.length || Math.random() < neutro.cartas.length / variante.total);
-    const mazo = neutral ? neutro : ponderar(conHumor);
+    const totalNeutro = neutros.reduce((s,n) => s+n.cartas.length,0);
+    const neutral = neutros.length && (!conHumor.length || Math.random() < totalNeutro / variante.total);
+    const mazo = neutral
+      ? neutros.length === 1 ? neutros[0] : ponderar(neutros.map(n => ({mazo:n,peso:pesosHot[n.hot]}))).mazo
+      : sortearNivel(conHumor);
+    // Un ciclo de plantilla se comparte entre celdas. La preferencia por
+    // cartas nuevas actúa dentro de la celda para conservar su probabilidad.
+    const usadas = variante.usadas;
+    const nueva = o => elegible(o) && !usadas.has(o.carta.id);
+    if (usadas?.size && !niveles.some(n => n.cartas.some(o => libre(o) && !usadas.has(o.carta.id)))) {
+      usadas.clear();
+    }
+    const valida = usadas?.size && mazo.cartas.some(nueva) ? nueva : elegible;
     if (!mazo.pendientes.some(valida)) {
       // Si quedan efectos activos, se reservan al principio del siguiente ciclo.
       const reservadas = new Set(mazo.pendientes);
@@ -134,6 +163,7 @@ export function crearMotor(DATA, selector) {
     let indice = familia ? mazo.pendientes.findIndex(o => valida(o) && o.carta.familia !== familia) : -1;
     if (indice < 0) indice = mazo.pendientes.findIndex(valida);
     const [opcion] = mazo.pendientes.splice(indice,1);
+    usadas?.add(opcion.carta.id);
     variante.ultima = opcion.carta;
     return opcion;
   }
@@ -499,7 +529,8 @@ export function crearMotor(DATA, selector) {
 
   function exportar() {
     const colas = variantes().map(([id,v])=>[id,v.ultima?.id,
-      v.niveles.map(n=>[n.humor,n.pendientes.map(o=>o.carta.id)])]);
+      v.niveles.map(n=>[n.humor,n.pendientes.map(o=>o.carta.id),...(n.hot ? [n.hot] : [])]),
+      ...(v.usadas ? [[...v.usadas]] : [])]);
     return {turno,decidir,ultima:[...ultima],activos:[...activos],curados:[...recienCurados],colas};
   }
 
@@ -530,11 +561,15 @@ export function crearMotor(DATA, selector) {
       pantalla.efectosVisibles = efectosVisibles();
     }
     const grupos = new Map(variantes());
-    for (const [id,anterior,filas] of estado.colas) {
+    for (const [id,anterior,filas,usadas=[]] of estado.colas) {
       const v = grupos.get(id);
       if (!v) continue;
-      for (const [h,ids] of filas) {
-        const n = v.niveles.find(n=>n.humor===h);
+      if (v.usadas) {
+        const ids = new Set(v.niveles.flatMap(n => n.cartas.map(o => o.carta.id)));
+        for (const usada of usadas) if (ids.has(usada)) v.usadas.add(usada);
+      }
+      for (const [h,ids,hot=0] of filas) {
+        const n = v.niveles.find(n=>n.humor===h && n.hot===hot);
         if (!n) continue;
         const porId = new Map(n.cartas.map(o=>[o.carta.id,o]));
         if (porId.has(anterior)) v.ultima = porId.get(anterior).carta;

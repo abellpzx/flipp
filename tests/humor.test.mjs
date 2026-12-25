@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import "../js/mazo.js";
 import {crearMotor} from "../js/motor.js";
-import {nivelHumor, nivelesHumor, nivelesHot} from "../js/humor.js";
+import {nivelHumor, nivelesHumor, nivelesHot, pesosCombinados} from "../js/humor.js";
 
 const datos = leerCartas(readFileSync(new URL("../data/cartas.jsonc",import.meta.url),"utf8"));
 const categorias = Object.keys(datos.categorias).filter(id => id !== "castigo_maximo");
@@ -22,6 +22,51 @@ function semilla(t) {
 test("Gamberra por defecto y continuidad de la antigua opción Humor negro",() => {
   assert.equal(nivelHumor().id,"gamberra");
   assert.equal(nivelHumor("negro").id,"cancelable");
+});
+
+test("las celdas ausentes conservan los marginales compatibles y proyectan los incompatibles",() => {
+  const celdas = [{humor:1,hot:0},{humor:2,hot:0},{humor:2,hot:1}];
+  const pesos = pesosCombinados(celdas,[30,70],[35,65]);
+  [0.30,0.05,0.65].forEach((esperado,i) => assert(Math.abs(pesos[i]-esperado)<1e-8));
+  const diagonal = pesosCombinados([celdas[0],celdas[2]],[30,70],[10,90]);
+  assert(Math.abs(diagonal[0]-0.20)<1e-8);
+  assert(Math.abs(diagonal[1]-0.80)<1e-8);
+});
+
+test("las colas Hot conservan su celda al restaurar la partida",t => {
+  semilla(t);
+  const motor = crearMotor(datos);
+  const config = {jugadores,categorias:["yo_nunca"],humor:"cancelable",hot:"muy_hot"};
+  motor.iniciar(config);
+  for (let i=0; i<80; i++) motor.siguienteCarta();
+  const guardado = motor.exportar();
+  assert(guardado.colas.some(([, , filas]) => filas.some(([,ids,hot]) => hot && ids.length)));
+  motor.restaurar(config,guardado);
+  assert.deepEqual(motor.exportar(),guardado);
+});
+
+test("Hot no pondera las categorías ni las variantes disponibles",t => {
+  semilla(t);
+  const cartas = [
+    {id:"base",categorias:["basica"],humor:1,hot:0,texto:"Prueba"},
+    {id:"cine",categorias:["cultura_cine"],humor:1,hot:0,texto:"Prueba"},
+    ...["especial_014","especial_017","especial_021"].flatMap(id => {
+      const carta = porId.get(id);
+      return [{...carta,hot:0},{...carta,id:id+"_hot",hot:2}];
+    })
+  ];
+  const motor = crearMotor({...datos,cartas});
+  for (const {id:hot} of nivelesHot) {
+    motor.iniciar({jugadores,categorias:["basica","cultura_cine","especial"],humor:"cancelable",hot});
+    const total = 12000, conteo = {};
+    for (let i=0; i<total; i++) {
+      const id = motor.siguienteCarta().id.replace(/_hot$/,"");
+      conteo[id] = (conteo[id] ?? 0)+1;
+    }
+    for (const [id,p] of Object.entries({base:2/5,cine:1/5,especial_014:2/15,especial_017:2/15,especial_021:2/15})) {
+      assert(Math.abs(conteo[id]/total-p)<.015,id);
+    }
+  }
 });
 
 test("las doce combinaciones permiten jugar cada categoría con dos y seis personas",t => {
