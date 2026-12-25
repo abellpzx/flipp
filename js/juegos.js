@@ -149,6 +149,7 @@ export function montarJuego(datos,estado,ajustar,actualizar,escribirDestacados,a
       } catch { /* Modo silencioso */ }
       texto.textContent = tema;
       ayuda.textContent = "Responde sin repetir y pasa el móvil.";
+      ajustarPanel();
       bomba.classList.add("encendida");
       opciones();
       let proximo=inicio;
@@ -302,6 +303,7 @@ export function montarJuego(datos,estado,ajustar,actualizar,escribirDestacados,a
       const vuelta=sale==="Cara"?1440:1620;
       efectoCasino();
       ayuda.textContent = uno+" ha elegido "+apuesta.toLowerCase()+".";
+      ajustarPanel();
       const pose=(y,angulo,escala)=>"translateY("+y+"%) rotateX("+angulo+"deg) scale("+escala+")";
       animar(ficha, reducido ? [{opacity:.6},{opacity:1}] : [
         {transform:pose(0,0,1)},
@@ -355,6 +357,7 @@ export function montarJuego(datos,estado,ajustar,actualizar,escribirDestacados,a
     function tirar() {
       const valores=cubos.map(()=>azar(6)+1);
       ayuda.textContent=duelo?"":"¡Sin cambiar de número!";
+      if (!duelo) ajustarPanel();
       efectoCasino();
       let pendientes=cubos.length;
       cubos.forEach((cubo,i)=>{

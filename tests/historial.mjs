@@ -18,9 +18,14 @@ async function prueba(){
   let n=0;
   function generar(){
     const turno=++n;
-    const texto="Carta "+n+" "+"Alejandrisimo reparte 9 penitencias. ".repeat(6);
+    const juego=["ruleta","moneda","naipes","maldita","dadoGrupo"][n-7];
+    if(juego) return {tipo:"normal",turno,color:"#abcdef",intensidad:"hardcore",fragmentos:[],
+      categoriaPrincipal:"especial",subcategoria:"casino",juego,protagonistas:["Alejandro","Maximiliano"],
+      texto:"Carta "+n+" Alejandro, juega por 2 castigos.",penalizacion:"2 castigos",resultados:[]};
+    const texto=n===2?"Carta 2 Alejandro contra Pino. Quien saque menos recibe 2 castigos.":"Carta "+n+" "+"Alejandrisimo reparte 9 penitencias. ".repeat(6);
     return {tipo:"normal",turno,color:"#abcdef",intensidad:"hardcore",texto,fragmentos:[],
-      categoriaPrincipal:n===3?"mimica":n===4 || n===5?"tabu":n===6?"especial":"basica",
+      ...(n===2?{juego:"dados",subcategoria:"casino",protagonistas:["Alejandro","Pino"]}:{}),
+      categoriaPrincipal:n===2?"especial":n===3?"mimica":n===4 || n===5?"tabu":n===6?"especial":"basica",
       efectosVisibles:["virus","regla_global"].map(categoria=>({categoria,texto:"Efecto",rondas:3})),
       resultados:[],...(n>=3 && n<=5?{pista:"Secreto "+n+"\nProhibidas",segundos:1}:n===6?{juego:"bomba",penalizacion:"2"}:{})};
   }
@@ -71,6 +76,17 @@ async function prueba(){
   }
   for(let i=2;i<=5;i++){
     await mover(next,i);
+    if(i===2){
+      for(const [w,h] of [[393,784],[784,393],[375,720],[568,320],[320,568],[480,280],[844,390]]){
+        window.frameElement.style.width=w+"px";
+        window.frameElement.style.height=h+"px";
+        await espera(100);
+        window.dispatchEvent(new Event("pageshow"));
+        const zona=$("zonaCarta");
+        check(document.querySelector(".mandos button") && $("carta").offsetHeight<=zona.clientHeight,
+          "dados "+w+"x"+h+" "+$("carta").offsetHeight+"/"+zona.clientHeight);
+      }
+    }
     if(i===3) await probarReloj();
   }
   const actual=$("carta"),guardada=sesion();
@@ -109,6 +125,21 @@ async function prueba(){
   await mover(next,6);
   document.querySelector(".mandos button").click();
   check(back.disabled && JSON.parse(sesion()).estadoJuego.fin,"bomba");
+  for(let i=7;i<=11;i++){
+    await mover(next,i);
+    for(const [w,h] of [[393,784],[568,320],[480,280],[844,390]]){
+      window.frameElement.style.width=w+"px";
+      window.frameElement.style.height=h+"px";
+      await espera(60);
+      window.dispatchEvent(new Event("pageshow"));
+      const zona=$("zonaCarta");
+      check($("carta").offsetHeight<=zona.clientHeight && zona.scrollWidth<=zona.clientWidth,
+        "juego "+i+" "+w+"x"+h+" "+$("carta").offsetHeight+"/"+zona.clientHeight);
+      for(const b of document.querySelectorAll("#carta button")){
+        if(b.offsetWidth) check(b.offsetHeight>=44 && b.offsetWidth>=44,"botón "+i);
+      }
+    }
+  }
 }
 
 

@@ -156,43 +156,44 @@ export function iniciarInterfaz(DATA, motor) {
         clearInterval(temporizador);
         temporizador = null;
         actualizarControles();
-        ajustarTexto();
+        ajustarCarta();
       }
     }
     temporizador = setInterval(contar,200);
     contar();
     actualizarControles();
-    ajustarTexto();
+    ajustarCarta();
   }
   let enPartida = false, pantallaActual = null;
   let espera = null, consultandoHistorial = false;
 
-  // Ajustar el texto al espacio visible al cambiar la orientación.
-  function ajustarTexto() {
-    const zona = $("zonaCarta"), carta = $("carta"), texto = $("textoCarta");
+  // Medidas locales para que el giro de la PWA no intercambie los ejes.
+  function ajustarCarta() {
+    const zona = $("zonaCarta"), carta = $("carta");
     if (!enPartida || !zona.clientHeight) return;
-    texto.style.fontSize = "";
-    // Medidas locales, también cuando la PWA gira la partida con CSS.
-    const cabe = () => carta.offsetHeight <= zona.clientHeight - 4 &&
-      texto.scrollWidth <= texto.clientWidth && carta.scrollWidth <= carta.clientWidth;
+    const alto = zona.clientHeight - 5;
+    const aplicar = porcentaje => carta.style.setProperty("--escala",porcentaje / 100);
+    const cabe = () => carta.offsetHeight <= alto && carta.scrollWidth <= carta.clientWidth;
+
+    aplicar(100);
     if (cabe()) return;
-    // Buscar en medios píxeles sin ampliar el tamaño que fijó el diseño.
-    let max = Math.floor(parseFloat(getComputedStyle(texto).fontSize)*2);
-    let min = Math.min(32,max);
+    // Buscar el mayor tamaño que cabe. CSS conserva los mínimos táctiles
+    // y de lectura. Si se alcanzan, la zona central admite desplazamiento.
+    let min = 40, max = 99;
     while (min < max) {
       const medio = Math.ceil((min + max) / 2);
-      texto.style.fontSize = medio/2 + "px";
+      aplicar(medio);
       if (cabe()) min = medio;
       else max = medio - 1;
     }
-    texto.style.fontSize = min/2 + "px";
+    aplicar(min);
   }
 
   // El selector nativo se abriría en la orientación del móvil, incluso con la carta girada.
   function seleccionar(indice) {
     eleccion=indice;
     decision.textContent=pantallaActual.opciones[indice]+" ▾";
-    ajustarTexto();
+    ajustarCarta();
   }
 
   function prepararDecision(opciones,finEfecto) {
@@ -335,7 +336,7 @@ export function iniciarInterfaz(DATA, motor) {
     $("carta").replaceWith(vista.carta);
     $("consulta").hidden=!distancia;
     decorar(vista.datos);
-    ajustarTexto();
+    ajustarCarta();
     zona.scrollTop=vista.scroll ?? 0;
     if (!distancia) {
       dialogoPista.classList.toggle("tabu",esTabu);
@@ -408,10 +409,10 @@ export function iniciarInterfaz(DATA, motor) {
     prepararAyuda(datos);
     if (datos.juego && !misionPendiente) {
       // Los mandos del minijuego ya ajustan el texto y el desplazamiento.
-      juego = montarJuego(datos,estadoJuego,ajustarTexto,actualizarControles,escribirDestacados,
+      juego = montarJuego(datos,estadoJuego,ajustarCarta,actualizarControles,escribirDestacados,
         ahora,guardarPartida,evento=>registrarResultado(stats,datos,evento));
     } else {
-      ajustarTexto();
+      ajustarCarta();
       $("zonaCarta").scrollTop = 0;
     }
     if (sesion) {
@@ -611,7 +612,7 @@ export function iniciarInterfaz(DATA, motor) {
       mostrarCarta(actual);
     }
     continuar();
-    ajustarTexto();
+    ajustarCarta();
     guardarPartida();
   }
 
@@ -687,7 +688,7 @@ export function iniciarInterfaz(DATA, motor) {
     window.addEventListener("pagehide",()=>{ guardarPartida(); pantallaEncendida(false); });
     window.addEventListener("pageshow",()=>{
       pantallaEncendida(enPartida);
-      ajustarTexto();
+      ajustarCarta();
     });
     document.addEventListener("keydown",evento => {
       if (!enPartida || document.querySelector("dialog[open]") || evento.repeat) return;
@@ -695,8 +696,8 @@ export function iniciarInterfaz(DATA, motor) {
       if (evento.key === "ArrowLeft") iniciarEspera(true);
       if (evento.key === "ArrowRight" && evento.target !== decision) iniciarEspera();
     });
-    if ("ResizeObserver" in window) new ResizeObserver(ajustarTexto).observe($("zonaCarta"),{box:"border-box"});
-    else window.addEventListener("resize",ajustarTexto);
+    if ("ResizeObserver" in window) new ResizeObserver(ajustarCarta).observe($("zonaCarta"),{box:"border-box"});
+    else window.addEventListener("resize",ajustarCarta);
   }
   iniciar();
 }

@@ -284,7 +284,7 @@ fieldset:disabled #hot {opacity:.55;pointer-events:none}
 #partida header,#partida footer {position:absolute;inset-inline:var(--espacio);z-index:2}
 #partida header {top:10px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
 .mini {font-size:29px;opacity:.65}
-#decision {display:block;overflow-wrap:anywhere;margin:10px auto 0;max-width:100%;padding:9px 16px;border-radius:20px;font:inherit;font-weight:700;color:var(--tinta);background:white}
+#decision {display:block;overflow-wrap:anywhere;margin:calc(10px * var(--escala)) auto 0;max-width:100%;padding:9px 16px;border-radius:20px;font-weight:700;color:var(--tinta);background:white}
 #partida button {min-height:44px;border-radius:100px;font-weight:750;outline-color:currentColor}
 #btnPausa {justify-self:start;background:#17152514;padding:0 13px;font-size:14px}
 .controles-partida {display:flex;align-items:center;gap:6px;justify-self:start}
@@ -294,10 +294,11 @@ fieldset:disabled #hot {opacity:.55;pointer-events:none}
 #btnSiguiente:disabled {opacity:.45}
 #controlesPista {
   display:flex;align-items:center;justify-content:center;flex-wrap:wrap;
-  gap:6px 14px;margin-top:clamp(8px,3dvmin,22px)
+  gap:6px 14px;margin-top:max(4px,calc(clamp(8px,3dvmin,22px) * var(--escala)))
 }
-#modoPista {font-size:clamp(15px,4.5dvmin,23px);font-weight:700}
-#btnPista {padding:10px 20px;background:var(--tinta);color:white;font-weight:700}
+#modoPista {font-size:max(14px,calc(clamp(15px,4.5dvmin,23px) * var(--escala)));font-weight:700}
+#btnPista,#decision {font-size:max(14px,calc(16px * var(--escala)))}
+#btnPista {padding:calc(10px * var(--escala)) calc(20px * var(--escala));background:var(--tinta);color:white;font-weight:700}
 #dialogoPista {width:min(560px,90dvmax)}
 #tituloPista {font-size:14px;text-transform:uppercase;letter-spacing:.08em;color:var(--secundario)}
 #textoPista {color:var(--texto);font-weight:750;font-size:clamp(19px,6dvmin,30px);line-height:1.2;overflow-wrap:anywhere}
@@ -307,17 +308,19 @@ fieldset:disabled #hot {opacity:.55;pointer-events:none}
 #barraProgreso {height:100%;background:currentColor;transform-origin:left;transform:scaleX(0)}
 /* El ancho de la carta se mantiene al medir el texto y durante la animación de entrada. */
 #zonaCarta {position:absolute;inset:64px max(6dvmax,var(--espacio)) 60px;display:flex;overflow:auto;scrollbar-gutter:stable both-edges}
-#carta {text-align:center;margin:auto;width:100%;min-width:0;max-width:1250px}
-#etiquetaCarta {display:inline-flex;align-items:center;gap:7px;border-radius:100px;border:1.5px solid currentColor;padding:7px 15px;font-size:clamp(11px,2.5dvmin,17px);font-weight:850;letter-spacing:.11em;text-transform:uppercase}
+/* La escala solo afecta al contenido. Los controles conservan 44 px de alto. */
+#carta button {min-width:44px;max-width:100%;overflow-wrap:anywhere}
+#carta {--escala:1;text-align:center;margin:auto;width:100%;min-width:0;max-width:1250px}
+#etiquetaCarta {display:inline-flex;align-items:center;gap:7px;border-radius:100px;border:1.5px solid currentColor;padding:calc(7px * var(--escala)) 15px;font-size:max(11px,calc(clamp(11px,2.5dvmin,17px) * var(--escala)));font-weight:850;letter-spacing:.11em;text-transform:uppercase}
 #cabeceraCarta {display:flex;justify-content:center;align-items:center}
 #cabeceraCarta[hidden] + #textoCarta {margin-top:0}
 #btnInfo {width:44px;margin:-8px -10px -8px -5px;background:transparent;color:inherit}
 #btnInfo svg {width:20px;height:20px;stroke-width:2}
 #detalleCarta {
-  margin:clamp(9px,3dvmin,20px) auto 0;font-weight:650;font-size:clamp(15px,4.5dvmin,24px);
+  margin:max(4px,calc(clamp(9px,3dvmin,20px) * var(--escala))) auto 0;font-weight:650;font-size:max(14px,calc(clamp(15px,4.5dvmin,24px) * var(--escala)));
   line-height:1.38;text-wrap:balance;overflow-wrap:anywhere
 }
-#textoCarta {margin-top:clamp(12px,3.8dvmin,30px);font-size:clamp(26px,min(5.2dvmax,10dvmin),78px);font-weight:850;line-height:1.17;letter-spacing:-.045em;overflow-wrap:anywhere;white-space:pre-line;text-wrap:balance}
+#textoCarta {margin-top:max(4px,calc(clamp(12px,3.8dvmin,30px) * var(--escala)));font-size:max(16px,calc(clamp(26px,min(5.2dvmax,10dvmin),78px) * var(--escala)));font-weight:850;line-height:1.17;letter-spacing:-.045em;overflow-wrap:anywhere;white-space:pre-line;text-wrap:balance}
 #detalleCarta,.ayuda {white-space:pre-line;text-wrap:balance}
 /* Una unidad para la línea exterior. Solo se estrecha en una línea completa. */
 .grupo-destacado {
@@ -362,7 +365,7 @@ fieldset:disabled #hot {opacity:.55;pointer-events:none}
 #firma {grid-column:2;justify-self:center;text-transform:none;font-size:11px;letter-spacing:.02em}
 #textoPista {white-space:pre-line}
 #dialogoPista.tabu #textoPista::first-line {color:#63e5cb;font-size:1.25em;line-height:1.6}
-#reloj {font-size:clamp(22px,6dvmin,36px);font-weight:850;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#reloj {font-size:max(17px,calc(clamp(22px,6dvmin,36px) * var(--escala)));font-weight:850;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 #reloj.urgente {color:#83112a}
 .entrando {animation:entrada .24s ease-out both}
 @keyframes entrada {from{opacity:0;transform:translateY(var(--desplazamiento,9px)) scale(.985)}to{opacity:1;transform:none}}
@@ -386,15 +389,15 @@ fieldset:disabled #hot {opacity:.55;pointer-events:none}
 }
 @keyframes revelar {0%,35%{opacity:0;transform:scale(.97)}100%{opacity:1;transform:none}}
 /* Juegos de Especial y veredicto de la misión */
-#carta:has(#minijuego:not([hidden])) #textoCarta {font-size:clamp(20px,min(4dvmax,6.6dvmin),52px);margin-top:1.6dvmin}
-#minijuego {--ficha:clamp(62px,19dvmin,138px);display:grid;justify-items:center;gap:clamp(5px,1.8dvmin,16px);margin-top:1.6dvmin}
+#carta:has(#minijuego:not([hidden])) #textoCarta {font-size:max(16px,calc(clamp(20px,min(4dvmax,6.6dvmin),52px) * var(--escala)));margin-top:calc(1.6dvmin * var(--escala))}
+#minijuego {--ficha:max(40px,calc(clamp(62px,19dvmin,138px) * var(--escala)));display:grid;justify-items:center;gap:max(4px,calc(clamp(5px,1.8dvmin,16px) * var(--escala)));margin-top:calc(1.6dvmin * var(--escala))}
 /* Ocultar solo las zonas sin contenido, no los <use> de los iconos SVG. */
 #minijuego > :empty {display:none}
 .escena,.mandos,.tirador {display:flex;align-items:center;justify-content:center;gap:12px;max-width:100%}
 .escena {font-weight:900;min-width:0}
-.ayuda {font-size:clamp(14px,3.8dvmin,24px);font-weight:650;line-height:1.2;text-wrap:balance;overflow-wrap:anywhere;max-width:100%}
-.mandos {flex-wrap:wrap}
-.mandos button {padding:8px clamp(14px,3.2dvmax,40px);background:#ffe394;color:#261038;font-size:clamp(15px,3.8dvmin,23px);box-shadow:0 3px 0 #0003}
+.ayuda {font-size:max(13px,calc(clamp(14px,3.8dvmin,24px) * var(--escala)));font-weight:650;line-height:1.2;text-wrap:balance;overflow-wrap:anywhere;max-width:100%}
+.mandos {flex-wrap:wrap;gap:max(6px,calc(12px * var(--escala)))}
+.mandos button {padding:8px max(10px,calc(clamp(14px,3.2dvmax,40px) * var(--escala)));background:#ffe394;color:#261038;font-size:max(14px,calc(clamp(15px,3.8dvmin,23px) * var(--escala)));box-shadow:0 3px 0 #0003}
 .mandos button+button {background:#fffaf0}
 .cierre .mandos button {background:var(--tema);color:var(--tinta)}
 .mandos button:disabled {opacity:.55}
@@ -403,8 +406,8 @@ fieldset:disabled #hot {opacity:.55;pointer-events:none}
 .mecha.peligro {filter:drop-shadow(0 0 var(--brillo) #ff3a22)}
 .mecha.explosion {filter:drop-shadow(0 0 14px #ff9a42)}
 #minijuego:has(.moneda,.cartaCasino) {
-  --pieza:min(36dvmin,20dvmax,190px);
-  grid-template-columns:1.2fr 1fr;width:min(100%,800px);margin:3dvmin auto 0;
+  --pieza:max(60px,calc(min(36dvmin,20dvmax,190px) * var(--escala)));
+  grid-template-columns:1.2fr 1fr;width:min(100%,800px);margin:calc(3dvmin * var(--escala)) auto 0;
 }
 #minijuego:has(.moneda,.cartaCasino) .escena {grid-area:1/1/3/2;perspective:700px;gap:1.5dvmax}
 #minijuego:has(.moneda,.cartaCasino) .ayuda {align-self:end}
@@ -428,9 +431,9 @@ fieldset:disabled #hot {opacity:.55;pointer-events:none}
 .ladoMoneda:last-child {transform:rotateX(180deg) translateZ(1px)}
 .ladoMoneda:last-child b {font-style:normal;letter-spacing:0}
 #minijuego.casinoRuleta {
-  --diametro:min(49dvmin,32dvmax,256px);
+  --diametro:max(94px,calc(min(49dvmin,32dvmax,256px) * var(--escala)));
   grid-template-columns:var(--diametro) minmax(0,1fr);
-  width:min(100%,760px);margin:3dvmin auto 0;column-gap:4dvmax;row-gap:12px;
+  width:min(100%,760px);margin:calc(3dvmin * var(--escala)) auto 0;column-gap:4dvmax;row-gap:12px;
 }
 .casinoRuleta .escena {grid-area:1/1/3/2}
 .casinoRuleta .ayuda {align-self:end}
@@ -457,15 +460,15 @@ fieldset:disabled #hot {opacity:.55;pointer-events:none}
   font-size:calc(var(--diametro)*.21);font-style:italic;color:#ffe395;
 }
 @media (max-aspect-ratio: 3/2) and (min-aspect-ratio: 2/3) {
-  #minijuego.casinoRuleta {--diametro:min(39dvmin,200px);column-gap:12px}
+  #minijuego.casinoRuleta {--diametro:max(90px,calc(min(39dvmin,200px) * var(--escala)));column-gap:12px}
 }
-.escena:has(.cubo) {--lado-dado:min(22dvmin,12dvmax,110px);gap:6dvmax;padding:1dvmin 0}
+.escena:has(.cubo) {--lado-dado:max(32px,calc(min(22dvmin,12dvmax,110px) * var(--escala)));gap:6dvmax;padding:calc(1dvmin * var(--escala)) 0}
 .tirador {
   --material:#fff9e9;--sombra:#d5c6ae;
   flex-direction:column;gap:calc(var(--lado-dado)*.53);min-width:16dvmax;max-width:31dvmax;perspective:700px;
-  padding-bottom:2dvmin;font-size:clamp(14px,4dvmin,22px);overflow-wrap:anywhere
+  padding-bottom:calc(2dvmin * var(--escala));font-size:max(13px,calc(clamp(14px,4dvmin,22px) * var(--escala)));overflow-wrap:anywhere
 }
-.tirador:only-child {--lado-dado:min(32dvmin,17dvmax,155px);padding-top:2dvmin}
+.tirador:only-child {--lado-dado:max(40px,calc(min(32dvmin,17dvmax,155px) * var(--escala)));padding-top:calc(2dvmin * var(--escala))}
 .tirador:nth-child(2) {--material:#ffde86;--sombra:#d29131}
 .cubo {
   width:var(--lado-dado);height:var(--lado-dado);position:relative;
@@ -504,7 +507,7 @@ fieldset:disabled #hot {opacity:.55;pointer-events:none}
 .valoresNaipes {display:block;margin-top:8px;color:#e3d5ff;font-size:.82em;white-space:pre}
 .flecha {color:var(--oro);font-size:32px}
 @media (max-height:380px),(max-width:380px) {
-  #minijuego {--ficha:clamp(45px,16dvmin,60px);gap:4px;margin-top:3px}
+  #minijuego {--ficha:max(36px,calc(clamp(45px,16dvmin,60px) * var(--escala)));gap:4px;margin-top:3px}
   #carta:has(#minijuego:not([hidden])) #textoCarta {margin-top:4px}
   .tirador {font-size:13px}
 }
@@ -728,17 +731,22 @@ html.instalada #carrusel,html.instalada #carrusel *,#carrusel {touch-action:pan-
   #btnBienvenida {min-height:42px}
 }
 @media (max-height:310px),(max-width:310px) {
+  #zonaCarta {inset-inline:var(--espacio);scrollbar-gutter:auto}
+  #minijuego:has(.tirador,.mecha):has(.mandos button) {
+    grid-template-columns:auto auto;justify-content:center;column-gap:4dvmax
+  }
+  #minijuego:has(.tirador,.mecha):has(.mandos button) .escena {grid-row:1/3}
   #partida header{top:6px}#partida footer{bottom:6px}#zonaCarta{top:54px;bottom:54px}#textoCarta{margin-top:9px}
 }
 @media (prefers-reduced-motion:reduce) {*{animation:none!important;transition:none!important}}
 
 /* Carta maldita: el tablero se juega en horizontal, también con el móvil girado por CSS. */
 #zonaCarta:has(.mazoMaldito) {inset-inline:var(--espacio);scrollbar-gutter:auto}
-#carta:has(#minijuego .mazoMaldito) #textoCarta {font-size:clamp(17px,5.4dvmin,36px);margin-top:1dvmin}
-#minijuego:has(.mazoMaldito) {grid-template-columns:100%;margin-top:4dvmin;gap:3dvmin}
+#carta:has(#minijuego .mazoMaldito) #textoCarta {font-size:max(16px,calc(clamp(17px,5.4dvmin,36px) * var(--escala)));margin-top:1dvmin}
+#minijuego:has(.mazoMaldito) {grid-template-columns:100%;margin-top:calc(4dvmin * var(--escala));gap:calc(3dvmin * var(--escala))}
 #minijuego .mazoMaldito {
-  display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1.45dvmax;
-  width:min(100%,196dvmin);align-items:stretch
+  display:grid;grid-template-columns:repeat(6,minmax(44px,1fr));gap:min(1.45dvmax,calc((100% - 264px) / 5));
+  width:min(100%,max(330px,196dvmin * var(--escala)));align-items:stretch
 }
 #minijuego .mazoMaldito button {
   --papel:#b79bff;--canto:#8561da;--brillo:#fff3bf;
@@ -757,5 +765,5 @@ html.instalada #carrusel,html.instalada #carrusel *,#carrusel {touch-action:pan-
 }
 #minijuego:has(.mazoMaldito) .ayuda {order:1}
 @media (max-height:350px),(max-width:350px) {
-  #minijuego .mazoMaldito {width:min(100%,180dvmin)}
+  #minijuego .mazoMaldito {width:min(100%,max(320px,180dvmin * var(--escala)))}
 }
