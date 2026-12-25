@@ -1,4 +1,4 @@
 // Al publicar una versión nueva, reinicia la revisión a 0.
 // Para arreglos de la misma versión, incrementa solo la revisión.
 globalThis.FLIPP_VERSION = "1.9.5";
-globalThis.FLIPP_REVISION = 2;
+globalThis.FLIPP_REVISION = 3;

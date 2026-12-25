@@ -1,0 +1,131 @@
+// Prueba local en PowerShell desde la raíz. El título debe ser OK.
+// $dir = node tests/historial.mjs
+// & 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe' --headless --disable-gpu "--user-data-dir=$dir/profile" --dump-dom --virtual-time-budget=15000 --mute-audio "$dir/test.html" | Select-Object -First 1
+import {readdirSync,writeFileSync,readFileSync,mkdtempSync} from "node:fs";
+import {tmpdir} from "node:os";
+import {join} from "node:path";
+
+async function prueba(){
+  const {iniciarInterfaz}=await import("partida.js");
+  await import("mazo.js");
+  const data=leerCartas(window.mazo);
+  const $=id=>document.getElementById(id);
+  const check=(v,msg)=>{if(!v) throw Error(msg)};
+  const espera=ms=>new Promise(r=>setTimeout(r,ms));
+  localStorage.setItem("flipp_fase1_configuracion_v1",JSON.stringify({
+    jugadores:["Alejandrisimo","Maximiliano"],progresivo:true,intensidad:"hardcore"
+  }));
+  let n=0;
+  function generar(){
+    const turno=++n;
+    const texto="Carta "+n+" "+"Alejandrisimo reparte 9 penitencias. ".repeat(6);
+    return {tipo:"normal",turno,color:"#abcdef",intensidad:"hardcore",texto,fragmentos:[],
+      categoriaPrincipal:n===3?"mimica":n===4 || n===5?"tabu":n===6?"especial":"basica",
+      efectosVisibles:["virus","regla_global"].map(categoria=>({categoria,texto:"Efecto",rondas:3})),
+      resultados:[],...(n>=3 && n<=5?{pista:"Secreto "+n+"\nProhibidas",segundos:1}:n===6?{juego:"bomba",penalizacion:"2"}:{})};
+  }
+  iniciarInterfaz(data,{iniciar(){},exportar:()=>({turno:n}),siguienteCarta:generar,
+    saltarCarta:generar,finalizar(){}});
+  $("app").inert=false;
+  $("btnEmpezar").click();
+  const back=$("btnAnterior"),next=$("btnSiguiente");
+  const sesion=()=>localStorage.getItem("flipp_partida_v1");
+  async function listo(){
+    for(let i=0;i<150 && next.disabled;i++) {
+      for(const a of $("partida").getAnimations({subtree:true})){
+        if(a.onfinish && a.playState!=="finished"){
+          const fn=a.onfinish;
+          a.finish();
+          a.onfinish=null;
+          fn();
+        }
+      }
+      await espera(20);
+    }
+    check(!next.disabled,"bloqueo "+n);
+  }
+  async function mover(b,i){
+    b.click();
+    check(back.disabled && next.disabled,"doble clic "+i);
+    next.click();back.click();
+    await listo();
+    check($("textoCarta").textContent.startsWith("Carta "+i+" "),"carta "+i);
+    check($("consulta").hidden===(n===i),"indicador");
+  }
+  await listo();
+  check(back.disabled && n===1,"primera");
+  async function probarReloj(){
+    const antes=sesion();
+    $("btnPista").click();
+    await espera(1200);
+    check(sesion()===antes && $("ocultarPista").textContent==="Empezar","lectura sin reloj");
+    $("ocultarPista").click();
+    const fin=JSON.parse(sesion()).finPista;
+    check(back.disabled && fin,"inicio manual");
+    await espera(250);
+    $("btnPista").click();
+    $("ocultarPista").click();
+    check(JSON.parse(sesion()).finPista===fin,"reconsulta sin reinicio");
+    await espera(1100);
+    check(!back.disabled && $("reloj").textContent.includes("Tiempo"),"fin del reloj");
+  }
+  for(let i=2;i<=5;i++){
+    await mover(next,i);
+    if(i===3) await probarReloj();
+  }
+  const actual=$("carta"),guardada=sesion();
+  function revisar(i){
+    const antes=sesion();
+    $("btnPista").click();
+    check($("dialogoPista").open && $("textoPista").textContent.includes("Secreto "+i),"pista "+i);
+    $("ocultarPista").click();
+    check($("reloj").hidden && sesion()===antes,"consulta sin reloj");
+  }
+  for(let i=4;i>=2;i--){
+    await mover(back,i);
+    if(i>=3) revisar(i);
+  }
+  back.click();
+  check(back.disabled && n===5,"cuarta");
+  $("btnEfectos").click();
+  check($("listaEfectos").querySelectorAll("li").length===2,"efectos");
+  $("dialogoEfectos").close();
+  for(const [w,h] of [[568,320],[844,390],[480,280],[390,844],[1024,768],[320,568]]){
+    const app=window.frameElement;
+    app.style.width=w+"px";app.style.height=h+"px";
+    await espera(60);
+    check(innerWidth===w && innerHeight===h,"viewport");
+    const zona=$("zonaCarta"),pie=document.querySelector("#partida footer");
+    check(zona.offsetTop>=document.querySelector("#partida header").offsetTop+document.querySelector("#partida header").offsetHeight && zona.offsetTop+zona.offsetHeight<=pie.offsetTop && $("ronda").offsetLeft+$("ronda").offsetWidth<=$("firma").offsetLeft && zona.scrollWidth<=zona.clientWidth,"margen "+w);
+  }
+  for(let i=3;i<=5;i++) await mover(next,i);
+  check(n===5 && actual===$("carta") && guardada && guardada===sesion(),"sesión");
+  await probarReloj();
+  await mover(back,4);await mover(next,5);
+  check($("reloj").textContent.includes("Tiempo"),"reinicio");
+  await mover(next,6);
+  await mover(back,5);
+  revisar(5);
+  await mover(next,6);
+  document.querySelector(".mandos button").click();
+  check(back.disabled && JSON.parse(sesion()).estadoJuego.fin,"bomba");
+}
+
+
+// Empaquetar en memoria para probar sin servidor ni dependencias externas.
+const imports={};
+for(const name of readdirSync("js")){
+  const source=readFileSync("js/"+name,"utf8").replace(/(from |import )"\.\//g,'$1"');
+  imports[name]="data:text/javascript;base64,"+Buffer.from(source).toString("base64");
+}
+const html=readFileSync("index.html","utf8").replace(/<link[^>]*>/g,"")
+  .replace("</head>",`<style>${readFileSync("css/styles.css")}</style></head>`)
+  .replace('<script type="module" src="./js/app.js"></script>',
+    `<script type="importmap">${JSON.stringify({imports})}</script>
+    <script>window.mazo=${JSON.stringify(readFileSync("data/cartas.jsonc","utf8"))};
+    (${prueba})().then(()=>"OK",e=>e.message+" "+e.stack.slice(0,150)).then(r=>parent.document.title=r)</script>`);
+const dir=mkdtempSync(join(tmpdir(),"flipp-test-"));
+
+writeFileSync(join(dir,"test.html"),'<title>ERROR</title><iframe width="850" height="390" srcdoc="'+html.replaceAll("&","&amp;").replaceAll('"',"&quot;")+'" ></iframe>');
+console.log(dir);
+

@@ -25,12 +25,12 @@ const instrucciones = {
     "Una misma acción solo se penaliza una vez. Cumplir un castigo no provoca otro."
   ],
   mimica:[
-    "Solo quienes actúan pueden ver la pista. Al abrirla empieza el tiempo.",
+    "Solo quienes actúan pueden ver la pista. El tiempo empieza al pulsar «Empezar».",
     "En «Solo gestos» no vale hablar. Si se permite hablar, no digáis la respuesta.",
     "Quien acierte reparte. Si nadie acierta, paga cada intérprete."
   ],
   tabu:[
-    "Mira la palabra en privado. El reloj empieza al abrirla.",
+    "Mira la palabra en privado. El reloj arranca al pulsar «Empezar».",
     "Da pistas sin decir la solución ni las cinco palabras prohibidas. Vale una respuesta equivalente.",
     "Quien acierte reparte. Si dices una prohibida, revelas la solución o se acaba el tiempo, te toca a ti."
   ],
@@ -139,6 +139,7 @@ export function iniciarInterfaz(DATA, motor) {
 
   function iniciarReloj(finGuardado) {
     relojIniciado = true;
+    $("ocultarPista").textContent = esTabu ? "Ocultar palabras" : "Ocultar pista";
     finPista = finGuardado ?? ahora() + segundosPista * 1000;
     btnPista.textContent = esTabu ? "Ver palabras" : "Ver pista";
     let anterior;
@@ -154,15 +155,17 @@ export function iniciarInterfaz(DATA, motor) {
         btnPista.textContent = esTabu ? "Revisar palabras" : "Revisar pista";
         clearInterval(temporizador);
         temporizador = null;
+        actualizarControles();
         ajustarTexto();
       }
     }
     temporizador = setInterval(contar,200);
     contar();
+    actualizarControles();
     ajustarTexto();
   }
   let enPartida = false, pantallaActual = null;
-  let espera = null;
+  let espera = null, consultandoHistorial = false;
 
   // Ajustar el texto al espacio visible al cambiar la orientación.
   function ajustarTexto() {
@@ -271,6 +274,92 @@ export function iniciarInterfaz(DATA, motor) {
     $("reglasInfo").replaceChildren(...pasos.map(p => crear("li","",p)));
   }
 
+  // Solo la carta viva conserva manejadores, temporizadores y estado de juego.
+  const anterior = $("btnAnterior");
+  const historial = [];
+  let distancia = 0, viva = null, entrada = null;
+
+  function decorar(datos) {
+    const cierre = datos.tipo === "cierre";
+    const maximo = datos.categoriaPrincipal === "castigo_maximo";
+    const especial = datos.categoriaPrincipal === "especial";
+    const cierreNormal = cierre && !maximo && !especial;
+    $("partida").classList.toggle("especial",especial);
+    $("partida").classList.toggle("maximo",maximo);
+    $("partida").classList.toggle("cierre",cierreNormal);
+    document.documentElement.style.setProperty("--tema",datos.color);
+    const par = fondos[datos.categoriaPrincipal] ?? fondos.basica;
+    simbolos.forEach((uso,i) => {
+      const id = par[i];
+      uso.setAttribute("href",rutaSimbolo(id));
+    });
+    $("numeroTurno").textContent = "Ronda " + String(datos.turno).padStart(2,"0");
+    if (ajustes.progresivo && nivelActual.dataset.nivel !== datos.intensidad) {
+      const nivel = nivelesCastigo.find(n => n.id === datos.intensidad);
+      nivelActual.textContent = " · " + nivel.nombre;
+      nivelActual.dataset.nivel = nivel.id;
+    }
+  }
+
+  function archivar() {
+    const copia = $("carta").cloneNode(true);
+    copia.querySelectorAll("button").forEach(b => b.disabled=true);
+    copia.querySelector("#btnInfo").hidden=true;
+    // La pista archivada se puede leer sin ejecutar la acción de la carta viva.
+    const {categoriaPrincipal,pista:original}=pantallaActual;
+    if (original && ["tabu","mimica"].includes(categoriaPrincipal)) {
+      const boton=copia.querySelector("#btnPista");
+      const tabu=categoriaPrincipal==="tabu";
+      copia.querySelector("#reloj").hidden=true;
+      boton.disabled=false;
+      boton.textContent=tabu ? "Ver palabras" : "Ver pista";
+      boton.onclick=()=>{
+        if (espera || entrada || !distancia) return;
+        dialogoPista.classList.toggle("tabu",tabu);
+        $("tituloPista").textContent=tabu ? "Tabú · Carta anterior" : "Mímica · Carta anterior";
+        $("ocultarPista").textContent="Ocultar";
+        escribirDestacados($("textoPista"),original);
+        abrirDialogo(dialogoPista);
+      };
+    }
+    historial.unshift({carta:copia,datos:pantallaActual,terminado:juego && !juego.activo});
+    if (historial.length>3) historial.pop();
+  }
+
+  function consultar(posicion) {
+    const zona=$("zonaCarta");
+    if (!distancia) viva={carta:$("carta"),datos:pantallaActual,scroll:zona.scrollTop,
+      titulo:$("tituloPista").textContent,ocultar:$("ocultarPista").textContent};
+    distancia=posicion;
+    const vista=distancia ? historial[distancia-1] : viva;
+    $("carta").replaceWith(vista.carta);
+    $("consulta").hidden=!distancia;
+    decorar(vista.datos);
+    ajustarTexto();
+    zona.scrollTop=vista.scroll ?? 0;
+    if (!distancia) {
+      dialogoPista.classList.toggle("tabu",esTabu);
+      $("tituloPista").textContent=viva.titulo;
+      $("ocultarPista").textContent=viva.ocultar;
+      viva=null;
+    }
+  }
+
+  function animarEntrada(atras=false) {
+    $("partida").classList.toggle("retroceso",atras);
+    const carta=$("carta");
+    carta.classList.remove("entrando");
+    void carta.offsetWidth;
+    carta.classList.add("entrando");
+    entrada=carta.getAnimations().find(a=>a.animationName==="entrada");
+    const activa=entrada;
+    if (activa) activa.onfinish=activa.oncancel=()=>{
+      if (entrada!==activa) return;
+      entrada=null;
+      actualizarControles();
+    };
+  }
+
   function mostrarCarta(datos,sesion) {
     estadoJuego=sesion?.estadoJuego ?? {pasos:[],azar:[]};
     if (datos.categoriaPrincipal==="virus") estadoJuego.grupo ??= [...jugadores];
@@ -290,10 +379,10 @@ export function iniciarInterfaz(DATA, motor) {
     }
     $("modoPista").hidden = !datos.modo;
     $("modoPista").textContent = datos.modo || "";
-    btnPista.textContent = esTabu ? "Ver palabra e iniciar" : segundosPista ? "Ver pista e iniciar" : "Ver pista en privado";
+    btnPista.textContent = esTabu ? "Ver palabras" : segundosPista ? "Ver pista" : "Ver pista en privado";
     dialogoPista.classList.toggle("tabu",esTabu);
     $("tituloPista").textContent = esTabu ? "Tabú · Palabra secreta y cinco prohibidas" : "Solo para quien actúa";
-    $("ocultarPista").textContent = esTabu ? "Ocultar palabras" : "Ocultar y jugar";
+    $("ocultarPista").textContent = segundosPista ? "Empezar" : "Ocultar y jugar";
     pista = datos.pista || "";
     $("controlesPista").hidden = !pista;
     if (misionPendiente) {
@@ -301,19 +390,9 @@ export function iniciarInterfaz(DATA, motor) {
       $("tituloPista").textContent = "Misión secreta · Solo para ti";
       $("ocultarPista").textContent = "Ocultar misión";
     }
-    const cierre = datos.tipo === "cierre";
-    const maximo = datos.categoriaPrincipal === "castigo_maximo";
-    const especial = datos.categoriaPrincipal === "especial";
-    const cierreNormal = cierre && !maximo && !especial;
-    $("partida").classList.toggle("especial",especial);
-    $("partida").classList.toggle("maximo",maximo);
-    $("partida").classList.toggle("cierre",cierreNormal);
-    document.documentElement.style.setProperty("--tema",datos.color);
-    const par = fondos[datos.categoriaPrincipal] ?? fondos.basica;
-    simbolos.forEach((uso,i) => {
-      const id = par[i];
-      uso.setAttribute("href",rutaSimbolo(id));
-    });
+    decorar(datos);
+    const {tipo,categoriaPrincipal}=datos;
+    const cierre=tipo==="cierre", especial=categoriaPrincipal==="especial";
     const nombre = ({maldita:"La carta maldita",dados:"Duelo de dados",dadoGrupo:"Número maldito"})[datos.juego] ?? subcategorias[datos.subcategoria ?? datos.juego];
     const rotulo = $("etiquetaCarta");
     rotulo.classList.toggle("subcategoria",especial || !!nombre);
@@ -325,12 +404,6 @@ export function iniciarInterfaz(DATA, motor) {
     escribirDestacados($("textoCarta"),datos.texto,datos.fragmentos);
     $("detalleCarta").hidden = !datos.detalle;
     if (datos.detalle) escribirDestacados($("detalleCarta"),datos.detalle.texto,datos.detalle.fragmentos);
-    $("numeroTurno").textContent = "Ronda " + String(datos.turno).padStart(2,"0");
-    if (ajustes.progresivo && nivelActual.dataset.nivel !== datos.intensidad) {
-      const nivel = nivelesCastigo.find(n => n.id === datos.intensidad);
-      nivelActual.textContent = " · " + nivel.nombre;
-      nivelActual.dataset.nivel = nivel.id;
-    }
     $("carta").classList.remove("entrando");
     prepararAyuda(datos);
     if (datos.juego && !misionPendiente) {
@@ -346,8 +419,7 @@ export function iniciarInterfaz(DATA, motor) {
       if (sesion.finPista!=null) iniciarReloj(sesion.finPista);
       if (misionPendiente && !sesion.misionPendiente) misionPendiente=false;
     }
-    void $("carta").offsetWidth;
-    $("carta").classList.add("entrando");
+    animarEntrada();
   }
 
   function requiereAccion() {
@@ -360,10 +432,13 @@ export function iniciarInterfaz(DATA, motor) {
     btnEfectos.disabled = bloqueado;
     btnPista.disabled = bloqueado;
     siguiente.hidden = !enPartida;
-    $("textoSiguiente").textContent = requiereAccion() ? "Saltar" :
+    $("textoSiguiente").textContent = distancia ? "Siguiente" : requiereAccion() ? "Saltar" :
       pantallaActual?.soloReglas ? "Siguiente regla" : "Siguiente";
     decision.disabled = bloqueado;
-    siguiente.disabled = bloqueado || (pantallaActual?.tipo==="limite" && !eleccion);
+    const ocupado = bloqueado || !!entrada;
+    anterior.disabled = ocupado || distancia>=historial.length || temporizador!==null ||
+      !!(juego?.activo && estadoJuego.pasos.length);
+    siguiente.disabled = ocupado || (!distancia && pantallaActual?.tipo==="limite" && !eleccion);
     siguiente.setAttribute("aria-busy",String(!!espera));
   }
 
@@ -389,23 +464,35 @@ export function iniciarInterfaz(DATA, motor) {
   }
 
   // La animación y el cambio de turno comparten un único reloj.
-  function iniciarEspera() {
-    if (siguiente.disabled) return;
+  function iniciarEspera(atras=false) {
+    if (atras ? anterior.disabled : siguiente.disabled) return;
     if (!enPartida || espera || document.querySelector("dialog[open]")) return;
-    const descartar=requiereAccion();
+    const consulta=atras || distancia>0;
+    const visible=historial[distancia-1];
+    const descartar=!consulta && requiereAccion();
+    $("carta").inert=true;
+    $("barraProgreso").style.transformOrigin=atras ? "right" : "left";
     // Detener el juego al pulsar para que no se resuelva durante la transición.
     if (descartar) juego?.detener();
     $("progreso").hidden = false;
     const animacion = $("barraProgreso").animate(
       [{transform:"scaleX(0)"},{transform:"scaleX(1)"}],
-      {duration:esperaPantalla(pantallaActual,juego && !juego.activo),easing:"linear",fill:"forwards"}
+      {duration:esperaPantalla(visible?.datos ?? pantallaActual,visible ? visible.terminado : juego && !juego.activo),easing:"linear",fill:"forwards"}
     );
+    consultandoHistorial = consulta;
     espera = animacion;
     actualizarControles();
     animacion.onfinish = () => {
       if (espera !== animacion || !enPartida) return;
       cancelarEspera();
-      avanzar(descartar);
+      if (consulta) {
+        consultar(distancia+(atras ? 1 : -1));
+        animarEntrada(atras);
+        actualizarControles();
+      } else {
+        archivar();
+        avanzar(descartar);
+      }
     };
   }
 
@@ -413,8 +500,10 @@ export function iniciarInterfaz(DATA, motor) {
     if (espera) {
       espera.onfinish = null;
       espera.cancel();
+      consultandoHistorial = false;
       espera = null;
     }
+    $("carta").inert=false;
     $("progreso").hidden = true;
   }
 
@@ -457,6 +546,8 @@ export function iniciarInterfaz(DATA, motor) {
   }
 
   function volverAlLobby() {
+    if (distancia) consultar(0);
+    historial.length=0;
     pantallaEncendida(false);
     inicio=null;
     pausadas=[];
@@ -486,6 +577,10 @@ export function iniciarInterfaz(DATA, motor) {
   }
 
   function guardarGrupo(borrador) {
+    if (distancia || consultandoHistorial) {
+      cancelarEspera();
+      if (distancia) consultar(0);
+    }
     const actual=pantallaActual;
     const elegido=actual.opciones?.[eleccion];
     const vigente=p=>!p.fragmentos?.some(f=>f.tipo==="jugador" && !borrador.includes(f.valor));
@@ -555,7 +650,8 @@ export function iniciarInterfaz(DATA, motor) {
 
   function iniciar() {
     actualizarControles();
-    siguiente.onclick = iniciarEspera;
+    siguiente.onclick = () => iniciarEspera();
+    anterior.onclick = () => iniciarEspera(true);
     $("btnInfo").onclick = () => abrirDialogo(info);
     btnEfectos.onclick = () => mostrarEfectos(pantallaActual.efectosVisibles);
     decision.onclick = () => abrirDialogo(dialogoDecision);
@@ -567,16 +663,18 @@ export function iniciarInterfaz(DATA, motor) {
       if (misionPendiente) {
         misionPendiente = false;
         actualizarControles();
+        guardarPartida();
       }
-      // El reloj sigue visible al agotarse hasta que cambiamos de carta.
-      if (segundosPista && !relojIniciado) iniciarReloj();
-      guardarPartida();
     };
     dialogoPista.onclose = () => { if (!dialogoPista.open) $("textoPista").textContent = ""; };
     $("ocultarPista").onclick = evento => {
       evento.preventDefault();
       dialogoPista.close();
       $("textoPista").textContent = "";
+      if (!distancia && segundosPista && !relojIniciado) {
+        iniciarReloj();
+        guardarPartida();
+      }
     };
     document.addEventListener("visibilitychange", () => {
       if (document.hidden && dialogoPista.open) dialogoPista.close();
@@ -594,6 +692,7 @@ export function iniciarInterfaz(DATA, motor) {
     document.addEventListener("keydown",evento => {
       if (!enPartida || document.querySelector("dialog[open]") || evento.repeat) return;
       if (evento.key === "Escape") { evento.preventDefault(); abrirPausa(); }
+      if (evento.key === "ArrowLeft") iniciarEspera(true);
       if (evento.key === "ArrowRight" && evento.target !== decision) iniciarEspera();
     });
     if ("ResizeObserver" in window) new ResizeObserver(ajustarTexto).observe($("zonaCarta"),{box:"border-box"});

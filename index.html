@@ -224,15 +224,12 @@
     <svg class="simbolo-fondo" viewBox="0 0 100 100" aria-hidden="true"><use href="#spark"/></svg>
     <svg class="simbolo-fondo" viewBox="0 0 100 100" aria-hidden="true"><use href="#spark"/></svg>
     <header>
-      <div class="controles-partida">
-        <button id="btnPausa" aria-haspopup="dialog"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke-width="4"/></svg>Pausa</button>
-        <button id="btnEfectos" aria-haspopup="dialog" title="Ver efectos activos" hidden>
-          <svg viewBox="0 0 100 100" aria-hidden="true"><use href="./icons/fondos.svg#virus"/></svg>
-          <span id="cuentaEfectos"></span>
-        </button>
-      </div>
+      <button id="btnPausa" aria-haspopup="dialog"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke-width="4"/></svg>Pausa</button>
       <span class="mini" aria-hidden="true">flipp.</span>
-      <button id="btnSiguiente" hidden><span id="textoSiguiente">Siguiente</span> <svg class="icono" aria-hidden="true"><use href="#arrow"/></svg></button>
+      <button id="btnEfectos" aria-haspopup="dialog" title="Ver efectos activos" hidden>
+        <svg viewBox="0 0 100 100" aria-hidden="true"><use href="./icons/fondos.svg#virus"/></svg>
+        <span id="cuentaEfectos"></span>
+      </button>
     </header>
     <div id="zonaCarta">
       <article id="carta" aria-live="polite" aria-atomic="true">
@@ -256,8 +253,14 @@
       </article>
     </div>
     <footer class="fila">
-      <span><span id="numeroTurno"></span><span id="nivelActual" role="status"></span></span>
+      <div class="controles-partida">
+        <button id="btnAnterior" aria-label="Carta anterior" disabled><svg class="icono" aria-hidden="true"><use href="#arrow"/></svg></button>
+        <div id="ronda"><span id="numeroTurno"></span><span id="nivelActual" role="status"></span>
+          <small id="consulta" hidden>Carta anterior</small>
+        </div>
+      </div>
       <span id="firma">@abelpzz</span>
+      <button id="btnSiguiente" hidden><span id="textoSiguiente">Siguiente</span> <svg class="icono" aria-hidden="true"><use href="#arrow"/></svg></button>
     </footer>
   </section>
 </main>

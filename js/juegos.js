@@ -51,7 +51,10 @@ export function montarJuego(datos,estado,ajustar,actualizar,escribirDestacados,a
       const b = crear("button","",nombre);
       b.type = "button";
       b.onclick = () => {
-        if (!reproduciendo) estado.pasos.push(indice);
+        if (!reproduciendo) {
+          estado.pasos.push(indice);
+          actualizar();
+        }
         accion();
         if (!reproduciendo) guardar();
       };

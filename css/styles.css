@@ -288,9 +288,9 @@ fieldset:disabled #hot {opacity:.55;pointer-events:none}
 #partida button {min-height:44px;border-radius:100px;font-weight:750;outline-color:currentColor}
 #btnPausa {justify-self:start;background:#17152514;padding:0 13px;font-size:14px}
 .controles-partida {display:flex;align-items:center;gap:6px;justify-self:start}
-#btnEfectos {background:transparent;gap:5px;padding:0 7px;min-width:44px;font-size:14px}
+#btnEfectos {justify-self:end;background:transparent;gap:5px;padding:0 7px;min-width:44px;font-size:14px}
 #btnEfectos svg {width:20px;height:20px;fill:currentColor}
-#btnSiguiente {justify-self:end;padding:10px 19px;background:var(--tinta);color:white;min-height:46px}
+#btnSiguiente {justify-self:end;padding:10px 19px;font-size:16px;background:var(--tinta);color:white;min-height:46px}
 #btnSiguiente:disabled {opacity:.45}
 #controlesPista {
   display:flex;align-items:center;justify-content:center;flex-wrap:wrap;
@@ -306,7 +306,7 @@ fieldset:disabled #hot {opacity:.55;pointer-events:none}
 #progreso {position:absolute;inset:0 0 auto;height:5px;background:#17152518;z-index:5}
 #barraProgreso {height:100%;background:currentColor;transform-origin:left;transform:scaleX(0)}
 /* El ancho de la carta se mantiene al medir el texto y durante la animación de entrada. */
-#zonaCarta {position:absolute;inset:64px max(6dvmax,var(--espacio)) 35px;display:flex;overflow:auto;scrollbar-gutter:stable both-edges}
+#zonaCarta {position:absolute;inset:64px max(6dvmax,var(--espacio)) 60px;display:flex;overflow:auto;scrollbar-gutter:stable both-edges}
 #carta {text-align:center;margin:auto;width:100%;min-width:0;max-width:1250px}
 #etiquetaCarta {display:inline-flex;align-items:center;gap:7px;border-radius:100px;border:1.5px solid currentColor;padding:7px 15px;font-size:clamp(11px,2.5dvmin,17px);font-weight:850;letter-spacing:.11em;text-transform:uppercase}
 #cabeceraCarta {display:flex;justify-content:center;align-items:center}
@@ -345,15 +345,27 @@ fieldset:disabled #hot {opacity:.55;pointer-events:none}
 }
 @keyframes resaltar {0%{transform:scale(.94)}60%{transform:scale(1.035)}100%{transform:scale(1)}}
 .cierre #btnSiguiente,.cierre .nombre-destacado,.cierre #etiquetaCarta {color:var(--tinta);background:var(--tema);border-color:var(--tema)}
-#partida footer {bottom:10px;opacity:.65;font-size:12px;letter-spacing:.07em;text-transform:uppercase;font-weight:750;
+#partida footer {bottom:10px;align-items:center;
   display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
+#ronda,#firma {opacity:var(--opacidad,.65);font-size:12px;letter-spacing:.07em;text-transform:uppercase;font-weight:750}
+#consulta {display:block;text-transform:none;letter-spacing:.02em;margin-top:2px}
+#btnAnterior {width:44px;flex:none;justify-content:center;background:#17152514}
+:is(.especial,.maximo,.cierre) #btnAnterior {background:#ffffff18}
+#btnAnterior svg {transform:rotate(180deg)}
+#btnAnterior:disabled {opacity:.32}
+#partida.retroceso {--desplazamiento:-9px}
+@media (max-width:560px) and (max-height:560px) {
+  #ronda {font-size:10px;letter-spacing:0}
+  #nivelActual:not(:empty) {display:block}
+  #btnSiguiente {font-size:14px;padding-inline:10px}
+}
 #firma {grid-column:2;justify-self:center;text-transform:none;font-size:11px;letter-spacing:.02em}
 #textoPista {white-space:pre-line}
 #dialogoPista.tabu #textoPista::first-line {color:#63e5cb;font-size:1.25em;line-height:1.6}
 #reloj {font-size:clamp(22px,6dvmin,36px);font-weight:850;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 #reloj.urgente {color:#83112a}
 .entrando {animation:entrada .24s ease-out both}
-@keyframes entrada {from{opacity:0;transform:translateY(9px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes entrada {from{opacity:0;transform:translateY(var(--desplazamiento,9px)) scale(.985)}to{opacity:1;transform:none}}
 
 
 #partida.maximo {
@@ -368,7 +380,7 @@ fieldset:disabled #hot {opacity:.55;pointer-events:none}
 .maximo #btnPausa {background:#54041488}
 .maximo #btnSiguiente,.maximo .nombre-destacado {background:white;color:#9e081c}
 .maximo #progreso {background:#650719}
-#partida.maximo footer {opacity:.9}
+#partida.maximo footer {--opacidad:.9}
 @media (prefers-reduced-motion:no-preference) {
   .maximo .entrando #textoCarta {animation:revelar .65s ease-out both}
 }
@@ -519,7 +531,7 @@ fieldset:disabled #hot {opacity:.55;pointer-events:none}
 .especial #etiquetaCarta.subcategoria {color:var(--oro)}
 .especial #btnPausa {background:#13052652}
 .especial #btnSiguiente,.especial .nombre-destacado {color:#261038;background:var(--oro)}
-#partida.especial footer {opacity:.9}
+#partida.especial footer {--opacidad:.9}
 .especial #progreso {color:var(--oro)}
 #partida.especial:has(.mecha.explosion) {
   --oro:#fff0ac;
@@ -716,7 +728,7 @@ html.instalada #carrusel,html.instalada #carrusel *,#carrusel {touch-action:pan-
   #btnBienvenida {min-height:42px}
 }
 @media (max-height:310px),(max-width:310px) {
-  #partida header{top:6px}#zonaCarta{top:54px;bottom:30px}#textoCarta{margin-top:9px}
+  #partida header{top:6px}#partida footer{bottom:6px}#zonaCarta{top:54px;bottom:54px}#textoCarta{margin-top:9px}
 }
 @media (prefers-reduced-motion:reduce) {*{animation:none!important;transition:none!important}}
 

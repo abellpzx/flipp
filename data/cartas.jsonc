@@ -733,7 +733,7 @@
     {"id":"accion_072","papeles":{"discurso":"1"},"categorias":["accion"],"humor":3,"hot":0,"texto":"¡Comisión de investigación! {J1}, acusa al grupo de corrupción. Los demás solo podéis decir «No me consta». Quien se ría en 10 s recibe {cantidad_castigo} {tipo_castigo}."},
 
     // ── 06 · MÍMICA [mimica] ──
-    // Mímica individual · El reloj empieza al abrir la pista privada
+    // Mímica individual · El reloj empieza al pulsar «Empezar»
     {"id":"mimica_001","papeles":{"actor":"1"},"categorias":["mimica"],"humor":1,"hot":0,"texto":"{J1}, imita al animal.","pista":"Un pingüino intentando ligar en {lugar}.","actuacion":"individual","soloGestos":true},
     {"id":"mimica_002","papeles":{"actor":"1"},"categorias":["mimica"],"humor":2,"hot":0,"texto":"{J1}, imita al personaje.","pista":"Eres {personaje}. Despiertas con resaca y descubres que te han afeitado las cejas.","actuacion":"individual"},
     {"id":"mimica_003","papeles":{"actor":"1"},"categorias":["mimica"],"humor":1,"hot":0,"minJugadores":3,"texto":"¿A quién del grupo imita {J1}?","pista":"Copia a {J2} entrando de fiesta, saludando y bailando. No le señales.","actuacion":"individual"},
