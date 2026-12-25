@@ -310,7 +310,7 @@ fieldset:disabled #hot {opacity:.55;pointer-events:none}
 #zonaCarta {position:absolute;inset:64px max(6dvmax,var(--espacio)) 60px;display:flex;overflow:auto;scrollbar-gutter:stable both-edges}
 /* La escala solo afecta al contenido. Los controles conservan 44 px de alto. */
 #carta button {min-width:44px;max-width:100%;overflow-wrap:anywhere}
-#carta {--escala:1;text-align:center;margin:auto;width:100%;min-width:0;max-width:1250px}
+#carta {--escala:1;flex:none;text-align:center;margin:auto;width:100%;min-width:0;max-width:1250px}
 #etiquetaCarta {display:inline-flex;align-items:center;gap:7px;border-radius:100px;border:1.5px solid currentColor;padding:calc(7px * var(--escala)) 15px;font-size:max(11px,calc(clamp(11px,2.5dvmin,17px) * var(--escala)));font-weight:850;letter-spacing:.11em;text-transform:uppercase}
 #cabeceraCarta {display:flex;justify-content:center;align-items:center}
 #cabeceraCarta[hidden] + #textoCarta {margin-top:0}
@@ -451,7 +451,7 @@ fieldset:disabled #hot {opacity:.55;pointer-events:none}
   content:"";position:absolute;z-index:1;left:43%;top:-4%;width:14%;height:19%;
   background:linear-gradient(90deg,#ffefae 50%,#e69b36 50%);clip-path:polygon(0 0,100% 0,50% 100%);
 }
-.rotor {position:absolute;inset:5%;border-radius:50%;box-shadow:0 0 0 2px #522409,inset 0 0 10px #000b}
+.rotor {overflow:hidden;position:absolute;inset:5%;border-radius:50%;box-shadow:0 0 0 2px #522409,inset 0 0 10px #000b}
 .numeroRuleta {position:absolute;inset:0;padding-top:6%;color:white;font-size:calc(var(--diametro)*.093);text-shadow:0 1px 3px #000}
 .ejeRuleta {
   position:absolute;inset:28%;border-radius:50%;display:grid;place-items:center;
@@ -730,12 +730,14 @@ html.instalada #carrusel,html.instalada #carrusel *,#carrusel {touch-action:pan-
   #dialogoBienvenida footer {padding-block:9px}
   #btnBienvenida {min-height:42px}
 }
-@media (max-height:310px),(max-width:310px) {
+@media (max-height:340px),(max-width:340px) {
   #zonaCarta {inset-inline:var(--espacio);scrollbar-gutter:auto}
   #minijuego:has(.tirador,.mecha):has(.mandos button) {
     grid-template-columns:auto auto;justify-content:center;column-gap:4dvmax
   }
   #minijuego:has(.tirador,.mecha):has(.mandos button) .escena {grid-row:1/3}
+}
+@media (max-height:310px),(max-width:310px) {
   #partida header{top:6px}#partida footer{bottom:6px}#zonaCarta{top:54px;bottom:54px}#textoCarta{margin-top:9px}
 }
 @media (prefers-reduced-motion:reduce) {*{animation:none!important;transition:none!important}}

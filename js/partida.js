@@ -171,9 +171,12 @@ export function iniciarInterfaz(DATA, motor) {
   function ajustarCarta() {
     const zona = $("zonaCarta"), carta = $("carta");
     if (!enPartida || !zona.clientHeight) return;
-    const alto = zona.clientHeight - 5;
+    // Dejar aire a ambos lados para sombras y redondeos de WebKit.
+    const alto = zona.clientHeight - 12;
     const aplicar = porcentaje => carta.style.setProperty("--escala",porcentaje / 100);
-    const cabe = () => carta.offsetHeight <= alto && carta.scrollWidth <= carta.clientWidth;
+    const cabe = () => Math.max(carta.offsetHeight,carta.scrollHeight) <= alto &&
+      zona.scrollHeight <= zona.clientHeight && zona.scrollWidth <= zona.clientWidth &&
+      carta.scrollWidth <= carta.clientWidth;
 
     aplicar(100);
     if (cabe()) return;
@@ -187,6 +190,16 @@ export function iniciarInterfaz(DATA, motor) {
       else max = medio - 1;
     }
     aplicar(min);
+  }
+
+  // El viewport de iOS puede estabilizarse después del cambio de orientación.
+  let reajuste;
+  function reajustarTrasGiro() {
+    if (!enPartida) return;
+    cancelAnimationFrame(reajuste);
+    reajuste=requestAnimationFrame(()=>{
+      reajuste=requestAnimationFrame(ajustarCarta);
+    });
   }
 
   // El selector nativo se abriría en la orientación del móvil, incluso con la carta girada.
@@ -354,9 +367,11 @@ export function iniciarInterfaz(DATA, motor) {
     carta.classList.add("entrando");
     entrada=carta.getAnimations().find(a=>a.animationName==="entrada");
     const activa=entrada;
+    if (!activa) reajustarTrasGiro();
     if (activa) activa.onfinish=activa.oncancel=()=>{
       if (entrada!==activa) return;
       entrada=null;
+      ajustarCarta();
       actualizarControles();
     };
   }
@@ -697,7 +712,9 @@ export function iniciarInterfaz(DATA, motor) {
       if (evento.key === "ArrowRight" && evento.target !== decision) iniciarEspera();
     });
     if ("ResizeObserver" in window) new ResizeObserver(ajustarCarta).observe($("zonaCarta"),{box:"border-box"});
-    else window.addEventListener("resize",ajustarCarta);
+    window.addEventListener("resize",reajustarTrasGiro);
+    window.visualViewport?.addEventListener("resize",reajustarTrasGiro);
+    window.matchMedia("(orientation: portrait)").addEventListener("change",reajustarTrasGiro);
   }
   iniciar();
 }

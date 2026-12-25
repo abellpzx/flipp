@@ -77,13 +77,17 @@ async function prueba(){
   for(let i=2;i<=5;i++){
     await mover(next,i);
     if(i===2){
-      for(const [w,h] of [[393,784],[784,393],[375,720],[568,320],[320,568],[480,280],[844,390]]){
+      for(const [w,h] of [[393,784],[784,393],[390,776],[776,390],[393,784],[375,720],[568,320],[320,568],[480,280],[844,390]]){
         window.frameElement.style.width=w+"px";
         window.frameElement.style.height=h+"px";
         await espera(100);
         window.dispatchEvent(new Event("pageshow"));
         const zona=$("zonaCarta");
-        check(document.querySelector(".mandos button") && $("carta").offsetHeight<=zona.clientHeight,
+        const boton=document.querySelector(".mandos button").getBoundingClientRect();
+        const marco=zona.getBoundingClientRect();
+        check(boton.left>=marco.left && boton.right<=marco.right && boton.top>=marco.top && boton.bottom<=marco.bottom &&
+          zona.scrollHeight<=zona.clientHeight && zona.scrollWidth<=zona.clientWidth &&
+          $("carta").offsetHeight<=zona.clientHeight-12,
           "dados "+w+"x"+h+" "+$("carta").offsetHeight+"/"+zona.clientHeight);
       }
     }
@@ -133,7 +137,7 @@ async function prueba(){
       await espera(60);
       window.dispatchEvent(new Event("pageshow"));
       const zona=$("zonaCarta");
-      check($("carta").offsetHeight<=zona.clientHeight && zona.scrollWidth<=zona.clientWidth,
+      check(zona.scrollHeight<=zona.clientHeight && zona.scrollWidth<=zona.clientWidth,
         "juego "+i+" "+w+"x"+h+" "+$("carta").offsetHeight+"/"+zona.clientHeight);
       for(const b of document.querySelectorAll("#carta button")){
         if(b.offsetWidth) check(b.offsetHeight>=44 && b.offsetWidth>=44,"botón "+i);
