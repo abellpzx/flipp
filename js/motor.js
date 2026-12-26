@@ -69,11 +69,13 @@ export function crearMotor(DATA, selector) {
       if (!opciones.length) continue;
       const id = carta.categorias[0];
       const variantes = grupos.get(id);
-      const tipo = casino.has(carta.juego) ? "casino" :
+      // En Redes se sortea primero la familia y después el nivel de Humor y Hot.
+      const tipo = id === "redes" ? carta.familia ?? "normal" :
+        casino.has(carta.juego) ? "casino" :
         ["bomba","mision"].includes(carta.juego) ? carta.juego : "normal";
       if (!variantes.has(tipo)) {
         const pesos = id === "especial" ? equilibrio.especiales : equilibrio.variantes;
-        variantes.set(tipo,{tipo,peso:pesos[tipo] || 1,niveles:new Map(),total:0,ultima:null,
+        variantes.set(tipo,{tipo,peso:id === "redes" ? 1 : pesos[tipo] || 1,niveles:new Map(),total:0,ultima:null,
           usadas:pesosHot.length > 1 ? new Set() : null});
       }
       const variante = variantes.get(tipo);

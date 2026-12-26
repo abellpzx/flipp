@@ -149,3 +149,23 @@ test("las cartas neutras conservan su proporción y el resto sigue los pesos de 
     pesos.forEach((peso,j) => assert(Math.abs(conteo[j+1]/(total-conteo[0]) - peso/100) < .02));
   }
 });
+
+test("Redes reparte por igual entre familias disponibles aunque tengan distintos tamaños",t => {
+  semilla(t);
+  const cartas = ["notas","mensajes","audios","inspeccion"].flatMap((familia,i) =>
+    Array.from({length:[3,8,90,2][i]},(_,j) => ({
+      id:familia+j,categorias:["redes"],familia,humor:1,hot:i===3 ? 2 : 0,texto:"Prueba"
+    })));
+  const motor = crearMotor({...datos,cartas});
+  for (const hot of ["no","muy_hot"]) {
+    motor.iniciar({jugadores,categorias:["redes"],humor:"basica",hot});
+    const conteo = new Map(), total = 6000;
+    for (let i=0;i<total;i++) {
+      const {familia} = motor.siguienteCarta();
+      conteo.set(familia,(conteo.get(familia) ?? 0)+1);
+    }
+    const familias = hot==="no" ? 3 : 4;
+    assert.equal(conteo.size,familias);
+    for (const n of conteo.values()) assert(Math.abs(n/total-1/familias)<0.025);
+  }
+});
