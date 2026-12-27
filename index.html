@@ -213,6 +213,11 @@
         <p class="explicacion">Selecciona los tipos de cartas que quieres incluir.</p>
         <div id="listaCategorias"></div>
       </section>
+      <section aria-labelledby="tituloHistorial">
+        <h3 id="tituloHistorial">Historial de cartas</h3>
+        <p class="explicacion" id="estadoHistorial" role="status">Flipp recuerda las cartas y palabras que han salido en este dispositivo para evitar repeticiones entre partidas.</p>
+        <button id="borrarHistorial" type="button" aria-haspopup="dialog">Borrar historial</button>
+      </section>
     </div>
     <footer>
       <p id="avisoCategorias" role="status" hidden>Selecciona al menos una categoría.</p>
@@ -285,7 +290,7 @@
     <details id="acerca" hidden>
       <summary>Acerca de Flipp <span id="versionAcerca"></span></summary>
       <h3>Novedades de la versión</h3>
-      <p>Comparte los premios, los logros, la personalidad del grupo o el momento de la noche. Desliza para elegir una tarjeta, cambia su color y decide si quieres mostrar los nombres.</p>
+      <p>Flipp recuerda las cartas y palabras de partidas anteriores en este dispositivo. Puedes borrar el historial en Personalizar partida.</p>
       <h3>Instalación</h3>
       <p id="instalacion">En iPhone, abre Flipp en Safari y elige Compartir y Añadir a pantalla de inicio. En Android, abre el menú del navegador y elige Instalar aplicación o Añadir a pantalla de inicio.</p>
       <button type="button" id="borrarDatos" aria-haspopup="dialog">Borrar datos locales</button>
@@ -304,9 +309,17 @@
     <small>© 2026 Abel López Santiago. Todos los derechos reservados.</small>
   </footer>
 </dialog>
+<dialog id="confirmarHistorial" class="menuModal" aria-labelledby="preguntaHistorial">
+  <h2 id="preguntaHistorial">¿Borrar el historial de cartas?</h2>
+  <p>Las cartas y palabras de partidas anteriores podrán volver a salir. Conservarás los jugadores y los ajustes.</p>
+  <div class="acciones">
+    <button id="cancelarHistorial" autofocus>Cancelar</button>
+    <button id="aceptarHistorial">Borrar historial</button>
+  </div>
+</dialog>
 <dialog id="confirmarBorrado" class="menuModal" aria-labelledby="tituloBorrado">
   <h2 id="tituloBorrado">¿Borrar los datos de Flipp?</h2>
-  <p>Se eliminarán los jugadores, los ajustes, la partida guardada y la aceptación del aviso en este dispositivo. Esta acción es irreversible.</p>
+  <p>Se eliminarán los jugadores, los ajustes, el historial de cartas, la partida guardada y la aceptación del aviso en este dispositivo. Esta acción es irreversible.</p>
   <p id="errorBorrado" role="alert" hidden></p>
   <div class="acciones">
     <button id="cancelarBorrado" autofocus>Cancelar</button>

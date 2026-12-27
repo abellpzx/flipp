@@ -1,3 +1,4 @@
+import { CLAVE_HISTORIAL } from "./memoria.js";
 import { $, abrirDialogo, notificar } from "./interfaz.js";
 import { CLAVE_STORAGE, CLAVE_AVISO_IOS } from "./storage.js";
 import { CLAVE_PARTIDA } from "./sesion.js";
@@ -16,7 +17,7 @@ function prepararAcerca() {
   $("cancelarBorrado").onclick = () => borrar.close();
   $("confirmarDatos").onclick = () => {
     try {
-      for (const clave of [CLAVE_STORAGE,CLAVE_PARTIDA,CLAVE_BIENVENIDA,CLAVE_AVISO_IOS]) localStorage.removeItem(clave);
+      for (const clave of [CLAVE_HISTORIAL,CLAVE_STORAGE,CLAVE_PARTIDA,CLAVE_BIENVENIDA,CLAVE_AVISO_IOS]) localStorage.removeItem(clave);
       sessionStorage.removeItem(CLAVE_BIENVENIDA);
       location.reload();
     } catch {

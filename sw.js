@@ -12,7 +12,7 @@ const archivos = [
   "js/jugadores.js","js/baraja.js",
   "index.html","manifest.json","css/styles.css","js/app.js","js/version.js","js/sesion.js","js/resumen.js","js/compartir.js","js/partida.js","js/destacados.js",
   "js/interfaz.js","js/menu.js","js/ajustes.js","js/pausa.js","js/finPartida.js","js/bienvenida.js","js/actualizaciones.js",
-  "js/mazo.js","js/storage.js","js/motor.js","js/equilibrado.js","js/juegos.js","js/castigos.js","js/humor.js","data/cartas.jsonc","icons/icon-192.png",
+  "js/mazo.js","js/storage.js","js/motor.js","js/memoria.js","js/selector.js","js/variables.js","js/equilibrado.js","js/juegos.js","js/castigos.js","js/humor.js","data/cartas.jsonc","icons/icon-192.png",
   "icons/icon-512.png","icons/apple-touch-icon.png","icons/fondos.svg"
 ].map(ruta);
 

@@ -75,7 +75,7 @@ export function iniciarInterfaz(DATA, motor) {
   const simbolos = document.querySelectorAll("#partida .simbolo-fondo use");
   const nivelActual = $("nivelActual");
   const {mensaje,mostrarJugadores}=prepararMenu(preferencias,empezar);
-  const resumen=prepararAjustes(DATA,preferencias,mensaje);
+  const resumen=prepararAjustes(DATA,preferencias,mensaje,motor.borrarHistorial);
   const {dialogo,abrir,continuar}=prepararPausa(preferencias,{
     alPausar(){ actualizarTiempo(); actualizarControles(); guardarPartida(); },
     alContinuar(){ actualizarTiempo(); actualizarControles(); },

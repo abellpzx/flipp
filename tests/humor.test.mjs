@@ -135,7 +135,7 @@ test("las cartas neutras conservan su proporción y el resto sigue los pesos de 
     id:humor+"_"+n,categorias:["basica"],humor,hot:0,texto:"Prueba"
   })));
   const motor = crearMotor({...datos,cartas});
-  for (const [i,pesos] of [[100],[30,70],[10,30,60],[5,20,30,45]].entries()) {
+  for (const [i,pesos] of [[100],[30,70],[10,30,60],[10,20,30,40]].entries()) {
     motor.iniciar({jugadores,categorias:["basica"],humor:nivelesHumor[i].id});
     const total = 10000, conteo = [0,0,0,0,0];
     let anterior;

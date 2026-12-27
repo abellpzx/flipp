@@ -3,7 +3,7 @@ export const nivelesHumor = [
   {id:"basica", nombre:"Básica", icono:"😇", pesos:[100]},
   {id:"gamberra", nombre:"Gamberra", icono:"😏", pesos:[30,70]},
   {id:"sin_filtro", nombre:"Sin filtro", icono:"🤬", pesos:[10,30,60]},
-  {id:"cancelable", nombre:"Cancelable", icono:"😈", pesos:[5,20,30,45]}
+  {id:"cancelable", nombre:"Cancelable", icono:"😈", pesos:[10,20,30,40]}
 ];
 
 export const hotDisponible = true;

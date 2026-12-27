@@ -1,3 +1,4 @@
+import { historialLocal } from "./memoria.js";
 import "./mazo.js";
 import { crearMotor } from "./motor.js";
 import { iniciarInterfaz } from "./partida.js";
@@ -25,7 +26,7 @@ async function iniciar() {
   if (!respuesta.ok) throw new Error("No se pudo leer el mazo.");
   const datos = globalThis.leerCartas(await respuesta.text());
   await bienvenida;
-  iniciarInterfaz(datos, crearMotor(datos));
+  iniciarInterfaz(datos, crearMotor(datos,undefined,historialLocal));
   document.getElementById("app").removeAttribute("inert");
 }
 

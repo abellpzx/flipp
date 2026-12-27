@@ -41,7 +41,16 @@ const hot = {
   muy_hot:"El preservativo se vende por separado."
 };
 
-export function prepararAjustes(DATA,{ajustes,disponibles,guardar,jugadores},mensaje) {
+export function prepararAjustes(DATA,{ajustes,disponibles,guardar,jugadores},mensaje,borrarHistorial) {
+  const confirmar = $("confirmarHistorial");
+  $("borrarHistorial").onclick = () => abrirDialogo(confirmar);
+  $("cancelarHistorial").onclick = () => confirmar.close();
+  $("aceptarHistorial").onclick = () => {
+    confirmar.close();
+    $("estadoHistorial").textContent = borrarHistorial()
+      ? "Historial borrado. Se conservan los jugadores y los ajustes."
+      : "No se pudo borrar el historial. Revisa los permisos del navegador.";
+  };
   const personalizado = $("personalizado");
   const progresivo = $("progresivo");
   const singular = $("singular"), plural = $("plural");
@@ -245,6 +254,7 @@ export function prepararAjustes(DATA,{ajustes,disponibles,guardar,jugadores},men
 
   let origen;
   function abrirAjustes(evento) {
+    $("estadoHistorial").textContent = "";
     origen = evento.currentTarget;
     $("nombreJugador").blur();
     seleccion.clear();
@@ -302,7 +312,7 @@ export function prepararAjustes(DATA,{ajustes,disponibles,guardar,jugadores},men
   $("btnAtras").onclick = cerrarAjustes;
   formulario.onsubmit = guardarAjustes;
   document.addEventListener("keydown",evento => {
-    if (!formulario.hidden && evento.key === "Escape" && !$("guiaCategorias").open) cerrarAjustes();
+    if (!formulario.hidden && evento.key === "Escape" && !$("guiaCategorias").open && !confirmar.open) cerrarAjustes();
   });
   return resumen;
 }

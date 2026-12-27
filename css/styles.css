@@ -83,8 +83,8 @@ button {justify-content:center}
 #acerca summary {cursor:pointer;padding:13px 0;font-weight:750;font-size:15px}
 #versionAcerca {float:right}
 #acerca h3:first-of-type {margin-top:0}
-#borrarDatos {background:transparent;padding:0;min-height:48px;font-size:14px;font-weight:700}
-#borrarDatos,#confirmarDatos,#errorBorrado {color:#ffafbb}
+#borrarDatos,#borrarHistorial {background:transparent;padding:0;min-height:48px;font-size:14px;font-weight:700}
+#borrarDatos,#borrarHistorial,#aceptarHistorial,#confirmarDatos,#errorBorrado {color:#ffafbb}
 #actualizacion button:disabled {opacity:.55}
 .participantes {display:flex;flex-direction:column;flex:1;min-height:200px;margin:clamp(18px,5dvh,52px) 0 16px}
 h2 {font-size:clamp(24px,6.6vmin,30px);letter-spacing:-.045em;font-weight:800}
