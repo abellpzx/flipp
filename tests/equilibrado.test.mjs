@@ -225,7 +225,7 @@ test("al saturarse solo los efectos, el grupo elige un cierre público sin avanz
 
 test("las reglas son neutras y conservan sus siete familias en todos los niveles",()=>{
   const reglas=datos.cartas.filter(c=>c.categorias[0]==="regla_global");
-  assert.equal(reglas.length,40);
+  assert.equal(reglas.length,38);
   assert.equal(new Set(reglas.map(c=>c.familia)).size,7);
   for(const regla of reglas){
     assert.equal(regla.humor,0);
@@ -235,14 +235,14 @@ test("las reglas son neutras y conservan sus siete familias en todos los niveles
   }
   for(const humor of ["basica","gamberra","sin_filtro","cancelable"]){
     const m=partida(reglas,{categorias:["regla_global"],humor});
-    const ciclo=Array.from({length:40},()=>m.siguienteCarta());
-    assert.equal(new Set(ciclo.map(c=>c.id)).size,40);
+    const ciclo=Array.from({length:reglas.length},()=>m.siguienteCarta());
+    assert.equal(new Set(ciclo.map(c=>c.id)).size,reglas.length);
     assert(ciclo.every(c=>c.humor===0));
   }
 });
 
 test("familias, carga e incompatibilidades se aplican en ambos sentidos",()=>{
-  for(const par of [["085","090"],["002","158"],["142","153"],["025","093"],["021","virus_006"],["002","virus_001"]]){
+  for(const par of [["085","090"],["002","158"],["142","153"],["009","025"],["025","093"],["021","virus_006"],["002","virus_001"]]){
     const ids=par.map(id=>id.startsWith("virus")?id:"regla_global_"+id);
     for(const [a,b] of [ids,[...ids].reverse()]){
       const m=partida([base,fija(a,1),fija(b,2)]);

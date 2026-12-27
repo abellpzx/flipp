@@ -24,9 +24,15 @@ test("el castigo personalizado acepta letras y limita ambas formas",() => {
 });
 
 test("las cartas, los efectos y Casino comparten el castigo personalizado",() => {
-  const motor = crearEscenario({...datos,cartas:["regla_global_018","especial_020","tabu_001","castigo_maximo_001"]
-    .map((id,i)=>({...datos.cartas.find(c=>c.id===id),turnoFijo:i+1}))
-    .concat(datos.cartas.find(c=>c.id==="basica_001"))});
+  const buscar = id => datos.cartas.find(c=>c.id===id);
+  const motor = crearEscenario({...datos,cartas:[
+    {...buscar("regla_global_009"),turnoFijo:1,duracion:4,
+      texto:"Cuando te toquen {tipo_castigo_plural}, brinda o recibes {castigo_bajo}."},
+    {...buscar("especial_020"),turnoFijo:2},
+    {...buscar("tabu_001"),turnoFijo:3},
+    {...buscar("castigo_maximo_001"),turnoFijo:4},
+    buscar("basica_001")
+  ]});
   const opciones = {jugadores,categorias:["basica"],tipo_castigo:"personalizado",humor:"cancelable",hot:"muy_hot"};
   assert.throws(()=>motor.iniciar(opciones),/personalizado/);
   motor.iniciar({...opciones,personalizado:{singular:"flexión",plural:"flexiones"}});
@@ -36,15 +42,10 @@ test("las cartas, los efectos y Casino comparten el castigo personalizado",() =>
   assert.equal(casino.efectosVisibles[0].texto,regla.texto);
   assert.equal(formatoCastigo(casino.tipo_castigo,1),"1 flexión");
   assert.match(motor.siguienteCarta().detalle.texto,/\d flexiones/);
-  // La regla dura entre tres y seis rondas. Su cierre puede preceder a la cuarta.
-  let cuarta = motor.siguienteCarta();
-  if (cuarta.tipo==="cierre") {
-    assert.equal(cuarta.etiqueta,"FIN DE REGLA");
-    assert.equal(cuarta.turno,3);
-    cuarta=motor.siguienteCarta();
-  }
+  const cuarta = motor.siguienteCarta();
   assert.equal(cuarta.turno,4);
   assert.match(cuarta.texto,/castigo máximo/);
+  assert.equal(motor.siguienteCarta().etiqueta,"FIN DE REGLA");
 });
 
 // Forzar el orden de las cartas para comprobar las pantallas de una partida real.
@@ -54,6 +55,28 @@ function partida(cartas) {
   motor.iniciar({jugadores,categorias:["basica"],humor:"cancelable",hot:"muy_hot",tipo_castigo:"trago"});
   return motor;
 }
+
+test("los relojes conservan el texto legible en cartas, detalles y cierres",()=>{
+  const buscar = id => datos.cartas.find(c=>c.id===id);
+  const motor = partida([buscar("basica_024"),buscar("accion_027"),buscar("basica_028"),
+    buscar("basica_003"),buscar("mimica_024")]);
+  const tiempos = campo => {
+    assert.equal(campo.texto,campo.fragmentos.map(f=>f.valor).join(""));
+    assert.ok(!campo.texto.includes("{timer:"));
+    return campo.fragmentos.filter(f=>f.tipo==="timer").map(f=>f.segundos);
+  };
+  const carta = motor.siguienteCarta();
+  assert.deepEqual(tiempos(carta),[15]);
+  assert.match(carta.texto,/15 s.*3 s de silencio/);
+  assert.deepEqual(tiempos(motor.siguienteCarta().detalle),[15]);
+  assert.deepEqual(tiempos(motor.siguienteCarta()),[]);
+  assert.deepEqual(tiempos(motor.siguienteCarta()),[]);
+  assert.deepEqual(tiempos(motor.siguienteCarta()),[10]);
+  assert.deepEqual(tiempos(motor.siguienteCarta()),[15]);
+  const caos = partida([buscar("caos_023"),buscar("caos_048")]);
+  assert.deepEqual(tiempos(caos.siguienteCarta()),[5]);
+  assert.deepEqual(tiempos(caos.siguienteCarta().detalle),[30]);
+});
 
 test("las pistas privadas de Tabú y Mímica llevan reloj y una única penalización",() => {
   const cartas = datos.cartas.filter(c => ["mimica","tabu"].includes(c.categorias[0]));

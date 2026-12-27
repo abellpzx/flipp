@@ -48,6 +48,13 @@ globalThis.leerCartas = function leerCartas(fuente, inspeccionar) {
   // El informe de desarrollo recibe los mismos marcadores que se validan en la PWA.
   function revisarTexto(carta, principal) {
     const listas = new Map(), personas = new Set(), vistos = new Set();
+    // Texto y detalle se ven juntos. Cada giro se juega en una pantalla independiente.
+    const propio = carta.actuacion || carta.categorias[0]==="tabu" || carta.juego==="bomba";
+    const contar = campo => (campo?.match(/\{timer:/g) ?? []).length;
+    if (contar(carta.pista) || contar(principal)+contar(carta.detalle) > (propio ? 0 : 1) ||
+        [carta.textoFin,...(carta.giros ?? [])].some(t=>contar(t)>1)) {
+      throw new Error("Usa solo un temporizador por pantalla y ninguno en la pista de " + carta.id);
+    }
     for (const campo of [principal,carta.detalle,carta.pista,carta.textoFin,...(carta.giros ?? [])]) {
       if (!campo) continue;
       for (const token of campo.match(/\{[^{}\r\n]*\}/g) ?? []) {
@@ -55,6 +62,7 @@ globalThis.leerCartas = function leerCartas(fuente, inspeccionar) {
         vistos.add(token);
         const id = token.slice(1,-1);
         if (reservados.has(id)) continue;
+        if (/^timer:[1-9]\d{0,2}$/.test(id)) continue;
         if (/^J[1-4]$/.test(id)) {
           personas.add(id);
           continue;

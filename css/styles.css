@@ -328,6 +328,7 @@ fieldset:disabled #hot {opacity:.55;pointer-events:none}
   white-space:normal;overflow-wrap:normal;text-wrap:wrap
 }
 .cierre-destacado {flex:none;align-self:flex-end;white-space:nowrap}
+.temporizador + .cierre-destacado {align-self:baseline}
 .grupo-destacado > :not(.cierre-destacado),.grupo-destacado svg + span {
   min-width:0;overflow-wrap:break-word;overflow-wrap:anywhere;word-break:normal
 }
@@ -341,7 +342,28 @@ fieldset:disabled #hot {opacity:.55;pointer-events:none}
 .castigo-destacado {background:var(--tinta);color:#ffe06a}
 .tiempo-destacado svg,.castigo-destacado svg {width:1em;height:1em;flex:none}
 .cierre .castigo-destacado,#dialogoPista .castigo-destacado {box-shadow:inset 0 0 0 .05em #ffe06a88}
-#reloj.urgente .tiempo-destacado {background:#83112a;color:white}
+#partida .temporizador {
+  display:inline-flex;gap:0;white-space:nowrap;line-height:1;font-weight:850;
+  padding:.16em .4em .2em .25em;letter-spacing:0;box-shadow:0 .075em 0 #17152530;
+  -webkit-touch-callout:none;touch-action:manipulation
+}
+#partida .temporizador span {white-space:nowrap;overflow-wrap:normal}
+#detalleCarta .temporizador {font-size:max(16px,1em);padding-inline:.5em .65em}
+.temporizador [data-duracion] {display:inline-grid}
+.temporizador [data-duracion]::before {content:attr(data-duracion);visibility:hidden}
+.temporizador [data-duracion]::before,.temporizador [data-duracion] span {grid-area:1/1}
+.temporizador svg {margin-right:.16em;fill:currentColor;pointer-events:none}
+.temporizador circle,.temporizador .repetir {fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.temporizador:not(.activo) .pausar,.temporizador:not(.agotado) .repetir,
+.temporizador:not(.privado) .ver,.temporizador:is(.activo,.agotado,.privado) .iniciar {display:none}
+.temporizador.urgente {background:#9e1231;color:white}
+#barraTiempo {position:absolute;inset:auto 0 0;height:5px;background:currentColor;transform-origin:left;pointer-events:none}
+#barraTiempo.urgente {background:#ff254f;box-shadow:0 0 0 1px #fff6}
+#partida:has(#consulta:not([hidden])) #barraTiempo {display:none}
+@media (prefers-reduced-motion:no-preference) {
+  #barraTiempo {transition:transform .1s linear}
+  .temporizador circle {transition:stroke-dashoffset .1s linear}
+}
 @media (prefers-reduced-motion:no-preference) {
   .castigo-destacado {animation:resaltar .26s ease-out .12s}
   .maximo .castigo-destacado {animation-delay:.45s}
@@ -366,7 +388,9 @@ fieldset:disabled #hot {opacity:.55;pointer-events:none}
 #textoPista {white-space:pre-line}
 #dialogoPista.tabu #textoPista::first-line {color:#63e5cb;font-size:1.25em;line-height:1.6}
 #reloj {font-size:max(17px,calc(clamp(22px,6dvmin,36px) * var(--escala)));font-weight:850;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
-#reloj.urgente {color:#83112a}
+#reloj {display:inline-flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;max-width:100%}
+#reloj .temporizador svg {width:1.35em;height:1.35em}
+#resultadoTiempo {color:#83112a}
 .entrando {animation:entrada .24s ease-out both}
 @keyframes entrada {from{opacity:0;transform:translateY(var(--desplazamiento,9px)) scale(.985)}to{opacity:1;transform:none}}
 

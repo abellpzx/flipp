@@ -1,6 +1,6 @@
 // Prueba local en PowerShell desde la raíz. El título debe ser OK.
 // $dir = node tests/historial.mjs
-// & 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe' --headless --disable-gpu "--user-data-dir=$dir/profile" --dump-dom --virtual-time-budget=15000 --mute-audio "$dir/test.html" | Select-Object -First 1
+// & 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe' --headless --disable-gpu "--user-data-dir=$dir/profile" --dump-dom --virtual-time-budget=25000 --mute-audio "$dir/test.html" | Select-Object -First 1
 import {readdirSync,writeFileSync,readFileSync,mkdtempSync} from "node:fs";
 import {tmpdir} from "node:os";
 import {join} from "node:path";
@@ -24,6 +24,9 @@ async function prueba(){
       texto:"Carta "+n+" Alejandro, juega por 2 castigos.",penalizacion:"2 castigos",resultados:[]};
     const texto=n===2?"Carta 2 Alejandro contra Pino. Quien saque menos recibe 2 castigos.":"Carta "+n+" "+"Alejandrisimo reparte 9 penitencias. ".repeat(6);
     return {tipo:"normal",turno,color:"#abcdef",intensidad:"hardcore",texto,fragmentos:[],
+      ...(n===1?{detalle:{texto:"En 10 s. Máximo 3 s por turno.",fragmentos:[
+        {tipo:"texto",valor:"En "},{tipo:"timer",valor:"10 s",segundos:10},{tipo:"texto",valor:". Máximo 3 s por turno."}
+      ]}}:{}),
       ...(n===2?{juego:"dados",subcategoria:"casino",protagonistas:["Alejandro","Pino"]}:{}),
       categoriaPrincipal:n===2?"especial":n===3?"mimica":n===4 || n===5?"tabu":n===6?"especial":"basica",
       efectosVisibles:["virus","regla_global"].map(categoria=>({categoria,texto:"Efecto",rondas:3})),
@@ -59,24 +62,58 @@ async function prueba(){
   }
   await listo();
   check(back.disabled && n===1,"primera");
+  const timer=document.querySelector("#detalleCarta button");
+  check(timer.textContent==="10 s" && document.querySelectorAll("#detalleCarta button").length===1,"plazo único");
+  const ancho=timer.offsetWidth;
+  timer.click();
+  await espera(1150);
+  check(timer.textContent==="9 s" && timer.offsetWidth===ancho && !$("barraTiempo").hidden,"cuenta estable");
+  timer.click();
+  const resto=JSON.parse(sesion()).reloj.restante;
+  await espera(1100);
+  check(resto>8000 && resto<9000 && timer.textContent==="9 s","pausa manual");
+  timer.click();
+  $("btnPausa").click();
+  await espera(1200);
+  check(timer.textContent==="9 s","pausa general");
+  $("continuar").click();
+  await espera(1100);
+  check(timer.textContent==="8 s","reanudar");
+  timer.dispatchEvent(new PointerEvent("pointerdown",{isPrimary:true,button:0}));
+  await espera(650);
+  timer.dispatchEvent(new PointerEvent("pointerup"));
+  timer.dispatchEvent(new MouseEvent("click",{detail:1}));
+  check(timer.textContent==="10 s" && $("barraTiempo").hidden && !JSON.parse(sesion()).reloj.fin,"pulsación larga");
+  timer.click();
   async function probarReloj(){
     const antes=sesion();
-    $("btnPista").click();
+    if(n===3) $("reloj").querySelector("button").click();
+    else $("btnPista").click();
     await espera(1200);
-    check(sesion()===antes && $("ocultarPista").textContent==="Empezar","lectura sin reloj");
+    check($("dialogoPista").open && sesion()===antes && $("ocultarPista").textContent==="Empezar","lectura sin reloj");
     $("ocultarPista").click();
-    const fin=JSON.parse(sesion()).finPista;
+    const fin=JSON.parse(sesion()).reloj.fin;
     check(back.disabled && fin,"inicio manual");
     await espera(250);
     $("btnPista").click();
     $("ocultarPista").click();
-    check(JSON.parse(sesion()).finPista===fin,"reconsulta sin reinicio");
+    check(JSON.parse(sesion()).reloj.fin===fin,"reconsulta sin reinicio");
     await espera(1100);
     check(!back.disabled && $("reloj").textContent.includes("Tiempo"),"fin del reloj");
+    const boton=$("reloj").querySelector("button");
+    check(boton.textContent==="0 s","repetición disponible");
+    boton.click();
+    check(JSON.parse(sesion()).reloj.fin>fin && !$("reloj").textContent.includes("Tiempo"),"repetir");
+    await espera(1150);
+    check(!back.disabled && $("reloj").textContent.includes("Tiempo"),"segundo fin");
   }
   for(let i=2;i<=5;i++){
     await mover(next,i);
     if(i===2){
+      check($("barraTiempo").hidden,"cancelar al avanzar");
+      await mover(back,1);
+      check(!$("detalleCarta").querySelector("button") && $("detalleCarta").textContent.includes("10 s."),"historial estático");
+      await mover(next,2);
       for(const [w,h] of [[393,784],[784,393],[390,776],[776,390],[393,784],[375,720],[568,320],[320,568],[480,280],[844,390]]){
         window.frameElement.style.width=w+"px";
         window.frameElement.style.height=h+"px";
@@ -150,7 +187,9 @@ async function prueba(){
 // Empaquetar en memoria para probar sin servidor ni dependencias externas.
 const imports={};
 for(const name of readdirSync("js")){
-  const source=readFileSync("js/"+name,"utf8").replace(/(from |import )"\.\//g,'$1"');
+  // Los módulos data: necesitan la ruta original para resolver los iconos relativos.
+  const source=readFileSync("js/"+name,"utf8").replace(/(from |import )"\.\//g,'$1"')
+    .replaceAll("import.meta.url",JSON.stringify(new URL("../js/"+name,import.meta.url).href));
   imports[name]="data:text/javascript;base64,"+Buffer.from(source).toString("base64");
 }
 const html=readFileSync("index.html","utf8").replace(/<link[^>]*>/g,"")

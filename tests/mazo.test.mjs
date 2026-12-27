@@ -19,6 +19,17 @@ test("se rechazan identificadores incorrectos o repetidos y categorías incomple
   }
 });
 
+test("un temporizador por pantalla, independiente de los plazos informativos",()=>{
+  assert.doesNotThrow(()=>leer({texto:"{timer:15} y 3 s",duracion:1,textoFin:"{timer:5}",giros:["{timer:10}"]}));
+  assert.doesNotThrow(()=>leer({detalle:"{timer:1}"}));
+  for (const valor of ["0","-1","1.5","03","","1000"]) {
+    assert.throws(()=>leer({texto:"{timer:"+valor+"}"}),/marcador/);
+  }
+  assert.throws(()=>leer({texto:"{timer:15}",detalle:"{timer:15}"}),/temporizador/);
+  assert.throws(()=>leer({pista:"{timer:5}"}),/temporizador/);
+  assert.throws(()=>leer({juego:"bomba",texto:"{timer:5}"}),/temporizador/);
+});
+
 test("las cartas interactivas y los giros requieren parámetros válidos",()=>{
   assert.throws(()=>leer({juego:"inventado"}),/Juego/);
   assert.throws(()=>leer({soloGestos:"sí"}),/soloGestos/);

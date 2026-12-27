@@ -12,7 +12,7 @@ const mazo = ruta("data/cartas.jsonc");
 const archivos = [
   ...(admin ? ["admin/index.html","admin/manifest.json","admin/inicio.js","admin/admin.js","admin/revisiones.js",
     "admin/admin.css","admin/icon-192.png","admin/icon-512.png","admin/apple-touch-icon.png"] : []),
-  "js/entorno.js",
+  "js/entorno.js","js/reloj.js",
   "js/historias.js","js/imagen.js",
   "js/jugadores.js","js/baraja.js",
   "index.html","manifest.json","css/styles.css","js/app.js","js/version.js","js/sesion.js","js/resumen.js","js/compartir.js","js/partida.js","js/destacados.js",

@@ -5,6 +5,7 @@ import { maxJugadores } from "./jugadores.js";
 import { montarJuego, reglasTraidor } from "./juegos.js";
 import { esperaPantalla } from "./equilibrado.js";
 import { nivelesCastigo } from "./castigos.js";
+import { crearReloj } from "./reloj.js";
 import { crearDestacador } from "./destacados.js";
 import { $, crear, abrirDialogo, fondos, rutaSimbolo, nivelNombre, animar, pulso } from "./interfaz.js";
 import { prepararMenu } from "./menu.js";
@@ -98,11 +99,11 @@ export function iniciarInterfaz(DATA, motor, revision) {
   const dialogoPista = $("dialogoPista");
   let pista = "";
   const reloj = $("reloj");
-  let temporizador = null;
-  let segundosPista = 0, relojIniciado = false, esTabu = false;
+  const resultadoTiempo = $("resultadoTiempo");
+  let cuenta = null, esTabu = false;
   let juego = null, misionPendiente = false;
   const pantallaEncendida = crearBloqueo();
-  let stats, estadoJuego, finPista, acumulado=0, inicio=null, pausadas=[];
+  let stats, estadoJuego, acumulado=0, inicio=null, pausadas=[];
   const ahora = () => acumulado + (inicio===null ? 0 : performance.now()-inicio);
   function actualizarTiempo() {
     const pausa = document.hidden || dialogo.open || revision?.editando() || !enPartida;
@@ -123,47 +124,31 @@ export function iniciarInterfaz(DATA, motor, revision) {
   function guardarPartida() {
     if (!enPartida || !pantallaActual) return;
     const ok=guardarSesion({config:{jugadores,...ajustes},motor:motor.exportar(),stats,
-      pantalla:pantallaActual,resultados,eleccion,estadoJuego,misionPendiente,finPista,tiempo:ahora()});
+      pantalla:pantallaActual,resultados,eleccion,estadoJuego,misionPendiente,reloj:cuenta?.estado,tiempo:ahora()});
     if (!ok) borrarSesion();
   }
 
   function limpiarReloj() {
-    clearInterval(temporizador);
-    temporizador = null;
-    relojIniciado = false;
-    finPista=null;
+    cuenta?.cerrar();
+    cuenta = null;
     reloj.hidden = true;
-    reloj.textContent = "";
-    reloj.classList.remove("urgente");
+    resultadoTiempo.hidden = true;
+    resultadoTiempo.textContent = "";
+    reloj.replaceChildren(resultadoTiempo);
   }
 
-  function iniciarReloj(finGuardado) {
-    relojIniciado = true;
-    $("ocultarPista").textContent = esTabu ? "Ocultar palabras" : "Ocultar pista";
-    finPista = finGuardado ?? ahora() + segundosPista * 1000;
-    btnPista.textContent = esTabu ? "Ver palabras" : "Ver pista";
-    let anterior;
-    function contar() {
-      const segundos = Math.max(0,Math.ceil((finPista - ahora()) / 1000));
-      if (segundos === anterior) return;
-      anterior = segundos;
-      escribirDestacados($("tituloPista"),(esTabu ? "Tabú" : "Mímica") + " · " + (segundos ? segundos + " s" : "¡Tiempo!"));
-      if (segundos) escribirDestacados(reloj,segundos + " s");
-      else reloj.textContent = "¡Tiempo!" + (esTabu ? " · " + pista.split("\n")[0] : "");
-      reloj.classList.toggle("urgente",segundos <= 5);
-      if (!segundos) {
-        btnPista.textContent = esTabu ? "Revisar palabras" : "Revisar pista";
-        clearInterval(temporizador);
-        temporizador = null;
-        actualizarControles();
-        ajustarCarta();
-      }
-    }
-    temporizador = setInterval(contar,200);
-    contar();
-    actualizarControles();
-    ajustarCarta();
+  function mostrarTiempoPista(queda,inicial) {
+    const nombre = esTabu ? "Tabú" : "Mímica";
+    const titulo = esTabu ? "Tabú · Palabra secreta y cinco prohibidas" : "Solo para quien actúa";
+    $("tituloPista").textContent = inicial ? titulo : nombre+" · "+(queda ? queda+" s" : "¡Tiempo!");
+    const ocultar = inicial ? "Empezar" : esTabu ? "Ocultar palabras" : "Ocultar pista";
+    if ($("ocultarPista").textContent!==ocultar) $("ocultarPista").textContent = ocultar;
+    if (resultadoTiempo.hidden===!!queda) return;
+    btnPista.textContent = (queda ? "Ver " : "Revisar ")+(esTabu ? "palabras" : "pista");
+    resultadoTiempo.hidden = !!queda;
+    resultadoTiempo.textContent = queda ? "" : "¡Tiempo!"+(esTabu ? " · "+pista.split("\n")[0] : "");
   }
+
   let enPartida = false, pantallaActual = null;
   let espera = null, consultandoHistorial = false;
 
@@ -318,6 +303,13 @@ export function iniciarInterfaz(DATA, motor, revision) {
 
   function archivar() {
     const copia = $("carta").cloneNode(true);
+    // El historial conserva el plazo original, nunca la cuenta que estaba en marcha.
+    for (const id of ["textoCarta","detalleCarta"]) {
+      const campo = copia.querySelector("#"+id);
+      if (!campo.querySelector(".temporizador")) continue;
+      const datos = id==="textoCarta" ? pantallaActual : pantallaActual.detalle;
+      escribirDestacados(campo,datos.texto,datos.fragmentos);
+    }
     copia.querySelectorAll("button").forEach(b => b.disabled=true);
     copia.querySelector("#btnInfo").hidden=true;
     // La pista archivada se puede leer sin ejecutar la acción de la carta viva.
@@ -389,11 +381,7 @@ export function iniciarInterfaz(DATA, motor, revision) {
     prepararDecision(datos.opciones,datos.tipo === "limite");
     limpiarReloj();
     esTabu = datos.categoriaPrincipal === "tabu";
-    segundosPista = datos.segundos || 0;
-    if (segundosPista) {
-      reloj.hidden = false;
-      escribirDestacados(reloj,segundosPista + " s");
-    }
+    const segundosPista = datos.segundos;
     $("modoPista").hidden = !datos.modo;
     $("modoPista").textContent = datos.modo || "";
     btnPista.textContent = esTabu ? "Ver palabras" : segundosPista ? "Ver pista" : "Ver pista en privado";
@@ -407,6 +395,24 @@ export function iniciarInterfaz(DATA, motor, revision) {
       $("tituloPista").textContent = "Misión secreta · Solo para ti";
       $("ocultarPista").textContent = "Ocultar misión";
     }
+    function montarReloj(segundos) {
+      cuenta = crearReloj(segundos,{
+        ahora, barra:$("barraTiempo"),
+        guardado:sesion?.reloj ?? (segundosPista ? {fin:sesion?.finPista} : undefined),
+        abrirPista:segundosPista ? ()=>btnPista.click() : null,
+        alMostrar:segundosPista ? mostrarTiempoPista : null,
+        alCambiar() {
+          actualizarControles();
+          guardarPartida();
+          if (segundosPista) ajustarCarta();
+        }
+      });
+      return cuenta.boton;
+    }
+    if (segundosPista) {
+      reloj.hidden = false;
+      reloj.prepend(montarReloj(segundosPista));
+    }
     decorar(datos);
     const {tipo,categoriaPrincipal}=datos;
     const cierre=tipo==="cierre", especial=categoriaPrincipal==="especial";
@@ -418,9 +424,9 @@ export function iniciarInterfaz(DATA, motor, revision) {
     if (cierre && !especial && !nombre) etiqueta = "ϟ " + etiqueta;
     $("cabeceraCarta").hidden = !etiqueta;
     rotulo.textContent = etiqueta;
-    escribirDestacados($("textoCarta"),datos.texto,datos.fragmentos);
+    escribirDestacados($("textoCarta"),datos.texto,datos.fragmentos,montarReloj);
     $("detalleCarta").hidden = !datos.detalle;
-    if (datos.detalle) escribirDestacados($("detalleCarta"),datos.detalle.texto,datos.detalle.fragmentos);
+    escribirDestacados($("detalleCarta"),datos.detalle?.texto ?? "",datos.detalle?.fragmentos,montarReloj);
     $("carta").classList.remove("entrando");
     prepararAyuda(datos);
     if (datos.juego && !misionPendiente) {
@@ -433,7 +439,6 @@ export function iniciarInterfaz(DATA, motor, revision) {
     }
     if (sesion) {
       if (sesion.eleccion) seleccionar(sesion.eleccion);
-      if (sesion.finPista!=null) iniciarReloj(sesion.finPista);
       if (misionPendiente && !sesion.misionPendiente) misionPendiente=false;
     }
     animarEntrada();
@@ -454,7 +459,7 @@ export function iniciarInterfaz(DATA, motor, revision) {
       pantallaActual?.soloReglas ? "Siguiente regla" : "Siguiente";
     decision.disabled = bloqueado;
     const ocupado = bloqueado || !!entrada;
-    anterior.disabled = ocupado || distancia>=historial.length || temporizador!==null ||
+    anterior.disabled = ocupado || distancia>=historial.length || cuenta?.activo ||
       !!(juego?.activo && estadoJuego.pasos.length);
     siguiente.disabled = ocupado || (!distancia && pantallaActual?.tipo==="limite" && !eleccion);
     siguiente.setAttribute("aria-busy",String(!!espera));
@@ -491,6 +496,7 @@ export function iniciarInterfaz(DATA, motor, revision) {
     $("carta").inert=true;
     $("barraProgreso").style.transformOrigin=atras ? "right" : "left";
     // Detener el juego al pulsar para que no se resuelva durante la transición.
+    if (!consulta) cuenta?.cerrar();
     if (descartar) juego?.detener();
     $("progreso").hidden = false;
     const animacion = $("barraProgreso").animate(
@@ -690,10 +696,7 @@ export function iniciarInterfaz(DATA, motor, revision) {
       evento.preventDefault();
       dialogoPista.close();
       $("textoPista").textContent = "";
-      if (!distancia && segundosPista && !relojIniciado) {
-        iniciarReloj();
-        guardarPartida();
-      }
+      if (!distancia && pantallaActual?.segundos && cuenta?.inicial) cuenta.alternar();
     };
     document.addEventListener("visibilitychange", () => {
       if (document.hidden && dialogoPista.open) dialogoPista.close();

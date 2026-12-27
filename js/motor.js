@@ -169,7 +169,7 @@ export function crearMotor(DATA, selector, archivo, capturar) {
   function marcadores(carta) {
     if (!tokens.has(carta)) {
       const textos = [carta.texto, carta.detalle || "", carta.textoFin || "", ...(carta.giros ?? []), carta.pista || ""];
-      tokens.set(carta,new Set(textos.flatMap(t => t.match(patron) || [])));
+      tokens.set(carta,new Set(textos.flatMap(t => t.match(patron) || []).filter(t=>!t.startsWith("{timer:"))));
     }
     return tokens.get(carta);
   }
@@ -242,6 +242,10 @@ export function crearMotor(DATA, selector, archivo, capturar) {
 
   function sustituirVariables(texto,valores) {
     const fragmentos = texto.split(patron).filter(Boolean).flatMap(parte => {
+      if (parte.startsWith("{timer:")) {
+        const segundos = Number(parte.slice(7,-1));
+        return {tipo:"timer",segundos,valor:segundos+" s"};
+      }
       const valor = valores.get(parte) ?? parte;
       if (parte==="{record_partida}" && Array.isArray(valor)) {
         const lista = [];

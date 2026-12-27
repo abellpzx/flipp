@@ -47,7 +47,7 @@ export function crearDestacador(personalizado) {
     unidades.add(personalizado.singular);
     unidades.add(personalizado.plural);
   }
-  return (nodo,texto,fragmentos) => escribirDestacados(nodo,texto,fragmentos,unidades);
+  return (nodo,texto,fragmentos,crearTimer) => escribirDestacados(nodo,texto,fragmentos,unidades,crearTimer);
 }
 
 // Agrupar en el DOM conserva la puntuación fuera del color del destacado.
@@ -76,17 +76,21 @@ function agruparSignos(salida) {
   }
 }
 
-function escribirDestacados(nodo,texto,fragmentos,unidades) {
+function escribirDestacados(nodo,texto,fragmentos,unidades,crearTimer) {
   const salida = document.createDocumentFragment();
   // Cantidad y unidad llegan por separado. Unirlas sin interpretar los nombres como reglas.
   let pendiente = fragmentos?.length ? "" : texto;
   for (const parte of fragmentos || []) {
-    if (parte.tipo !== "jugador") {
+    if (parte.tipo !== "jugador" && !(parte.tipo==="timer" && crearTimer)) {
       pendiente += parte.valor;
       continue;
     }
     destacarTexto(salida,pendiente,unidades);
     pendiente = "";
+    if (parte.tipo==="timer") {
+      salida.append(crearTimer(parte.segundos));
+      continue;
+    }
     const jugador = document.createElement("span");
     jugador.className = "nombre-destacado";
     jugador.textContent = parte.valor;

@@ -226,6 +226,7 @@
   </form>
   <section id="partida" class="pantalla" aria-label="Partida en curso" hidden>
     <div id="progreso" aria-hidden="true" hidden><div id="barraProgreso"></div></div>
+    <div id="barraTiempo" aria-hidden="true" hidden></div>
     <svg class="simbolo-fondo" viewBox="0 0 100 100" aria-hidden="true"><use href="#spark"/></svg>
     <svg class="simbolo-fondo" viewBox="0 0 100 100" aria-hidden="true"><use href="#spark"/></svg>
     <header>
@@ -248,7 +249,7 @@
         </div>
         <p id="textoCarta"></p>
         <div id="controlesPista" hidden>
-          <span id="reloj" role="timer" hidden></span>
+          <span id="reloj" hidden><span id="resultadoTiempo" role="status" hidden></span></span>
           <span id="modoPista" hidden></span>
           <button id="btnPista" aria-haspopup="dialog">Ver pista en privado</button>
         </div>
