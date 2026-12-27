@@ -1,6 +1,7 @@
 // El historial del dispositivo solo contiene identificadores del catálogo y
 // contadores. Los jugadores, los castigos y los textos resueltos no se guardan.
-export const CLAVE_HISTORIAL = "flipp_historial_v1";
+import { claveLocal } from "./entorno.js";
+export const CLAVE_HISTORIAL = claveLocal("flipp_historial_v1");
 
 export const historialLocal = {
   leer() {

@@ -1,0 +1,77 @@
+:root {--oro:#ffbc53}
+#cargaAdmin {margin:20vh auto;text-align:center;color:var(--oro)}
+body > :is(#abrirAdmin,#herramientasAdmin) {display:none!important}
+#lobby header {display:flex;align-items:center;gap:12px}
+#lobby h1 {flex:1}
+#abrirAdmin {
+  border-radius:15px;min-height:44px;background:#ffbc5314;color:var(--oro);
+  padding:0 12px;border:1px solid #ffbc5344;font-size:14px;font-weight:750;gap:6px
+}
+#abrirAdmin .icono {width:17px}
+#cuentaAdmin {background:var(--oro);border-radius:8px;min-width:20px;padding:3px 4px;color:var(--tinta);font-size:12px}
+@media (max-width:360px) {#lobby #version {display:none}}
+#herramientasAdmin {justify-self:end;display:flex;gap:6px;position:relative}
+#marcarAdmin {width:44px;background:#17152515;border:1px solid currentColor;touch-action:none}
+#marcarAdmin .icono {width:23px;height:23px;pointer-events:none}
+#marcarAdmin[aria-pressed=true] {background:var(--tinta);color:var(--oro)}
+#marcarAdmin[aria-pressed=true] .icono {fill:currentColor}
+#avisoAdmin:not(:empty) {
+  position:absolute;right:0;top:48px;min-width:240px;padding:10px 14px;border-radius:12px;
+  background:var(--panel);color:white;font-size:14px;box-shadow:0 6px 24px #14121f44
+}
+dialog.admin {
+  width:min(500px,var(--disponible-x));text-align:left;padding:18px;gap:12px;
+  border-radius:24px;overflow:auto;overflow-wrap:anywhere;overscroll-behavior:contain
+}
+dialog.admin[open] {display:flex;flex-direction:column}
+.admin > :not(.scroll) {flex:none}
+.admin > .scroll {min-height:90px;padding:2px}
+.admin h2 {font-size:25px}
+.admin small {display:block;letter-spacing:.08em;font-weight:800;font-size:11px;color:var(--oro);margin-bottom:3px}
+.admin p {margin:0;font-size:14px}
+.admin :is(button,select,textarea) {
+  font:inherit;font-weight:650;color:var(--texto);background:var(--superficie);border:1px solid var(--borde);
+  padding:9px 12px;border-radius:13px;font-size:14px;min-height:44px;min-width:0
+}
+.admin button:disabled {opacity:.5}
+.admin .cerrar {border-radius:50%;width:44px;padding:0;flex:none;font-size:24px}
+.admin .fila > button:not(.cerrar) {flex:1}
+.admin .destacado {color:var(--tinta);background:var(--oro);border:none;font-weight:800}
+.admin .peligro {background:transparent;color:#ffafbb;border:none}
+.admin textarea {
+  width:100%;resize:vertical;user-select:text;-webkit-user-select:text;-webkit-touch-callout:default;
+  font-size:16px;font-weight:450;margin-top:8px
+}
+.filtros {display:flex;gap:5px}
+.filtros select {flex:1;padding:4px;font-size:13px;text-overflow:ellipsis}
+#filtroAdmin {flex:.8}
+@media (max-width:374px) {
+  .filtros {flex-wrap:wrap}
+  .filtros #ordenAdmin {flex-basis:100%}
+}
+#panelAdmin {height:min(740px,94dvh);max-height:var(--disponible-y)}
+#listaAdmin {flex:1}
+#listaAdmin h3 {font-size:13px;color:var(--secundario);margin:10px 0 7px}
+#listaAdmin .registro {
+  width:100%;flex-direction:column;align-items:stretch;text-align:left;gap:6px;
+  padding:14px;margin-bottom:8px;line-height:1.35;font-size:15px
+}
+#listaAdmin :is(time,.comentario) {font-size:13px;color:#c3bdd7;font-weight:500;white-space:pre-wrap}
+#listaAdmin :is(strong,em) {font-size:13px;color:var(--oro)}
+#listaAdmin .vacia {text-align:center;max-width:30ch;margin:12% auto;text-wrap:balance}
+#estadoAdmin {font-size:12px;margin-bottom:10px;text-align:center}
+#vaciarAdmin {margin:3px auto -9px}
+#ejemploAdmin {font-size:16px;white-space:pre-line;color:var(--texto);font-weight:650}
+#contextoAdmin {margin:6px 0 12px;font-size:13px}
+#motivosAdmin,#palabrasAdmin {display:flex;flex-wrap:wrap;gap:6px}
+#palabrasAdmin:not(:empty) {margin-top:14px}
+#palabrasAdmin small {width:100%}
+#editarAdmin .scroll button {font-size:13px;padding:7px 11px;min-height:39px}
+#editarAdmin button[aria-pressed=true] {background:#ffbc531a;color:var(--oro);border-color:var(--oro)}
+#errorAdmin {color:#ffafbb}
+#errorAdmin:empty {display:none}
+dialog#editarAdmin.dePartida {width:min(660px,var(--disponible-x));max-height:var(--disponible-y);padding:12px 18px;gap:8px}
+#editarAdmin.dePartida h2 {font-size:20px}
+@media (max-height:550px) and (orientation:portrait) {
+  #panelAdmin {padding:10px;gap:6px}
+}

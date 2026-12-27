@@ -1,5 +1,6 @@
 import { hotDisponible } from "./humor.js";
-export const CLAVE_PARTIDA = "flipp_partida_v1";
+import { claveLocal } from "./entorno.js";
+export const CLAVE_PARTIDA = claveLocal("flipp_partida_v1");
 const caducidad = 12 * 60 * 60 * 1000;
 
 export function guardarSesion(datos) {

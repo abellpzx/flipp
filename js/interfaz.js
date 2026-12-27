@@ -57,5 +57,5 @@ export const fondos = {
 };
 
 export function rutaSimbolo(id) {
-  return id.startsWith("#") ? id : "./icons/fondos.svg#" + id;
+  return id.startsWith("#") ? id : new URL("../icons/fondos.svg#" + id,import.meta.url).href;
 }

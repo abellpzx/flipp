@@ -3,7 +3,8 @@ import { $, abrirDialogo, notificar } from "./interfaz.js";
 import { CLAVE_STORAGE, CLAVE_AVISO_IOS } from "./storage.js";
 import { CLAVE_PARTIDA } from "./sesion.js";
 
-const CLAVE_BIENVENIDA = "flipp_bienvenida_v1";
+import { claveLocal } from "./entorno.js";
+const CLAVE_BIENVENIDA = claveLocal("flipp_bienvenida_v1");
 
 function prepararAcerca() {
   const version = "v"+globalThis.FLIPP_VERSION;

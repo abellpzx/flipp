@@ -7,7 +7,7 @@ import { equilibrio, elegirJugador, importesTraidor } from "./equilibrado.js";
 import { maxJugadores } from "./jugadores.js";
 
 // Motor de partida independiente de la interfaz y del almacenamiento.
-export function crearMotor(DATA, selector, archivo) {
+export function crearMotor(DATA, selector, archivo, capturar) {
   const historial = crearMemoria(DATA,archivo);
   let variables, elegir;
   const casino = new Set(["ruleta","dados","moneda","naipes","maldita","dadoGrupo"]);
@@ -265,7 +265,7 @@ export function crearMotor(DATA, selector, archivo) {
     return 0;
   }
 
-  function registrarEfecto(carta,nombres,contenido) {
+  function registrarEfecto(carta,nombres,contenido,humor) {
     if (soloReglas || !carta.textoFin) return;
     let duracion = resolverDuracion(carta.duracion);
     if (carta.categorias[0]==="regla_global" && Array.isArray(carta.duracion)) {
@@ -284,6 +284,7 @@ export function crearMotor(DATA, selector, archivo) {
     );
     const finales = [carta.textoFin,...(carta.giros ?? [])];
     const efecto = {
+      ...(capturar && {humor}),
       id:carta.id, categorias:carta.categorias, etiquetaFin, juego:carta.juegoFin ?? carta.juego,
       hasta:turno + duracion - 1, prioridad:duracion === 1 ? 2 : carta.cierrePrioritario ? 1 : 0,
       penalizacion:carta.juegoFin ? nombres.get("{castigo_maximo}") : contenido.penalizacion,
@@ -358,13 +359,15 @@ export function crearMotor(DATA, selector, archivo) {
   function pantallaCierre(efecto) {
     const categoriaPrincipal = efecto.categorias[0];
     const valores = new Map(efecto.valores);
-    return {
+    const pantalla = {
       id:efecto.id + "_fin_" + turno, tipo:"cierre", categorias:[...efecto.categorias],
       categoriaPrincipal, etiqueta:efecto.etiquetaFin, color:DATA.categorias[categoriaPrincipal].color,
       ...(efecto.juego==="confianza" ? {protagonistas:[valores.get("{J1}"),valores.get("{J2}")],costeLealtad:efecto.costeLealtad} : {}),
       ...sustituirVariables(efecto.textoFin,valores), juego:efecto.juego, penalizacion:efecto.penalizacion, turno, intensidad:nivel.id,
       efectosVisibles:efectosVisibles()
     };
+    if (capturar) pantalla.revision = capturar(pantalla,efecto.id,efecto.textoFin,valores,efecto.humor);
+    return pantalla;
   }
 
   function saltarCarta(pantalla) {
@@ -442,7 +445,7 @@ export function crearMotor(DATA, selector, archivo) {
       contenido.protagonistas = [nombres.get("{J1}"),nombres.get("{J2}")];
     }
     if (carta.pista) contenido.pista = sustituirVariables(carta.pista,nombres).texto;
-    registrarEfecto(carta,nombres,contenido);
+    registrarEfecto(carta,nombres,contenido,humor);
     const papeles = Object.fromEntries(Object.entries(carta.papeles ?? {}).map(([rol,indices])=>
       [rol,[...indices].map(i=>nombres.get("{J"+i+"}"))]));
     const pantalla = {
@@ -454,6 +457,7 @@ export function crearMotor(DATA, selector, archivo) {
       afectados:categoriaPrincipal==="virus" ? activos.get(carta.id)?.afectados : undefined,
       color:categoria.color, ...contenido, turno, efectosVisibles:efectosVisibles()
     };
+    if (capturar) pantalla.revision = capturar(pantalla,carta.id,carta.texto,nombres,humor);
     historial.registrar(carta,palabras);
     return {...pantalla,resultados};
   }

@@ -1,13 +1,18 @@
-importScripts("./js/version.js","./js/mazo.js");
+const admin = self.flippAdmin === true;
+const raiz = new URL(admin ? "../" : "./",self.registration.scope);
+const ruta = nombre => new URL(nombre,raiz).href;
+importScripts(ruta("js/version.js"),ruta("js/mazo.js"));
 // La versión y la revisión de caché se publican desde js/version.js.
 // En local se recarga el código desde disco sin esperar al cierre de otras pestañas.
 const local = ["localhost","127.0.0.1","[::1]"].includes(self.location.hostname);
-const PREFIJO = "flipp-estatico-";
+const PREFIJO = admin ? "flipp-admin-estatico-" : "flipp-estatico-";
 const CACHE = PREFIJO + "v" + globalThis.FLIPP_VERSION + "-r" + globalThis.FLIPP_REVISION;
-const ruta = nombre => new URL(nombre,self.registration.scope).href;
-const inicio = ruta("index.html");
+const inicio = ruta(admin ? "admin/index.html" : "index.html");
 const mazo = ruta("data/cartas.jsonc");
 const archivos = [
+  ...(admin ? ["admin/index.html","admin/manifest.json","admin/inicio.js","admin/admin.js","admin/revisiones.js",
+    "admin/admin.css","admin/icon-192.png","admin/icon-512.png","admin/apple-touch-icon.png"] : []),
+  "js/entorno.js",
   "js/historias.js","js/imagen.js",
   "js/jugadores.js","js/baraja.js",
   "index.html","manifest.json","css/styles.css","js/app.js","js/version.js","js/sesion.js","js/resumen.js","js/compartir.js","js/partida.js","js/destacados.js",
@@ -58,7 +63,7 @@ self.addEventListener("fetch", evento => {
   url.search = "";
   // Todas las referencias de símbolos (#rayo, #corona…) usan el mismo archivo.
   url.hash = "";
-  const clave = url.href === ruta("./") ? inicio : url.href;
+  const clave = url.href === self.registration.scope ? inicio : url.href;
   if (!archivos.includes(clave)) return;
   if (local && clave !== mazo) {
     evento.respondWith(fetch(evento.request,{cache:"no-store"}).catch(async error => {

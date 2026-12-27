@@ -68,7 +68,7 @@ const instrucciones = {
     "Quien falle recibe todo el bote. El bote se detiene en el máximo de la intensidad actual."]
 };
 
-export function iniciarInterfaz(DATA, motor) {
+export function iniciarInterfaz(DATA, motor, revision) {
   const preferencias = crearPreferencias(DATA);
   const {jugadores,ajustes,guardar} = preferencias;
   let escribirDestacados = crearDestacador();
@@ -105,7 +105,7 @@ export function iniciarInterfaz(DATA, motor) {
   let stats, estadoJuego, finPista, acumulado=0, inicio=null, pausadas=[];
   const ahora = () => acumulado + (inicio===null ? 0 : performance.now()-inicio);
   function actualizarTiempo() {
-    const pausa = document.hidden || dialogo.open || !enPartida;
+    const pausa = document.hidden || dialogo.open || revision?.editando() || !enPartida;
     if (pausa && inicio!==null) {
       acumulado=ahora();
       inicio=null;
@@ -294,6 +294,7 @@ export function iniciarInterfaz(DATA, motor) {
   let distancia = 0, viva = null, entrada = null;
 
   function decorar(datos) {
+    revision?.mostrar(datos,ajustes,jugadores.length);
     const cierre = datos.tipo === "cierre";
     const maximo = datos.categoriaPrincipal === "castigo_maximo";
     const especial = datos.categoriaPrincipal === "especial";
@@ -444,6 +445,7 @@ export function iniciarInterfaz(DATA, motor) {
 
   function actualizarControles() {
     const bloqueado = !enPartida || !!espera || dialogo.open;
+    revision?.bloquear(bloqueado);
     $("btnInfo").disabled = bloqueado;
     btnEfectos.disabled = bloqueado;
     btnPista.disabled = bloqueado;
@@ -665,6 +667,7 @@ export function iniciarInterfaz(DATA, motor) {
   }
 
   function iniciar() {
+    revision?.alEditar(actualizarTiempo);
     actualizarControles();
     siguiente.onclick = () => iniciarEspera();
     anterior.onclick = () => iniciarEspera(true);
