@@ -73,8 +73,10 @@ export function crearMotor(DATA, selector, archivo, capturar) {
         carta = {...carta,detalle:"Si no haces reír a {J2}, recibes {cantidad_castigo} {tipo_castigo}."};
       }
       if (carta.soloImpares && jugadores.length % 2 === 0) continue;
-      if (carta.hot > hot || carta.humor > limite || jugadores.length < (carta.minJugadores ?? 2)) continue;
+      if (carta.hot > hot || carta.humor > limite || jugadores.length < (carta.minJugadores ?? 2) ||
+          jugadores.length > (carta.maxJugadores ?? maxJugadores)) continue;
       if (!carta.categorias.every(c => grupos.has(c))) continue;
+      const id = carta.categorias[0];
       const cantidades = contarVariables(carta);
       const opciones = opcionesHumor(carta,cantidades,listas,limite);
       if (!opciones.length) continue;
@@ -82,14 +84,13 @@ export function crearMotor(DATA, selector, archivo, capturar) {
         if (configuracion.categorias.includes(carta.categorias[0])) orden.set(indice,opciones[0]);
         continue;
       }
-      const id = carta.categorias[0];
       const variantes = grupos.get(id);
-      // En Redes se sortea primero la familia y después el nivel de Humor y Hot.
-      const tipo = id === "redes" ? carta.familia ?? "normal" :
+      const porFamilia = id === "redes" || id === "dilema";
+      const tipo = porFamilia ? carta.familia ?? "normal" :
         casino.has(carta.juego) ? "casino" :
         ["bomba","mision"].includes(carta.juego) ? carta.juego : "normal";
       if (!variantes.has(tipo)) {
-        const pesos = id === "redes" ? equilibrio.redes : id === "especial" ? equilibrio.especiales : equilibrio.variantes;
+        const pesos = porFamilia ? equilibrio[id] : id === "especial" ? equilibrio.especiales : equilibrio.variantes;
         variantes.set(tipo,{tipo,peso:pesos[tipo] ?? 1,niveles:new Map(),total:0,ineditas:0,ultima:null});
       }
       const variante = variantes.get(tipo);
@@ -567,6 +568,12 @@ export function crearMotor(DATA, selector, archivo, capturar) {
     // Una referencia en un virus no ocupa plaza, pero sin ella la instrucción deja de tener sentido.
     estado.activos = estado.activos.filter(([,e])=>e.valores.every(([k,v])=>!participante.test(k)||grupo.includes(v)));
     restaurar(config,estado,[pantalla,...pendientes]);
+    if (pantalla.categoriaPrincipal==="dilema") {
+      const carta = DATA.cartas.find(c=>c.id===pantalla.id);
+      const ausente = campo=>campo?.fragmentos?.some(f=>f.tipo==="jugador" && !grupo.includes(f.valor));
+      if (grupo.length > carta?.maxJugadores || grupo.length < carta?.minJugadores ||
+          ausente(pantalla) || ausente(pantalla.detalle)) return null;
+    }
     if (pantalla.tipo==="limite") {
       decidir = null;
       return null;

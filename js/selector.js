@@ -87,7 +87,8 @@ export function crearSelector(memoria,variables,pesosHumor,pesosHot,barajar) {
       const variante = repartir(variantes,"variante/redes","tipo",0,v=>v.tipo!==ultimaFamiliaRedes);
       return extraerDeVariante(grupo,variante,libre,prioridad([variante]));
     }
-    const variante = repartir(variantes,"variante/"+grupo.id,"tipo",4,v=>hay(v,admitir));
+    const separacion = grupo.id==="dilema" ? 0 : 4;
+    const variante = repartir(variantes,"variante/"+grupo.id,"tipo",separacion,v=>hay(v,admitir));
     return extraerDeVariante(grupo,variante,libre,admitir);
   }
   return elegir;

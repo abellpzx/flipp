@@ -6,6 +6,7 @@ export const equilibrio = {
   maxReglas:3,
   cargaMaxima:6,
   variantes:{normal:80, mision:20},
+  dilema:{prefieres:35, conoces:30, precio:20, mente_colectiva:15},
   redes:{notas:25, mensajes:25, audios:20, inspeccion:20, control_remoto:10},
   especiales:{normal:1, bomba:1, casino:1}
 };

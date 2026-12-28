@@ -19,6 +19,12 @@ test("se rechazan identificadores incorrectos o repetidos y categorías incomple
   }
 });
 
+test("el máximo de jugadores es entero e incluye el mínimo de la carta",()=>{
+  assert.doesNotThrow(()=>leer({minJugadores:4,maxJugadores:4}));
+  assert.throws(()=>leer({minJugadores:4,maxJugadores:3}));
+  for (const maxJugadores of [1,2.5,"6",null]) assert.throws(()=>leer({maxJugadores}));
+});
+
 test("un temporizador por pantalla, independiente de los plazos informativos",()=>{
   assert.doesNotThrow(()=>leer({texto:"{timer:15} y 3 s",duracion:1,textoFin:"{timer:5}",giros:["{timer:10}"]}));
   assert.doesNotThrow(()=>leer({detalle:"{timer:1}"}));

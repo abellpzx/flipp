@@ -18,6 +18,14 @@ async function prueba(){
   let n=0;
   function generar(){
     const turno=++n;
+    if(n===12){
+      const fragmentos=[{tipo:"texto",valor:"Carta 12 ¿Qué elegiría "},{tipo:"jugador",valor:"Ana"},
+        {tipo:"texto",valor:"?\nPizza\nKebab"}];
+      return {tipo:"normal",turno,color:"#BEA4FF",intensidad:"normal",categoriaPrincipal:"dilema",
+        familia:"conoces",subcategoria:"conoces",texto:fragmentos.map(p=>p.valor).join(""),fragmentos,
+        detalle:{texto:"Votad qué elegiría Ana. Quien falle recibe 2 castigos."},
+        efectosVisibles:[],resultados:[]};
+    }
     const juego=["ruleta","moneda","naipes","maldita","dadoGrupo"][n-7];
     if(juego) return {tipo:"normal",turno,color:"#abcdef",intensidad:"hardcore",fragmentos:[],
       categoriaPrincipal:"especial",subcategoria:"casino",juego,protagonistas:["Alejandro","Maximiliano"],
@@ -181,6 +189,21 @@ async function prueba(){
       }
     }
   }
+  await mover(next,12);
+  const opciones=()=>$("alternativasDilema").querySelectorAll("li");
+  check($("cabeceraCarta").hidden && !$("alternativasDilema").hidden && opciones().length===2 &&
+    opciones()[0].querySelector("use").getAttribute("href").endsWith("#favor") &&
+    opciones()[1].querySelector("use").getAttribute("href").endsWith("#contra") &&
+    opciones()[0].textContent==="Pizza" && opciones()[1].textContent==="Kebab" &&
+    $("textoCarta").querySelector(".nombre-destacado").textContent==="Ana",
+    "alternativas de Dilemas");
+  const antes=sesion();
+  opciones()[0].click();
+  check(n===12 && antes===sesion() && !next.disabled && $("decision").hidden,"voto fuera de la pantalla");
+  await mover(next,13);
+  check($("alternativasDilema").hidden,"salir de Dilemas");
+  await mover(back,12);
+  check(!$("alternativasDilema").hidden && opciones()[1].textContent==="Kebab","historial de Dilemas");
 }
 
 

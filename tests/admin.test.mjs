@@ -117,7 +117,7 @@ test("Admin recorre las categorías en orden de archivo una sola vez y reanuda e
   const jugadores=Array.from({length:7},(_,i)=>"Jugador"+i);
   const ajustes={jugadores,categorias,humor:"cancelable",hot:"muy_hot"};
   const esperadas=data.cartas.filter(c=>c.categorias.every(id=>categorias.includes(id)) &&
-    (c.minJugadores??2)<=jugadores.length && !c.memoria).map(c=>c.id);
+    (c.minJugadores??2)<=jugadores.length && jugadores.length<=(c.maxJugadores??Infinity) && !c.memoria).map(c=>c.id);
   const motor=crearMotor(data,()=>()=>assert.fail("Se llamó al selector aleatorio"));
   motor.iniciar({...ajustes,enOrden:true});
   let n=0;

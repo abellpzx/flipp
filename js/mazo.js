@@ -92,6 +92,7 @@ globalThis.leerCartas = function leerCartas(fuente, inspeccionar) {
           typeof c.textoSoloReglas !== "string" || !c.textoSoloReglas.trim())) ||
         (c.soloImpares !== undefined && typeof c.soloImpares !== "boolean") ||
         (c.minJugadores !== undefined && (!Number.isInteger(c.minJugadores) || c.minJugadores < 2)) ||
+        (c.maxJugadores !== undefined && (!Number.isInteger(c.maxJugadores) || c.maxJugadores < (c.minJugadores ?? 2))) ||
         (c.pista !== undefined && (typeof c.pista !== "string" || !c.pista.trim())) ||
         (c.detalle !== undefined && (typeof c.detalle !== "string" || !c.detalle.trim())) ||
         (c.actuacion !== undefined && (!["individual","pareja"].includes(c.actuacion) || c.categorias[0] !== "mimica")) ||
@@ -102,6 +103,13 @@ globalThis.leerCartas = function leerCartas(fuente, inspeccionar) {
     if (typeof c.id !== "string" || !c.id.startsWith(c.categorias[0]+"_") ||
         !/^(?!000$)\d{3}$/.test(c.id.slice(c.categorias[0].length+1))) {
       throw new Error("Identificador incorrecto: " + c.id);
+    }
+    if (c.categorias[0]==="dilema") {
+      const lineas = c.texto.split("\n");
+      if (!["prefieres","conoces","precio","mente_colectiva"].includes(c.familia) ||
+          lineas.length!==3 || !lineas.every(texto) || !texto(c.detalle)) {
+        throw new Error("Revisa la familia, la pregunta, las dos alternativas y el detalle de "+c.id);
+      }
     }
     // Los índices corresponden a J1…J4, incluso cuando aparecen en el detalle.
     for (const [rol,indices] of Object.entries(c.papeles ?? {})) {

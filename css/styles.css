@@ -322,6 +322,41 @@ fieldset:disabled #hot {opacity:.55;pointer-events:none}
 }
 #textoCarta {margin-top:max(4px,calc(clamp(12px,3.8dvmin,30px) * var(--escala)));font-size:max(16px,calc(clamp(26px,min(5.2dvmax,10dvmin),78px) * var(--escala)));font-weight:850;line-height:1.17;letter-spacing:-.045em;overflow-wrap:anywhere;white-space:pre-line;text-wrap:balance}
 #detalleCarta,.ayuda {white-space:pre-line;text-wrap:balance}
+
+/* Dilemas · El pulgar identifica cada respuesta en la propia carta. */
+#carta:has(#alternativasDilema:not([hidden])) {
+  --aire:max(6px,calc(clamp(14px,6dvmin,48px) * var(--escala)))
+}
+#carta:has(#alternativasDilema:not([hidden])) #textoCarta {
+  margin-top:0;font-size:max(17px,calc(clamp(24px,min(5dvmax,9.8dvmin),68px) * var(--escala)));
+  font-weight:850;line-height:1.12
+}
+#alternativasDilema {
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));list-style:none;padding:0;
+  width:min(100%,1080px);margin:var(--aire) auto 0;
+  font-size:max(16px,calc(clamp(21px,min(4.2dvmax,8dvmin),56px) * var(--escala)));
+  line-height:1.12;font-weight:850;letter-spacing:-.035em
+}
+#alternativasDilema li {
+  display:grid;grid-template-rows:auto 1fr;place-items:center;gap:.38em;
+  padding-inline:.65em;overflow-wrap:anywhere;text-wrap:balance
+}
+#alternativasDilema li+li {border-left:1px solid #17152540}
+#alternativasDilema svg {
+  width:1.55em;height:1.55em;overflow:visible;
+  fill:var(--acento);stroke:var(--tinta);stroke-width:5;stroke-linejoin:round;
+  transform:rotate(-9deg);filter:drop-shadow(0 .075em 0 var(--tinta))
+}
+#alternativasDilema li+li svg {fill:#ff94ca;transform:rotate(9deg)}
+#alternativasDilema:not([hidden]) ~ #detalleCarta {
+  margin-top:var(--aire);font-size:max(14px,calc(clamp(15px,4.2dvmin,24px) * var(--escala)));
+  font-weight:550;line-height:1.35;white-space:normal
+}
+@media (max-height:340px),(max-width:340px) {
+  #alternativasDilema li {padding-inline:.4em;gap:.26em}
+  #alternativasDilema:not([hidden]) ~ #detalleCarta {font-size:13px;line-height:1.2}
+}
+
 /* Una unidad para la línea exterior. Solo se estrecha en una línea completa. */
 .grupo-destacado {
   display:inline-flex;align-items:baseline;width:max-content;max-width:100%;

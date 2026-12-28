@@ -11,7 +11,7 @@ const proximamente = {
 const descripcion = {
   basica:"Preguntas y situaciones para conocer mejor al grupo.",
   yo_nunca:"Descubrid quién ha vivido cada experiencia.",
-  dilema:"Elegid entre dos opciones difíciles.",
+  dilema:"Votad con el pulgar arriba o abajo y adivinad qué elegirían los demás.",
   redes:"Retos sobre mensajes, perfiles y redes sociales.",
   accion:"Cumple el reto que propone la carta.",
   mimica:"Imita a alguien o representa una escena.",

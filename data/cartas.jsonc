@@ -9,6 +9,10 @@
   // Las listas se sortean por separado. No vinculan países y capitales, por ejemplo.
   // {objeto1} y {objeto2} sortean valores distintos. Cada índice se conserva en textoFin.
   "variables": {
+    // Dilemas · El importe depende de lo que se pide a cambio.
+    "precio_bajo": {"0":["20 €","30 €","50 €","100 €"]},
+    "precio_medio": {"0":["200 €","500 €","750 €","1.000 €"]},
+    "precio_alto": {"0":["5.000 €","10.000 €","20.000 €","50.000 €"]},
     // Básica
     // Variantes breves para las notas de Instagram
     "dinero_nota": {
@@ -383,6 +387,7 @@
   // La primera categoría decide el color y el mazo. Se deben activar todas las categorías indicadas.
   // familia agrupa variantes para evitar repeticiones. juego activa una mecánica interactiva.
   // minJugadores incluye los papeles distintos y el público necesario. El mínimo por defecto es 2.
+  // maxJugadores limita el tamaño del grupo cuando la mecánica lo requiere.
   // Mímica con pista: actuacion admite "individual" o "pareja". soloGestos prohíbe hablar.
   // Con textoFin, duracion es un entero positivo o [mínimo,máximo] en rondas contando la actual.
   // duracion 1 produce un giro inmediato. Los cierres y giros no consumen ronda.
@@ -814,6 +819,7 @@
     {"id":"yo_nunca_572","categorias":["yo_nunca"],"familia":"yn_politica","humor":4,"hot":2,"texto":"Yo nunca he criticado a los progres en el grupo de amigos mientras hacía sexting con uno.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
 
     // ── 03 · DILEMAS [dilema] ──
+    /* Mazo anterior (001–055) reservado durante las pruebas. No entra en el reparto ni en Admin.
     // Voto simultáneo · Las opciones son hipotéticas
     {"id":"dilema_001","papeles":{"romance":"12"},"categorias":["dilema"],"humor":1,"hot":1,"texto":"¿Qué prefiere {J1}?\n👍 Besar a {J2} delante de todos\n👎 Que {J2} escriba a su crush en su nombre\nVotad a la de tres. Minoría: {cantidad_castigo} {tipo_castigo}."},
     {"id":"dilema_002","categorias":["dilema"],"humor":2,"hot":0,"texto":"¿Qué le da más miedo a {J1}?\n👍 Que {J2} lea su último chat\n👎 Que su ex cuente por qué lo dejaron\nVotad a la de tres. Minoría: {cantidad_castigo} {tipo_castigo}."},
@@ -878,6 +884,37 @@
     {"id":"dilema_053","categorias":["dilema"],"humor":1,"hot":1,"texto":"Puntuad del 1 al 10 el morbo de una cita en {lugar_hot}. Si tu nota se aleja 5 puntos o más de la de {J1}, recibes {cantidad_castigo} {tipo_castigo}."},
     {"id":"dilema_054","categorias":["dilema"],"humor":1,"hot":2,"texto":"{J1}, ¿perdonarías que te dijeran «{frase_hot}» justo después del sexo? Quien discrepe recibe {cantidad_castigo} {tipo_castigo}."},
     {"id":"dilema_055","categorias":["dilema"],"humor":1,"hot":1,"texto":"¿Dónde tendríais una cita? Votad con los dedos.\n1 · {lugar_hot1}\n2 · {lugar_hot2}\n3 · {lugar_hot3}\nQuien coincida con {J1} recibe {cantidad_castigo} {tipo_castigo}."},
+
+    */
+
+    // Pruebas de Dilemas · texto contiene la pregunta y las dos alternativas, una por línea.
+    // ¿Qué prefieres?
+    {"id":"dilema_056","categorias":["dilema"],"familia":"prefieres","humor":1,"hot":0,"minJugadores":3,"texto":"¿Qué prefieres?\nQue tu madre lea el chat del grupo\nQue el grupo oiga tus audios a tu madre","detalle":"Votad a la vez. La minoría recibe {cantidad_castigo} {tipo_castigo}."},
+    {"id":"dilema_057","categorias":["dilema"],"familia":"prefieres","humor":1,"hot":0,"minJugadores":3,"texto":"¿Qué prefieres?\nAlquiler gratis de por vida\nViajar gratis de por vida","detalle":"Votad a la vez. La minoría recibe {cantidad_castigo} {tipo_castigo}."},
+    {"id":"dilema_058","categorias":["dilema"],"familia":"prefieres","humor":2,"hot":0,"minJugadores":3,"texto":"¿Qué prefieres?\nSaber quién te pone a parir\nSaber qué dicen, pero no quién","detalle":"Votad a la vez. La minoría recibe {cantidad_castigo} {tipo_castigo}."},
+    {"id":"dilema_059","categorias":["dilema"],"familia":"prefieres","humor":1,"hot":0,"minJugadores":3,"texto":"Tu mejor amigo copia en un examen y te culpan a ti. ¿Qué haces?\nLe delato\nMe como el suspenso","detalle":"Votad a la vez. La minoría recibe {cantidad_castigo} {tipo_castigo}."},
+    {"id":"dilema_060","categorias":["dilema"],"familia":"prefieres","humor":2,"hot":0,"minJugadores":3,"texto":"¿Qué prefieres?\nVivir con tu ex\nVivir con tus suegros","detalle":"Votad a la vez. La minoría recibe {cantidad_castigo} {tipo_castigo}."},
+
+    // ¿Cuánto conoces a tus amigos?
+    {"id":"dilema_061","categorias":["dilema"],"familia":"conoces","humor":1,"hot":0,"texto":"¿Qué preferiría {J1}?\nVolver con su ex\nVolver a hacer la Selectividad","detalle":"Votad qué elegiría {J1}. Quien falle recibe {cantidad_castigo} {tipo_castigo}."},
+    {"id":"dilema_062","categorias":["dilema"],"familia":"conoces","humor":1,"hot":0,"texto":"¿A qué programa iría antes {J1}?\nGran Hermano\nLa isla de las tentaciones","detalle":"Votad qué elegiría {J1}. Quien falle recibe {cantidad_castigo} {tipo_castigo}."},
+    {"id":"dilema_063","categorias":["dilema"],"familia":"conoces","humor":2,"hot":0,"texto":"¿Qué le dolería más a {J1}?\nQue su ex se case\nQue su ex gane la lotería","detalle":"Votad qué elegiría {J1}. Quien falle recibe {cantidad_castigo} {tipo_castigo}."},
+    {"id":"dilema_064","categorias":["dilema"],"familia":"conoces","humor":1,"hot":0,"texto":"¿Qué haría {J1} si le cancelan un plan?\nBuscar otro plan\nVolver a ponerse el pijama","detalle":"Votad qué elegiría {J1}. Quien falle recibe {cantidad_castigo} {tipo_castigo}."},
+    {"id":"dilema_065","categorias":["dilema"],"familia":"conoces","humor":2,"hot":0,"texto":"¿Qué borraría antes {J1} si le pidieran el móvil?\nEl historial de Google\nLos mensajes de Instagram","detalle":"Votad qué elegiría {J1}. Quien falle recibe {cantidad_castigo} {tipo_castigo}."},
+
+    // Todo tiene un precio
+    {"id":"dilema_066","categorias":["dilema"],"familia":"precio","humor":1,"hot":0,"minJugadores":3,"texto":"¿Irías en pijama a una boda por {precio_medio}?\nSí\nNo","detalle":"Votad a la vez. La minoría recibe {cantidad_castigo} {tipo_castigo}."},
+    {"id":"dilema_067","categorias":["dilema"],"familia":"precio","humor":2,"hot":0,"minJugadores":3,"texto":"¿Le mandarías «te echo de menos» a tu ex por {precio_bajo}?\nSí\nNo","detalle":"Votad a la vez. La minoría recibe {cantidad_castigo} {tipo_castigo}."},
+    {"id":"dilema_068","categorias":["dilema"],"familia":"precio","humor":1,"hot":0,"minJugadores":3,"texto":"¿Dejarías que el grupo te cortara el pelo por {precio_medio}?\nSí\nNo","detalle":"Votad a la vez. La minoría recibe {cantidad_castigo} {tipo_castigo}."},
+    {"id":"dilema_069","categorias":["dilema"],"familia":"precio","humor":1,"hot":0,"minJugadores":3,"texto":"¿Te cambiarías el nombre a Mercadona por {precio_alto}?\nSí\nNo","detalle":"Votad a la vez. La minoría recibe {cantidad_castigo} {tipo_castigo}."},
+    {"id":"dilema_070","categorias":["dilema"],"familia":"precio","humor":2,"hot":0,"minJugadores":3,"texto":"¿Dejarías que tu madre contestara a tus mensajes un día por {precio_medio}?\nSí\nNo","detalle":"Votad a la vez. La minoría recibe {cantidad_castigo} {tipo_castigo}."},
+
+    // Mente colectiva
+    {"id":"dilema_071","categorias":["dilema"],"familia":"mente_colectiva","maxJugadores":6,"humor":1,"hot":0,"texto":"Son las seis de la mañana. ¿Qué pedimos?\nKebab\nChurros","detalle":"Coincidid sin hablar o recibid {castigo_bajo} cada uno."},
+    {"id":"dilema_072","categorias":["dilema"],"familia":"mente_colectiva","maxJugadores":6,"humor":1,"hot":0,"texto":"¿Qué se perdona menos en un piso compartido?\nRobar comida\nDejar pelos en la ducha","detalle":"Coincidid sin hablar o recibid {castigo_bajo} cada uno."},
+    {"id":"dilema_073","categorias":["dilema"],"familia":"mente_colectiva","maxJugadores":6,"humor":1,"hot":0,"texto":"¿Qué mata antes una fiesta?\nQue enciendan las luces\nQue alguien saque la guitarra","detalle":"Coincidid sin hablar o recibid {castigo_bajo} cada uno."},
+    {"id":"dilema_074","categorias":["dilema"],"familia":"mente_colectiva","maxJugadores":6,"humor":1,"hot":0,"texto":"¿Qué significa «estoy llegando» en este grupo?\nEstoy aparcando\nMe estoy vistiendo","detalle":"Coincidid sin hablar o recibid {castigo_bajo} cada uno."},
+    {"id":"dilema_075","categorias":["dilema"],"familia":"mente_colectiva","maxJugadores":6,"humor":1,"hot":0,"texto":"¿Qué da más miedo al despertar de resaca?\n«Tenemos que hablar»\n«Te paso el vídeo»","detalle":"Coincidid sin hablar o recibid {castigo_bajo} cada uno."},
 
     // ── 04 · REDES SOCIALES [redes] ──
 

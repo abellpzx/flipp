@@ -369,6 +369,32 @@ export function iniciarInterfaz(DATA, motor, revision) {
     };
   }
 
+  // El historial y Admin conservan la carta completa. Solo se separa al dibujarla.
+  function escribirEnunciado(datos,montarReloj) {
+    const alternativas = $("alternativasDilema");
+    const pregunta = $("textoCarta");
+    // Las partidas guardadas antes del cambio pueden contener el formato antiguo.
+    if (datos.categoriaPrincipal!=="dilema" || !datos.familia) {
+      alternativas.hidden = true;
+      escribirDestacados(pregunta,datos.texto,datos.fragmentos,montarReloj);
+      return;
+    }
+    alternativas.hidden = false;
+    const campos = [pregunta,...alternativas.querySelectorAll("li > span")];
+    const lineas = [[]];
+    for (const parte of datos.fragmentos) {
+      if (parte.tipo!=="texto") {
+        lineas.at(-1).push(parte);
+        continue;
+      }
+      parte.valor.split("\n").forEach((valor,i)=>{
+        if (i) lineas.push([]);
+        if (valor) lineas.at(-1).push({tipo:"texto",valor});
+      });
+    }
+    campos.forEach((campo,i)=>escribirDestacados(campo,"",lineas[i],montarReloj));
+  }
+
   function mostrarCarta(datos,sesion) {
     estadoJuego=sesion?.estadoJuego ?? {pasos:[],azar:[]};
     if (datos.categoriaPrincipal==="virus") estadoJuego.grupo ??= [...jugadores];
@@ -424,7 +450,7 @@ export function iniciarInterfaz(DATA, motor, revision) {
     if (cierre && !especial && !nombre) etiqueta = "ϟ " + etiqueta;
     $("cabeceraCarta").hidden = !etiqueta;
     rotulo.textContent = etiqueta;
-    escribirDestacados($("textoCarta"),datos.texto,datos.fragmentos,montarReloj);
+    escribirEnunciado(datos,montarReloj);
     $("detalleCarta").hidden = !datos.detalle;
     escribirDestacados($("detalleCarta"),datos.detalle?.texto ?? "",datos.detalle?.fragmentos,montarReloj);
     $("carta").classList.remove("entrando");
