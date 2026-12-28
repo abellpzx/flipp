@@ -75,7 +75,7 @@ export function iniciarInterfaz(DATA, motor, revision) {
   let escribirDestacados = crearDestacador();
   const simbolos = document.querySelectorAll("#partida .simbolo-fondo use");
   const nivelActual = $("nivelActual");
-  const {mensaje,mostrarJugadores}=prepararMenu(preferencias,empezar);
+  const {mensaje,mostrarJugadores}=prepararMenu(preferencias,empezar,revision?.botonOrden);
   const resumen=prepararAjustes(DATA,preferencias,mensaje,motor.borrarHistorial);
   const {dialogo,abrir,continuar}=prepararPausa(preferencias,{
     alPausar(){ actualizarTiempo(); actualizarControles(); guardarPartida(); },
@@ -474,6 +474,7 @@ export function iniciarInterfaz(DATA, motor, revision) {
         const datos = descartar ? motor.saltarCarta(pantallaActual) : motor.siguienteCarta(eleccion,memoriaCaos(stats,jugadores));
         if (descartar) registrarSalto(stats,pantallaActual,estadoJuego.grupo ?? jugadores);
         else registrarEleccion(stats,pantallaActual,eleccion);
+        if (datos === null) return finalizarConResumen();
         resultados = datos.resultados;
         delete datos.resultados;
         mostrarCarta(datos);
@@ -531,13 +532,13 @@ export function iniciarInterfaz(DATA, motor, revision) {
     $("progreso").hidden = true;
   }
 
-  function empezar(sesion) {
+  function empezar(sesion,enOrden=false) {
     if (enPartida || jugadores.length < 2) return;
     $("nombreJugador").blur();
     guardar();
     try {
       if (sesion) motor.restaurar(sesion.config,sesion.motor,[sesion.pantalla,...sesion.resultados].filter(Boolean));
-      else motor.iniciar({jugadores,...ajustes});
+      else motor.iniciar({jugadores,...ajustes,enOrden});
     }
     catch (error) {
       if (sesion) throw error;

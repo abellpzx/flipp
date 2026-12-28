@@ -20,10 +20,14 @@ export function crearMotor(DATA, selector, archivo, capturar) {
   const recienCurados = new Set();
   const tokens = new WeakMap();
   let listas;
+  let orden, posicion, ultimaRedes;
   let jugadores, mazos, turno, decidir;
   function finalizar() {
     decidir = null;
     jugadores = [];
+    orden = null;
+    ultimaRedes = null;
+    posicion = 0;
     mazos = [];
     mazoExtra = null;
     activos.clear();
@@ -52,7 +56,8 @@ export function crearMotor(DATA, selector, archivo, capturar) {
     historial.iniciar(memoriaGuardada);
     listas = prepararListas(DATA.variables ?? {},limite);
     variables = crearVariables(listas,historial);
-    elegir = crearSelector(historial,variables,pesosHumor,pesosHot,barajar);
+    if (configuracion.enOrden) orden = new Map();
+    else elegir = crearSelector(historial,variables,pesosHumor,pesosHot,barajar);
     const activas = Object.keys(DATA.categorias).filter(id => {
       if (id === "castigo_maximo") return objetivo.probabilidadHardcore > 0;
       return configuracion.categorias.includes(id);
@@ -61,7 +66,7 @@ export function crearMotor(DATA, selector, archivo, capturar) {
     soloReglas = ordinarias.length === 1 && ordinarias[0] === "regla_global";
     // La primera categoría decide el mazo. Las demás son requisitos.
     const grupos = new Map(activas.map(id => [id, new Map()]));
-    for (const original of DATA.cartas) {
+    for (const [indice,original] of DATA.cartas.entries()) {
       if (soloReglas && original.categorias[0] !== "regla_global") continue;
       let carta = soloReglas && original.textoSoloReglas ? {...original,texto:original.textoSoloReglas} : original;
       if (carta.familia==="roast" && jugadores.length===2) {
@@ -73,6 +78,10 @@ export function crearMotor(DATA, selector, archivo, capturar) {
       const cantidades = contarVariables(carta);
       const opciones = opcionesHumor(carta,cantidades,listas,limite);
       if (!opciones.length) continue;
+      if (orden) {
+        if (configuracion.categorias.includes(carta.categorias[0])) orden.set(indice,opciones[0]);
+        continue;
+      }
       const id = carta.categorias[0];
       const variantes = grupos.get(id);
       // En Redes se sortea primero la familia y después el nivel de Humor y Hot.
@@ -80,8 +89,8 @@ export function crearMotor(DATA, selector, archivo, capturar) {
         casino.has(carta.juego) ? "casino" :
         ["bomba","mision"].includes(carta.juego) ? carta.juego : "normal";
       if (!variantes.has(tipo)) {
-        const pesos = id === "especial" ? equilibrio.especiales : equilibrio.variantes;
-        variantes.set(tipo,{tipo,peso:id === "redes" ? 1 : pesos[tipo] || 1,niveles:new Map(),total:0,ineditas:0,ultima:null});
+        const pesos = id === "redes" ? equilibrio.redes : id === "especial" ? equilibrio.especiales : equilibrio.variantes;
+        variantes.set(tipo,{tipo,peso:pesos[tipo] ?? 1,niveles:new Map(),total:0,ineditas:0,ultima:null});
       }
       const variante = variantes.get(tipo);
       variante.total++;
@@ -105,7 +114,7 @@ export function crearMotor(DATA, selector, archivo, capturar) {
     // Solo comparten el peso si ambas categorías tienen cartas jugables.
     const separadas = mazos.filter(m => m.id==="caos" || m.id==="roast");
     if (separadas.length===2) for (const m of separadas) m.peso /= 2;
-    if (!mazos.length) throw new Error("Selecciona al menos una categoría con cartas disponibles.");
+    if (!(orden?.size ?? mazos.length)) throw new Error("Selecciona al menos una categoría con cartas disponibles.");
   }
 
   function entero(min,max) {
@@ -158,7 +167,7 @@ export function crearMotor(DATA, selector, archivo, capturar) {
   function extraerCarta(intensidad,libre) {
     const extra = intensidad.probabilidadHardcore>0 && mazoExtra &&
       Math.random()<intensidad.probabilidadHardcore ? mazoExtra : null;
-    return elegir(mazos,libre,extra);
+    return elegir(mazos,libre,extra,ultimaRedes?.familia);
   }
 
   // Solo se reconocen marcadores completos. Los valores no se vuelven a interpretar.
@@ -198,6 +207,10 @@ export function crearMotor(DATA, selector, archivo, capturar) {
     for (const token of ["{J1}","{J2}","{J3}","{J4}"]) {
       if (!marcadores(carta).has(token) || (carta.eleccion && token === "{J2}")) continue;
       let candidatos = jugadores.filter(n => !usados.has(n));
+      const protagonistaRedes = !orden && carta.categorias[0]==="redes" && token==="{J1}";
+      if (protagonistaRedes && candidatos.length>1) {
+        candidatos = candidatos.filter(n=>n!==ultimaRedes?.jugador);
+      }
       if (usados.size < obligados) {
         const ocupados = mision ? misiones : virus;
         const otros = mision ? virus : misiones;
@@ -233,6 +246,9 @@ export function crearMotor(DATA, selector, archivo, capturar) {
     ]);
     if (marcadores(carta).has("{manos_grupo}")) valores.set("{manos_grupo}",String(Math.ceil(jugadores.length/2)));
     repartirJugadores(carta,valores,estado);
+    if (!orden && carta.categorias[0]==="redes") {
+      ultimaRedes = {familia:carta.familia, jugador:valores.get("{J1}")};
+    }
     const campos = [...marcadores(carta)].filter(t=>!castigos.has(t) && !participante.test(t))
       .map(token=>({token,clave:claveLista(token)}));
     const palabras = variables.generar(opcion,campos);
@@ -383,7 +399,7 @@ export function crearMotor(DATA, selector, archivo, capturar) {
   }
 
   function siguienteCarta(indice,memoria={}) {
-    if (!mazos.length) throw new Error("No hay partida en curso.");
+    if (!orden && !mazos.length) throw new Error("No hay partida en curso.");
     const anticipado = activos.get(decidir?.efectos?.[indice-1]);
     if (decidir?.id) {
       const elegido = decidir.candidatos[indice-1];
@@ -398,7 +414,26 @@ export function crearMotor(DATA, selector, archivo, capturar) {
     // Solo consumir una ronda cuando ya haya una nueva carta que mostrar.
     const estado = disponibilidad(memoria);
     const proximo = nivelEnTurno(objetivo,progresivo,turno + 1);
-    const opcion = seleccionar(proximo,estado.libre,turno + 1);
+    let opcion;
+    if (orden) {
+      // Guardar el índice original para conservar el avance al cambiar jugadores.
+      while (posicion < DATA.cartas.length) {
+        opcion = orden.get(posicion++);
+        if (!opcion || (opcion.carta.memoria && !memoria[opcion.carta.memoria])) {
+          opcion = null;
+          continue;
+        }
+        if (!estado.libre(opcion) && activos.size) {
+          posicion--;
+          return {...cerrarEfectos(activos.values().next().value)[0],resultados:[]};
+        }
+        break;
+      }
+      if (!opcion) {
+        if (!activos.size) return null;
+        return {...cerrarEfectos(activos.values().next().value)[0],resultados:[]};
+      }
+    } else opcion = seleccionar(proximo,estado.libre,turno + 1);
     if (!opcion) return elegirFin();
     turno++;
     nivel = proximo;
@@ -475,7 +510,7 @@ export function crearMotor(DATA, selector, archivo, capturar) {
   function exportar() {
     const colas = variantes().map(([id,v])=>[id,v.ultima?.id,
       v.niveles.map(n=>[n.humor,n.pendientes.map(o=>o.carta.id),...(n.hot ? [n.hot] : [])])]);
-    return {turno,decidir,ultima:[...ultima],activos:[...activos],curados:[...recienCurados],memoria:historial.exportar(),colas};
+    return {...(orden ? {posicion} : {ultimaRedes}),turno,decidir,ultima:[...ultima],activos:[...activos],curados:[...recienCurados],memoria:historial.exportar(),colas};
   }
 
   // Las sesiones anteriores guardaban el límite como último fragmento de la regla.
@@ -489,7 +524,9 @@ export function crearMotor(DATA, selector, archivo, capturar) {
   }
 
   function restaurar(config,estado,pantallas=[]) {
-    iniciar(config,estado.memoria);
+    iniciar({...config,enOrden:Number.isInteger(estado.posicion)},estado.memoria);
+    posicion = estado.posicion ?? 0;
+    ultimaRedes = estado.ultimaRedes ?? null;
     turno = estado.turno;
     nivel = nivelEnTurno(objetivo,progresivo,turno);
     decidir = estado.decidir;

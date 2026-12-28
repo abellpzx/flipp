@@ -13,6 +13,10 @@ export async function montarInterfaz() {
   if (!base.getElementById("app")) throw Error("Interfaz no válida.");
   document.body.prepend(...base.body.children);
   $("cargaAdmin").remove();
+  const orden = crear("button","","Empezar partida en orden");
+  orden.id = "btnOrden";
+  orden.disabled = true;
+  $("btnEmpezar").after(orden);
   document.querySelector("#btnFlipp .beta").remove();
   document.querySelector("#lobby header").append($("abrirAdmin"));
   const barra = $("herramientasAdmin");
@@ -233,6 +237,6 @@ export function prepararRevision(datos) {
   };
   window.addEventListener("storage",e=>{ if (!e.key || e.key===CLAVE) refrescar(); });
   refrescar();
-  return {capturar:crearCaptura(datos),mostrar,bloquear:valor=>{ bandera.disabled=valor; },
+  return {botonOrden:document.querySelector('#btnOrden'),capturar:crearCaptura(datos),mostrar,bloquear:valor=>{ bandera.disabled=valor; },
     editando:()=>editor.open,alEditar:fn=>{ cambiarTiempo=fn; }};
 }

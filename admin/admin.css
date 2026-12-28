@@ -75,3 +75,9 @@ dialog#editarAdmin.dePartida {width:min(660px,var(--disponible-x));max-height:va
 @media (max-height:550px) and (orientation:portrait) {
   #panelAdmin {padding:10px;gap:6px}
 }
+
+#btnOrden {
+  width:100%; min-height:44px; margin-top:8px; border-radius:16px;
+  background:var(--superficie); color:var(--acento); font-weight:750;
+}
+#btnOrden:disabled {color:#aca5bd}

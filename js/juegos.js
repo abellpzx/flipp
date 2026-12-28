@@ -3,7 +3,7 @@ import { crear } from "./interfaz.js";
 
 export function reglasTraidor({pacto,doble,penalizacion}) {
   return [
-    "Si ambos cumplís, recibís " + pacto + " cada uno.",
+    "Si ambos cooperáis, recibís " + pacto + " cada uno.",
     "Si solo uno traiciona, se salva y el otro recibe " + penalizacion + ".",
     "Si ambos traicionáis, recibís " + doble + " cada uno."
   ];
@@ -11,7 +11,7 @@ export function reglasTraidor({pacto,doble,penalizacion}) {
 
 export function resultadoTraidor({protagonistas:[uno,dos],pacto,doble,penalizacion},a,b) {
   if (a && b) return "¡Doble traición! Recibís " + doble + " cada uno.";
-  if (!a && !b) return "¡Pacto cumplido! Recibís " + pacto + " cada uno.";
+  if (!a && !b) return "¡Habéis cooperado! Recibís " + pacto + " cada uno.";
   return (a ? uno : dos) + " se salva. " + (a ? dos : uno) + " recibe " + penalizacion + ".";
 }
 
@@ -447,11 +447,11 @@ export function montarJuego(datos,estado,ajustar,actualizar,escribirDestacados,a
     function elegir(nombre,guardar) {
       texto.textContent = nombre+", elige sin que nadie mire.";
       ayuda.textContent = "Tu decisión se revelará al final.";
-      opciones(["Respetar el pacto",()=>guardar(false)],["Traicionar",()=>guardar(true)]);
+      opciones(["Cooperar",()=>guardar(false)],["Traicionar",()=>guardar(true)]);
     }
     function revelar(a,b) {
       const resultado = resultadoTraidor(datos,a,b);
-      const voto = v=>v ? " traicionó" : " cumplió";
+      const voto = v=>v ? " traicionó" : " cooperó";
       terminar(resultado,uno+voto(a)+" · "+dos+voto(b),{traidores:[uno,dos].filter((_,i)=>[a,b][i])});
     }
     opciones(["Empieza "+uno,()=>elegir(uno,a=>{

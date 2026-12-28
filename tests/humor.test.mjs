@@ -150,22 +150,32 @@ test("las cartas neutras conservan su proporción y el resto sigue los pesos de 
   }
 });
 
-test("Redes reparte por igual entre familias disponibles aunque tengan distintos tamaños",t => {
+test("Redes pondera familias disponibles y alterna familia y protagonista incluso al reanudar",t => {
   semilla(t);
-  const cartas = ["notas","mensajes","audios","inspeccion"].flatMap((familia,i) =>
-    Array.from({length:[3,8,90,2][i]},(_,j) => ({
-      id:familia+j,categorias:["redes"],familia,humor:1,hot:i===3 ? 2 : 0,texto:"Prueba"
+  assert.equal(datos.categorias.redes.peso,0.75);
+  const pesos = {notas:25,mensajes:25,audios:20,inspeccion:20,control_remoto:10};
+  const cartas = Object.keys(pesos).flatMap((familia,i) =>
+    Array.from({length:[3,8,90,2,6][i]},(_,j) => ({
+      id:familia+j,categorias:["redes"],familia,humor:1,hot:i===3 ? 2 : 0,texto:"{J1}"
     })));
   const motor = crearMotor({...datos,cartas});
   for (const hot of ["no","muy_hot"]) {
-    motor.iniciar({jugadores,categorias:["redes"],humor:"basica",hot});
+    const config = {jugadores:jugadores.slice(0,2),categorias:["redes"],humor:"basica",hot};
+    motor.iniciar(config);
     const conteo = new Map(), total = 6000;
+    let anterior;
     for (let i=0;i<total;i++) {
-      const {familia} = motor.siguienteCarta();
-      conteo.set(familia,(conteo.get(familia) ?? 0)+1);
+      if (i===100) motor.restaurar(config,JSON.parse(JSON.stringify(motor.exportar())));
+      const carta = motor.siguienteCarta();
+      assert.notEqual(carta.familia,anterior?.familia);
+      assert.notEqual(carta.texto,anterior?.texto);
+      conteo.set(carta.familia,(conteo.get(carta.familia) ?? 0)+1);
+      anterior = carta;
     }
-    const familias = hot==="no" ? 3 : 4;
-    assert.equal(conteo.size,familias);
-    for (const n of conteo.values()) assert(Math.abs(n/total-1/familias)<0.025);
+    const suma = hot==="no" ? 80 : 100;
+    for (const [familia,peso] of Object.entries(pesos)) {
+      const esperado = hot==="no" && familia==="inspeccion" ? 0 : peso/suma;
+      assert(Math.abs((conteo.get(familia) ?? 0)/total-esperado)<0.01,familia);
+    }
   }
 });

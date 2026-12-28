@@ -60,7 +60,7 @@ export function crearSelector(memoria,variables,pesosHumor,pesosHot,barajar) {
     return opcion;
   }
 
-  function elegir(grupos,libre,extra) {
+  function elegir(grupos,libre,extra,ultimaFamiliaRedes) {
     const viable = v=>v.niveles.some(n=>n.cartas.some(libre));
     let disponibles = grupos.filter(m=>m.variantes.some(viable));
     if (!disponibles.length) return null;
@@ -72,15 +72,22 @@ export function crearSelector(memoria,variables,pesosHumor,pesosHot,barajar) {
     const distinta = o=>memoria.edad(o.carta.id)>1;
     const criterios = disponibles.some(g=>g.variantes.some(v=>v.ineditas)) ?
       [o=>nueva(o) && memoria.edad(o.carta.id)>150, o=>nueva(o) && distinta(o), nueva] : [];
-    const admitir = [...criterios,()=>true]
-      .find(criterio=>disponibles.some(g=>g.variantes.some(v=>hay(v,criterio))));
+    const prioridad = variantes => criterios.find(criterio=>variantes.some(v=>hay(v,criterio))) ?? (()=>true);
+    const admitir = prioridad(disponibles.flatMap(g=>g.variantes));
     function repartir(lista,id,clave,separacion,tieneNuevas) {
       if (lista.length===1) return lista[0];
       const opciones = lista.map(v=>({id:v[clave],peso:v.peso,valor:v,factor:tieneNuevas(v) ? 1 : 0}));
       return memoria.repartir(opciones,id,separacion);
     }
     const grupo = repartir(disponibles,"categoria","id",2,g=>g.variantes.some(v=>hay(v,admitir)));
-    const variante = repartir(grupo.variantes.filter(viable),"variante/"+grupo.id,"tipo",4,v=>hay(v,admitir));
+    const variantes = grupo.variantes.filter(viable);
+    if (grupo.id==="redes") {
+      // Mantener todas las familias viables en el cálculo de saldos, incluso la
+      // última. La preferencia por cartas inéditas se aplica dentro de la elegida.
+      const variante = repartir(variantes,"variante/redes","tipo",0,v=>v.tipo!==ultimaFamiliaRedes);
+      return extraerDeVariante(grupo,variante,libre,prioridad([variante]));
+    }
+    const variante = repartir(variantes,"variante/"+grupo.id,"tipo",4,v=>hay(v,admitir));
     return extraerDeVariante(grupo,variante,libre,admitir);
   }
   return elegir;

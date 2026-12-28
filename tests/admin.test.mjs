@@ -110,3 +110,23 @@ test("los dos manifiestos se resuelven a instalaciones distintas y Admin tiene s
   assert.equal(new Set(controles).size,controles.length);
   for (const [,id] of texto("admin/admin.js").matchAll(/\$\("([^"]+)"\)/g)) assert.ok(controles.includes(id),id);
 });
+
+test("Admin recorre las categorías en orden de archivo una sola vez y reanuda en el mismo punto",()=>{
+  const data=leerCartas(readFileSync(new URL("../data/cartas.jsonc",import.meta.url),"utf8"));
+  const categorias=Object.keys(data.categorias).filter(id=>id!=="castigo_maximo" && id!=="redes");
+  const jugadores=Array.from({length:7},(_,i)=>"Jugador"+i);
+  const ajustes={jugadores,categorias,humor:"cancelable",hot:"muy_hot"};
+  const esperadas=data.cartas.filter(c=>c.categorias.every(id=>categorias.includes(id)) &&
+    (c.minJugadores??2)<=jugadores.length && !c.memoria).map(c=>c.id);
+  const motor=crearMotor(data,()=>()=>assert.fail("Se llamó al selector aleatorio"));
+  motor.iniciar({...ajustes,enOrden:true});
+  let n=0;
+  for(let i=0;i<esperadas.length*3;i++){
+    const p=motor.siguienteCarta(1);
+    if (!p) break;
+    if (p.tipo==="normal") assert.equal(p.id,esperadas[n++]);
+    if (i===10) motor.restaurar(ajustes,structuredClone(motor.exportar()));
+  }
+  assert.equal(n,esperadas.length);
+  assert.equal(motor.siguienteCarta(),null);
+});

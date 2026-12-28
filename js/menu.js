@@ -12,6 +12,7 @@ export function esIOS(nav) {
 
 export function prepararAvisoIOS(empezar) {
   const aviso = $("avisoIOS");
+  let enOrden = false;
   let oculto = false;
   try { oculto = localStorage.getItem(CLAVE_AVISO_IOS) === "1"; } catch {}
   function continuar(guardar) {
@@ -21,12 +22,13 @@ export function prepararAvisoIOS(empezar) {
       try { localStorage.setItem(CLAVE_AVISO_IOS,"1"); } catch {}
     }
     aviso.close();
-    empezar();
+    empezar(undefined,enOrden);
   }
   $("entendidoIOS").onclick = () => continuar(false);
   $("ocultarIOS").onclick = () => continuar(true);
-  return () => {
-    if (!esIOS(navigator) || oculto) return empezar();
+  return evento => {
+    enOrden = evento?.currentTarget?.id === "btnOrden";
+    if (!esIOS(navigator) || oculto) return empezar(undefined,enOrden);
     $("nombreJugador").blur();
     abrirDialogo(aviso);
   };
@@ -46,7 +48,7 @@ export function pintarJugadores(lista,grupo,quitar) {
   });
 }
 
-export function prepararMenu({jugadores,limpiar,existe,guardar},empezar) {
+export function prepararMenu({jugadores,limpiar,existe,guardar},empezar,botonOrden) {
   const campo = $("nombreJugador");
   const reiniciarBaraja = prepararBaraja();
   const baraja = document.querySelector(".baraja");
@@ -100,6 +102,7 @@ export function prepararMenu({jugadores,limpiar,existe,guardar},empezar) {
     contador.textContent = jugadores.length;
     contador.classList.toggle("valido",jugadores.length >= 2);
     $("btnEmpezar").disabled = jugadores.length < 2;
+    if (botonOrden) botonOrden.disabled = jugadores.length < 2;
     mensaje();
     if (!cambio) return;
     animar(contador,[{scale:1},{scale:1.16},{scale:1}]);
@@ -138,6 +141,7 @@ export function prepararMenu({jugadores,limpiar,existe,guardar},empezar) {
   campo.oninput = () => mensaje();
   $("formJugador").onsubmit = anadir;
   $("btnEmpezar").onclick = prepararAvisoIOS(empezar);
+  if (botonOrden) botonOrden.onclick = $("btnEmpezar").onclick;
   mostrarJugadores();
   return {mostrarJugadores,mensaje};
 }

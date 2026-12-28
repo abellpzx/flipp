@@ -69,7 +69,7 @@ test("pesos relativos y categorías bloqueadas, con las variantes de Especial in
   const anterior={...datos,categorias:{...datos.categorias,cartas_personalizadas:{}}};
   assert.deepEqual(crearPreferencias(anterior).disponibles,disponibles);
   for(const id of disponibles){
-    const esperado=id.startsWith("cultura_") ? 0.5 : 1;
+    const esperado=id.startsWith("cultura_") ? 0.5 : id==="redes" ? 0.75 : 1;
     assert.equal(datos.categorias[id].peso ?? 1,esperado);
   }
   const m=partida([base,{...base,id:"trivial",categorias:["cultura_cine"]},
