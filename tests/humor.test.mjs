@@ -3,11 +3,12 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import "../js/mazo.js";
+import {crearPreferencias} from "../js/storage.js";
 import {crearMotor} from "../js/motor.js";
 import {nivelHumor, nivelesHumor, nivelesHot, pesosCombinados} from "../js/humor.js";
 
 const datos = leerCartas(readFileSync(new URL("../data/cartas.jsonc",import.meta.url),"utf8"));
-const categorias = Object.keys(datos.categorias).filter(id => id !== "castigo_maximo");
+const categorias = Object.keys(datos.categorias);
 const jugadores = ["Ana","Pablo","Leo","Eva","Alba","Mario"];
 const porId = new Map(datos.cartas.map(c => [c.id,c]));
 
@@ -24,6 +25,45 @@ test("Gamberra por defecto y continuidad de la antigua opción Humor negro",() =
   assert.equal(nivelHumor("negro").id,"cancelable");
 });
 
+test("el Modo Picante conserva la preferencia anterior y guarda solo 0 o 1", t => {
+  const descriptor = Object.getOwnPropertyDescriptor(globalThis,"localStorage");
+  t.after(() => {
+    if (descriptor) Object.defineProperty(globalThis,"localStorage",descriptor);
+    else delete globalThis.localStorage;
+  });
+  let valor;
+  const almacen = {getItem:()=>valor, setItem:(_,s)=>{valor=s;}};
+  Object.defineProperty(globalThis,"localStorage",{configurable:true,value:almacen});
+  for (const [hot,esperado] of [[undefined,0],["no",0],["hot",1],["muy_hot",1],[0,0],[1,1],[2,1]]) {
+    valor = JSON.stringify({hot});
+    const preferencias = crearPreferencias(datos);
+    assert.equal(preferencias.ajustes.hot,esperado);
+    preferencias.guardar();
+    assert.equal(JSON.parse(valor).hot,esperado);
+  }
+});
+
+test("el reparto con ambas variantes disponibles es 60/40 para cada humor",() => {
+  assert.deepEqual(nivelesHot.map(n => n.id),[0,1]);
+  assert.deepEqual(nivelesHot[0].pesos,[100]);
+  for (const {pesos} of nivelesHumor) {
+    const celdas = pesos.flatMap((_,i)=>[0,1].map(hot=>({humor:i+1,hot})));
+    const reparto = pesosCombinados(celdas,pesos,nivelesHot[1].pesos);
+    assert.deepEqual(reparto,pesos.flatMap(p=>[p*60,p*40]));
+  }
+});
+
+test("al recuperar una partida se unen las dos colas picantes sin repetir ni perder cartas",() => {
+  const cartas = ["a","b","c","d"].map(id=>({id,humor:1,hot:1,categorias:["mas_probable"],texto:"Prueba"}));
+  const motor = crearMotor({...datos,cartas});
+  const config = {jugadores,categorias:["mas_probable"],humor:"basica",hot:"muy_hot"};
+  motor.iniciar(config);
+  const estado = motor.exportar();
+  estado.colas[0][2] = [[1,["b","a"],1],[1,["d","c"],2]];
+  motor.restaurar(config,estado);
+  assert.deepEqual(motor.exportar().colas[0][2],[[1,["b","a","d","c"],1]]);
+});
+
 test("las celdas ausentes conservan los marginales compatibles y proyectan los incompatibles",() => {
   const celdas = [{humor:1,hot:0},{humor:2,hot:0},{humor:2,hot:1}];
   const pesos = pesosCombinados(celdas,[30,70],[35,65]);
@@ -33,10 +73,10 @@ test("las celdas ausentes conservan los marginales compatibles y proyectan los i
   assert(Math.abs(diagonal[1]-0.80)<1e-8);
 });
 
-test("las colas Hot conservan su celda al restaurar la partida",t => {
+test("las colas picantes conservan su celda al restaurar la partida",t => {
   semilla(t);
   const motor = crearMotor(datos);
-  const config = {jugadores,categorias:["yo_nunca"],humor:"cancelable",hot:"muy_hot"};
+  const config = {jugadores,categorias:["yo_nunca"],humor:"cancelable",hot:1};
   motor.iniciar(config);
   for (let i=0; i<80; i++) motor.siguienteCarta();
   const guardado = motor.exportar();
@@ -45,19 +85,19 @@ test("las colas Hot conservan su celda al restaurar la partida",t => {
   assert.deepEqual(motor.exportar(),guardado);
 });
 
-test("Hot no pondera las categorías ni las variantes disponibles",t => {
+test("el Modo Picante no pondera las categorías ni las variantes disponibles",t => {
   semilla(t);
   const cartas = [
-    {id:"base",categorias:["basica"],humor:1,hot:0,texto:"Prueba"},
+    {id:"base",categorias:["mas_probable"],humor:1,hot:0,texto:"Prueba"},
     {id:"cine",categorias:["cultura_cine"],humor:1,hot:0,texto:"Prueba"},
     ...["especial_014","especial_017","especial_021"].flatMap(id => {
       const carta = porId.get(id);
-      return [{...carta,hot:0},{...carta,id:id+"_hot",hot:2}];
+      return [{...carta,hot:0},{...carta,id:id+"_hot",hot:1}];
     })
   ];
   const motor = crearMotor({...datos,cartas});
   for (const {id:hot} of nivelesHot) {
-    motor.iniciar({jugadores,categorias:["basica","cultura_cine","traicion","casino","bomba"],humor:"cancelable",hot});
+    motor.iniciar({jugadores,categorias:["mas_probable","cultura_cine","traicion","casino","bomba"],humor:"cancelable",hot});
     const total = 12000, conteo = {};
     for (let i=0; i<total; i++) {
       const id = motor.siguienteCarta().id.replace(/_hot$/,"");
@@ -69,7 +109,7 @@ test("Hot no pondera las categorías ni las variantes disponibles",t => {
   }
 });
 
-test("las doce combinaciones permiten jugar cada categoría con dos y seis personas",t => {
+test("las ocho combinaciones permiten jugar cada categoría con dos y seis personas",t => {
   semilla(t);
   const motor = crearMotor(datos);
   for (const [i,h] of nivelesHumor.entries()) for (const [j,z] of nivelesHot.entries()) {
@@ -108,7 +148,7 @@ test("las doce combinaciones permiten jugar cada categoría con dos y seis perso
 
 test("las listas dinámicas respetan el nivel, también en las pistas y los giros",t => {
   semilla(t);
-  const carta = {id:"prueba",categorias:["basica"],humor:1,hot:0,
+  const carta = {id:"prueba",categorias:["mas_probable"],humor:1,hot:0,
     texto:"{objeto1}",pista:"{objeto2}",duracion:1,textoFin:"{objeto1}|{objeto2}|{lugar}"};
   const variables = {
     objeto:{1:["1A","1B"],2:["2C"],3:["3D"],4:["4E"]},
@@ -116,7 +156,7 @@ test("las listas dinámicas respetan el nivel, también en las pistas y los giro
   };
   const motor = crearMotor({...datos,variables,cartas:[carta]});
   for (const [i,h] of nivelesHumor.entries()) {
-    motor.iniciar({jugadores,categorias:["basica"],humor:h.id});
+    motor.iniciar({jugadores,categorias:["mas_probable"],humor:h.id});
     const vistos = new Set();
     for (let k=0; k<300; k++) {
       const inicio = motor.siguienteCarta();
@@ -129,18 +169,18 @@ test("las listas dinámicas respetan el nivel, también en las pistas y los giro
     }
     assert.equal(vistos.size,i+1);
   }
-  variables.objeto.hot = 2;
-  assert.throws(() => motor.iniciar({jugadores,categorias:["basica"],hot:"no"}),/disponibles/);
+  variables.objeto.hot = 1;
+  assert.throws(() => motor.iniciar({jugadores,categorias:["mas_probable"],hot:0}),/disponibles/);
 });
 
 test("las cartas neutras conservan su proporción y el resto sigue los pesos de humor",t => {
   semilla(t);
   const cartas = [0,1,2,3,4].flatMap(humor => [1,2,3].map(n => ({
-    id:humor+"_"+n,categorias:["basica"],humor,hot:0,texto:"Prueba"
+    id:humor+"_"+n,categorias:["mas_probable"],humor,hot:0,texto:"Prueba"
   })));
   const motor = crearMotor({...datos,cartas});
   for (const [i,pesos] of [[100],[30,70],[10,30,60],[10,20,30,40]].entries()) {
-    motor.iniciar({jugadores,categorias:["basica"],humor:nivelesHumor[i].id});
+    motor.iniciar({jugadores,categorias:["mas_probable"],humor:nivelesHumor[i].id});
     const total = 10000, conteo = [0,0,0,0,0];
     let anterior;
     for (let n=0; n<total; n++) {
@@ -160,10 +200,10 @@ test("Redes pondera familias disponibles y alterna familia y protagonista inclus
   const pesos = {notas:25,mensajes:25,audios:20,inspeccion:20,control_remoto:10};
   const cartas = Object.keys(pesos).flatMap((familia,i) =>
     Array.from({length:[3,8,90,2,6][i]},(_,j) => ({
-      id:familia+j,categorias:["redes"],familia,humor:1,hot:i===3 ? 2 : 0,texto:"{J1}"
+      id:familia+j,categorias:["redes"],familia,humor:1,hot:i===3 ? 1 : 0,texto:"{J1}"
     })));
   const motor = crearMotor({...datos,cartas});
-  for (const hot of ["no","muy_hot"]) {
+  for (const hot of [0,1]) {
     const config = {jugadores:jugadores.slice(0,2),categorias:["redes"],humor:"basica",hot};
     motor.iniciar(config);
     const conteo = new Map(), total = 6000;
@@ -176,9 +216,9 @@ test("Redes pondera familias disponibles y alterna familia y protagonista inclus
       conteo.set(carta.familia,(conteo.get(carta.familia) ?? 0)+1);
       anterior = carta;
     }
-    const suma = hot==="no" ? 80 : 100;
+    const suma = hot===0 ? 80 : 100;
     for (const [familia,peso] of Object.entries(pesos)) {
-      const esperado = hot==="no" && familia==="inspeccion" ? 0 : peso/suma;
+      const esperado = hot===0 && familia==="inspeccion" ? 0 : peso/suma;
       assert(Math.abs((conteo.get(familia) ?? 0)/total-esperado)<0.01,familia);
     }
   }

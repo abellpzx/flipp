@@ -43,7 +43,7 @@ export function mostrarResumen(DATA,stats,humor,ms,categoriasActivas) {
   fila("Intensidad alcanzada",nivelNombre(stats.intensidad));
   for (const [titulo,valor] of [["Virus activados",stats.virus],
     ["Misiones completadas",stats.misiones && stats.logros+" de "+stats.misiones],
-      ["Cartas Hot o Muy Hot",stats.hot],["Sacrificios aceptados",stats.personas.reduce((n,p)=>n+(p.sacrificios??0),0)],
+      ["Cartas picantes",stats.hot],["Sacrificios aceptados",stats.personas.reduce((n,p)=>n+(p.sacrificios??0),0)],
       ["Bombas explotadas",stats.bombas],["Traiciones",stats.traiciones],["Juegos de casino",stats.casino]]) {
     if (valor) fila(titulo,valor);
   }
@@ -51,7 +51,8 @@ export function mostrarResumen(DATA,stats,humor,ms,categoriasActivas) {
   let pendientes=stats.rondas;
   const categorias=Object.entries(stats.porCategoria ?? {}).sort((a,b)=>b[1]-a[1]);
   for (const [id,total] of categorias) {
-    const categoria=DATA.categorias[id];
+    // Una partida reanudada puede tener rondas anteriores al cambio de mazo.
+    const categoria=id==="basica" ? {nombre:"Básica",color:"#D0FA54"} : DATA.categorias[id];
     if (!categoria) continue;
     const item=crear("div","fila repartoCategoria");
     item.style.setProperty("--color",categoria.colorMenu ?? categoria.color);

@@ -1,6 +1,6 @@
 import { crear, fondos, rutaSimbolo } from "../js/interfaz.js";
 import { nivelEnTurno, formatoCastigo } from "../js/castigos.js";
-import { nivelesHot, nivelesHumor } from "../js/humor.js";
+import { normalizarPicante, nivelesHumor } from "../js/humor.js";
 import { crearDestacador } from "../js/destacados.js";
 import { crearReloj } from "../js/reloj.js";
 import { claveLocal } from "../js/entorno.js";
@@ -169,7 +169,7 @@ function apariencia(m,p,ctx,cambio) {
     const b = boton("",()=>{
       const menu = modal("Símbolo "+(i+1));
       const rejilla = crear("div","mp-rejilla");
-      for (const k of new Set([...Object.values(fondos).flat(),"emoji:"+m.logo])) {
+      for (const k of new Set([...Object.values(fondos).flat(),"#spark","emoji:"+m.logo])) {
         const opcion = boton("",()=>{
           m.simbolos[i]=k;
           refrescar();
@@ -240,6 +240,7 @@ function editarLista(m,ctx,lista,hecho) {
 // El mazo y sus cartas se confirman juntos. El borrador nunca entra en el sorteo.
 export async function abrirEditor(m,ctx) {
   const clave = claveLocal("borrador_"+(ctx.existe?m.id:"nuevo"));
+  for (const carta of m.cartas) carta.hot = normalizarPicante(carta.hot);
   const inicial = JSON.stringify(m);
   let pendiente, borrador;
   try { borrador = JSON.parse(localStorage.getItem(clave)); } catch {}
@@ -247,6 +248,8 @@ export async function abrirEditor(m,ctx) {
     if (await confirmar("Hay un borrador de «"+(borrador.m.nombre||"Mi mazo")+"»","Continuar","Descartar")) {
       m=borrador.m;
       pendiente=borrador.carta;
+      for (const carta of m.cartas) carta.hot = normalizarPicante(carta.hot);
+      if (pendiente) pendiente.hot = normalizarPicante(pendiente.hot);
     } else localStorage.removeItem(clave);
   }
   const p = modal(ctx.existe?"Editar mazo":"Nuevo mazo",true);
@@ -373,7 +376,7 @@ function elegirVariable(clase,actual,m,ctx,insertar) {
         for (const l of grupo) {
           if (!limpio(l.nombre).includes(limpio(buscar.value))) continue;
           const b = boton("",()=>elegir(l.clave),"mp-opcion");
-          b.append(crear("span","",l.nombre+(l.hot?" · "+nivelesHot[l.hot].nombre:"")),crear("small","",l.valores.slice(0,3).join(" · ")));
+          b.append(crear("span","",l.nombre+(l.hot?" · Picante":"")),crear("small","",l.valores.slice(0,3).join(" · ")));
           lista.append(b);
         }
       }
@@ -563,11 +566,19 @@ function editarCarta(m,c,ctx,cambio,actualizar) {
     deshacer.disabled=!pasados.length;
     rehacer.disabled=!futuros.length;
     p.error("");
+    picante.disabled=false;
+    picante.checked=!!c.hot;
     try {
-      const carta=compilar(m,c,ctx.oficiales);
+      // Comprobar el requisito de las palabras sin alterar la elección manual.
+      const carta=compilar(m,{...c,hot:0},ctx.oficiales);
+      if (carta.hot) picante.checked=picante.disabled=true;
       const cfg=ctx.configuracion();
-      info.textContent="Desde "+carta.minJugadores+" jugadores"+(carta.humor?" · "+nivelesHumor[carta.humor-1].nombre:"")+(carta.hot?" · "+nivelesHot[carta.hot].nombre:"")+
-        (carta.humor>cfg.humor || carta.hot>cfg.hot?" · Fuera de los niveles actuales":"");
+      const notas=["Desde "+carta.minJugadores+" jugadores"];
+      if (carta.humor) notas.push(nivelesHumor[carta.humor-1].nombre);
+      if (carta.hot) notas.push("Una palabra dinámica requiere Modo Picante");
+      else if (c.hot) notas.push(cfg.hot?"Picante":"Requiere Modo Picante");
+      if (carta.humor>cfg.humor) notas.push("Supera el humor actual");
+      info.textContent=notas.join(" · ");
     } catch (e) { info.textContent=c.texto?e.message:""; }
   }
   function modificar(valor,pos,redibujar=true) {
@@ -669,9 +680,15 @@ function editarCarta(m,c,ctx,cambio,actualizar) {
   const min=numero(c.min,maxJugadores,2),max=numero(c.max,maxJugadores,2);
   min.oninput=()=>{c.min=+min.value;refrescar();};
   max.oninput=()=>{c.max=+max.value;refrescar();};
+  const picante = crear("input");
+  picante.type = "checkbox";
+  picante.setAttribute("role","switch");
+  picante.onchange = ()=>{c.hot=Number(picante.checked);refrescar();};
+  const requisito = campo("Solo en Modo Picante",picante);
+  requisito.classList.add("interruptor");
   opciones.append(crear("summary","","Opciones avanzadas"),
     bloque(campo("Humor",selector(["Neutro",...nivelesHumor.map(n=>n.nombre)],c.humor,i=>{c.humor=i;refrescar();})),
-      campo("Hot",selector(nivelesHot.map(n=>n.nombre),c.hot,i=>{c.hot=i;refrescar();}))),
+      requisito),
     bloque(campo("Mínimo",min),campo("Máximo",max)));
   function guardar(otra) {
     if (!valido(min)||!valido(max)) return p.error("Elige entre 2 y "+maxJugadores+" jugadores.");

@@ -9,7 +9,7 @@ const datos = leerCartas(readFileSync(new URL("../data/cartas.jsonc",import.meta
 const pesos = {prefieres:35,conoces:30,precio:20,mente_colectiva:15};
 const config = n=>({
   jugadores:Array.from({length:n},(_,i)=>"Persona"+i), categorias:["dilema"],
-  humor:"gamberra",hot:"no",cantidad_castigo:"suave",tipo_castigo:"trago"
+  humor:"gamberra",hot:0,cantidad_castigo:"suave",tipo_castigo:"trago"
 });
 
 test("Admin muestra los dilemas con dos alternativas, detalle y sin votación en pantalla",()=>{

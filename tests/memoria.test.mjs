@@ -7,8 +7,8 @@ import {historialLocal, CLAVE_HISTORIAL} from "../js/memoria.js";
 import {nivelesHumor,nivelesHot} from "../js/humor.js";
 
 const datos = leerCartas(readFileSync(new URL("../data/cartas.jsonc",import.meta.url),"utf8"));
-const config = {jugadores:["Ana","Leo","Sara","Eva","Luis","Mario"],categorias:["basica"],humor:"cancelable",hot:"no"};
-const carta = (id,texto="Prueba")=>({id,texto,categorias:["basica"],humor:1,hot:0});
+const config = {jugadores:["Ana","Leo","Sara","Eva","Luis","Mario"],categorias:["mas_probable"],humor:"cancelable",hot:0};
+const carta = (id,texto="Prueba")=>({id,texto,categorias:["mas_probable"],humor:1,hot:0});
 const abrir = d=>crearMotor(d,undefined,historialLocal);
 
 function dispositivo(t) {
@@ -23,7 +23,7 @@ function dispositivo(t) {
   return disco;
 }
 
-test("tres partidas de 50 cartas sin repetir ID al reabrir en los doce modos",t=>{
+test("tres partidas de 50 cartas sin repetir ID al reabrir en los ocho modos",t=>{
   const disco = dispositivo(t);
   for (const humor of nivelesHumor) for (const hot of nivelesHot) {
     disco.clear();

@@ -5,16 +5,16 @@ import "../js/mazo.js";
 import {crearMotor} from "../js/motor.js";
 import {crearEscenario} from "./escenarios.mjs";
 import {premios} from "../js/resumen.js";
-import {memoriaCaos,adaptarHotBeta,crearEstadisticas,registrarCarta,registrarEleccion,registrarResultado,registrarSalto,crearBloqueo,
+import {memoriaCaos,crearEstadisticas,registrarCarta,registrarEleccion,registrarResultado,registrarSalto,crearBloqueo,
   leerSesion,guardarSesion,borrarSesion} from "../js/sesion.js";
 
 const datos=leerCartas(readFileSync(new URL("../data/cartas.jsonc",import.meta.url),"utf8"));
-const config={jugadores:["Ana","Leo","Cris","Sara"],categorias:["basica"],humor:"cancelable",hot:"muy_hot"};
+const config={jugadores:["Ana","Leo","Cris","Sara"],categorias:["mas_probable"],humor:"cancelable",hot:1};
 const copia=x=>JSON.parse(JSON.stringify(x));
 const buscar=id=>datos.cartas.find(c=>c.id===id);
 function partida(...ids) {
   const cartas=ids.map((id,i)=>({...buscar(id),turnoFijo:i+1,duracion:5}));
-  const m=crearEscenario({...datos,cartas:[...cartas,buscar("basica_001")]});
+  const m=crearEscenario({...datos,cartas:[...cartas,buscar("mas_probable_001")]});
   m.iniciar(config);
   return m;
 }
@@ -95,7 +95,7 @@ test("el desglose cuenta una categoría por ronda, incluidos los saltos y sin du
 });
 
 test("saltar respeta un cierre pendiente de otra carta",()=>{
-  const m=partida("virus_004","basica_002","basica_003","basica_004","especial_021");
+  const m=partida("virus_004","mas_probable_002","mas_probable_003","mas_probable_004","especial_021");
   for(let i=1;i<=4;i++) m.siguienteCarta();
   const fin=m.saltarCarta(m.siguienteCarta());
   assert.equal(fin.etiqueta,"FIN DE VIRUS");
@@ -301,9 +301,18 @@ test("Caos revela empates guardados y reinicia la ausencia al reaparecer",()=>{
     }
   }
 });
-test("al recuperar la partida se conservan el nivel Hot y las pantallas y efectos pendientes",()=>{
-  const s={config:{hot:"muy_hot"},motor:{activos:[["a",{}],["b",{}]]},pantalla:{id:"a"},resultados:[{id:"a_fin_4"},{id:"b"}]};
-  const esperado=copia(s);
-  adaptarHotBeta(s,[{id:"a",hot:2},{id:"b",hot:0}]);
-  assert.deepEqual(s,esperado);
+test("Modo Picante migra sesiones antiguas sin alterar pantallas ni efectos",t=>{
+  const s={config:{...config},stats:crearEstadisticas(),motor:{turno:1,colas:[],activos:[["a",{}],["b",{}]]},
+    pantalla:{turno:1,id:"a",hot:2},resultados:[{id:"a_fin_4",hot:2},{id:"b",hot:0}],
+    fecha:Date.now(),tiempo:0,estadoJuego:{pasos:[],azar:[]}};
+  Object.defineProperty(globalThis,"localStorage",{configurable:true,value:{getItem:()=>JSON.stringify(s)}});
+  t.after(()=>delete globalThis.localStorage);
+  for (const hot of ["hot","muy_hot",1]) {
+    s.config.hot=hot;
+    const partida=leerSesion();
+    assert.equal(partida.config.hot,1);
+    assert.deepEqual(partida.pantalla,{turno:1,id:"a",hot:1});
+    assert.deepEqual(partida.resultados,[{id:"a_fin_4",hot:1},{id:"b",hot:0}]);
+    assert.deepEqual(partida.motor.activos,s.motor.activos);
+  }
 });

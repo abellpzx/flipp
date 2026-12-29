@@ -1,3 +1,4 @@
+import { normalizarPicante } from "../js/humor.js";
 import { maxJugadores } from "../js/jugadores.js";
 
 export const id = () => "local_"+crypto.getRandomValues(new Uint32Array(4)).join("_");
@@ -24,7 +25,11 @@ export function tipo(token, listas) {
   return "Error";
 }
 
-export const nombreLista = k => (k[0].toUpperCase()+k.slice(1)).replaceAll("_"," ");
+export function nombreLista(k) {
+  // Conservar los identificadores usados en cartas y borradores antiguos.
+  if (k==="busqueda_chat_muy_hot") return "Búsqueda en chat íntimo";
+  return (k[0].toUpperCase()+k.slice(1)).replace(/_hot$/,"").replaceAll("_"," ");
+}
 export function diccionario(mazo,oficiales) {
   return {...oficiales,...Object.fromEntries(mazo.listas.map(l=>[l.clave,{0:l.valores,nombre:l.nombre}]))};
 }
@@ -34,7 +39,7 @@ export function compilar(mazo,carta,oficiales) {
   const listas = diccionario(mazo,oficiales);
   const local = new Set(mazo.listas.map(l=>l.clave));
   const salida = {id:carta.id,categorias:[mazo.id],minJugadores:carta.min,maxJugadores:carta.max,
-    humor:carta.humor,hot:carta.hot,importes:{}};
+    humor:carta.humor,hot:normalizarPicante(carta.hot),importes:{}};
   let tiempos = 0;
   function convertir(texto) {
     if (/[{}]/.test(texto)) throw Error("Usa <j1> o la barra de herramientas en lugar de llaves.");
@@ -64,7 +69,7 @@ export function compilar(mazo,carta,oficiales) {
           const grupos = listas[k];
           const minimo = [0,1,2,3,4].find(n=>grupos[n]?.length);
           if (minimo===undefined) throw Error("La lista "+k+" está vacía.");
-          salida.hot = Math.max(salida.hot,grupos.hot??0);
+          salida.hot = Math.max(salida.hot,normalizarPicante(grupos.hot));
           salida.humor = Math.max(salida.humor,minimo,local.has(k)?0:1);
           return "{"+(local.has(k)?mazo.id+"_":"")+k+"}";
         }

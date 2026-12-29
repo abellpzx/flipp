@@ -6,12 +6,15 @@ export const nivelesHumor = [
   {id:"cancelable", nombre:"Cancelable", icono:"😈", pesos:[10,20,30,40]}
 ];
 
-export const hotDisponible = true;
 export const nivelesHot = [
-  {id:"no", nombre:"No", icono:"🧊", pesos:[100]},
-  {id:"hot", nombre:"Hot", icono:"🌶️", pesos:[35,65]},
-  {id:"muy_hot", nombre:"Muy Hot", icono:"🌶️🌶️🌶️", pesos:[10,25,65]}
+  {id:0, nombre:"Normal", pesos:[100]},
+  {id:1, nombre:"Picante", pesos:[60,40]}
 ];
+
+// Preferencias antiguas usaban cadenas y las cartas de Muy Hot guardaban un 2.
+export function normalizarPicante(valor) {
+  return Number(valor===1 || valor===2 || valor==="hot" || valor==="muy_hot");
+}
 
 // Proyección sobre las celdas viables. Se minimiza la suma de los errores
 // marginales al cuadrado, con igual importancia para Humor y Hot.

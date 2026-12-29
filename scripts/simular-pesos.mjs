@@ -10,10 +10,10 @@ const datos = leerCartas(readFileSync(new URL("../data/cartas.jsonc",import.meta
 const jugadores = ["Ana","Pablo","Leo","Eva","Alba","Mario"];
 const total = 100_000;
 const control = {
-  categorias:{basica:datos.categorias.basica},
+  categorias:{mas_probable:datos.categorias.mas_probable},
   cartas:nivelesHumor.flatMap((_,h) => nivelesHot.flatMap((_,z) =>
     Array.from({length:2+h+2*z},(_,i) => ({
-      id:h+"_"+z+"_"+i,categorias:["basica"],humor:h+1,hot:z,texto:"Prueba"
+      id:h+"_"+z+"_"+i,categorias:["mas_probable"],humor:h+1,hot:z,texto:"Prueba"
     }))))
 };
 const porcentaje = n => +(100*n/total).toFixed(2);
@@ -24,7 +24,7 @@ function simular(crear,mazo,h,z) {
   const motor = crear(mazo);
   motor.iniciar({jugadores,categorias:Object.keys(mazo.categorias),
     humor:h.id,hot:z.id,cantidad_castigo:"fuerte",progresivo:true});
-  const matriz = Array.from({length:5},() => [0,0,0]);
+  const matriz = Array.from({length:5},() => nivelesHot.map(()=>0));
   const categorias = {}, variantes = {};
   const inicio = performance.now();
   let anterior, decision, repetidas = 0, cierres = 0, limites = 0;
@@ -61,7 +61,7 @@ function comprobarControl(mazo,h,z,esperada) {
     fila.map((p,j) => error(resultado.matriz[i][j],p))));
   const desviacionHumor = Math.max(...esperada.map((fila,i) =>
     error(resultado.matriz[i].reduce((a,b)=>a+b),fila.reduce((a,b)=>a+b))));
-  const desviacionHot = Math.max(...[0,1,2].map(j =>
+  const desviacionHot = Math.max(...nivelesHot.map((_,j) =>
     error(resultado.matriz.reduce((s,fila)=>s+fila[j],0),esperada.reduce((s,fila)=>s+fila[j],0))));
   return {esperada:esperada.map(f=>f.map(p=>+(100*p).toFixed(2))),
     observada:resultado.matriz.map(f=>f.map(porcentaje)),desviacionCeldas,desviacionHumor,desviacionHot,
@@ -78,14 +78,14 @@ try {
     anterior = (await import("data:text/javascript;base64,"+Buffer.from(fuente).toString("base64"))).crearMotor;
   }
   for (const h of nivelesHumor) for (const z of nivelesHot) {
-    const esperada = Array.from({length:5},(_,i) => [0,1,2].map(j =>
+    const esperada = Array.from({length:5},(_,i) => nivelesHot.map((_,j) =>
       (h.pesos[i-1] ?? 0)*(z.pesos[j] ?? 0)/10000));
     const controlado = comprobarControl(control,h,z,esperada);
     const {ms,...real} = simular(crearMotor,datos,h,z);
     let msAnterior;
     if (anterior) {
       const {ms:tiempo,...previo} = simular(anterior,datos,h,z);
-      if (z.id === "no") assert.deepEqual(real,previo);
+      if (z.id === 0) assert.deepEqual(real,previo);
       msAnterior = tiempo;
     }
     console.log(JSON.stringify({humor:h.id,hot:z.id,controlado,real,ms,msAnterior}));
@@ -94,9 +94,9 @@ try {
   const disperso = celdas => ({...control,cartas:control.cartas.filter(c =>
     celdas.some(([h,z]) => h===c.humor && z===c.hot))});
   const compatible = comprobarControl(disperso([[1,0],[2,0],[2,1]]),nivelesHumor[1],nivelesHot[1],
-    [[0,0,0],[.30,0,0],[.05,.65,0],[0,0,0],[0,0,0]]);
+    [[0,0],[.30,0],[.30,.40],[0,0],[0,0]]);
   const incompatible = comprobarControl(disperso([[1,0],[2,1]]),nivelesHumor[1],nivelesHot[1],
-    [[0,0,0],[.325,0,0],[0,.675,0],[0,0,0],[0,0,0]]);
+    [[0,0],[.45,0],[0,.55],[0,0],[0,0]]);
   console.log(JSON.stringify({compatible,incompatible}));
 } finally {
   Math.random = original;

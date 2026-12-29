@@ -10,8 +10,8 @@ import {reglasTraidor, resultadoTraidor} from "../js/juegos.js";
 const datos = leerCartas(readFileSync(new URL("../data/cartas.jsonc",import.meta.url),"utf8"));
 const buscar = id => datos.cartas.find(c => c.id === id);
 const jugadores = ["Ana","Leo","Eva","Pablo","Rita","Mario"];
-const config = {jugadores,categorias:["basica"],humor:"cancelable",hot:"muy_hot"};
-const base = {id:"base",categorias:["basica"],texto:"{J1}",humor:0,hot:0};
+const config = {jugadores,categorias:["mas_probable"],humor:"cancelable",hot:1};
+const base = {id:"base",categorias:["mas_probable"],texto:"{J1}",humor:0,hot:0};
 const fija = (id,turnoFijo,duracion) => ({...buscar(id),turnoFijo,...(duracion ? {duracion} : {})});
 function partida(cartas,ajustes={}) {
   const motor = crearEscenario({...datos,cartas});
@@ -75,7 +75,7 @@ test("pesos relativos y categorías bloqueadas, con mazos independientes",t=>{
   }
   const m=partida([base,{...base,id:"trivial",categorias:["cultura_cine"]},
     buscar("especial_014"),buscar("especial_017"),buscar("especial_021")],
-    {categorias:["basica","cultura_cine","traicion","casino","bomba"]});
+    {categorias:["mas_probable","cultura_cine","traicion","casino","bomba"]});
   const total=12000, conteo={};
   for(let i=0;i<total;i++){
     const c=m.siguienteCarta();
@@ -85,7 +85,7 @@ test("pesos relativos y categorías bloqueadas, con mazos independientes",t=>{
     assert(Math.abs(conteo[id]/total-p)<.015,id);
   }
   for(const peso of [0,-1,"1",null]){
-    assert.throws(()=>leerCartas(JSON.stringify({categorias:{basica:{peso}},cartas:[base]})),/peso/);
+    assert.throws(()=>leerCartas(JSON.stringify({categorias:{mas_probable:{peso}},cartas:[base]})),/peso/);
   }
 });
 
@@ -183,9 +183,10 @@ test("cada misión conserva su dueño y penalización, incluso si varias termina
   assert.equal(m.siguienteCarta().turno,13);
 });
 
-test("el brindis se baraja como cualquier carta de Básica sin reservar la ronda 26",t=>{
+test("el brindis se baraja como cualquier carta sin reservar la ronda 26",t=>{
   t.mock.method(Math,"random",()=>0);
-  const m=partida([base,buscar("basica_070")]);
+  const brindis={...base,id:"basica_070",texto:"¡Todos de pie! Brindad por esta noche."};
+  const m=partida([base,brindis]);
   for(let i=1;i<=26;i++) assert.equal(m.siguienteCarta().id,i%2 ? "basica_070" : base.id);
 });
 
@@ -338,7 +339,7 @@ test("El traidor muestra las cuatro resoluciones con la misma unidad y tres impo
 });
 
 test("la espera depende de la pantalla que se deja",()=>{
-  assert.equal(esperaPantalla({categoriaPrincipal:"basica"}),650);
+  assert.equal(esperaPantalla({categoriaPrincipal:"mas_probable"}),650);
   assert.equal(esperaPantalla({categoriaPrincipal:"traicion"}),900);
   assert.equal(esperaPantalla({categoriaPrincipal:"castigo_maximo"}),1200);
   for (const categoriaPrincipal of ["regla_global","virus","accion","cultura_general","traicion"]) {
@@ -363,8 +364,8 @@ test("Roast y Caos se eligen por separado y comparten peso cuando coinciden",t=>
   assert.ok(pareja.detalle.texto.includes("reír a "+pareja.papeles.objetivo[0]));
   assert.notEqual(roast.papeles.hater[0],roast.papeles.objetivo[0]);
   assert.equal(partida(cartas,{categorias:["caos"]}).siguienteCarta().categoriaPrincipal,"caos");
-  const motor=partida(cartas,{categorias:["basica","caos","roast"]});
-  const recuento={basica:0,caos:0,roast:0};
+  const motor=partida(cartas,{categorias:["mas_probable","caos","roast"]});
+  const recuento={mas_probable:0,caos:0,roast:0};
   for(let i=0;i<4000;i++) recuento[motor.siguienteCarta().categoriaPrincipal]++;
   for(const id of ["caos","roast"]) assert.ok(Math.abs(recuento[id]-1000)<130);
 });

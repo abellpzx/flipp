@@ -55,7 +55,7 @@ export async function instalar(datos) {
       if (!disponibles.includes(m.id)) {
         seleccion.delete(m.id);
         ajustes.categorias = ajustes.categorias.filter(k=>k!==m.id);
-        if (!ajustes.categorias.length) ajustes.categorias.push("basica");
+        if (!ajustes.categorias.length) ajustes.categorias.push("mas_probable");
         guardar();
       } else if (!anterior?.cartas.length) seleccion.add(m.id);
       pintar();

@@ -13,7 +13,7 @@ const archivos = [
   "personalizados/index.js","personalizados/modelo.js","personalizados/editor.js","personalizados/estilos.css",
   ...(admin ? ["admin/index.html","admin/manifest.json","admin/inicio.js","admin/admin.js","admin/revisiones.js",
     "admin/admin.css","admin/icon-192.png","admin/icon-512.png","admin/apple-touch-icon.png"] : []),
-  "js/entorno.js","js/reloj.js",
+  "js/entorno.js","js/reloj.js","js/modos.js","js/carrusel.js","css/modos.css","icons/modos.svg",
   "js/historias.js","js/imagen.js",
   "js/jugadores.js","js/baraja.js",
   "index.html","manifest.json","css/styles.css","js/app.js","js/version.js","js/sesion.js","js/resumen.js","js/compartir.js","js/partida.js","js/destacados.js",

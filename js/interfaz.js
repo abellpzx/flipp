@@ -36,7 +36,7 @@ export function duracion(ms) {
 
 // Los juegos y las variantes heredan el par de su categoría principal.
 export const fondos = {
-  basica:["#spark","#spark"],
+  mas_probable:["senalar","diana"],
   accion:["rayo","explosion"],
   mimica:["mascara","mano"],
   tabu:["cremallera","prohibido"],

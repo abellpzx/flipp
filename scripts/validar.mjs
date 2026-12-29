@@ -22,17 +22,17 @@ function informar(fuente) {
   const inaccesibles = new Set();
   for (const {carta,cantidades} of variantes) {
     for (const clave of cantidades.keys()) sinUso.delete(clave.slice(1,-1));
-    // Probar el nivel máximo con las mismas reglas de humor y Hot del reparto.
+    // Probar el nivel máximo con las mismas reglas de humor y Modo Picante del reparto.
     if (!opcionesHumor(carta,cantidades,listas,limite).length) inaccesibles.add(carta.id);
   }
 
   console.log("Flipp · "+cartas.length+" cartas · "+Object.keys(categorias).length+" categorías");
   console.log("Por categoría principal — "+distribucion(cartas,c=>categorias[c.categorias[0]].nombre));
   console.log("Humor de la plantilla — "+distribucion(cartas,c=>nivelesHumor[c.humor-1]?.nombre ?? "Neutro"));
-  console.log("Hot — "+distribucion(cartas,c=>nivelesHot[c.hot].nombre));
+  console.log("Modo Picante — "+distribucion(cartas,c=>nivelesHot[c.hot].nombre));
   console.log("Mínimo de jugadores — "+distribucion(cartas,c=>c.minJugadores ?? 2));
   console.log("Listas sin usar ("+sinUso.size+" de "+listas.size+") — "+([...sinUso].join(", ") || "ninguna"));
-  if (inaccesibles.size) throw new Error("Sin combinación viable de variables, humor y Hot: "+[...inaccesibles].join(", "));
+  if (inaccesibles.size) throw new Error("Sin combinación viable de variables, humor y Modo Picante: "+[...inaccesibles].join(", "));
   console.log("Mazo válido. Todas las cartas tienen combinaciones viables.");
 }
 

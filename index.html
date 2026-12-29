@@ -164,11 +164,24 @@
       <h2 id="tituloAjustes">Personalizar partida</h2>
     </header>
     <div class="scroll" id="opciones">
+      <section id="modos" aria-label="Modo de juego" aria-roledescription="carrusel">
+        <div id="portadasModo"></div>
+        <div class="navegarModos">
+          <button type="button" class="flechaModo" id="modoAnterior" aria-label="Modo anterior">
+            <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>
+          </button>
+          <div id="puntosModo"></div>
+          <button type="button" class="flechaModo" id="modoSiguiente" aria-label="Modo siguiente">
+            <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+          </button>
+        </div>
+        <span id="estadoModo" role="status" aria-atomic="true"></span>
+      </section>
       <fieldset>
         <legend>Intensidad</legend>
         <p class="explicacion">Elige cuántos castigos suelen aparecer por carta.</p>
         <div class="escala" id="cantidadCastigo"></div>
-        <label class="progresivo">
+        <label class="interruptor progresivo">
           <span>Modo progresivo</span>
           <input type="checkbox" role="switch" id="progresivo" aria-label="Modo progresivo" aria-describedby="ayudaProgresivo">
           <span id="ayudaProgresivo"></span>
@@ -194,12 +207,11 @@
         <div class="escala" id="humor"></div>
         <p id="ayudaHumor" class="detalleNivel" aria-live="polite"></p>
       </fieldset>
-      <fieldset>
-        <legend>Nivel Hot</legend>
-        <p class="explicacion">Ajusta el contenido sexual por separado del humor.</p>
-        <div class="escala" id="hot"></div>
-        <p id="ayudaHot" class="detalleNivel" aria-live="polite"></p>
-      </fieldset>
+      <label class="interruptor modoPicante">
+        <span>Modo Picante <span aria-hidden="true">🌶️</span></span>
+        <input type="checkbox" role="switch" id="modoPicante" aria-label="Modo Picante" aria-describedby="ayudaPicante">
+        <span id="ayudaPicante">Incluye preguntas íntimas y retos de contenido sexual.</span>
+      </label>
       <section aria-labelledby="tituloCategorias">
         <div class="fila cabeceraCategorias">
           <h3 id="tituloCategorias">Mazos <span id="contadorCategorias" class="contador"></span></h3>
@@ -280,6 +292,13 @@
     </footer>
   </section>
 </main>
+<dialog id="avanceMazo" class="menuModal" aria-labelledby="tituloAvance">
+  <header class="fila">
+    <h2 id="tituloAvance"></h2>
+    <form method="dialog"><button aria-label="Cerrar vista previa" autofocus>×</button></form>
+  </header>
+  <div id="disenosMazo" class="scroll" tabindex="0"></div>
+</dialog>
 <dialog id="guiaCategorias" class="menuModal" aria-labelledby="tituloGuia">
   <header class="fila">
     <h2 id="tituloGuia">Guía de mazos</h2>

@@ -10,6 +10,16 @@ const leer = (cambios={},extra={}) => leerCartas(JSON.stringify({
   categorias:{basica},cartas:[{...carta,...cambios}],...extra
 }));
 
+test("las cartas y listas del mazo oficial solo admiten hot 0 o 1",()=>{
+  for (const hot of [0,1]) {
+    assert.doesNotThrow(()=>leer({hot},{variables:{prueba:{hot,1:["uno"]}}}));
+  }
+  for (const hot of [-1,2,"1",true]) {
+    assert.throws(()=>leer({hot}));
+    assert.throws(()=>leer({},{variables:{prueba:{hot,1:["uno"]}}}));
+  }
+});
+
 test("se rechazan identificadores incorrectos o repetidos y categorías incompletas",()=>{
   assert.throws(()=>leer({id:"virus_001"}),/Identificador/);
   assert.throws(()=>leer({id:"basica_000"}),/Identificador/);

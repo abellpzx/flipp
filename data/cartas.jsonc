@@ -2,7 +2,7 @@
   // 1. LISTAS DINÁMICAS. Agrupa los valores por su nivel de humor.
   // Cada clave de 0 a 4 indica el humor mínimo de sus valores. El nivel 0 es neutro.
   // Ejemplo de lista con niveles de humor: "lugar": {"1":["la playa"],"2":["un after"]}
-  // El campo opcional "hot" fija el nivel Hot necesario para usar la lista completa.
+  // Las listas con "hot": 1 requieren el Modo Picante.
   // Puedes añadir otras claves en minúsculas con guion bajo.
   // Las cartas que necesitan una lista vacía se saltan.
   // {J1} a {J4} son participantes. Repetir {lugar} conserva el valor incluso en textoFin.
@@ -13,7 +13,6 @@
     "precio_bajo": {"0":["20 €","30 €","50 €","100 €"]},
     "precio_medio": {"0":["200 €","500 €","750 €","1.000 €"]},
     "precio_alto": {"0":["5.000 €","10.000 €","20.000 €","50.000 €"]},
-    // Básica
     // Variantes breves para las notas de Instagram
     "dinero_nota": {
       "0": ["1 euro","20 euros","100 euros","1.000 euros","10.000 euros","un millón de euros"],
@@ -35,7 +34,7 @@
       "3": ["Elon Musk","Mariano Rajoy","Pedro Sánchez","Donald Trump"]
     },
     "juguete_nota": {
-      "hot": 2,
+      "hot": 1,
       "1": ["un antifaz"],
       "2": ["un vibrador","un Satisfyer","un anillo vibrador"],
       "3": ["un látigo","un plug anal","un consolador","una muñeca hinchable"]
@@ -55,7 +54,7 @@
       "4": ["sugar daddy","milf","casado","follaba"]
     },
     "busqueda_chat_muy_hot": {
-      "hot": 2,
+      "hot": 1,
       "1": ["sexo","me pone","cama","condón"],
       "2": ["follar","polvo","cachondo","paja"],
       "3": ["porno","trío","OnlyFans","Satisfyer"],
@@ -222,43 +221,43 @@
     },
     "marca": {"0": ["Nike","Adidas","Zara","Apple","Samsung","Mercadona","Coca-Cola","Pepsi","IKEA","Amazon","Netflix","Spotify","Ferrari","BMW","Toyota","Red Bull","McDonald's","Burger King","Louis Vuitton","Google"]},
 
-    // Listas picantes. Hot = 1, Muy Hot = 2.
+    // Listas picantes (hot: 1).
     "objeto_hot": {
       "2": ["un Satisfyer","un tanga de leopardo","un lubricante de fresa"],
       "3": ["un consolador de 40 centímetros","un preservativo usado","una muñeca de silicona sexual tamaño real"],
-      "hot": 2
+      "hot": 1
     },
     "accion_hot": {
       "2": ["fingir un orgasmo","hacer un striptease","ponerte un preservativo con prisas"],
       "3": ["depilarte los huevos","disimular una erección","sacarte un tanga del culo"],
-      "hot": 2
+      "hot": 1
     },
     "animal_hot": {
       "3": ["un pingüino cachondo","un mono pajillero","un perro en celo","un caballo excitado"],
-      "hot": 2
+      "hot": 1
     },
     "profesion_hot": {
       "2": ["stripper","influencer de OnlyFans"],
       "3": ["actor porno","prostituto de lujo","catador de preservativos","inspector de culos","vendedor de juguetes sexuales"],
-      "hot": 2
+      "hot": 1
     },
     "emocion_hot": {
       "1": ["excitación sexual","placer indescriptible"],
-      "hot": 2
+      "hot": 1
     },
     "situacion_hot": {
       "2": ["te quedas encerrado desnudo en el balcón","se rompe el preservativo","te llaman por otro nombre durante el sexo"],
       "3": ["te pillan masturbándote","te equivocas de agujero","te tiras un pedo durante el sexo","mandas un nude al grupo familiar"],
-      "hot": 2
+      "hot": 1
     },
     "superpoder_hot": {
       "2": ["leer los pensamientos sexuales de los demás","teletransportarte pero aparecer desnudo","saber cuándo alguien está fingiendo un orgasmo"],
       "3": ["saber cuántas personas se han masturbado pensando en ti","hablar con los genitales de la gente"],
-      "hot": 2
+      "hot": 1
     },
     "insulto_hot": {
       "3": ["condón reciclado","cabeza de testículo"],
-      "hot": 2
+      "hot": 1
     },
     "apodo_hot": {
       "2": ["La Rompecamas","El Último Virgen"],
@@ -268,23 +267,23 @@
     },
     "palabra_hot": {
       "3": ["polla","coño","prepucio","satisfyer","testículo","eyaculación","fimosis"],
-      "hot": 2
+      "hot": 1
     },
     "sonido_hot": {
       "2": ["una cama chirriando"],
       "3": ["un orgasmo exagerado","un cerdo en celo"],
       "4": ["una marcha fúnebre a todo volumen","un monitor cardíaco que deja de pitar"],
-      "hot": 2
+      "hot": 1
     },
     "olor_hot": {
       "2": ["a lubricante de fresa","a látex de preservativo"],
       "3": ["a semen"],
-      "hot": 2
+      "hot": 1
     },
     "categoria_palabras_hot": {
       "3": ["sinónimos de pene","sinónimos de vagina","posturas sexuales","excusas para no follar","sitios donde echar un polvo","cosas que no debes decir durante el sexo","cosas que puedes meterte por el culo","cosas que encontrarías en un puticlub"],
       "4": ["cosas que no deberías decir en un funeral","últimas palabras antes de una muerte absurda"],
-      "hot": 2
+      "hot": 1
     },
 
     // Yo nunca
@@ -298,11 +297,11 @@
       "hot": 1
     },
 
-    // Hot
+    // Picante
     "postura": {
       "1": ["el misionero","el perrito","la vaquera","la cucharita"],
       "2": ["el 69","la vaquera invertida","la carretilla","el helicóptero"],
-      "hot": 2
+      "hot": 1
     },
     "lugar_hot": {
       "1": ["un coche aparcado","una playa de madrugada","un ascensor","una tienda de campaña","un portal","una piscina pública"],
@@ -314,20 +313,20 @@
     "fetiche": {
       "1": ["los pies","los uniformes","los disfraces","los juegos de rol"],
       "2": ["las esposas","el látex","los azotes","los juguetes sexuales","los masajes eróticos","la dominación"],
-      "hot": 2
+      "hot": 1
     },
     "juguete": {
       "1": ["unas esposas de peluche","un antifaz"],
       "2": ["un vibrador","un Satisfyer","un anillo vibrador"],
       "3": ["un látigo","un plug anal","un consolador de doble punta","una muñeca hinchable","unas pinzas para pezones"],
-      "hot": 2
+      "hot": 1
     },
     "problema_hot": {
       "1": ["que se rompa la cama","que te dé un calambre","que empieces a llorar","que te quedes dormido","que te dé un ataque de risa"],
       "2": ["que se te escape un pedo","que te llamen por el nombre de su ex","que entre tu madre"],
       "3": ["que suene el himno de España","que aparezca tu perro y se quede mirando"],
       "4": ["que se caiga la urna de tu abuelo","que el reloj te pregunte si debe llamar a emergencias"],
-      "hot": 2
+      "hot": 1
     },
     "frase_hot": {
       "1": ["¿Estudias o trabajas?","¿Te ha dolido caer del cielo?","Mi madre te va a adorar","¿Somos algo?","¿Te importa si pongo el fútbol?","¿Quieres ver mi colección de Pokémon?"],
@@ -397,7 +396,7 @@
   // juego "mision", una pista privada y un veredicto al cierre.
   // Solo con reglas globales, textoSoloReglas sustituye a texto si existe y no se programan cierres.
   // humor: 0 neutro, 1 Básica, 2 Gamberra, 3 Sin filtro, 4 Cancelable.
-  // hot: 0 sin contenido picante, 1 Hot, 2 Muy Hot. Ambos límites son acumulativos.
+  // hot: 0 normal, 1 requiere el Modo Picante. Independiente del humor.
   // Clasifica también la pista y el giro. Los valores dinámicos pueden elevar el humor de una carta.
   // El motor reserva estos cuatro marcadores. No se declaran como listas:
   // {cantidad_castigo} y {tipo_castigo} mantienen la cantidad y la unidad en toda la carta.
@@ -410,115 +409,122 @@
   // Usa uno por pantalla, en texto o detalle. Cada textoFin o giro admite el suyo.
   // Para límites por turno o silencios escribe «3 s». Tabú y Mímica con pista ya tienen reloj.
   // Plantilla inactiva para copiar (quita // y cambia el id):
-  // {"id":"basica_080","categorias":["basica"],"humor":1,"hot":0,"texto":"{J1}, ¿qué harías en {lugar} con {objeto}?"},
+  // {"id":"mas_probable_006","categorias":["mas_probable"],"humor":1,"hot":0,"texto":"¿Quién es más probable que…?","detalle":"Señalad a la de tres. Los más votados reciben {cantidad_castigo} {tipo_castigo} cada uno."},
   "cartas": [
 
     // ══ CLÁSICAS ══
 
-    // ── 01 · BÁSICA [basica] ──
+    // ── 01 · MÁS PROBABLE [mas_probable] ──
+    {"id":"mas_probable_001","categorias":["mas_probable"],"humor":1,"hot":0,"texto":"¿Quién es más probable que diga «ya llego» y siga en la ducha?","detalle":"Señalad a la de tres. Los más votados reciben {cantidad_castigo} {tipo_castigo} cada uno."},
+    {"id":"mas_probable_002","categorias":["mas_probable"],"humor":1,"hot":0,"texto":"¿Quién es más probable que se haga colega del taxista y lo invite a la fiesta?","detalle":"Señalad a la de tres. Los más votados reciben {cantidad_castigo} {tipo_castigo} cada uno."},
+    {"id":"mas_probable_003","categorias":["mas_probable"],"humor":1,"hot":0,"texto":"¿Quién es más probable que mande una captura al mismo chat del que la sacó?","detalle":"Señalad a la de tres. Los más votados reciben {cantidad_castigo} {tipo_castigo} cada uno."},
+    {"id":"mas_probable_004","categorias":["mas_probable"],"humor":1,"hot":0,"texto":"¿Quién es más probable que se duerma en la discoteca al lado del altavoz?","detalle":"Señalad a la de tres. Los más votados reciben {cantidad_castigo} {tipo_castigo} cada uno."},
+    {"id":"mas_probable_005","categorias":["mas_probable"],"humor":1,"hot":0,"texto":"¿Quién es más probable que organice el viaje en un Excel y se olvide el DNI?","detalle":"Señalad a la de tres. Los más votados reciben {cantidad_castigo} {tipo_castigo} cada uno."},
+
+    // ── BÁSICA · Archivo para reutilizar en otros mazos ──
     // Arranque
-    {"id":"basica_001","papeles":{"discurso":"1"},"categorias":["basica"],"humor":1,"hot":0,"texto":"{J1}, llegas 2 horas tarde a tu boda. Culpa a {objeto}. Si {J2} no sonríe en {timer:15}, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"basica_002","papeles":{"actor":"12","romance":"12"},"categorias":["basica"],"humor":1,"hot":0,"texto":"{J1} y {J2}, declaraos vuestro amor con voz de GPS. Quien se ría o tarde más de 3 s recibe {cantidad_castigo} {tipo_castigo}."},
-    {"id":"basica_003","papeles":{"discurso":"1"},"categorias":["basica"],"perfilCastigo":"bajo","humor":1,"hot":0,"texto":"{J1}, presenta a alguien como boxeador. Invéntale un apodo y un golpe secreto o recibes {cantidad_castigo} {tipo_castigo}.","duracion":1,"textoFin":"{J1}, imita a tu boxeador tras perder contra {animal}. Si se ríe en {timer:10}, recibe {cantidad_castigo} {tipo_castigo}. Si aguanta, te toca a ti.","etiquetaFin":"GIRO DE GUIÓN"},
+    // {"id":"basica_001","papeles":{"discurso":"1"},"categorias":["basica"],"humor":1,"hot":0,"texto":"{J1}, llegas 2 horas tarde a tu boda. Culpa a {objeto}. Si {J2} no sonríe en {timer:15}, recibes {cantidad_castigo} {tipo_castigo}."},
+    // {"id":"basica_002","papeles":{"actor":"12","romance":"12"},"categorias":["basica"],"humor":1,"hot":0,"texto":"{J1} y {J2}, declaraos vuestro amor con voz de GPS. Quien se ría o tarde más de 3 s recibe {cantidad_castigo} {tipo_castigo}."},
+    // {"id":"basica_003","papeles":{"discurso":"1"},"categorias":["basica"],"perfilCastigo":"bajo","humor":1,"hot":0,"texto":"{J1}, presenta a alguien como boxeador. Invéntale un apodo y un golpe secreto o recibes {cantidad_castigo} {tipo_castigo}.","duracion":1,"textoFin":"{J1}, imita a tu boxeador tras perder contra {animal}. Si se ríe en {timer:10}, recibe {cantidad_castigo} {tipo_castigo}. Si aguanta, te toca a ti.","etiquetaFin":"GIRO DE GUIÓN"},
 
     // Escenas individuales
-    {"id":"basica_004","papeles":{"discurso":"1","acusado":"1"},"categorias":["basica"],"humor":1,"hot":0,"texto":"{J1}, te pillan en {lugar} intentando {accion}. Di a la prensa «{excusa}» en {timer:15} sin reírte o recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"basica_005","papeles":{"actor":"12"},"categorias":["basica"],"humor":1,"hot":0,"texto":"{J1}, reclama al banco {dinero} por {objeto}. {J2} solo responde «¿Ha probado a reiniciar?». Quien se ría en {timer:15} recibe {cantidad_castigo} {tipo_castigo}."},
-    {"id":"basica_006","papeles":{"acusado":"1","autoridad":"2"},"categorias":["basica"],"humor":1,"hot":0,"texto":"{J2}, interroga a {J1} sobre {accion}. Haz 3 preguntas.\nSi {J1} dice «sí», «no» o calla más de 3 s, recibe {castigo_maximo}. Si aguanta, {J2} recibe {cantidad_castigo} {tipo_castigo}."},
-    {"id":"basica_007","papeles":{"actor":"1"},"categorias":["basica"],"humor":1,"hot":0,"texto":"{J1}, di «{excusa}» con {emocion1}. Cuando {J2} grite «¡Otra!», repítelo con {emocion2}. Si repites gesto, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"basica_008","papeles":{"actor":"1"},"categorias":["basica"],"humor":2,"hot":0,"texto":"{J1}, despiertas en {lugar}. Recrea {timer:10} de anoche a cámara lenta. {J2} pone los sonidos. Quien rompa el papel recibe {cantidad_castigo} {tipo_castigo}."},
-    {"id":"basica_009","papeles":{"actor":"1"},"categorias":["basica"],"humor":1,"hot":0,"texto":"{J1}, narra {acontecimiento} como si acabara de marcar España. Si nadie celebra el gol, {cantidad_castigo} {tipo_castigo}."},
-    {"id":"basica_010","papeles":{"actor":"1","acusado":"1"},"categorias":["basica"],"humor":2,"hot":0,"texto":"{J1}, te acusan de {delito}. Haz de reportero y acusado. Cambia de voz y de lado 3 veces o recibes {castigo_maximo}."},
-    {"id":"basica_011","papeles":{"discurso":"1"},"categorias":["basica"],"humor":1,"hot":0,"texto":"{J1}, te cuelas en una boda. Brinda {timer:15} sin decir «novios», «amor» ni «felicidades». Si fallas, recibes {cantidad_castigo} {tipo_castigo}."},
+    // {"id":"basica_004","papeles":{"discurso":"1","acusado":"1"},"categorias":["basica"],"humor":1,"hot":0,"texto":"{J1}, te pillan en {lugar} intentando {accion}. Di a la prensa «{excusa}» en {timer:15} sin reírte o recibes {cantidad_castigo} {tipo_castigo}."},
+    // {"id":"basica_005","papeles":{"actor":"12"},"categorias":["basica"],"humor":1,"hot":0,"texto":"{J1}, reclama al banco {dinero} por {objeto}. {J2} solo responde «¿Ha probado a reiniciar?». Quien se ría en {timer:15} recibe {cantidad_castigo} {tipo_castigo}."},
+    // {"id":"basica_006","papeles":{"acusado":"1","autoridad":"2"},"categorias":["basica"],"humor":1,"hot":0,"texto":"{J2}, interroga a {J1} sobre {accion}. Haz 3 preguntas.\nSi {J1} dice «sí», «no» o calla más de 3 s, recibe {castigo_maximo}. Si aguanta, {J2} recibe {cantidad_castigo} {tipo_castigo}."},
+    // {"id":"basica_007","papeles":{"actor":"1"},"categorias":["basica"],"humor":1,"hot":0,"texto":"{J1}, di «{excusa}» con {emocion1}. Cuando {J2} grite «¡Otra!», repítelo con {emocion2}. Si repites gesto, recibes {cantidad_castigo} {tipo_castigo}."},
+    // {"id":"basica_008","papeles":{"actor":"1"},"categorias":["basica"],"humor":2,"hot":0,"texto":"{J1}, despiertas en {lugar}. Recrea {timer:10} de anoche a cámara lenta. {J2} pone los sonidos. Quien rompa el papel recibe {cantidad_castigo} {tipo_castigo}."},
+    // {"id":"basica_009","papeles":{"actor":"1"},"categorias":["basica"],"humor":1,"hot":0,"texto":"{J1}, narra {acontecimiento} como si acabara de marcar España. Si nadie celebra el gol, {cantidad_castigo} {tipo_castigo}."},
+    // {"id":"basica_010","papeles":{"actor":"1","acusado":"1"},"categorias":["basica"],"humor":2,"hot":0,"texto":"{J1}, te acusan de {delito}. Haz de reportero y acusado. Cambia de voz y de lado 3 veces o recibes {castigo_maximo}."},
+    // {"id":"basica_011","papeles":{"discurso":"1"},"categorias":["basica"],"humor":1,"hot":0,"texto":"{J1}, te cuelas en una boda. Brinda {timer:15} sin decir «novios», «amor» ni «felicidades». Si fallas, recibes {cantidad_castigo} {tipo_castigo}."},
 
     // Elige a tu cómplice
-    {"id":"basica_012","papeles":{"actor":"1"},"categorias":["basica"],"humor":1,"hot":0,"texto":"{J1}, desfila {timer:10} como {animal}. Elige a quien te presente en Miss Universo. Quien se ría primero recibe {cantidad_castigo} {tipo_castigo}."},
-    {"id":"basica_013","papeles":{"autoridad":"1"},"categorias":["basica"],"humor":1,"hot":0,"texto":"{J1}, corona a alguien como «{apodo}». Que dicte su primera ley mientras tú imitas una trompeta. Quien se ría primero recibe {cantidad_castigo} {tipo_castigo}."},
-    {"id":"basica_014","papeles":{"actor":"12"},"categorias":["basica"],"humor":1,"hot":0,"texto":"{J2}, sirve {comida} por 300 €. {J1}, encuentras {objeto} dentro. Discutid {timer:15}. Quien deje de sonreír recibe {cantidad_castigo} {tipo_castigo}."},
-    {"id":"basica_015","papeles":{"romance":"1"},"categorias":["basica"],"humor":1,"hot":0,"texto":"{J1}, pide matrimonio a {famoso} solo con los labios. Elige a quien te ponga voz. Aguantad {timer:10} o recibís {cantidad_castigo} {tipo_castigo} cada uno."},
+    // {"id":"basica_012","papeles":{"actor":"1"},"categorias":["basica"],"humor":1,"hot":0,"texto":"{J1}, desfila {timer:10} como {animal}. Elige a quien te presente en Miss Universo. Quien se ría primero recibe {cantidad_castigo} {tipo_castigo}."},
+    // {"id":"basica_013","papeles":{"autoridad":"1"},"categorias":["basica"],"humor":1,"hot":0,"texto":"{J1}, corona a alguien como «{apodo}». Que dicte su primera ley mientras tú imitas una trompeta. Quien se ría primero recibe {cantidad_castigo} {tipo_castigo}."},
+    // {"id":"basica_014","papeles":{"actor":"12"},"categorias":["basica"],"humor":1,"hot":0,"texto":"{J2}, sirve {comida} por 300 €. {J1}, encuentras {objeto} dentro. Discutid {timer:15}. Quien deje de sonreír recibe {cantidad_castigo} {tipo_castigo}."},
+    // {"id":"basica_015","papeles":{"romance":"1"},"categorias":["basica"],"humor":1,"hot":0,"texto":"{J1}, pide matrimonio a {famoso} solo con los labios. Elige a quien te ponga voz. Aguantad {timer:10} o recibís {cantidad_castigo} {tipo_castigo} cada uno."},
 
     // Improvisación a contrarreloj
-    {"id":"basica_016","papeles":{"actor":"1"},"categorias":["basica"],"humor":1,"hot":0,"texto":"{J1}, tu bebé es {objeto}. Preséntaselo a {J2}. Ponle nombre y canta una nana. Si te ríes, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"basica_017","papeles":{"actor":"1"},"categorias":["basica"],"humor":2,"hot":0,"texto":"{J1}, estás en una telenovela y {situacion}. Monta un drama y finge un desmayo. Si nadie se ríe, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"basica_018","papeles":{"actor":"1"},"categorias":["basica"],"humor":2,"hot":0,"texto":"{J1}, tu madre encuentra {objeto} bajo tu cama. Haz los dos papeles. Gírate al cambiar de voz. Si te atascas, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"basica_019","papeles":{"actor":"1"},"categorias":["basica"],"humor":4,"hot":0,"texto":"{J1}, resucita en tu funeral para cantar «{cancion}» y vuelve a morir. Si no te sabes la letra, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"basica_020","papeles":{"actor":"1"},"categorias":["basica"],"humor":2,"hot":0,"texto":"{J1}, narra el tráiler de terror de tu historial de búsqueda. Susurra «{palabra}» antes de {timer:10} o recibes {cantidad_castigo} {tipo_castigo}."},
+    // {"id":"basica_016","papeles":{"actor":"1"},"categorias":["basica"],"humor":1,"hot":0,"texto":"{J1}, tu bebé es {objeto}. Preséntaselo a {J2}. Ponle nombre y canta una nana. Si te ríes, recibes {cantidad_castigo} {tipo_castigo}."},
+    // {"id":"basica_017","papeles":{"actor":"1"},"categorias":["basica"],"humor":2,"hot":0,"texto":"{J1}, estás en una telenovela y {situacion}. Monta un drama y finge un desmayo. Si nadie se ríe, recibes {cantidad_castigo} {tipo_castigo}."},
+    // {"id":"basica_018","papeles":{"actor":"1"},"categorias":["basica"],"humor":2,"hot":0,"texto":"{J1}, tu madre encuentra {objeto} bajo tu cama. Haz los dos papeles. Gírate al cambiar de voz. Si te atascas, recibes {cantidad_castigo} {tipo_castigo}."},
+    // {"id":"basica_019","papeles":{"actor":"1"},"categorias":["basica"],"humor":4,"hot":0,"texto":"{J1}, resucita en tu funeral para cantar «{cancion}» y vuelve a morir. Si no te sabes la letra, recibes {cantidad_castigo} {tipo_castigo}."},
+    // {"id":"basica_020","papeles":{"actor":"1"},"categorias":["basica"],"humor":2,"hot":0,"texto":"{J1}, narra el tráiler de terror de tu historial de búsqueda. Susurra «{palabra}» antes de {timer:10} o recibes {cantidad_castigo} {tipo_castigo}."},
 
     // Duelos y escenas a dos
-    {"id":"basica_021","papeles":{"actor":"12"},"categorias":["basica"],"humor":1,"hot":0,"texto":"{J1} y {J2}, romped vuestra amistad cantando ópera. Dos reproches cada uno. Quien hable o se repita recibe {cantidad_castigo} {tipo_castigo}."},
-    {"id":"basica_022","papeles":{"actor":"12"},"categorias":["basica"],"humor":1,"hot":0,"texto":"{J2} imita a {animal} en {lugar}. {J1} narra el documental durante {timer:15}. Si {J1} nombra al animal, recibe {cantidad_castigo} {tipo_castigo}. Si no, le toca a {J2}."},
-    {"id":"basica_023","papeles":{"actor":"12"},"categorias":["basica"],"humor":1,"hot":0,"texto":"{J1} y {J2}, discutid por la custodia de {objeto}. Acabad cada frase en «{palabra}». Quien falle o tarde más de 3 s recibe {cantidad_castigo} {tipo_castigo}."},
-    {"id":"basica_024","papeles":{"actor":"12","acusado":"2"},"categorias":["basica"],"humor":2,"hot":0,"texto":"Detienen a {J2} en {lugar}. {J1} es su abogado. Discutid {timer:15} solo con preguntas. Una afirmación o 3 s de silencio cuestan {cantidad_castigo} {tipo_castigo}."},
-    {"id":"basica_025","categorias":["basica"],"humor":1,"hot":0,"texto":"{J1}, lanza un piropo sobre {comida}. {J2}, responde con otro sobre {bebida}. Quien tarde más de 5 s recibe {cantidad_castigo} {tipo_castigo}."},
-    {"id":"basica_026","papeles":{"actor":"12"},"categorias":["basica"],"humor":1,"hot":0,"texto":"{J1} y {J2}, cerrad {serie} diciendo solo «{palabra}». Pasad del amor al odio en {timer:10} o recibís {cantidad_castigo} {tipo_castigo} cada uno."},
-    {"id":"basica_027","papeles":{"discurso":"12"},"categorias":["basica"],"humor":1,"hot":0,"texto":"{J1}, di «{excusa}». {J2}, replica «Eso dijiste en {lugar}». Seguid discutiendo. Quien se ría o calle más de 3 s recibe {cantidad_castigo} {tipo_castigo}."},
-    {"id":"basica_028","papeles":{"discurso":"12"},"categorias":["basica"],"humor":2,"hot":0,"texto":"{J1} y {J2}, inventad un cotilleo sobre {personaje} en {lugar}. Una palabra por turno. Quien diga dos o tarde más de 3 s recibe {cantidad_castigo} {tipo_castigo}."},
+    // {"id":"basica_021","papeles":{"actor":"12"},"categorias":["basica"],"humor":1,"hot":0,"texto":"{J1} y {J2}, romped vuestra amistad cantando ópera. Dos reproches cada uno. Quien hable o se repita recibe {cantidad_castigo} {tipo_castigo}."},
+    // {"id":"basica_022","papeles":{"actor":"12"},"categorias":["basica"],"humor":1,"hot":0,"texto":"{J2} imita a {animal} en {lugar}. {J1} narra el documental durante {timer:15}. Si {J1} nombra al animal, recibe {cantidad_castigo} {tipo_castigo}. Si no, le toca a {J2}."},
+    // {"id":"basica_023","papeles":{"actor":"12"},"categorias":["basica"],"humor":1,"hot":0,"texto":"{J1} y {J2}, discutid por la custodia de {objeto}. Acabad cada frase en «{palabra}». Quien falle o tarde más de 3 s recibe {cantidad_castigo} {tipo_castigo}."},
+    // {"id":"basica_024","papeles":{"actor":"12","acusado":"2"},"categorias":["basica"],"humor":2,"hot":0,"texto":"Detienen a {J2} en {lugar}. {J1} es su abogado. Discutid {timer:15} solo con preguntas. Una afirmación o 3 s de silencio cuestan {cantidad_castigo} {tipo_castigo}."},
+    // {"id":"basica_025","categorias":["basica"],"humor":1,"hot":0,"texto":"{J1}, lanza un piropo sobre {comida}. {J2}, responde con otro sobre {bebida}. Quien tarde más de 5 s recibe {cantidad_castigo} {tipo_castigo}."},
+    // {"id":"basica_026","papeles":{"actor":"12"},"categorias":["basica"],"humor":1,"hot":0,"texto":"{J1} y {J2}, cerrad {serie} diciendo solo «{palabra}». Pasad del amor al odio en {timer:10} o recibís {cantidad_castigo} {tipo_castigo} cada uno."},
+    // {"id":"basica_027","papeles":{"discurso":"12"},"categorias":["basica"],"humor":1,"hot":0,"texto":"{J1}, di «{excusa}». {J2}, replica «Eso dijiste en {lugar}». Seguid discutiendo. Quien se ría o calle más de 3 s recibe {cantidad_castigo} {tipo_castigo}."},
+    // {"id":"basica_028","papeles":{"discurso":"12"},"categorias":["basica"],"humor":2,"hot":0,"texto":"{J1} y {J2}, inventad un cotilleo sobre {personaje} en {lugar}. Una palabra por turno. Quien diga dos o tarde más de 3 s recibe {cantidad_castigo} {tipo_castigo}."},
 
     // Retos en grupo
-    {"id":"basica_029","papeles":{"actor":"1"},"categorias":["basica"],"humor":1,"hot":0,"texto":"{J1}, representa {accion}. Los demás te dirigen por turnos durante {timer:15}. Si te ríes o tardas más de 2 s en obedecer, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"basica_030","categorias":["basica"],"humor":1,"hot":0,"texto":"Decid piropos a {famoso} con voz de bingo. Empieza {J1} y seguid en círculo. Quien repita o tarde más de 3 s recibe {cantidad_castigo} {tipo_castigo}."},
-    {"id":"basica_031","papeles":{"autoridad":"1"},"categorias":["basica"],"humor":1,"hot":0,"texto":"Vais en {transporte}. {J1} grita «¡Curva!», «¡Bache!» o «¡Frenazo!». El último en reaccionar recibe {cantidad_castigo} {tipo_castigo}."},
-    {"id":"basica_032","papeles":{"actor":"1"},"categorias":["basica"],"humor":1,"hot":0,"texto":"{J1}, baila «{cancion}». Todos te copian. Cambia de paso dos veces. El último en seguirte recibe {cantidad_castigo} {tipo_castigo}."},
-    {"id":"basica_033","papeles":{"discurso":"1","acusado":"1"},"categorias":["basica"],"humor":2,"hot":0,"texto":"{J1}, te juzgan por {defecto}. La prueba de {J2} es {objeto}. Culpa al juez en {timer:10} sin reírte o recibes {cantidad_castigo} {tipo_castigo}."},
+    // {"id":"basica_029","papeles":{"actor":"1"},"categorias":["basica"],"humor":1,"hot":0,"texto":"{J1}, representa {accion}. Los demás te dirigen por turnos durante {timer:15}. Si te ríes o tardas más de 2 s en obedecer, recibes {cantidad_castigo} {tipo_castigo}."},
+    // {"id":"basica_030","categorias":["basica"],"humor":1,"hot":0,"texto":"Decid piropos a {famoso} con voz de bingo. Empieza {J1} y seguid en círculo. Quien repita o tarde más de 3 s recibe {cantidad_castigo} {tipo_castigo}."},
+    // {"id":"basica_031","papeles":{"autoridad":"1"},"categorias":["basica"],"humor":1,"hot":0,"texto":"Vais en {transporte}. {J1} grita «¡Curva!», «¡Bache!» o «¡Frenazo!». El último en reaccionar recibe {cantidad_castigo} {tipo_castigo}."},
+    // {"id":"basica_032","papeles":{"actor":"1"},"categorias":["basica"],"humor":1,"hot":0,"texto":"{J1}, baila «{cancion}». Todos te copian. Cambia de paso dos veces. El último en seguirte recibe {cantidad_castigo} {tipo_castigo}."},
+    // {"id":"basica_033","papeles":{"discurso":"1","acusado":"1"},"categorias":["basica"],"humor":2,"hot":0,"texto":"{J1}, te juzgan por {defecto}. La prueba de {J2} es {objeto}. Culpa al juez en {timer:10} sin reírte o recibes {cantidad_castigo} {tipo_castigo}."},
 
     // Karaoke y conciertos improvisados
-    {"id":"basica_034","papeles":{"actor":"1"},"categorias":["basica"],"humor":1,"hot":0,"texto":"{J1}, canta «{cancion}» con {emocion1}. Al oír la palmada de {J2}, cambia a {emocion2}. Si pierdes el ritmo, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"basica_035","papeles":{"actor":"12"},"categorias":["basica"],"humor":1,"hot":0,"texto":"{J1} y {J2}, cantad «{cancion}» alternando una palabra cada uno. Quien falle recibe {cantidad_castigo} {tipo_castigo}."},
-    {"id":"basica_036","papeles":{"actor":"1","discurso":"1"},"categorias":["basica"],"humor":1,"hot":0,"texto":"{J1}, improvisa una canción de despecho dedicada a {objeto}. Incluye «{excusa}» y un agudo de diva. Si falta uno, recibes {cantidad_castigo} {tipo_castigo}."},
+    // {"id":"basica_034","papeles":{"actor":"1"},"categorias":["basica"],"humor":1,"hot":0,"texto":"{J1}, canta «{cancion}» con {emocion1}. Al oír la palmada de {J2}, cambia a {emocion2}. Si pierdes el ritmo, recibes {cantidad_castigo} {tipo_castigo}."},
+    // {"id":"basica_035","papeles":{"actor":"12"},"categorias":["basica"],"humor":1,"hot":0,"texto":"{J1} y {J2}, cantad «{cancion}» alternando una palabra cada uno. Quien falle recibe {cantidad_castigo} {tipo_castigo}."},
+    // {"id":"basica_036","papeles":{"actor":"1","discurso":"1"},"categorias":["basica"],"humor":1,"hot":0,"texto":"{J1}, improvisa una canción de despecho dedicada a {objeto}. Incluye «{excusa}» y un agudo de diva. Si falta uno, recibes {cantidad_castigo} {tipo_castigo}."},
 
     // Salseo y rondas rápidas
-    {"id":"basica_038","categorias":["basica"],"humor":2,"hot":1,"texto":"En círculo. Empieza {J1}. Frases que cortarían el rollo en pleno beso. Quien repita o tarde más de 3 s recibe {cantidad_castigo} {tipo_castigo}."},
-    {"id":"basica_039","papeles":{"discurso":"1","romance":"1"},"categorias":["basica"],"humor":2,"hot":0,"texto":"{J1}, tu cita con {famoso} acaba en {lugar}. Di 2 cosas que salieron mal en {timer:10} o recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"basica_040","categorias":["basica"],"humor":2,"hot":1,"texto":"Empieza {J1}. Por turnos dad excusas para echar a un ligue de casa sin decir «vete». Quien repita o tarde más de 3 s recibe {cantidad_castigo} {tipo_castigo}."},
-    {"id":"basica_041","categorias":["basica"],"humor":1,"hot":0,"texto":"En círculo. Empieza {J1}. Usos de {objeto} para ligar. Quien repita o tarde más de 3 s recibe {cantidad_castigo} {tipo_castigo}."},
-    {"id":"basica_042","categorias":["basica"],"humor":2,"hot":0,"texto":"{J1} y {J2}, alternad mensajes que jamás mandaríais a vuestro ex estando sobrios. Quien repita o tarde más de 3 s recibe {cantidad_castigo} {tipo_castigo}."},
-    {"id":"basica_043","categorias":["basica"],"humor":2,"hot":0,"texto":"Empieza {J1}. Por turnos nombrad famosos que os da corte admitir que os gustan. Quien repita o tarde más de 3 s recibe {cantidad_castigo} {tipo_castigo}."},
-    {"id":"basica_044","categorias":["basica"],"humor":4,"hot":0,"texto":"¿Qué deberían tirar de tu cuarto si mueres? En círculo desde {J1}. Quien repita o tarde más de 3 s recibe {cantidad_castigo} {tipo_castigo}."},
-    {"id":"basica_045","papeles":{"discurso":"1","romance":"1"},"categorias":["basica"],"humor":1,"hot":0,"texto":"{J1} ¿por qué saldrías con alguien que trabaja de {profesion}? Da 3 motivos en {timer:10} o recibes {cantidad_castigo} {tipo_castigo}."},
+    // {"id":"basica_038","categorias":["basica"],"humor":2,"hot":1,"texto":"En círculo. Empieza {J1}. Frases que cortarían el rollo en pleno beso. Quien repita o tarde más de 3 s recibe {cantidad_castigo} {tipo_castigo}."},
+    // {"id":"basica_039","papeles":{"discurso":"1","romance":"1"},"categorias":["basica"],"humor":2,"hot":0,"texto":"{J1}, tu cita con {famoso} acaba en {lugar}. Di 2 cosas que salieron mal en {timer:10} o recibes {cantidad_castigo} {tipo_castigo}."},
+    // {"id":"basica_040","categorias":["basica"],"humor":2,"hot":1,"texto":"Empieza {J1}. Por turnos dad excusas para echar a un ligue de casa sin decir «vete». Quien repita o tarde más de 3 s recibe {cantidad_castigo} {tipo_castigo}."},
+    // {"id":"basica_041","categorias":["basica"],"humor":1,"hot":0,"texto":"En círculo. Empieza {J1}. Usos de {objeto} para ligar. Quien repita o tarde más de 3 s recibe {cantidad_castigo} {tipo_castigo}."},
+    // {"id":"basica_042","categorias":["basica"],"humor":2,"hot":0,"texto":"{J1} y {J2}, alternad mensajes que jamás mandaríais a vuestro ex estando sobrios. Quien repita o tarde más de 3 s recibe {cantidad_castigo} {tipo_castigo}."},
+    // {"id":"basica_043","categorias":["basica"],"humor":2,"hot":0,"texto":"Empieza {J1}. Por turnos nombrad famosos que os da corte admitir que os gustan. Quien repita o tarde más de 3 s recibe {cantidad_castigo} {tipo_castigo}."},
+    // {"id":"basica_044","categorias":["basica"],"humor":4,"hot":0,"texto":"¿Qué deberían tirar de tu cuarto si mueres? En círculo desde {J1}. Quien repita o tarde más de 3 s recibe {cantidad_castigo} {tipo_castigo}."},
+    // {"id":"basica_045","papeles":{"discurso":"1","romance":"1"},"categorias":["basica"],"humor":1,"hot":0,"texto":"{J1} ¿por qué saldrías con alguien que trabaja de {profesion}? Da 3 motivos en {timer:10} o recibes {cantidad_castigo} {tipo_castigo}."},
 
     // Giros de guion
-    {"id":"basica_046","papeles":{"discurso":"1"},"categorias":["basica"],"perfilCastigo":"bajo","humor":2,"hot":0,"texto":"{J1}, dejas {objeto} en herencia a {J2}. Inventa una maldición en {timer:10} o recibes {cantidad_castigo} {tipo_castigo}.","duracion":1,"textoFin":"¡Funcionó! {J2}, eres {animal}. Pide a {J1} que te cure sin salir del papel o recibes {cantidad_castigo} {tipo_castigo}.","etiquetaFin":"GIRO DE GUIÓN"},
-    {"id":"basica_047","papeles":{"discurso":"1"},"categorias":["basica"],"perfilCastigo":"bajo","humor":1,"hot":0,"texto":"{J1}, vende {objeto1} a {J2} por {dinero}. Inventa dos usos en {timer:10} o recibes {cantidad_castigo} {tipo_castigo}.","duracion":1,"textoFin":"{J2}, ¡te llegó {objeto2}! Reclama con {emocion}. {J1} canta la música de espera. Quien pare antes de {timer:15} recibe {cantidad_castigo} {tipo_castigo}.","etiquetaFin":"GIRO DE GUIÓN"},
-    {"id":"basica_048","papeles":{"discurso":"1"},"categorias":["basica"],"perfilCastigo":"bajo","humor":1,"hot":0,"texto":"{J1}, inventa un récord de {J2} por {accion}. Di quién lo patrocina o recibes {cantidad_castigo} {tipo_castigo}.","duracion":1,"textoFin":"¡Repetición! {J2}, recrea tu récord a cámara lenta. {J1} lo narra a toda leche. Quien se ría en {timer:10} recibe {cantidad_castigo} {tipo_castigo}.","etiquetaFin":"GIRO DE GUIÓN"},
-    {"id":"basica_049","papeles":{"actor":"1","acusado":"1"},"categorias":["basica"],"perfilCastigo":"bajo","humor":2,"hot":0,"texto":"{J1}, te acusan de {delito}. Confiesa con voz de dibujo animado y delata a {personaje} o recibes {cantidad_castigo} {tipo_castigo}.","duracion":1,"textoFin":"{J2}, eres {personaje}. Desmiente a {J1}. ¿Qué hacías en {lugar} con {objeto}? Si te ríes, recibes {cantidad_castigo} {tipo_castigo}.","etiquetaFin":"GIRO DE GUIÓN"},
-    {"id":"basica_050","papeles":{"actor":"1","discurso":"1"},"categorias":["basica"],"perfilCastigo":"bajo","humor":1,"hot":0,"texto":"{J1}, anuncia tu vida con voz de tráiler. Ponle título y dale un papel a {famoso} o recibes {cantidad_castigo} {tipo_castigo}.","duracion":1,"textoFin":"{J2}, imita a {J1} y a {famoso} peleándose por {objeto}. Si {J1} se ríe en {timer:15}, recibe {cantidad_castigo} {tipo_castigo}. Si no, te toca a ti.","etiquetaFin":"GIRO DE GUIÓN"},
+    // {"id":"basica_046","papeles":{"discurso":"1"},"categorias":["basica"],"perfilCastigo":"bajo","humor":2,"hot":0,"texto":"{J1}, dejas {objeto} en herencia a {J2}. Inventa una maldición en {timer:10} o recibes {cantidad_castigo} {tipo_castigo}.","duracion":1,"textoFin":"¡Funcionó! {J2}, eres {animal}. Pide a {J1} que te cure sin salir del papel o recibes {cantidad_castigo} {tipo_castigo}.","etiquetaFin":"GIRO DE GUIÓN"},
+    // {"id":"basica_047","papeles":{"discurso":"1"},"categorias":["basica"],"perfilCastigo":"bajo","humor":1,"hot":0,"texto":"{J1}, vende {objeto1} a {J2} por {dinero}. Inventa dos usos en {timer:10} o recibes {cantidad_castigo} {tipo_castigo}.","duracion":1,"textoFin":"{J2}, ¡te llegó {objeto2}! Reclama con {emocion}. {J1} canta la música de espera. Quien pare antes de {timer:15} recibe {cantidad_castigo} {tipo_castigo}.","etiquetaFin":"GIRO DE GUIÓN"},
+    // {"id":"basica_048","papeles":{"discurso":"1"},"categorias":["basica"],"perfilCastigo":"bajo","humor":1,"hot":0,"texto":"{J1}, inventa un récord de {J2} por {accion}. Di quién lo patrocina o recibes {cantidad_castigo} {tipo_castigo}.","duracion":1,"textoFin":"¡Repetición! {J2}, recrea tu récord a cámara lenta. {J1} lo narra a toda leche. Quien se ría en {timer:10} recibe {cantidad_castigo} {tipo_castigo}.","etiquetaFin":"GIRO DE GUIÓN"},
+    // {"id":"basica_049","papeles":{"actor":"1","acusado":"1"},"categorias":["basica"],"perfilCastigo":"bajo","humor":2,"hot":0,"texto":"{J1}, te acusan de {delito}. Confiesa con voz de dibujo animado y delata a {personaje} o recibes {cantidad_castigo} {tipo_castigo}.","duracion":1,"textoFin":"{J2}, eres {personaje}. Desmiente a {J1}. ¿Qué hacías en {lugar} con {objeto}? Si te ríes, recibes {cantidad_castigo} {tipo_castigo}.","etiquetaFin":"GIRO DE GUIÓN"},
+    // {"id":"basica_050","papeles":{"actor":"1","discurso":"1"},"categorias":["basica"],"perfilCastigo":"bajo","humor":1,"hot":0,"texto":"{J1}, anuncia tu vida con voz de tráiler. Ponle título y dale un papel a {famoso} o recibes {cantidad_castigo} {tipo_castigo}.","duracion":1,"textoFin":"{J2}, imita a {J1} y a {famoso} peleándose por {objeto}. Si {J1} se ríe en {timer:15}, recibe {cantidad_castigo} {tipo_castigo}. Si no, te toca a ti.","etiquetaFin":"GIRO DE GUIÓN"},
 
     // En círculo
-    {"id":"basica_051","categorias":["basica"],"humor":1,"hot":0,"texto":"En círculo. Empieza {J1}. Ventajas de adoptar a {animal}. Quien repita o tarde más de 3 s recibe {cantidad_castigo} {tipo_castigo}."},
-    {"id":"basica_052","categorias":["basica"],"humor":4,"hot":0,"texto":"Decid frases que sirvan en un entierro y en una primera cita. Empieza {J1} y seguid en círculo. Quien repita o tarde más de 3 s recibe {cantidad_castigo} {tipo_castigo}."},
-    {"id":"basica_053","categorias":["basica"],"humor":2,"hot":0,"texto":"En círculo desde {J1}, completad «El cirujano abrió al paciente y encontró…».\nQuien repita o tarde más de 3 s recibe {cantidad_castigo} {tipo_castigo}."},
-    {"id":"basica_054","categorias":["basica"],"humor":2,"hot":0,"texto":"En círculo. Empieza {J1}. Completad «Me echaron de {lugar} por…». Quien repita o tarde más de 3 s recibe {cantidad_castigo} {tipo_castigo}."},
-    {"id":"basica_055","categorias":["basica"],"humor":3,"hot":0,"texto":"¿Por qué hay sangre en {objeto}? Empieza {J1}. Una excusa por turno. Quien repita o tarde más de 3 s recibe {cantidad_castigo} {tipo_castigo}."},
-    {"id":"basica_056","categorias":["basica"],"humor":4,"hot":0,"texto":"En círculo desde {J1}. Nombres de funerarias de mal gusto. Quien repita o tarde más de 3 s recibe {cantidad_castigo} {tipo_castigo}."},
-    {"id":"basica_057","categorias":["basica"],"humor":1,"hot":0,"texto":"Desde {J1}, frases que jamás querrías oír al dentista. Quien repita o tarde más de 3 s recibe {cantidad_castigo} {tipo_castigo}."},
-    {"id":"basica_058","categorias":["basica"],"humor":4,"hot":0,"texto":"{J1}, empieza la historia. «Perdimos a la abuela intentando {accion}».\nAñadid una frase por turno. Quien se atasque más de 3 s recibe {cantidad_castigo} {tipo_castigo}."},
-    {"id":"basica_059","categorias":["basica"],"humor":1,"hot":0,"texto":"Desde {J1}, mostrad por turnos usos de {objeto} contra los zombis. Quien repita o tarde más de 3 s recibe {cantidad_castigo} {tipo_castigo}."},
-    {"id":"basica_060","categorias":["basica"],"humor":2,"hot":0,"texto":"Desde {J1}, brindad por malas decisiones. Todos corean «¡Y lo volvería a hacer!». Quien repita o tarde más de 3 s recibe {cantidad_castigo} {tipo_castigo}."},
-    {"id":"basica_061","categorias":["basica"],"humor":3,"hot":1,"texto":"En círculo. Empieza {J1}. Gritos de cama que valen en un taller. Quien repita o tarde más de 3 s recibe {cantidad_castigo} {tipo_castigo}."},
-    {"id":"basica_062","categorias":["basica"],"humor":4,"hot":0,"texto":"Desde {J1}, últimas palabras de quien compró {objeto}. Quien repita o tarde más de 3 s recibe {cantidad_castigo} {tipo_castigo}."},
-    {"id":"basica_063","papeles":{"actor":"1"},"categorias":["basica"],"humor":1,"hot":0,"texto":"{J1}, imita una avería. Los demás suman ruidos hasta que grites «¡ITV!». Quien pare antes o siga después recibe {cantidad_castigo} {tipo_castigo}."},
+    // {"id":"basica_051","categorias":["basica"],"humor":1,"hot":0,"texto":"En círculo. Empieza {J1}. Ventajas de adoptar a {animal}. Quien repita o tarde más de 3 s recibe {cantidad_castigo} {tipo_castigo}."},
+    // {"id":"basica_052","categorias":["basica"],"humor":4,"hot":0,"texto":"Decid frases que sirvan en un entierro y en una primera cita. Empieza {J1} y seguid en círculo. Quien repita o tarde más de 3 s recibe {cantidad_castigo} {tipo_castigo}."},
+    // {"id":"basica_053","categorias":["basica"],"humor":2,"hot":0,"texto":"En círculo desde {J1}, completad «El cirujano abrió al paciente y encontró…».\nQuien repita o tarde más de 3 s recibe {cantidad_castigo} {tipo_castigo}."},
+    // {"id":"basica_054","categorias":["basica"],"humor":2,"hot":0,"texto":"En círculo. Empieza {J1}. Completad «Me echaron de {lugar} por…». Quien repita o tarde más de 3 s recibe {cantidad_castigo} {tipo_castigo}."},
+    // {"id":"basica_055","categorias":["basica"],"humor":3,"hot":0,"texto":"¿Por qué hay sangre en {objeto}? Empieza {J1}. Una excusa por turno. Quien repita o tarde más de 3 s recibe {cantidad_castigo} {tipo_castigo}."},
+    // {"id":"basica_056","categorias":["basica"],"humor":4,"hot":0,"texto":"En círculo desde {J1}. Nombres de funerarias de mal gusto. Quien repita o tarde más de 3 s recibe {cantidad_castigo} {tipo_castigo}."},
+    // {"id":"basica_057","categorias":["basica"],"humor":1,"hot":0,"texto":"Desde {J1}, frases que jamás querrías oír al dentista. Quien repita o tarde más de 3 s recibe {cantidad_castigo} {tipo_castigo}."},
+    // {"id":"basica_058","categorias":["basica"],"humor":4,"hot":0,"texto":"{J1}, empieza la historia. «Perdimos a la abuela intentando {accion}».\nAñadid una frase por turno. Quien se atasque más de 3 s recibe {cantidad_castigo} {tipo_castigo}."},
+    // {"id":"basica_059","categorias":["basica"],"humor":1,"hot":0,"texto":"Desde {J1}, mostrad por turnos usos de {objeto} contra los zombis. Quien repita o tarde más de 3 s recibe {cantidad_castigo} {tipo_castigo}."},
+    // {"id":"basica_060","categorias":["basica"],"humor":2,"hot":0,"texto":"Desde {J1}, brindad por malas decisiones. Todos corean «¡Y lo volvería a hacer!». Quien repita o tarde más de 3 s recibe {cantidad_castigo} {tipo_castigo}."},
+    // {"id":"basica_061","categorias":["basica"],"humor":3,"hot":1,"texto":"En círculo. Empieza {J1}. Gritos de cama que valen en un taller. Quien repita o tarde más de 3 s recibe {cantidad_castigo} {tipo_castigo}."},
+    // {"id":"basica_062","categorias":["basica"],"humor":4,"hot":0,"texto":"Desde {J1}, últimas palabras de quien compró {objeto}. Quien repita o tarde más de 3 s recibe {cantidad_castigo} {tipo_castigo}."},
+    // {"id":"basica_063","papeles":{"actor":"1"},"categorias":["basica"],"humor":1,"hot":0,"texto":"{J1}, imita una avería. Los demás suman ruidos hasta que grites «¡ITV!». Quien pare antes o siga después recibe {cantidad_castigo} {tipo_castigo}."},
 
     // Escenas con público
-    {"id":"basica_064","papeles":{"actor":"13"},"categorias":["basica"],"humor":1,"hot":0,"minJugadores":3,"texto":"{J1} canta «{cancion}». {J2} marca el ritmo y {J3} baila como {animal}. El último en copiar el baile recibe {cantidad_castigo} {tipo_castigo}."},
-    {"id":"basica_065","papeles":{"actor":"123"},"categorias":["basica"],"humor":4,"hot":0,"minJugadores":3,"texto":"{J1} hace de muerto. {J2} lee el testamento. {J3} reclama {objeto}.\nSi {J1} se ríe en {timer:15}, recibe {cantidad_castigo} {tipo_castigo}. Si aguanta, {cantidad_castigo} {tipo_castigo} para cada rival."},
-    {"id":"basica_066","papeles":{"actor":"123"},"categorias":["basica"],"humor":1,"hot":0,"minJugadores":3,"texto":"{J1} da las noticias. {J2} traduce a ladridos. {J3} informa desde {lugar}. Quien salga del papel en {timer:20} recibe {cantidad_castigo} {tipo_castigo}."},
-    {"id":"basica_067","papeles":{"actor":"123","discurso":"1"},"categorias":["basica"],"humor":1,"hot":0,"minJugadores":3,"texto":"{J1} vende {animal}. {J2} imita al animal. {J3} exige un reembolso. Si {J1} no da 3 precios en {timer:20}, recibe {cantidad_castigo} {tipo_castigo}."},
-    {"id":"basica_068","categorias":["basica"],"humor":1,"hot":0,"minJugadores":3,"texto":"{J1} casa a {J2} con {objeto}. Cuando {J3} grite «¡Me opongo!», todos fingís un desmayo. El último recibe {cantidad_castigo} {tipo_castigo}."},
+    // {"id":"basica_064","papeles":{"actor":"13"},"categorias":["basica"],"humor":1,"hot":0,"minJugadores":3,"texto":"{J1} canta «{cancion}». {J2} marca el ritmo y {J3} baila como {animal}. El último en copiar el baile recibe {cantidad_castigo} {tipo_castigo}."},
+    // {"id":"basica_065","papeles":{"actor":"123"},"categorias":["basica"],"humor":4,"hot":0,"minJugadores":3,"texto":"{J1} hace de muerto. {J2} lee el testamento. {J3} reclama {objeto}.\nSi {J1} se ríe en {timer:15}, recibe {cantidad_castigo} {tipo_castigo}. Si aguanta, {cantidad_castigo} {tipo_castigo} para cada rival."},
+    // {"id":"basica_066","papeles":{"actor":"123"},"categorias":["basica"],"humor":1,"hot":0,"minJugadores":3,"texto":"{J1} da las noticias. {J2} traduce a ladridos. {J3} informa desde {lugar}. Quien salga del papel en {timer:20} recibe {cantidad_castigo} {tipo_castigo}."},
+    // {"id":"basica_067","papeles":{"actor":"123","discurso":"1"},"categorias":["basica"],"humor":1,"hot":0,"minJugadores":3,"texto":"{J1} vende {animal}. {J2} imita al animal. {J3} exige un reembolso. Si {J1} no da 3 precios en {timer:20}, recibe {cantidad_castigo} {tipo_castigo}."},
+    // {"id":"basica_068","categorias":["basica"],"humor":1,"hot":0,"minJugadores":3,"texto":"{J1} casa a {J2} con {objeto}. Cuando {J3} grite «¡Me opongo!», todos fingís un desmayo. El último recibe {cantidad_castigo} {tipo_castigo}."},
 
     // Cartas rápidas y brindis
-    {"id":"basica_069","categorias":["basica"],"humor":2,"hot":0,"texto":"Los solteros reciben {cantidad_castigo} {tipo_castigo}. Los de «es complicado» también, que nos conocemos."},
-    {"id":"basica_070","categorias":["basica"],"humor":0,"hot":0,"texto":"¡Todos de pie! Brindad por esta noche."},
-    {"id":"basica_071","categorias":["basica"],"humor":2,"hot":0,"texto":"¿Quién se ducha menos? Señalad a la de tres. Los más votados reciben {cantidad_castigo} {tipo_castigo} cada uno."},
+    // {"id":"basica_069","categorias":["basica"],"humor":2,"hot":0,"texto":"Los solteros reciben {cantidad_castigo} {tipo_castigo}. Los de «es complicado» también, que nos conocemos."},
+    // {"id":"basica_070","categorias":["basica"],"humor":0,"hot":0,"texto":"¡Todos de pie! Brindad por esta noche."},
+    // {"id":"basica_071","categorias":["basica"],"humor":2,"hot":0,"texto":"¿Quién se ducha menos? Señalad a la de tres. Los más votados reciben {cantidad_castigo} {tipo_castigo} cada uno."},
 
-    // Hot · Improvisación y rondas en círculo
-    {"id":"basica_072","categorias":["basica"],"humor":2,"hot":1,"texto":"{J1}, ¿qué te cortaría más el rollo que oír «{frase_hot}»? Supera la frase en {timer:5} o recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"basica_073","categorias":["basica"],"humor":3,"hot":2,"texto":"En círculo. Empieza {J1}. Cosas que os dan morbo y no salen en las pelis porno. Quien repita o tarde más de 3 s recibe {cantidad_castigo} {tipo_castigo}."},
-    {"id":"basica_074","categorias":["basica"],"humor":2,"hot":1,"texto":"En círculo. Empieza {J1}. Frases que valen en la cama y en un examen de conducir. Quien repita o tarde más de 3 s recibe {cantidad_castigo} {tipo_castigo}."},
-    {"id":"basica_075","categorias":["basica"],"humor":3,"hot":2,"texto":"En círculo. Empieza {J1}. Sitios donde echar un polvo sería una putada para el de limpieza. Quien repita o tarde más de 3 s recibe {cantidad_castigo} {tipo_castigo}."},
-    {"id":"basica_076","categorias":["basica"],"humor":1,"hot":2,"texto":"En círculo. Empieza {J1}. Formas de pedir sexo como si fuerais de la realeza. Quien repita o tarde más de 3 s recibe {cantidad_castigo} {tipo_castigo}."},
-    {"id":"basica_077","categorias":["basica"],"humor":2,"hot":1,"texto":"En círculo. Empieza {J1}. Piropos de mierda que incluyan «{palabra}». Quien repita o tarde más de 3 s recibe {cantidad_castigo} {tipo_castigo}."},
-    {"id":"basica_078","categorias":["basica"],"humor":2,"hot":2,"texto":"En círculo. Empieza {J1}. Títulos para un tutorial de cómo sobrevivir a {postura}. Quien repita o tarde más de 3 s recibe {cantidad_castigo} {tipo_castigo}."},
-    {"id":"basica_079","categorias":["basica"],"humor":3,"hot":2,"texto":"En círculo. Empieza {J1}. Frases que sirven para un orgasmo y para un gol en el descuento. Quien repita o tarde más de 3 s recibe {cantidad_castigo} {tipo_castigo}."},
+    // Picante · Improvisación y rondas en círculo
+    // {"id":"basica_072","categorias":["basica"],"humor":2,"hot":1,"texto":"{J1}, ¿qué te cortaría más el rollo que oír «{frase_hot}»? Supera la frase en {timer:5} o recibes {cantidad_castigo} {tipo_castigo}."},
+    // {"id":"basica_073","categorias":["basica"],"humor":3,"hot":1,"texto":"En círculo. Empieza {J1}. Cosas que os dan morbo y no salen en las pelis porno. Quien repita o tarde más de 3 s recibe {cantidad_castigo} {tipo_castigo}."},
+    // {"id":"basica_074","categorias":["basica"],"humor":2,"hot":1,"texto":"En círculo. Empieza {J1}. Frases que valen en la cama y en un examen de conducir. Quien repita o tarde más de 3 s recibe {cantidad_castigo} {tipo_castigo}."},
+    // {"id":"basica_075","categorias":["basica"],"humor":3,"hot":1,"texto":"En círculo. Empieza {J1}. Sitios donde echar un polvo sería una putada para el de limpieza. Quien repita o tarde más de 3 s recibe {cantidad_castigo} {tipo_castigo}."},
+    // {"id":"basica_076","categorias":["basica"],"humor":1,"hot":1,"texto":"En círculo. Empieza {J1}. Formas de pedir sexo como si fuerais de la realeza. Quien repita o tarde más de 3 s recibe {cantidad_castigo} {tipo_castigo}."},
+    // {"id":"basica_077","categorias":["basica"],"humor":2,"hot":1,"texto":"En círculo. Empieza {J1}. Piropos de mierda que incluyan «{palabra}». Quien repita o tarde más de 3 s recibe {cantidad_castigo} {tipo_castigo}."},
+    // {"id":"basica_078","categorias":["basica"],"humor":2,"hot":1,"texto":"En círculo. Empieza {J1}. Títulos para un tutorial de cómo sobrevivir a {postura}. Quien repita o tarde más de 3 s recibe {cantidad_castigo} {tipo_castigo}."},
+    // {"id":"basica_079","categorias":["basica"],"humor":3,"hot":1,"texto":"En círculo. Empieza {J1}. Frases que sirven para un orgasmo y para un gol en el descuento. Quien repita o tarde más de 3 s recibe {cantidad_castigo} {tipo_castigo}."},
 
     // ── 02 · YO NUNCA [yo_nunca] ──
     // Fiesta y desfase
@@ -548,10 +554,10 @@
     {"id":"yo_nunca_324","categorias":["yo_nunca"],"familia":"yn_fiesta","humor":2,"hot":1,"texto":"Yo nunca he utilizado a un amigo como distracción para poder ligar con otra persona.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
     {"id":"yo_nunca_325","categorias":["yo_nunca"],"familia":"yn_fiesta","humor":1,"hot":1,"texto":"Yo nunca he elegido la ropa interior por si la noche se complicaba.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
     {"id":"yo_nunca_326","categorias":["yo_nunca"],"familia":"yn_fiesta","humor":1,"hot":1,"texto":"Yo nunca he limpiado mi habitación antes de salir por si volvía acompañado.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"yo_nunca_327","categorias":["yo_nunca"],"familia":"yn_fiesta","humor":2,"hot":2,"texto":"Yo nunca he follado con alguien cuyo nombre no recuerdo.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"yo_nunca_328","categorias":["yo_nunca"],"familia":"yn_fiesta","humor":2,"hot":2,"texto":"Yo nunca he pedido a mis compañeros de piso que se fueran de casa para poder follar.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"yo_nunca_329","categorias":["yo_nunca"],"familia":"yn_fiesta","humor":2,"hot":2,"texto":"Yo nunca he acabado follando con alguien distinto de quien tenía en mente al salir.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"yo_nunca_330","categorias":["yo_nunca"],"familia":"yn_fiesta","humor":2,"hot":2,"texto":"Yo nunca he mandado el mismo mensaje a varias personas de madrugada para ver con quién podía follar.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
+    {"id":"yo_nunca_327","categorias":["yo_nunca"],"familia":"yn_fiesta","humor":2,"hot":1,"texto":"Yo nunca he follado con alguien cuyo nombre no recuerdo.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
+    {"id":"yo_nunca_328","categorias":["yo_nunca"],"familia":"yn_fiesta","humor":2,"hot":1,"texto":"Yo nunca he pedido a mis compañeros de piso que se fueran de casa para poder follar.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
+    {"id":"yo_nunca_329","categorias":["yo_nunca"],"familia":"yn_fiesta","humor":2,"hot":1,"texto":"Yo nunca he acabado follando con alguien distinto de quien tenía en mente al salir.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
+    {"id":"yo_nunca_330","categorias":["yo_nunca"],"familia":"yn_fiesta","humor":2,"hot":1,"texto":"Yo nunca he mandado el mismo mensaje a varias personas de madrugada para ver con quién podía follar.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
 
     // Momentos vergonzosos
     {"id":"yo_nunca_331","categorias":["yo_nunca"],"familia":"yn_verguenza","humor":1,"hot":0,"texto":"Yo nunca he saludado a alguien que en realidad saludaba a otra persona.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
@@ -572,12 +578,12 @@
     {"id":"yo_nunca_346","categorias":["yo_nunca"],"familia":"yn_verguenza","humor":1,"hot":1,"texto":"Yo nunca he intentado impresionar a alguien que me gustaba y acabado haciendo el ridículo.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
     {"id":"yo_nunca_347","categorias":["yo_nunca"],"familia":"yn_verguenza","humor":2,"hot":1,"texto":"Yo nunca he intentado besar a alguien que solo quería darme dos besos.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
     {"id":"yo_nunca_348","categorias":["yo_nunca"],"familia":"yn_verguenza","humor":2,"hot":1,"texto":"Yo nunca he descubierto que estaba ligando con el hermano o la hermana de mi ex.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"yo_nunca_349","categorias":["yo_nunca"],"familia":"yn_verguenza","humor":1,"hot":2,"texto":"Yo nunca he tenido que parar de follar por un ataque de risa.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"yo_nunca_350","categorias":["yo_nunca"],"familia":"yn_verguenza","humor":1,"hot":2,"texto":"Yo nunca he sufrido un calambre al intentar una postura sexual nueva.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"yo_nunca_351","categorias":["yo_nunca"],"familia":"yn_verguenza","humor":2,"hot":2,"texto":"Yo nunca he llamado a alguien por otro nombre en pleno polvo.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"yo_nunca_352","categorias":["yo_nunca"],"familia":"yn_verguenza","humor":2,"hot":2,"texto":"Yo nunca he recibido una llamada de mis padres mientras estaba follando.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"yo_nunca_353","categorias":["yo_nunca"],"familia":"yn_verguenza","humor":2,"hot":2,"texto":"Yo nunca he roto una cama follando y culpado a la calidad de IKEA.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"yo_nunca_354","categorias":["yo_nunca"],"familia":"yn_verguenza","humor":2,"hot":2,"texto":"Yo nunca he evitado mirar a un vecino después de que me oyera follar.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
+    {"id":"yo_nunca_349","categorias":["yo_nunca"],"familia":"yn_verguenza","humor":1,"hot":1,"texto":"Yo nunca he tenido que parar de follar por un ataque de risa.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
+    {"id":"yo_nunca_350","categorias":["yo_nunca"],"familia":"yn_verguenza","humor":1,"hot":1,"texto":"Yo nunca he sufrido un calambre al intentar una postura sexual nueva.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
+    {"id":"yo_nunca_351","categorias":["yo_nunca"],"familia":"yn_verguenza","humor":2,"hot":1,"texto":"Yo nunca he llamado a alguien por otro nombre en pleno polvo.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
+    {"id":"yo_nunca_352","categorias":["yo_nunca"],"familia":"yn_verguenza","humor":2,"hot":1,"texto":"Yo nunca he recibido una llamada de mis padres mientras estaba follando.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
+    {"id":"yo_nunca_353","categorias":["yo_nunca"],"familia":"yn_verguenza","humor":2,"hot":1,"texto":"Yo nunca he roto una cama follando y culpado a la calidad de IKEA.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
+    {"id":"yo_nunca_354","categorias":["yo_nunca"],"familia":"yn_verguenza","humor":2,"hot":1,"texto":"Yo nunca he evitado mirar a un vecino después de que me oyera follar.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
 
     // Amistad y traición
     {"id":"yo_nunca_355","categorias":["yo_nunca"],"familia":"yn_amistad","humor":1,"hot":0,"texto":"Yo nunca he silenciado el grupo de WhatsApp de mis amigos durante un año.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
@@ -604,9 +610,9 @@
     {"id":"yo_nunca_376","categorias":["yo_nunca"],"familia":"yn_amistad","humor":2,"hot":1,"texto":"Yo nunca he ocultado un lío a mis amigos porque sabía que me juzgarían.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
     {"id":"yo_nunca_377","categorias":["yo_nunca"],"familia":"yn_amistad","humor":2,"hot":1,"texto":"Yo nunca he intentado ligar con alguien sabiendo que le gustaba a un amigo.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
     {"id":"yo_nunca_378","categorias":["yo_nunca"],"familia":"yn_amistad","humor":2,"hot":1,"texto":"Yo nunca he esperado a que una pareja rompiera para intentar algo.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"yo_nunca_379","categorias":["yo_nunca"],"familia":"yn_amistad","humor":1,"hot":2,"texto":"Yo nunca he imaginado cómo sería acostarme con un amigo.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"yo_nunca_381","categorias":["yo_nunca"],"familia":"yn_amistad","humor":2,"hot":2,"texto":"Yo nunca he tenido un amigo con derecho a roce durante meses sin que el grupo se enterara.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"yo_nunca_382","categorias":["yo_nunca"],"familia":"yn_amistad","humor":2,"hot":2,"texto":"Yo nunca he pensado que una amistad se arreglaría mejor con un polvo que hablando.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
+    {"id":"yo_nunca_379","categorias":["yo_nunca"],"familia":"yn_amistad","humor":1,"hot":1,"texto":"Yo nunca he imaginado cómo sería acostarme con un amigo.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
+    {"id":"yo_nunca_381","categorias":["yo_nunca"],"familia":"yn_amistad","humor":2,"hot":1,"texto":"Yo nunca he tenido un amigo con derecho a roce durante meses sin que el grupo se enterara.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
+    {"id":"yo_nunca_382","categorias":["yo_nunca"],"familia":"yn_amistad","humor":2,"hot":1,"texto":"Yo nunca he pensado que una amistad se arreglaría mejor con un polvo que hablando.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
 
     // Vida digital
     {"id":"yo_nunca_383","categorias":["yo_nunca"],"familia":"yn_digital","humor":1,"hot":0,"texto":"Yo nunca he buscado mi propio nombre en Google.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
@@ -627,10 +633,10 @@
     {"id":"yo_nunca_398","categorias":["yo_nunca"],"familia":"yn_digital","humor":1,"hot":1,"texto":"Yo nunca he consultado con todo el grupo cómo responder a un mensaje de mi crush.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
     {"id":"yo_nunca_399","categorias":["yo_nunca"],"familia":"yn_digital","humor":2,"hot":1,"texto":"Yo nunca he reaccionado a una historia destacada porque no sabía cómo empezar una conversación.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
     {"id":"yo_nunca_400","categorias":["yo_nunca"],"familia":"yn_digital","humor":1,"hot":1,"texto":"Yo nunca he cambiado lo que escuchaba en Spotify para impresionar a alguien.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"yo_nunca_401","categorias":["yo_nunca"],"familia":"yn_digital","humor":1,"hot":2,"texto":"Yo nunca he comprobado tres veces el destinatario antes de enviar una foto íntima.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"yo_nunca_402","categorias":["yo_nunca"],"familia":"yn_digital","humor":2,"hot":2,"texto":"Yo nunca he hecho sexting mientras respondía con total normalidad al grupo de la familia.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"yo_nunca_403","categorias":["yo_nunca"],"familia":"yn_digital","humor":2,"hot":2,"texto":"Yo nunca he borrado una conversación sexual por miedo a que alguien la leyera.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"yo_nunca_404","categorias":["yo_nunca"],"familia":"yn_digital","humor":2,"hot":2,"texto":"Yo nunca he tenido que cerrar una pestaña porno a toda velocidad al compartir pantalla.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
+    {"id":"yo_nunca_401","categorias":["yo_nunca"],"familia":"yn_digital","humor":1,"hot":1,"texto":"Yo nunca he comprobado tres veces el destinatario antes de enviar una foto íntima.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
+    {"id":"yo_nunca_402","categorias":["yo_nunca"],"familia":"yn_digital","humor":2,"hot":1,"texto":"Yo nunca he hecho sexting mientras respondía con total normalidad al grupo de la familia.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
+    {"id":"yo_nunca_403","categorias":["yo_nunca"],"familia":"yn_digital","humor":2,"hot":1,"texto":"Yo nunca he borrado una conversación sexual por miedo a que alguien la leyera.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
+    {"id":"yo_nunca_404","categorias":["yo_nunca"],"familia":"yn_digital","humor":2,"hot":1,"texto":"Yo nunca he tenido que cerrar una pestaña porno a toda velocidad al compartir pantalla.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
 
     // Mentiras y pillerías
     {"id":"yo_nunca_405","categorias":["yo_nunca"],"familia":"yn_pillerias","humor":1,"hot":0,"texto":"Yo nunca he dicho «estoy llegando» cuando todavía estaba en casa.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
@@ -653,9 +659,9 @@
     {"id":"yo_nunca_422","categorias":["yo_nunca"],"familia":"yn_pillerias","humor":1,"hot":1,"texto":"Yo nunca he fingido compartir una afición para ligar.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
     {"id":"yo_nunca_423","categorias":["yo_nunca"],"familia":"yn_pillerias","humor":2,"hot":1,"texto":"Yo nunca he mentido sobre mis sentimientos para mantener a alguien interesado.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
     {"id":"yo_nunca_424","categorias":["yo_nunca"],"familia":"yn_pillerias","humor":2,"hot":1,"texto":"Yo nunca he inventado que tenía pareja para quitarme a alguien de encima.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"yo_nunca_426","categorias":["yo_nunca"],"familia":"yn_pillerias","humor":1,"hot":2,"texto":"Yo nunca he mentido sobre el número de personas con las que me he acostado.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"yo_nunca_427","categorias":["yo_nunca"],"familia":"yn_pillerias","humor":2,"hot":2,"texto":"Yo nunca he inventado una excusa para irme justo después de follar.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"yo_nunca_428","categorias":["yo_nunca"],"familia":"yn_pillerias","humor":2,"hot":2,"texto":"Yo nunca he inventado un polvo que nunca ocurrió y tenido que mantener la mentira durante años.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
+    {"id":"yo_nunca_426","categorias":["yo_nunca"],"familia":"yn_pillerias","humor":1,"hot":1,"texto":"Yo nunca he mentido sobre el número de personas con las que me he acostado.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
+    {"id":"yo_nunca_427","categorias":["yo_nunca"],"familia":"yn_pillerias","humor":2,"hot":1,"texto":"Yo nunca he inventado una excusa para irme justo después de follar.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
+    {"id":"yo_nunca_428","categorias":["yo_nunca"],"familia":"yn_pillerias","humor":2,"hot":1,"texto":"Yo nunca he inventado un polvo que nunca ocurrió y tenido que mantener la mentira durante años.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
 
     // Relaciones y ligues
     {"id":"yo_nunca_429","categorias":["yo_nunca"],"familia":"yn_relaciones","humor":1,"hot":0,"texto":"Yo nunca he imaginado cómo serían mis hijos con alguien a quien acababa de conocer.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
@@ -681,33 +687,33 @@
     {"id":"yo_nunca_450","categorias":["yo_nunca"],"familia":"yn_relaciones","humor":3,"hot":1,"texto":"Yo nunca he cambiado de objetivo dentro de la misma familia.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
     {"id":"yo_nunca_451","categorias":["yo_nunca"],"familia":"yn_relaciones","humor":2,"hot":1,"texto":"Yo nunca he descartado a alguien exclusivamente por su apellido.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
     {"id":"yo_nunca_452","categorias":["yo_nunca"],"familia":"yn_relaciones","humor":2,"hot":1,"texto":"Yo nunca he pensado que una persona me gustaba más antes de que empezara a hablar.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"yo_nunca_453","categorias":["yo_nunca"],"familia":"yn_relaciones","humor":1,"hot":2,"texto":"Yo nunca he tenido una relación que empezó siendo solo sexo.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"yo_nunca_454","categorias":["yo_nunca"],"familia":"yn_relaciones","humor":2,"hot":2,"texto":"Yo nunca he vuelto con mi ex únicamente porque echaba de menos follar con esa persona.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"yo_nunca_455","categorias":["yo_nunca"],"familia":"yn_relaciones","humor":2,"hot":2,"texto":"Yo nunca he pensado en mi ex mientras tenía sexo con otra persona.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"yo_nunca_456","categorias":["yo_nunca"],"familia":"yn_relaciones","humor":3,"hot":2,"texto":"Yo nunca he repetido con alguien que me caía como el culo porque follaba bien.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
+    {"id":"yo_nunca_453","categorias":["yo_nunca"],"familia":"yn_relaciones","humor":1,"hot":1,"texto":"Yo nunca he tenido una relación que empezó siendo solo sexo.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
+    {"id":"yo_nunca_454","categorias":["yo_nunca"],"familia":"yn_relaciones","humor":2,"hot":1,"texto":"Yo nunca he vuelto con mi ex únicamente porque echaba de menos follar con esa persona.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
+    {"id":"yo_nunca_455","categorias":["yo_nunca"],"familia":"yn_relaciones","humor":2,"hot":1,"texto":"Yo nunca he pensado en mi ex mientras tenía sexo con otra persona.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
+    {"id":"yo_nunca_456","categorias":["yo_nunca"],"familia":"yn_relaciones","humor":3,"hot":1,"texto":"Yo nunca he repetido con alguien que me caía como el culo porque follaba bien.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
 
     // Intimidad
     {"id":"yo_nunca_457","categorias":["yo_nunca"],"familia":"yn_intimidad","humor":2,"hot":1,"texto":"Yo nunca he sentido más tensión sexual con un amigo que con mi propia pareja.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
     {"id":"yo_nunca_458","categorias":["yo_nunca"],"familia":"yn_intimidad","humor":2,"hot":1,"minJugadores":3,"texto":"Yo nunca he pensado que alguien de aquí tiene pinta de presumir mucho y cumplir poco.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}. Sin dar nombres."},
-    {"id":"yo_nunca_460","categorias":["yo_nunca"],"familia":"yn_intimidad","humor":1,"hot":2,"texto":"Yo nunca he puesto música para que no se oyera cómo follaba.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"yo_nunca_461","categorias":["yo_nunca"],"familia":"yn_intimidad","humor":1,"hot":2,"texto":"Yo nunca he probado una postura sexual nueva y decidido que era mejor volver a la de siempre.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"yo_nunca_462","categorias":["yo_nunca"],"familia":"yn_intimidad","humor":2,"hot":2,"texto":"Yo nunca he parado de follar porque mi mascota estaba mirando.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"yo_nunca_463","categorias":["yo_nunca"],"familia":"yn_intimidad","humor":1,"hot":2,"texto":"Yo nunca he tenido una conversación completamente absurda justo después del sexo.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"yo_nunca_464","categorias":["yo_nunca"],"familia":"yn_intimidad","humor":1,"hot":2,"texto":"Yo nunca he utilizado un juguete sexual.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"yo_nunca_465","categorias":["yo_nunca"],"familia":"yn_intimidad","humor":1,"hot":2,"texto":"Yo nunca he follado en un coche.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"yo_nunca_466","categorias":["yo_nunca"],"familia":"yn_intimidad","humor":2,"hot":2,"texto":"Yo nunca he follado en un lugar donde podían pillarme.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"yo_nunca_467","categorias":["yo_nunca"],"familia":"yn_intimidad","humor":2,"hot":2,"texto":"Yo nunca he tenido que esconder un juguete sexual a toda prisa.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"yo_nunca_468","categorias":["yo_nunca"],"familia":"yn_intimidad","humor":2,"hot":2,"texto":"Yo nunca he enviado una foto íntima que me habría gustado poder borrar al instante.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"yo_nunca_469","categorias":["yo_nunca"],"familia":"yn_intimidad","humor":1,"hot":2,"texto":"Yo nunca he fingido un orgasmo para terminar antes.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"yo_nunca_470","categorias":["yo_nunca"],"familia":"yn_intimidad","humor":2,"hot":2,"minJugadores":3,"texto":"Yo nunca he tenido un sueño erótico con alguien de aquí.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}. Sin dar nombres."},
-    {"id":"yo_nunca_471","categorias":["yo_nunca"],"familia":"yn_intimidad","humor":1,"hot":2,"texto":"Yo nunca he follado con alguien a quien acababa de conocer.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"yo_nunca_472","categorias":["yo_nunca"],"familia":"yn_intimidad","humor":2,"hot":2,"texto":"Yo nunca he exagerado los gemidos para que me oyeran al otro lado de la pared.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"yo_nunca_473","categorias":["yo_nunca"],"familia":"yn_intimidad","humor":2,"hot":2,"texto":"Yo nunca he tenido que disimular que acababa de masturbarme.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"yo_nunca_474","categorias":["yo_nunca"],"familia":"yn_intimidad","humor":2,"hot":2,"texto":"Yo nunca he consultado el móvil en pleno polvo para comprobar cuánto tiempo llevaba.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"yo_nunca_475","categorias":["yo_nunca"],"familia":"yn_intimidad","humor":2,"hot":2,"texto":"Yo nunca he pensado que un polvo debería haber incluido una encuesta de satisfacción.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"yo_nunca_476","categorias":["yo_nunca"],"familia":"yn_intimidad","humor":3,"hot":2,"texto":"Yo nunca he follado con alguien y entendido inmediatamente por qué su ex le había dejado.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"yo_nunca_477","categorias":["yo_nunca"],"familia":"yn_intimidad","humor":2,"hot":2,"texto":"Yo nunca he fingido que tenía que madrugar después de follar para que la otra persona se fuera de mi casa.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"yo_nunca_478","categorias":["yo_nunca"],"familia":"yn_intimidad","humor":2,"hot":2,"texto":"Yo nunca he pensado más en las calorías que estaba quemando que en el polvo que estaba echando.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
+    {"id":"yo_nunca_460","categorias":["yo_nunca"],"familia":"yn_intimidad","humor":1,"hot":1,"texto":"Yo nunca he puesto música para que no se oyera cómo follaba.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
+    {"id":"yo_nunca_461","categorias":["yo_nunca"],"familia":"yn_intimidad","humor":1,"hot":1,"texto":"Yo nunca he probado una postura sexual nueva y decidido que era mejor volver a la de siempre.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
+    {"id":"yo_nunca_462","categorias":["yo_nunca"],"familia":"yn_intimidad","humor":2,"hot":1,"texto":"Yo nunca he parado de follar porque mi mascota estaba mirando.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
+    {"id":"yo_nunca_463","categorias":["yo_nunca"],"familia":"yn_intimidad","humor":1,"hot":1,"texto":"Yo nunca he tenido una conversación completamente absurda justo después del sexo.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
+    {"id":"yo_nunca_464","categorias":["yo_nunca"],"familia":"yn_intimidad","humor":1,"hot":1,"texto":"Yo nunca he utilizado un juguete sexual.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
+    {"id":"yo_nunca_465","categorias":["yo_nunca"],"familia":"yn_intimidad","humor":1,"hot":1,"texto":"Yo nunca he follado en un coche.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
+    {"id":"yo_nunca_466","categorias":["yo_nunca"],"familia":"yn_intimidad","humor":2,"hot":1,"texto":"Yo nunca he follado en un lugar donde podían pillarme.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
+    {"id":"yo_nunca_467","categorias":["yo_nunca"],"familia":"yn_intimidad","humor":2,"hot":1,"texto":"Yo nunca he tenido que esconder un juguete sexual a toda prisa.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
+    {"id":"yo_nunca_468","categorias":["yo_nunca"],"familia":"yn_intimidad","humor":2,"hot":1,"texto":"Yo nunca he enviado una foto íntima que me habría gustado poder borrar al instante.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
+    {"id":"yo_nunca_469","categorias":["yo_nunca"],"familia":"yn_intimidad","humor":1,"hot":1,"texto":"Yo nunca he fingido un orgasmo para terminar antes.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
+    {"id":"yo_nunca_470","categorias":["yo_nunca"],"familia":"yn_intimidad","humor":2,"hot":1,"minJugadores":3,"texto":"Yo nunca he tenido un sueño erótico con alguien de aquí.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}. Sin dar nombres."},
+    {"id":"yo_nunca_471","categorias":["yo_nunca"],"familia":"yn_intimidad","humor":1,"hot":1,"texto":"Yo nunca he follado con alguien a quien acababa de conocer.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
+    {"id":"yo_nunca_472","categorias":["yo_nunca"],"familia":"yn_intimidad","humor":2,"hot":1,"texto":"Yo nunca he exagerado los gemidos para que me oyeran al otro lado de la pared.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
+    {"id":"yo_nunca_473","categorias":["yo_nunca"],"familia":"yn_intimidad","humor":2,"hot":1,"texto":"Yo nunca he tenido que disimular que acababa de masturbarme.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
+    {"id":"yo_nunca_474","categorias":["yo_nunca"],"familia":"yn_intimidad","humor":2,"hot":1,"texto":"Yo nunca he consultado el móvil en pleno polvo para comprobar cuánto tiempo llevaba.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
+    {"id":"yo_nunca_475","categorias":["yo_nunca"],"familia":"yn_intimidad","humor":2,"hot":1,"texto":"Yo nunca he pensado que un polvo debería haber incluido una encuesta de satisfacción.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
+    {"id":"yo_nunca_476","categorias":["yo_nunca"],"familia":"yn_intimidad","humor":3,"hot":1,"texto":"Yo nunca he follado con alguien y entendido inmediatamente por qué su ex le había dejado.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
+    {"id":"yo_nunca_477","categorias":["yo_nunca"],"familia":"yn_intimidad","humor":2,"hot":1,"texto":"Yo nunca he fingido que tenía que madrugar después de follar para que la otra persona se fuera de mi casa.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
+    {"id":"yo_nunca_478","categorias":["yo_nunca"],"familia":"yn_intimidad","humor":2,"hot":1,"texto":"Yo nunca he pensado más en las calorías que estaba quemando que en el polvo que estaba echando.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
 
     // Tabúes sociales
     {"id":"yo_nunca_479","categorias":["yo_nunca"],"familia":"yn_social","humor":1,"hot":0,"texto":"Yo nunca he fingido conocer a alguien que me saludaba con muchísima confianza.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
@@ -768,54 +774,54 @@
     {"id":"yo_nunca_530","categorias":["yo_nunca"],"familia":"yn_tension","humor":2,"hot":1,"minJugadores":4,"texto":"Yo nunca he sentido celos al ver a dos personas de aquí tontear.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}. Sin dar nombres."},
     {"id":"yo_nunca_531","categorias":["yo_nunca"],"familia":"yn_tension","humor":2,"hot":1,"minJugadores":3,"texto":"Yo nunca he pensado que alguien de este grupo está disimulando que le gusto.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}. Sin dar nombres."},
     {"id":"yo_nunca_532","categorias":["yo_nunca"],"familia":"yn_tension","humor":2,"hot":1,"minJugadores":4,"texto":"Yo nunca he tenido ganas de besar a más de una persona de las que están jugando.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}. Sin dar nombres."},
-    {"id":"yo_nunca_533","categorias":["yo_nunca"],"familia":"yn_tension","humor":1,"hot":2,"minJugadores":3,"texto":"Yo nunca he imaginado cómo sería el sexo con alguien de este grupo.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}. Sin dar nombres."},
-    {"id":"yo_nunca_534","categorias":["yo_nunca"],"familia":"yn_tension","humor":2,"hot":2,"minJugadores":3,"texto":"Yo nunca he fantaseado con acabar esta noche en la cama con alguien de aquí.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}. Sin dar nombres."},
-    {"id":"yo_nunca_535","categorias":["yo_nunca"],"familia":"yn_tension","humor":2,"hot":2,"minJugadores":3,"texto":"Yo nunca he pensado en alguien de este grupo mientras me masturbaba.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}. Sin dar nombres."},
-    {"id":"yo_nunca_536","categorias":["yo_nunca"],"familia":"yn_tension","humor":2,"hot":2,"minJugadores":3,"texto":"Yo nunca he intercambiado mensajes sexuales con alguien que está jugando.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}. Sin dar nombres."},
-    {"id":"yo_nunca_537","categorias":["yo_nunca"],"familia":"yn_tension","humor":2,"hot":2,"minJugadores":3,"texto":"Yo nunca he sentido excitación por alguien durante esta partida.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}. Sin dar nombres."},
-    {"id":"yo_nunca_538","categorias":["yo_nunca"],"familia":"yn_tension","humor":2,"hot":2,"minJugadores":3,"texto":"Yo nunca he pensado que alguien de aquí tiene pinta de follar especialmente bien.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}. Sin dar nombres."},
-    {"id":"yo_nunca_539","categorias":["yo_nunca"],"familia":"yn_tension","humor":3,"hot":2,"minJugadores":4,"texto":"Yo nunca he fantaseado con hacer un trío con dos personas de este grupo.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}. Sin dar nombres."},
-    {"id":"yo_nunca_540","categorias":["yo_nunca"],"familia":"yn_tension","humor":2,"hot":2,"minJugadores":3,"texto":"Yo nunca he ocultado al resto del grupo que ya me he acostado con alguien presente.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}. Sin dar nombres."},
+    {"id":"yo_nunca_533","categorias":["yo_nunca"],"familia":"yn_tension","humor":1,"hot":1,"minJugadores":3,"texto":"Yo nunca he imaginado cómo sería el sexo con alguien de este grupo.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}. Sin dar nombres."},
+    {"id":"yo_nunca_534","categorias":["yo_nunca"],"familia":"yn_tension","humor":2,"hot":1,"minJugadores":3,"texto":"Yo nunca he fantaseado con acabar esta noche en la cama con alguien de aquí.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}. Sin dar nombres."},
+    {"id":"yo_nunca_535","categorias":["yo_nunca"],"familia":"yn_tension","humor":2,"hot":1,"minJugadores":3,"texto":"Yo nunca he pensado en alguien de este grupo mientras me masturbaba.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}. Sin dar nombres."},
+    {"id":"yo_nunca_536","categorias":["yo_nunca"],"familia":"yn_tension","humor":2,"hot":1,"minJugadores":3,"texto":"Yo nunca he intercambiado mensajes sexuales con alguien que está jugando.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}. Sin dar nombres."},
+    {"id":"yo_nunca_537","categorias":["yo_nunca"],"familia":"yn_tension","humor":2,"hot":1,"minJugadores":3,"texto":"Yo nunca he sentido excitación por alguien durante esta partida.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}. Sin dar nombres."},
+    {"id":"yo_nunca_538","categorias":["yo_nunca"],"familia":"yn_tension","humor":2,"hot":1,"minJugadores":3,"texto":"Yo nunca he pensado que alguien de aquí tiene pinta de follar especialmente bien.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}. Sin dar nombres."},
+    {"id":"yo_nunca_539","categorias":["yo_nunca"],"familia":"yn_tension","humor":3,"hot":1,"minJugadores":4,"texto":"Yo nunca he fantaseado con hacer un trío con dos personas de este grupo.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}. Sin dar nombres."},
+    {"id":"yo_nunca_540","categorias":["yo_nunca"],"familia":"yn_tension","humor":2,"hot":1,"minJugadores":3,"texto":"Yo nunca he ocultado al resto del grupo que ya me he acostado con alguien presente.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}. Sin dar nombres."},
 
     // Amistad y traición · Sin filtro
     {"id":"yo_nunca_541","categorias":["yo_nunca"],"familia":"yn_amistad","humor":3,"hot":1,"texto":"Yo nunca he animado a un amigo a cortar con su pareja porque me la quería ligar.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
     {"id":"yo_nunca_542","categorias":["yo_nunca"],"familia":"yn_amistad","humor":3,"hot":1,"minJugadores":3,"texto":"Yo nunca he tirado la caña por privado a alguien de aquí después de criticarle delante del grupo.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}. Sin dar nombres."},
     {"id":"yo_nunca_543","categorias":["yo_nunca"],"familia":"yn_amistad","humor":3,"hot":1,"texto":"Yo nunca he usado a mi ligue para darle celos a su mejor amigo.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
     {"id":"yo_nunca_544","categorias":["yo_nunca"],"familia":"yn_amistad","humor":3,"hot":1,"minJugadores":3,"texto":"Yo nunca he fingido llevarme mal con alguien de aquí para esconder que nos liábamos.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}. Sin dar nombres."},
-    {"id":"yo_nunca_545","categorias":["yo_nunca"],"familia":"yn_amistad","humor":3,"hot":2,"texto":"Yo nunca he follado con el ex de un amigo después de jurarle que me daba asco.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"yo_nunca_546","categorias":["yo_nunca"],"familia":"yn_amistad","humor":3,"hot":2,"minJugadores":4,"texto":"Yo nunca he comparado qué tal follan dos personas de este grupo.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}. Sin dar nombres."},
-    {"id":"yo_nunca_547","categorias":["yo_nunca"],"familia":"yn_amistad","humor":3,"hot":2,"texto":"Yo nunca he pedido a un amigo que me cubriera mientras me acostaba con otra persona.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
+    {"id":"yo_nunca_545","categorias":["yo_nunca"],"familia":"yn_amistad","humor":3,"hot":1,"texto":"Yo nunca he follado con el ex de un amigo después de jurarle que me daba asco.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
+    {"id":"yo_nunca_546","categorias":["yo_nunca"],"familia":"yn_amistad","humor":3,"hot":1,"minJugadores":4,"texto":"Yo nunca he comparado qué tal follan dos personas de este grupo.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}. Sin dar nombres."},
+    {"id":"yo_nunca_547","categorias":["yo_nunca"],"familia":"yn_amistad","humor":3,"hot":1,"texto":"Yo nunca he pedido a un amigo que me cubriera mientras me acostaba con otra persona.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
 
     // Relaciones y ligues · Sin filtro
     {"id":"yo_nunca_548","categorias":["yo_nunca"],"familia":"yn_relaciones","humor":3,"hot":1,"texto":"Yo nunca he tonteado con alguien delante de su pareja por el morbo de que nos pillara.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
     {"id":"yo_nunca_549","categorias":["yo_nunca"],"familia":"yn_relaciones","humor":3,"hot":1,"minJugadores":3,"texto":"Yo nunca he pasado de alguien de aquí en público después de insistirle por privado.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}. Sin dar nombres."},
     {"id":"yo_nunca_550","categorias":["yo_nunca"],"familia":"yn_relaciones","humor":3,"hot":1,"texto":"Yo nunca he mandado capturas de cómo ligaba alguien conmigo para reírnos en el grupo.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
     {"id":"yo_nunca_551","categorias":["yo_nunca"],"familia":"yn_relaciones","humor":3,"hot":1,"texto":"Yo nunca he besado a alguien para joder a otra persona que estaba mirando.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"yo_nunca_552","categorias":["yo_nunca"],"familia":"yn_relaciones","humor":3,"hot":2,"texto":"Yo nunca he dicho «te quiero» en pleno polvo y pensado «la he cagado» nada más acabar.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"yo_nunca_553","categorias":["yo_nunca"],"familia":"yn_relaciones","humor":3,"hot":2,"texto":"Yo nunca he puesto nota a un polvo en el grupo de WhatsApp.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"yo_nunca_554","categorias":["yo_nunca"],"familia":"yn_relaciones","humor":3,"hot":2,"texto":"Yo nunca he fingido que buscaba algo serio solo para follar.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"yo_nunca_555","categorias":["yo_nunca"],"familia":"yn_relaciones","humor":3,"hot":2,"texto":"Yo nunca he llamado a mi ex para follar la misma noche que me dejaron.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
+    {"id":"yo_nunca_552","categorias":["yo_nunca"],"familia":"yn_relaciones","humor":3,"hot":1,"texto":"Yo nunca he dicho «te quiero» en pleno polvo y pensado «la he cagado» nada más acabar.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
+    {"id":"yo_nunca_553","categorias":["yo_nunca"],"familia":"yn_relaciones","humor":3,"hot":1,"texto":"Yo nunca he puesto nota a un polvo en el grupo de WhatsApp.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
+    {"id":"yo_nunca_554","categorias":["yo_nunca"],"familia":"yn_relaciones","humor":3,"hot":1,"texto":"Yo nunca he fingido que buscaba algo serio solo para follar.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
+    {"id":"yo_nunca_555","categorias":["yo_nunca"],"familia":"yn_relaciones","humor":3,"hot":1,"texto":"Yo nunca he llamado a mi ex para follar la misma noche que me dejaron.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
 
-    // Humor negro · Hot
+    // Humor negro · Picante
     {"id":"yo_nunca_556","categorias":["yo_nunca"],"familia":"yn_negro","humor":4,"hot":1,"texto":"Yo nunca he usado un chiste del 11-S para romper el hielo en Tinder.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
     {"id":"yo_nunca_557","categorias":["yo_nunca"],"familia":"yn_negro","humor":4,"hot":1,"texto":"Yo nunca he descartado a un ligue por tomarse demasiado en serio un meme de Franco.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
     {"id":"yo_nunca_558","categorias":["yo_nunca"],"familia":"yn_negro","humor":4,"hot":1,"texto":"Yo nunca he mandado mi sticker más cancelable para comprobar si mi ligue tenía mi humor.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
     {"id":"yo_nunca_559","categorias":["yo_nunca"],"familia":"yn_negro","humor":4,"hot":1,"texto":"Yo nunca he soltado un chiste sobre la Iglesia en una cita y descubierto que la otra persona iba a misa.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"yo_nunca_560","categorias":["yo_nunca"],"familia":"yn_negro","humor":4,"hot":2,"texto":"Yo nunca he hecho el chiste de «perdóname, padre, porque he pecado» después de follar.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"yo_nunca_561","categorias":["yo_nunca"],"familia":"yn_negro","humor":3,"hot":2,"texto":"Yo nunca he follado sin condón y luego he rezado para que bajara la regla.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"yo_nunca_562","categorias":["yo_nunca"],"familia":"yn_negro","humor":4,"hot":2,"texto":"Yo nunca he usado «hoy toca comer carne» como insinuación sexual en Viernes Santo.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"yo_nunca_563","categorias":["yo_nunca"],"familia":"yn_negro","humor":4,"hot":2,"texto":"Yo nunca he pensado «me lo follaría» en pleno funeral.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
+    {"id":"yo_nunca_560","categorias":["yo_nunca"],"familia":"yn_negro","humor":4,"hot":1,"texto":"Yo nunca he hecho el chiste de «perdóname, padre, porque he pecado» después de follar.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
+    {"id":"yo_nunca_561","categorias":["yo_nunca"],"familia":"yn_negro","humor":3,"hot":1,"texto":"Yo nunca he follado sin condón y luego he rezado para que bajara la regla.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
+    {"id":"yo_nunca_562","categorias":["yo_nunca"],"familia":"yn_negro","humor":4,"hot":1,"texto":"Yo nunca he usado «hoy toca comer carne» como insinuación sexual en Viernes Santo.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
+    {"id":"yo_nunca_563","categorias":["yo_nunca"],"familia":"yn_negro","humor":4,"hot":1,"texto":"Yo nunca he pensado «me lo follaría» en pleno funeral.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
 
-    // Política, sexismo e hipocresía · Hot
+    // Política, sexismo e hipocresía · Picante
     {"id":"yo_nunca_564","categorias":["yo_nunca"],"familia":"yn_politica","humor":4,"hot":1,"texto":"Yo nunca he besado a alguien a quien acababa de llamar facha por su pulserita de España.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
     {"id":"yo_nunca_565","categorias":["yo_nunca"],"familia":"yn_politica","humor":4,"hot":1,"texto":"Yo nunca he llamado «rojo de mierda» de coña a alguien con quien estaba tonteando.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
     {"id":"yo_nunca_566","categorias":["yo_nunca"],"familia":"yn_politica","humor":4,"hot":1,"texto":"Yo nunca he criticado a los pijos hasta que mi ligue mencionó el chalet con piscina.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
     {"id":"yo_nunca_567","categorias":["yo_nunca"],"familia":"yn_politica","humor":4,"hot":1,"texto":"Yo nunca he usado «yo también odio a los hombres» como estrategia para ligar.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"yo_nunca_568","categorias":["yo_nunca"],"familia":"yn_politica","humor":4,"hot":2,"texto":"Yo nunca he presumido de mis polvos y llamado guarra a otra persona por hacer lo mismo.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"yo_nunca_569","categorias":["yo_nunca"],"familia":"yn_politica","humor":4,"hot":2,"texto":"Yo nunca he defendido la libertad sexual hasta enterarme de con cuánta gente se había acostado mi pareja.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"yo_nunca_570","categorias":["yo_nunca"],"familia":"yn_politica","humor":4,"hot":2,"texto":"Yo nunca he llamado «pacto de Estado» a un polvo con alguien que vota al partido que más odio.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"yo_nunca_571","categorias":["yo_nunca"],"familia":"yn_politica","humor":4,"hot":2,"texto":"Yo nunca he dicho «con un facha, jamás» y luego me he follado a uno.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"yo_nunca_572","categorias":["yo_nunca"],"familia":"yn_politica","humor":4,"hot":2,"texto":"Yo nunca he criticado a los progres en el grupo de amigos mientras hacía sexting con uno.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
+    {"id":"yo_nunca_568","categorias":["yo_nunca"],"familia":"yn_politica","humor":4,"hot":1,"texto":"Yo nunca he presumido de mis polvos y llamado guarra a otra persona por hacer lo mismo.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
+    {"id":"yo_nunca_569","categorias":["yo_nunca"],"familia":"yn_politica","humor":4,"hot":1,"texto":"Yo nunca he defendido la libertad sexual hasta enterarme de con cuánta gente se había acostado mi pareja.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
+    {"id":"yo_nunca_570","categorias":["yo_nunca"],"familia":"yn_politica","humor":4,"hot":1,"texto":"Yo nunca he llamado «pacto de Estado» a un polvo con alguien que vota al partido que más odio.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
+    {"id":"yo_nunca_571","categorias":["yo_nunca"],"familia":"yn_politica","humor":4,"hot":1,"texto":"Yo nunca he dicho «con un facha, jamás» y luego me he follado a uno.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
+    {"id":"yo_nunca_572","categorias":["yo_nunca"],"familia":"yn_politica","humor":4,"hot":1,"texto":"Yo nunca he criticado a los progres en el grupo de amigos mientras hacía sexting con uno.","detalle":"Si lo has hecho, recibes {cantidad_castigo} {tipo_castigo}."},
 
     // ── 03 · DILEMAS [dilema] ──
     /* Mazo anterior (001–055) reservado durante las pruebas. No entra en el reparto ni en Admin.
@@ -849,27 +855,27 @@
     {"id":"dilema_025","categorias":["dilema"],"humor":1,"hot":0,"texto":"¿Quién ligaría con quien le está poniendo una multa?\nSeñalad a la de tres. Los más votados reciben {cantidad_castigo} {tipo_castigo}."},
     {"id":"dilema_026","categorias":["dilema"],"humor":1,"hot":0,"texto":"¿Quién dice «odio el drama» justo antes de liarla?\nSeñalad a la de tres. Los más votados reciben {cantidad_castigo} {tipo_castigo}."},
 
-    // Hot · Voto simultáneo
-    {"id":"dilema_027","categorias":["dilema"],"humor":1,"hot":2,"texto":"¿Qué da más corte en la cama?\n👍 {problema_hot1}\n👎 {problema_hot2}\nVotad a la de tres. Minoría: {cantidad_castigo} {tipo_castigo}."},
-    {"id":"dilema_028","categorias":["dilema"],"humor":1,"hot":2,"texto":"Una sola postura de por vida. ¿Cuál?\n👍 {postura1}\n👎 {postura2}\nVotad a la de tres. Minoría: {cantidad_castigo} {tipo_castigo}."},
-    {"id":"dilema_029","categorias":["dilema"],"humor":3,"hot":2,"texto":"¿Qué poder eliges?\n👍 {superpoder_hot1}\n👎 {superpoder_hot2}\nVotad a la de tres. Minoría: {cantidad_castigo} {tipo_castigo}."},
+    // Picante · Voto simultáneo
+    {"id":"dilema_027","categorias":["dilema"],"humor":1,"hot":1,"texto":"¿Qué da más corte en la cama?\n👍 {problema_hot1}\n👎 {problema_hot2}\nVotad a la de tres. Minoría: {cantidad_castigo} {tipo_castigo}."},
+    {"id":"dilema_028","categorias":["dilema"],"humor":1,"hot":1,"texto":"Una sola postura de por vida. ¿Cuál?\n👍 {postura1}\n👎 {postura2}\nVotad a la de tres. Minoría: {cantidad_castigo} {tipo_castigo}."},
+    {"id":"dilema_029","categorias":["dilema"],"humor":3,"hot":1,"texto":"¿Qué poder eliges?\n👍 {superpoder_hot1}\n👎 {superpoder_hot2}\nVotad a la de tres. Minoría: {cantidad_castigo} {tipo_castigo}."},
     {"id":"dilema_030","categorias":["dilema"],"humor":1,"hot":1,"texto":"¿Qué frase te corta más el rollo?\n👍 «{frase_hot1}»\n👎 «{frase_hot2}»\nVotad a la de tres. Minoría: {cantidad_castigo} {tipo_castigo}."},
-    {"id":"dilema_031","categorias":["dilema"],"humor":3,"hot":2,"texto":"¿Qué prefieres oír al ligar?\n👍 {sonido_hot1}\n👎 {sonido_hot2}\nVotad a la de tres. Minoría: {cantidad_castigo} {tipo_castigo}."},
-    {"id":"dilema_032","categorias":["dilema"],"humor":2,"hot":2,"texto":"¿Qué te daría más corte que encontrara tu madre?\n👍 {juguete1}\n👎 {juguete2}\nVotad a la de tres. Minoría: {cantidad_castigo} {tipo_castigo}."},
+    {"id":"dilema_031","categorias":["dilema"],"humor":3,"hot":1,"texto":"¿Qué prefieres oír al ligar?\n👍 {sonido_hot1}\n👎 {sonido_hot2}\nVotad a la de tres. Minoría: {cantidad_castigo} {tipo_castigo}."},
+    {"id":"dilema_032","categorias":["dilema"],"humor":2,"hot":1,"texto":"¿Qué te daría más corte que encontrara tu madre?\n👍 {juguete1}\n👎 {juguete2}\nVotad a la de tres. Minoría: {cantidad_castigo} {tipo_castigo}."},
     {"id":"dilema_033","categorias":["dilema"],"humor":2,"hot":1,"texto":"¿Qué prefieres?\n👍 Tu ex responde a tus matches\n👎 Tu madre elige tus fotos de Tinder\nVotad a la de tres. Minoría: {cantidad_castigo} {tipo_castigo}."},
-    {"id":"dilema_034","categorias":["dilema"],"humor":1,"hot":2,"texto":"¿Qué probarías antes?\n👍 {fetiche1}\n👎 {fetiche2}\nVotad a la de tres. Minoría: {cantidad_castigo} {tipo_castigo}."},
-    {"id":"dilema_035","categorias":["dilema"],"humor":3,"hot":2,"texto":"En pleno polvo, ¿qué es peor?\n👍 Que aplauda el vecino\n👎 Que el reloj te felicite por el cardio\nVotad a la de tres. Minoría: {cantidad_castigo} {tipo_castigo}."},
-    {"id":"dilema_036","categorias":["dilema"],"perfilCastigo":"bajo","humor":2,"hot":2,"texto":"¿Qué regalo elige {J1}? Recordad su voto.\n👍 {juguete1}\n👎 {juguete2}\nVotad a la de tres. Minoría: {cantidad_castigo} {tipo_castigo}.","duracion":1,"textoFin":"{J1}, te han pillado con tu regalo en la oficina. Convence al jefe de que es material de trabajo o recibes {cantidad_castigo} {tipo_castigo}.","etiquetaFin":"GIRO DE GUIÓN"},
+    {"id":"dilema_034","categorias":["dilema"],"humor":1,"hot":1,"texto":"¿Qué probarías antes?\n👍 {fetiche1}\n👎 {fetiche2}\nVotad a la de tres. Minoría: {cantidad_castigo} {tipo_castigo}."},
+    {"id":"dilema_035","categorias":["dilema"],"humor":3,"hot":1,"texto":"En pleno polvo, ¿qué es peor?\n👍 Que aplauda el vecino\n👎 Que el reloj te felicite por el cardio\nVotad a la de tres. Minoría: {cantidad_castigo} {tipo_castigo}."},
+    {"id":"dilema_036","categorias":["dilema"],"perfilCastigo":"bajo","humor":2,"hot":1,"texto":"¿Qué regalo elige {J1}? Recordad su voto.\n👍 {juguete1}\n👎 {juguete2}\nVotad a la de tres. Minoría: {cantidad_castigo} {tipo_castigo}.","duracion":1,"textoFin":"{J1}, te han pillado con tu regalo en la oficina. Convence al jefe de que es material de trabajo o recibes {cantidad_castigo} {tipo_castigo}.","etiquetaFin":"GIRO DE GUIÓN"},
     {"id":"dilema_037","papeles":{"romance":"12"},"categorias":["dilema"],"humor":1,"hot":1,"texto":"¿Qué prefiere {J1}?\n👍 Un beso de {J2}\n👎 Un baile privado de {J2}\nVotad a la de tres. Minoría: {cantidad_castigo} {tipo_castigo}."},
-    {"id":"dilema_038","categorias":["dilema"],"humor":3,"hot":2,"texto":"¿Qué le daría más corte a {J1}?\n👍 Que {J2} vea su historial porno\n👎 Que su ex lea sus chats de Tinder\nVotad a la de tres. Minoría: {cantidad_castigo} {tipo_castigo}."},
+    {"id":"dilema_038","categorias":["dilema"],"humor":3,"hot":1,"texto":"¿Qué le daría más corte a {J1}?\n👍 Que {J2} vea su historial porno\n👎 Que su ex lea sus chats de Tinder\nVotad a la de tres. Minoría: {cantidad_castigo} {tipo_castigo}."},
     {"id":"dilema_039","categorias":["dilema"],"humor":2,"hot":1,"minJugadores":3,"texto":"¿Qué es peor para {J1} en la cama?\n👍 Que {J2} lo narre como un partido\n👎 Que {J3} le dé un 4 sobre 10\nVotad a la de tres. Minoría: {cantidad_castigo} {tipo_castigo}."},
     {"id":"dilema_040","papeles":{"romance":"12"},"categorias":["dilema"],"humor":1,"hot":1,"texto":"¿Qué elige {J1}?\n👍 Un beso de {J2} en {lugar_hot}\n👎 Una noche con su crush sin tocarse\nVotad a la de tres. Minoría: {cantidad_castigo} {tipo_castigo}."},
-    {"id":"dilema_041","categorias":["dilema"],"humor":3,"hot":2,"texto":"¿Qué prefiere {J1}?\n👍 Que {J2} sepa cuándo finge un orgasmo\n👎 Saber cuántas veces le han fingido uno\nVotad a la de tres. Minoría: {cantidad_castigo} {tipo_castigo}."},
+    {"id":"dilema_041","categorias":["dilema"],"humor":3,"hot":1,"texto":"¿Qué prefiere {J1}?\n👍 Que {J2} sepa cuándo finge un orgasmo\n👎 Saber cuántas veces le han fingido uno\nVotad a la de tres. Minoría: {cantidad_castigo} {tipo_castigo}."},
 
-    // Hot · Señalamientos
-    {"id":"dilema_042","categorias":["dilema"],"humor":3,"hot":2,"texto":"¿A quién le darían un Goya por fingir un orgasmo?\nSeñalad a la de tres. Los más votados reciben {cantidad_castigo} {tipo_castigo}."},
+    // Picante · Señalamientos
+    {"id":"dilema_042","categorias":["dilema"],"humor":3,"hot":1,"texto":"¿A quién le darían un Goya por fingir un orgasmo?\nSeñalad a la de tres. Los más votados reciben {cantidad_castigo} {tipo_castigo}."},
     {"id":"dilema_043","categorias":["dilema"],"humor":2,"hot":1,"texto":"¿Quién se enamoraría de su ligue antes de encontrar los pantalones?\nSeñalad a la de tres. Los más votados reciben {cantidad_castigo} {tipo_castigo}."},
-    {"id":"dilema_044","categorias":["dilema"],"humor":2,"hot":2,"texto":"¿Quién diría que usa {juguete} para la espalda?\nSeñalad a la de tres. Los más votados reciben {cantidad_castigo} {tipo_castigo}."},
+    {"id":"dilema_044","categorias":["dilema"],"humor":2,"hot":1,"texto":"¿Quién diría que usa {juguete} para la espalda?\nSeñalad a la de tres. Los más votados reciben {cantidad_castigo} {tipo_castigo}."},
     {"id":"dilema_045","categorias":["dilema"],"humor":2,"hot":1,"texto":"¿Quién mandaría un «¿sigues despierto?» desde su boda?\nSeñalad a la de tres. Los más votados reciben {cantidad_castigo} {tipo_castigo}."},
     {"id":"dilema_046","categorias":["dilema"],"humor":1,"hot":1,"texto":"¿Quién ligaría diciendo «{frase_hot}»?\nSeñalad a la de tres. Los más votados reciben {cantidad_castigo} {tipo_castigo}."},
     {"id":"dilema_047","categorias":["dilema"],"humor":3,"hot":1,"texto":"¿Quién abriría un OnlyFans para dar consejos fiscales?\nSeñalad a la de tres. Los más votados reciben {cantidad_castigo} {tipo_castigo}."},
@@ -878,10 +884,10 @@
     {"id":"dilema_050","categorias":["dilema"],"humor":2,"hot":1,"texto":"¿Quién mandaría un audio sexy al chat de vecinos?\nSeñalad a la de tres. Los más votados reciben {cantidad_castigo} {tipo_castigo}."},
     {"id":"dilema_051","categorias":["dilema"],"humor":1,"hot":1,"texto":"¿Quién pediría otra cita tras equivocarse de nombre tres veces?\nSeñalad a la de tres. Los más votados reciben {cantidad_castigo} {tipo_castigo}."},
 
-    // Hot · Puntuaciones y coincidencias
-    {"id":"dilema_052","categorias":["dilema"],"humor":1,"hot":2,"texto":"Del 1 al 10, ¿cuánto morbo os da {fetiche}? Votad a la vez con los dedos. Quien coincida con {J1} recibe {cantidad_castigo} {tipo_castigo}."},
+    // Picante · Puntuaciones y coincidencias
+    {"id":"dilema_052","categorias":["dilema"],"humor":1,"hot":1,"texto":"Del 1 al 10, ¿cuánto morbo os da {fetiche}? Votad a la vez con los dedos. Quien coincida con {J1} recibe {cantidad_castigo} {tipo_castigo}."},
     {"id":"dilema_053","categorias":["dilema"],"humor":1,"hot":1,"texto":"Puntuad del 1 al 10 el morbo de una cita en {lugar_hot}. Si tu nota se aleja 5 puntos o más de la de {J1}, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"dilema_054","categorias":["dilema"],"humor":1,"hot":2,"texto":"{J1}, ¿perdonarías que te dijeran «{frase_hot}» justo después del sexo? Quien discrepe recibe {cantidad_castigo} {tipo_castigo}."},
+    {"id":"dilema_054","categorias":["dilema"],"humor":1,"hot":1,"texto":"{J1}, ¿perdonarías que te dijeran «{frase_hot}» justo después del sexo? Quien discrepe recibe {cantidad_castigo} {tipo_castigo}."},
     {"id":"dilema_055","categorias":["dilema"],"humor":1,"hot":1,"texto":"¿Dónde tendríais una cita? Votad con los dedos.\n1 · {lugar_hot1}\n2 · {lugar_hot2}\n3 · {lugar_hot3}\nQuien coincida con {J1} recibe {cantidad_castigo} {tipo_castigo}."},
 
     */
@@ -938,13 +944,13 @@
     {"id":"redes_237","categorias":["redes"],"familia":"notas","humor":2,"hot":1,"texto":"{J1}, sube esta nota a Instagram:\n«Busco algo serio para hoy»","detalle":"Si pasas, recibes {castigo_medio}."},
     {"id":"redes_238","categorias":["redes"],"familia":"notas","humor":1,"hot":1,"texto":"{J1}, sube esta nota a Instagram:\n«Mi crush es {famoso_nota}»","detalle":"Si pasas, recibes {castigo_medio}."},
     {"id":"redes_240","categorias":["redes"],"familia":"notas","humor":2,"hot":1,"perfilCastigo":"alto","texto":"{J1}, sube esta nota a Instagram:\n«{J2}, no fue solo un beso»","detalle":"Si pasas, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"redes_242","categorias":["redes"],"familia":"notas","humor":2,"hot":2,"perfilCastigo":"alto","texto":"{J1}, sube esta nota a Instagram:\n«Busco cardio sin gimnasio»","detalle":"Si pasas, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"redes_243","categorias":["redes"],"familia":"notas","humor":1,"hot":2,"perfilCastigo":"alto","texto":"{J1}, sube esta nota a Instagram:\n«¿Dónde compro {juguete_nota}?»","detalle":"Si pasas, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"redes_244","categorias":["redes"],"familia":"notas","humor":1,"hot":2,"perfilCastigo":"alto","texto":"{J1}, sube esta nota a Instagram:\n«Mi fetiche: {fetiche}»","detalle":"Si pasas, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"redes_248","categorias":["redes"],"familia":"notas","humor":1,"hot":2,"perfilCastigo":"alto","texto":"{J1}, sube esta nota a Instagram:\n«¿Alguien ha probado {postura}?»","detalle":"Si pasas, recibes {cantidad_castigo} {tipo_castigo}."},
+    {"id":"redes_242","categorias":["redes"],"familia":"notas","humor":2,"hot":1,"perfilCastigo":"alto","texto":"{J1}, sube esta nota a Instagram:\n«Busco cardio sin gimnasio»","detalle":"Si pasas, recibes {cantidad_castigo} {tipo_castigo}."},
+    {"id":"redes_243","categorias":["redes"],"familia":"notas","humor":1,"hot":1,"perfilCastigo":"alto","texto":"{J1}, sube esta nota a Instagram:\n«¿Dónde compro {juguete_nota}?»","detalle":"Si pasas, recibes {cantidad_castigo} {tipo_castigo}."},
+    {"id":"redes_244","categorias":["redes"],"familia":"notas","humor":1,"hot":1,"perfilCastigo":"alto","texto":"{J1}, sube esta nota a Instagram:\n«Mi fetiche: {fetiche}»","detalle":"Si pasas, recibes {cantidad_castigo} {tipo_castigo}."},
+    {"id":"redes_248","categorias":["redes"],"familia":"notas","humor":1,"hot":1,"perfilCastigo":"alto","texto":"{J1}, sube esta nota a Instagram:\n«¿Alguien ha probado {postura}?»","detalle":"Si pasas, recibes {cantidad_castigo} {tipo_castigo}."},
     {"id":"redes_384","categorias":["redes"],"familia":"notas","humor":2,"hot":1,"perfilCastigo":"alto","texto":"{J1}, sube esta nota a Instagram:\n«Busco Sugar Daddy»","detalle":"Si pasas, recibes {cantidad_castigo} {tipo_castigo}."},
     {"id":"redes_388","categorias":["redes"],"familia":"notas","humor":3,"hot":1,"perfilCastigo":"alto","texto":"{J1}, sube esta nota a Instagram:\n«Busco novia con padres separados»","detalle":"Si pasas, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"redes_393","categorias":["redes"],"familia":"notas","humor":3,"hot":2,"texto":"{J1}, sube esta nota a Instagram:\n«Busco sugar daddy sin herederos»","detalle":"Si pasas, recibes {tope_numerico}."},
+    {"id":"redes_393","categorias":["redes"],"familia":"notas","humor":3,"hot":1,"texto":"{J1}, sube esta nota a Instagram:\n«Busco sugar daddy sin herederos»","detalle":"Si pasas, recibes {tope_numerico}."},
     {"id":"redes_661","categorias":["redes"],"familia":"notas","humor":1,"hot":0,"texto":"{J1}, sube esta nota a Instagram:\n«¿Quién me deja su cuenta de Netflix?»","detalle":"Si pasas, recibes {castigo_bajo}."},
     {"id":"redes_665","categorias":["redes"],"familia":"notas","humor":2,"hot":0,"texto":"{J1}, sube esta nota a Instagram:\n«Llados, devuélveme los 997 €»","detalle":"Si pasas, recibes {castigo_medio}."},
     {"id":"redes_668","categorias":["redes"],"familia":"notas","humor":2,"hot":0,"texto":"{J1}, sube esta nota a Instagram:\n«Me voy a Andorra. Gracias a todos»","detalle":"Si pasas, recibes {castigo_medio}."},
@@ -953,7 +959,7 @@
     {"id":"redes_676","categorias":["redes"],"familia":"notas","humor":3,"hot":0,"perfilCastigo":"alto","texto":"{J1}, sube esta nota a Instagram:\n«Beca MEC apostada»","detalle":"Si pasas, recibes {cantidad_castigo} {tipo_castigo}."},
     {"id":"redes_682","categorias":["redes"],"familia":"notas","humor":1,"hot":1,"texto":"{J1}, sube esta nota a Instagram:\n«LinkedIn también sirve para ligar»","detalle":"Si pasas, recibes {castigo_medio}."},
     {"id":"redes_683","categorias":["redes"],"familia":"notas","humor":2,"hot":1,"texto":"{J1}, sube esta nota a Instagram:\n«Busco pareja para ir a la Isla»","detalle":"Si pasas, recibes {castigo_medio}."},
-    {"id":"redes_686","categorias":["redes"],"familia":"notas","humor":2,"hot":2,"perfilCastigo":"alto","texto":"{J1}, sube esta nota a Instagram:\n«OnlyFans en fase beta»","detalle":"Si pasas, recibes {cantidad_castigo} {tipo_castigo}."},
+    {"id":"redes_686","categorias":["redes"],"familia":"notas","humor":2,"hot":1,"perfilCastigo":"alto","texto":"{J1}, sube esta nota a Instagram:\n«OnlyFans en fase beta»","detalle":"Si pasas, recibes {cantidad_castigo} {tipo_castigo}."},
 
     // Mensajes sin contexto
     {"id":"redes_401","categorias":["redes"],"familia":"mensajes","humor":1,"hot":0,"texto":"{J1}, envía este mensaje sin contexto:\n«¿Crees que he cambiado?»","detalle":"Si pasas, recibes {castigo_bajo}."},
@@ -988,24 +994,24 @@
     {"id":"redes_467","categorias":["redes"],"familia":"mensajes","humor":1,"hot":1,"perfilCastigo":"alto","texto":"{J1}, envía este mensaje sin contexto:\n«¿Qué opinas de los amigos con derecho?»","detalle":"Si pasas, recibes {cantidad_castigo} {tipo_castigo}."},
     {"id":"redes_468","categorias":["redes"],"familia":"mensajes","humor":2,"hot":1,"perfilCastigo":"alto","texto":"{J1}, envía este mensaje sin contexto:\n«¿Y si lo nuestro estaba destinado a pasar?»","detalle":"Si pasas, recibes {cantidad_castigo} {tipo_castigo}."},
     {"id":"redes_470","categorias":["redes"],"familia":"mensajes","humor":1,"hot":1,"perfilCastigo":"alto","texto":"{J1}, envía este mensaje sin contexto:\n«Mi madre dice que haríamos buena pareja»","detalle":"Si pasas, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"redes_472","categorias":["redes"],"familia":"mensajes","humor":2,"hot":2,"perfilCastigo":"alto","texto":"{J1}, envía este mensaje sin contexto:\n«Necesito un nombre artístico para OnlyFans»","detalle":"Si pasas, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"redes_475","categorias":["redes"],"familia":"mensajes","humor":2,"hot":2,"perfilCastigo":"alto","texto":"{J1}, envía este mensaje sin contexto:\n«¿Te suscribirías a mi OnlyFans?»","detalle":"Si pasas, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"redes_478","categorias":["redes"],"familia":"mensajes","humor":1,"hot":2,"perfilCastigo":"alto","texto":"{J1}, envía este mensaje sin contexto:\n«¿Qué opinas de {postura}?»","detalle":"Si pasas, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"redes_479","categorias":["redes"],"familia":"mensajes","humor":2,"hot":2,"perfilCastigo":"alto","texto":"{J1}, envía este mensaje sin contexto:\n«¿Tengo pinta de dominante o sumiso?»","detalle":"Si pasas, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"redes_480","categorias":["redes"],"familia":"mensajes","humor":1,"hot":2,"perfilCastigo":"alto","texto":"{J1}, envía este mensaje sin contexto:\n«¿Es raro tener un fetiche por {fetiche}?»","detalle":"Si pasas, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"redes_481","categorias":["redes"],"familia":"mensajes","humor":1,"hot":2,"perfilCastigo":"alto","texto":"{J1}, envía este mensaje sin contexto:\n«¿El sexo cuenta como cardio?»","detalle":"Si pasas, recibes {cantidad_castigo} {tipo_castigo}."},
+    {"id":"redes_472","categorias":["redes"],"familia":"mensajes","humor":2,"hot":1,"perfilCastigo":"alto","texto":"{J1}, envía este mensaje sin contexto:\n«Necesito un nombre artístico para OnlyFans»","detalle":"Si pasas, recibes {cantidad_castigo} {tipo_castigo}."},
+    {"id":"redes_475","categorias":["redes"],"familia":"mensajes","humor":2,"hot":1,"perfilCastigo":"alto","texto":"{J1}, envía este mensaje sin contexto:\n«¿Te suscribirías a mi OnlyFans?»","detalle":"Si pasas, recibes {cantidad_castigo} {tipo_castigo}."},
+    {"id":"redes_478","categorias":["redes"],"familia":"mensajes","humor":1,"hot":1,"perfilCastigo":"alto","texto":"{J1}, envía este mensaje sin contexto:\n«¿Qué opinas de {postura}?»","detalle":"Si pasas, recibes {cantidad_castigo} {tipo_castigo}."},
+    {"id":"redes_479","categorias":["redes"],"familia":"mensajes","humor":2,"hot":1,"perfilCastigo":"alto","texto":"{J1}, envía este mensaje sin contexto:\n«¿Tengo pinta de dominante o sumiso?»","detalle":"Si pasas, recibes {cantidad_castigo} {tipo_castigo}."},
+    {"id":"redes_480","categorias":["redes"],"familia":"mensajes","humor":1,"hot":1,"perfilCastigo":"alto","texto":"{J1}, envía este mensaje sin contexto:\n«¿Es raro tener un fetiche por {fetiche}?»","detalle":"Si pasas, recibes {cantidad_castigo} {tipo_castigo}."},
+    {"id":"redes_481","categorias":["redes"],"familia":"mensajes","humor":1,"hot":1,"perfilCastigo":"alto","texto":"{J1}, envía este mensaje sin contexto:\n«¿El sexo cuenta como cardio?»","detalle":"Si pasas, recibes {cantidad_castigo} {tipo_castigo}."},
     {"id":"redes_488","categorias":["redes"],"familia":"mensajes","humor":3,"hot":1,"perfilCastigo":"alto","texto":"{J1}, envía este mensaje sin contexto:\n«¿Cuánta diferencia de edad justifica un chalet?»","detalle":"Si pasas, recibes {cantidad_castigo} {tipo_castigo}."},
     {"id":"redes_490","categorias":["redes"],"familia":"mensajes","humor":3,"hot":1,"perfilCastigo":"alto","texto":"{J1}, envía este mensaje sin contexto:\n«¿Dónde se conocen viudas con dinero?»","detalle":"Si pasas, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"redes_501","categorias":["redes"],"familia":"mensajes","humor":3,"hot":2,"texto":"{J1}, envía este mensaje sin contexto:\n«¿Un sugar daddy con marcapasos es una inversión a corto plazo?»","detalle":"Si pasas, recibes {tope_numerico}."},
-    {"id":"redes_502","categorias":["redes"],"familia":"mensajes","humor":3,"hot":2,"texto":"{J1}, envía este mensaje sin contexto:\n«¿Se puede pedir la baja por sequía sexual?»","detalle":"Si pasas, recibes {tope_numerico}."},
-    {"id":"redes_503","categorias":["redes"],"familia":"mensajes","humor":3,"hot":2,"texto":"{J1}, envía este mensaje sin contexto:\n«¿Crees que mi historial de porno explica mi personalidad?»","detalle":"Si pasas, recibes {tope_numerico}."},
+    {"id":"redes_501","categorias":["redes"],"familia":"mensajes","humor":3,"hot":1,"texto":"{J1}, envía este mensaje sin contexto:\n«¿Un sugar daddy con marcapasos es una inversión a corto plazo?»","detalle":"Si pasas, recibes {tope_numerico}."},
+    {"id":"redes_502","categorias":["redes"],"familia":"mensajes","humor":3,"hot":1,"texto":"{J1}, envía este mensaje sin contexto:\n«¿Se puede pedir la baja por sequía sexual?»","detalle":"Si pasas, recibes {tope_numerico}."},
+    {"id":"redes_503","categorias":["redes"],"familia":"mensajes","humor":3,"hot":1,"texto":"{J1}, envía este mensaje sin contexto:\n«¿Crees que mi historial de porno explica mi personalidad?»","detalle":"Si pasas, recibes {tope_numerico}."},
     {"id":"redes_695","categorias":["redes"],"familia":"mensajes","humor":2,"hot":0,"texto":"{J1}, envía este mensaje sin contexto:\n«¿Tienes 997 € que no estés usando?»","detalle":"Si pasas, recibes {castigo_medio}."},
     {"id":"redes_697","categorias":["redes"],"familia":"mensajes","humor":2,"hot":0,"texto":"{J1}, envía este mensaje sin contexto:\n«¿Puedo poner en mi CV que he trabajado contigo?»","detalle":"Si pasas, recibes {castigo_medio}."},
     {"id":"redes_700","categorias":["redes"],"familia":"mensajes","humor":2,"hot":0,"texto":"{J1}, envía este mensaje sin contexto:\n«¿Cuánto cobras por fingir ser mi pareja en una boda?»","detalle":"Si pasas, recibes {castigo_medio}."},
     {"id":"redes_705","categorias":["redes"],"familia":"mensajes","humor":3,"hot":0,"perfilCastigo":"alto","texto":"{J1}, envía este mensaje sin contexto:\n«¿Sabes si Bet365 acepta la beca MEC?»","detalle":"Si pasas, recibes {cantidad_castigo} {tipo_castigo}."},
     {"id":"redes_707","categorias":["redes"],"familia":"mensajes","humor":3,"hot":0,"perfilCastigo":"alto","texto":"{J1}, envía este mensaje sin contexto:\n«¿Es muy tarde para hacerme del Opus por contactos?»","detalle":"Si pasas, recibes {cantidad_castigo} {tipo_castigo}."},
     {"id":"redes_710","categorias":["redes"],"familia":"mensajes","humor":3,"hot":0,"perfilCastigo":"alto","texto":"{J1}, envía este mensaje sin contexto:\n«¿Me ves capaz de salir en Equipo de Investigación?»","detalle":"Si pasas, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"redes_719","categorias":["redes"],"familia":"mensajes","humor":2,"hot":2,"perfilCastigo":"alto","texto":"{J1}, envía este mensaje sin contexto:\n«¿Es una red flag tener un Excel de polvos?»","detalle":"Si pasas, recibes {cantidad_castigo} {tipo_castigo}."},
+    {"id":"redes_719","categorias":["redes"],"familia":"mensajes","humor":2,"hot":1,"perfilCastigo":"alto","texto":"{J1}, envía este mensaje sin contexto:\n«¿Es una red flag tener un Excel de polvos?»","detalle":"Si pasas, recibes {cantidad_castigo} {tipo_castigo}."},
 
     // Audios sin contexto
     {"id":"redes_506","categorias":["redes"],"familia":"audios","humor":1,"hot":0,"texto":"{J1}, manda un audio sin contexto.\nPregúntale si cuidaría de {animal_audio} durante tus vacaciones.","detalle":"Si pasas, recibes {castigo_bajo}."},
@@ -1114,31 +1120,31 @@
     {"id":"redes_618","categorias":["redes"],"familia":"audios","humor":1,"hot":1,"texto":"{J1}, manda un audio sin contexto.\nPregúntale qué tendrías que cambiar para ser su pareja ideal.","detalle":"Si pasas, recibes {castigo_medio}."},
     {"id":"redes_619","categorias":["redes"],"familia":"audios","humor":1,"hot":1,"texto":"{J1}, manda un audio sin contexto.\nDile que tu madre os ha visto en una foto y cree que sois pareja.","detalle":"Si pasas, recibes {castigo_medio}."},
     {"id":"redes_620","categorias":["redes"],"familia":"audios","humor":1,"hot":1,"texto":"{J1}, manda un audio sin contexto.\nPregunta si dar me gusta a una foto de 2017 sería demasiado evidente.","detalle":"Si pasas, recibes {castigo_medio}."},
-    {"id":"redes_621","categorias":["redes"],"familia":"audios","humor":1,"hot":2,"perfilCastigo":"alto","texto":"{J1}, manda un audio sin contexto.\nPregunta dónde comprar {juguete} sin cruzarte con conocidos.","detalle":"Si pasas, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"redes_622","categorias":["redes"],"familia":"audios","humor":2,"hot":2,"perfilCastigo":"alto","texto":"{J1}, manda un audio sin contexto.\nPide ayuda para poner precio a tu futuro OnlyFans.","detalle":"Si pasas, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"redes_623","categorias":["redes"],"familia":"audios","humor":1,"hot":2,"perfilCastigo":"alto","texto":"{J1}, manda un audio sin contexto.\nPregunta si tu fetiche por {fetiche} requiere terapia.","detalle":"Si pasas, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"redes_624","categorias":["redes"],"familia":"audios","humor":2,"hot":2,"perfilCastigo":"alto","texto":"{J1}, manda un audio sin contexto.\nDile que te ofrecen dinero por fotos de tus pies y te lo estás pensando.","detalle":"Si pasas, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"redes_625","categorias":["redes"],"familia":"audios","humor":1,"hot":2,"perfilCastigo":"alto","texto":"{J1}, manda un audio sin contexto.\nPregunta si el sexo puede sustituir al gimnasio.","detalle":"Si pasas, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"redes_626","categorias":["redes"],"familia":"audios","humor":2,"hot":2,"perfilCastigo":"alto","texto":"{J1}, manda un audio sin contexto.\nDile que has pedido {juguete} y el paquete ha llegado a casa de tus padres.","detalle":"Si pasas, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"redes_627","categorias":["redes"],"familia":"audios","humor":2,"hot":2,"perfilCastigo":"alto","texto":"{J1}, manda un audio sin contexto.\nPide consejo. Crees que tus vecinos puntúan tu rendimiento sexual.","detalle":"Si pasas, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"redes_628","categorias":["redes"],"familia":"audios","humor":2,"hot":2,"perfilCastigo":"alto","texto":"{J1}, manda un audio sin contexto.\nPregunta cómo justificar una lesión por practicar {postura}.","detalle":"Si pasas, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"redes_629","categorias":["redes"],"familia":"audios","humor":1,"hot":2,"perfilCastigo":"alto","texto":"{J1}, manda un audio sin contexto.\nPide ideas para tu nuevo nombre artístico.","detalle":"Si pasas, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"redes_630","categorias":["redes"],"familia":"audios","humor":1,"hot":2,"perfilCastigo":"alto","texto":"{J1}, manda un audio sin contexto.\nPregunta si quedaría mal regalar {juguete} en un amigo invisible.","detalle":"Si pasas, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"redes_631","categorias":["redes"],"familia":"audios","humor":2,"hot":2,"perfilCastigo":"alto","texto":"{J1}, manda un audio sin contexto.\nConfiesa que acabas de descubrir un fetiche relacionado con {objeto}.","detalle":"Si pasas, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"redes_632","categorias":["redes"],"familia":"audios","humor":1,"hot":2,"perfilCastigo":"alto","texto":"{J1}, manda un audio sin contexto.\nPregunta si pagar por OnlyFans cuenta como infidelidad.","detalle":"Si pasas, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"redes_633","categorias":["redes"],"familia":"audios","humor":2,"hot":2,"perfilCastigo":"alto","texto":"{J1}, manda un audio sin contexto.\nDile que quieres vender juguetes sexuales personalizados impresos en 3D.","detalle":"Si pasas, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"redes_634","categorias":["redes"],"familia":"audios","humor":2,"hot":2,"perfilCastigo":"alto","texto":"{J1}, manda un audio sin contexto.\nPregunta si hace falta experiencia para participar en una orgía.","detalle":"Si pasas, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"redes_635","categorias":["redes"],"familia":"audios","humor":2,"hot":2,"perfilCastigo":"alto","texto":"{J1}, manda un audio sin contexto.\nDile que buscas entrenador personal para aguantar más en la cama.","detalle":"Si pasas, recibes {cantidad_castigo} {tipo_castigo}."},
+    {"id":"redes_621","categorias":["redes"],"familia":"audios","humor":1,"hot":1,"perfilCastigo":"alto","texto":"{J1}, manda un audio sin contexto.\nPregunta dónde comprar {juguete} sin cruzarte con conocidos.","detalle":"Si pasas, recibes {cantidad_castigo} {tipo_castigo}."},
+    {"id":"redes_622","categorias":["redes"],"familia":"audios","humor":2,"hot":1,"perfilCastigo":"alto","texto":"{J1}, manda un audio sin contexto.\nPide ayuda para poner precio a tu futuro OnlyFans.","detalle":"Si pasas, recibes {cantidad_castigo} {tipo_castigo}."},
+    {"id":"redes_623","categorias":["redes"],"familia":"audios","humor":1,"hot":1,"perfilCastigo":"alto","texto":"{J1}, manda un audio sin contexto.\nPregunta si tu fetiche por {fetiche} requiere terapia.","detalle":"Si pasas, recibes {cantidad_castigo} {tipo_castigo}."},
+    {"id":"redes_624","categorias":["redes"],"familia":"audios","humor":2,"hot":1,"perfilCastigo":"alto","texto":"{J1}, manda un audio sin contexto.\nDile que te ofrecen dinero por fotos de tus pies y te lo estás pensando.","detalle":"Si pasas, recibes {cantidad_castigo} {tipo_castigo}."},
+    {"id":"redes_625","categorias":["redes"],"familia":"audios","humor":1,"hot":1,"perfilCastigo":"alto","texto":"{J1}, manda un audio sin contexto.\nPregunta si el sexo puede sustituir al gimnasio.","detalle":"Si pasas, recibes {cantidad_castigo} {tipo_castigo}."},
+    {"id":"redes_626","categorias":["redes"],"familia":"audios","humor":2,"hot":1,"perfilCastigo":"alto","texto":"{J1}, manda un audio sin contexto.\nDile que has pedido {juguete} y el paquete ha llegado a casa de tus padres.","detalle":"Si pasas, recibes {cantidad_castigo} {tipo_castigo}."},
+    {"id":"redes_627","categorias":["redes"],"familia":"audios","humor":2,"hot":1,"perfilCastigo":"alto","texto":"{J1}, manda un audio sin contexto.\nPide consejo. Crees que tus vecinos puntúan tu rendimiento sexual.","detalle":"Si pasas, recibes {cantidad_castigo} {tipo_castigo}."},
+    {"id":"redes_628","categorias":["redes"],"familia":"audios","humor":2,"hot":1,"perfilCastigo":"alto","texto":"{J1}, manda un audio sin contexto.\nPregunta cómo justificar una lesión por practicar {postura}.","detalle":"Si pasas, recibes {cantidad_castigo} {tipo_castigo}."},
+    {"id":"redes_629","categorias":["redes"],"familia":"audios","humor":1,"hot":1,"perfilCastigo":"alto","texto":"{J1}, manda un audio sin contexto.\nPide ideas para tu nuevo nombre artístico.","detalle":"Si pasas, recibes {cantidad_castigo} {tipo_castigo}."},
+    {"id":"redes_630","categorias":["redes"],"familia":"audios","humor":1,"hot":1,"perfilCastigo":"alto","texto":"{J1}, manda un audio sin contexto.\nPregunta si quedaría mal regalar {juguete} en un amigo invisible.","detalle":"Si pasas, recibes {cantidad_castigo} {tipo_castigo}."},
+    {"id":"redes_631","categorias":["redes"],"familia":"audios","humor":2,"hot":1,"perfilCastigo":"alto","texto":"{J1}, manda un audio sin contexto.\nConfiesa que acabas de descubrir un fetiche relacionado con {objeto}.","detalle":"Si pasas, recibes {cantidad_castigo} {tipo_castigo}."},
+    {"id":"redes_632","categorias":["redes"],"familia":"audios","humor":1,"hot":1,"perfilCastigo":"alto","texto":"{J1}, manda un audio sin contexto.\nPregunta si pagar por OnlyFans cuenta como infidelidad.","detalle":"Si pasas, recibes {cantidad_castigo} {tipo_castigo}."},
+    {"id":"redes_633","categorias":["redes"],"familia":"audios","humor":2,"hot":1,"perfilCastigo":"alto","texto":"{J1}, manda un audio sin contexto.\nDile que quieres vender juguetes sexuales personalizados impresos en 3D.","detalle":"Si pasas, recibes {cantidad_castigo} {tipo_castigo}."},
+    {"id":"redes_634","categorias":["redes"],"familia":"audios","humor":2,"hot":1,"perfilCastigo":"alto","texto":"{J1}, manda un audio sin contexto.\nPregunta si hace falta experiencia para participar en una orgía.","detalle":"Si pasas, recibes {cantidad_castigo} {tipo_castigo}."},
+    {"id":"redes_635","categorias":["redes"],"familia":"audios","humor":2,"hot":1,"perfilCastigo":"alto","texto":"{J1}, manda un audio sin contexto.\nDile que buscas entrenador personal para aguantar más en la cama.","detalle":"Si pasas, recibes {cantidad_castigo} {tipo_castigo}."},
     {"id":"redes_636","categorias":["redes"],"familia":"audios","humor":3,"hot":1,"perfilCastigo":"alto","texto":"{J1}, manda un audio sin contexto.\nPregunta si buscar pareja en el Registro de la Propiedad es ir a por el dinero.","detalle":"Si pasas, recibes {cantidad_castigo} {tipo_castigo}."},
     {"id":"redes_637","categorias":["redes"],"familia":"audios","humor":3,"hot":1,"perfilCastigo":"alto","texto":"{J1}, manda un audio sin contexto.\nDile que te gusta alguien mucho mayor y que sus pisos ayudan.","detalle":"Si pasas, recibes {cantidad_castigo} {tipo_castigo}."},
     {"id":"redes_638","categorias":["redes"],"familia":"audios","humor":3,"hot":1,"perfilCastigo":"alto","texto":"{J1}, manda un audio sin contexto.\nPregunta si está mal usar Tinder para encontrar piso gratis.","detalle":"Si pasas, recibes {cantidad_castigo} {tipo_castigo}."},
     {"id":"redes_639","categorias":["redes"],"familia":"audios","humor":3,"hot":1,"perfilCastigo":"alto","texto":"{J1}, manda un audio sin contexto.\nDile que te planteas hacerte católico porque te gusta alguien del Opus.","detalle":"Si pasas, recibes {cantidad_castigo} {tipo_castigo}."},
     {"id":"redes_640","categorias":["redes"],"familia":"audios","humor":3,"hot":1,"perfilCastigo":"alto","texto":"{J1}, manda un audio sin contexto.\nPregunta si está mal elegir pareja según la esperanza de vida de sus padres.","detalle":"Si pasas, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"redes_641","categorias":["redes"],"familia":"audios","humor":3,"hot":2,"texto":"{J1}, manda un audio sin contexto.\nDile que has pagado un curso de Llados para rendir más en la cama.","detalle":"Si pasas, recibes {tope_numerico}."},
-    {"id":"redes_642","categorias":["redes"],"familia":"audios","humor":3,"hot":2,"texto":"{J1}, manda un audio sin contexto.\nPregunta si puedes desgravar {juguete} por trabajar desde casa.","detalle":"Si pasas, recibes {tope_numerico}."},
-    {"id":"redes_643","categorias":["redes"],"familia":"audios","humor":3,"hot":2,"texto":"{J1}, manda un audio sin contexto.\nDile que quieres abrirte un OnlyFans para pagar una multa de Hacienda.","detalle":"Si pasas, recibes {tope_numerico}."},
-    {"id":"redes_644","categorias":["redes"],"familia":"audios","humor":3,"hot":2,"texto":"{J1}, manda un audio sin contexto.\n«¿Queda mal abrir un sex shop junto a una iglesia y llamarlo “Dios mío”?»","detalle":"Si pasas, recibes {tope_numerico}."},
-    {"id":"redes_645","categorias":["redes"],"familia":"audios","humor":3,"hot":2,"texto":"{J1}, manda un audio sin contexto.\nDile que vas a vender contenido para adultos porque no te pagan las prácticas.","detalle":"Si pasas, recibes {tope_numerico}."},
+    {"id":"redes_641","categorias":["redes"],"familia":"audios","humor":3,"hot":1,"texto":"{J1}, manda un audio sin contexto.\nDile que has pagado un curso de Llados para rendir más en la cama.","detalle":"Si pasas, recibes {tope_numerico}."},
+    {"id":"redes_642","categorias":["redes"],"familia":"audios","humor":3,"hot":1,"texto":"{J1}, manda un audio sin contexto.\nPregunta si puedes desgravar {juguete} por trabajar desde casa.","detalle":"Si pasas, recibes {tope_numerico}."},
+    {"id":"redes_643","categorias":["redes"],"familia":"audios","humor":3,"hot":1,"texto":"{J1}, manda un audio sin contexto.\nDile que quieres abrirte un OnlyFans para pagar una multa de Hacienda.","detalle":"Si pasas, recibes {tope_numerico}."},
+    {"id":"redes_644","categorias":["redes"],"familia":"audios","humor":3,"hot":1,"texto":"{J1}, manda un audio sin contexto.\n«¿Queda mal abrir un sex shop junto a una iglesia y llamarlo “Dios mío”?»","detalle":"Si pasas, recibes {tope_numerico}."},
+    {"id":"redes_645","categorias":["redes"],"familia":"audios","humor":3,"hot":1,"texto":"{J1}, manda un audio sin contexto.\nDile que vas a vender contenido para adultos porque no te pagan las prácticas.","detalle":"Si pasas, recibes {tope_numerico}."},
     {"id":"redes_646","categorias":["redes"],"familia":"audios","humor":2,"hot":0,"texto":"{J1}, manda un audio sin contexto.\n{J2} te interrumpe para preguntar cuándo le devolverás {dinero}.","detalle":"Si pasas, recibes {castigo_medio}."},
     {"id":"redes_647","categorias":["redes"],"familia":"audios","humor":2,"hot":0,"minJugadores":3,"texto":"{J1}, manda un audio sin contexto.\nDi que la noche está tranquilísima. El resto monta una fiesta de fondo.","detalle":"Si pasas, recibes {castigo_medio}."},
     {"id":"redes_648","categorias":["redes"],"familia":"audios","humor":2,"hot":0,"texto":"{J1}, manda un audio sin contexto.\n{J2} te interrumpe a gritos para preguntarte dónde están sus pantalones.","detalle":"Si pasas, recibes {castigo_medio}."},
@@ -1169,7 +1175,7 @@
     {"id":"redes_812","categorias":["redes"],"familia":"inspeccion","humor":1,"hot":0,"texto":"{J1}, enseña tus últimas búsquedas de YouTube.","detalle":"Si pasas, recibes {castigo_medio}."},
     {"id":"redes_813","categorias":["redes"],"familia":"inspeccion","humor":1,"hot":0,"perfilCastigo":"alto","texto":"{J1}, busca «{busqueda_chat}» en WhatsApp y lee tu último mensaje que contenga esa expresión.","detalle":"Si pasas, recibes {cantidad_castigo} {tipo_castigo}."},
     {"id":"redes_913","categorias":["redes"],"familia":"inspeccion","humor":1,"hot":1,"perfilCastigo":"alto","texto":"{J1}, busca «{busqueda_chat_hot}» en WhatsApp y lee tu último mensaje que contenga esa expresión.","detalle":"Si pasas, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"redes_914","categorias":["redes"],"familia":"inspeccion","humor":1,"hot":2,"perfilCastigo":"alto","texto":"{J1}, busca «{busqueda_chat_muy_hot}» en WhatsApp y lee tu último mensaje que contenga esa expresión.","detalle":"Si pasas, recibes {cantidad_castigo} {tipo_castigo}."},
+    {"id":"redes_914","categorias":["redes"],"familia":"inspeccion","humor":1,"hot":1,"perfilCastigo":"alto","texto":"{J1}, busca «{busqueda_chat_muy_hot}» en WhatsApp y lee tu último mensaje que contenga esa expresión.","detalle":"Si pasas, recibes {cantidad_castigo} {tipo_castigo}."},
     {"id":"redes_814","categorias":["redes"],"familia":"inspeccion","humor":1,"hot":0,"perfilCastigo":"alto","texto":"{J1}, busca «{J2}» en WhatsApp y lee tu último mensaje que mencione ese nombre.","detalle":"Si pasas, recibes {cantidad_castigo} {tipo_castigo}."},
     {"id":"redes_815","categorias":["redes"],"familia":"inspeccion","humor":1,"hot":0,"perfilCastigo":"alto","texto":"{J1}, busca en WhatsApp una palabra que elija {J2} y lee tu último mensaje que la contenga.","detalle":"Si pasas, recibes {cantidad_castigo} {tipo_castigo}."},
     {"id":"redes_816","categorias":["redes"],"familia":"inspeccion","humor":1,"hot":0,"perfilCastigo":"alto","texto":"{J1}, enseña tus cinco chats más recientes de Instagram sin abrirlos.","detalle":"Si pasas, recibes {cantidad_castigo} {tipo_castigo}."},
@@ -1209,13 +1215,13 @@
     {"id":"accion_016","papeles":{"actor":"1","romance":"12"},"categorias":["accion"],"humor":1,"hot":0,"minJugadores":3,"texto":"{J1}, declárate a {J2} con voz de subastador. Acelera cada vez que griten «¡Más!». Aguanta {timer:10} o recibes {cantidad_castigo} {tipo_castigo}."},
     {"id":"accion_017","papeles":{"discurso":"1"},"categorias":["accion"],"humor":2,"hot":0,"texto":"{J1}, tu equipo pierde 8-0 contra un geriátrico. Motívalos en {timer:15} o recibes {cantidad_castigo} {tipo_castigo}."},
 
-    // Hot · Retos
+    // Picante · Retos
     {"id":"accion_018","papeles":{"actor":"12"},"categorias":["accion"],"humor":1,"hot":1,"texto":"{J1}, baila sexy sin mover los brazos. {J2} lo narra como una final olímpica. Quien pare antes de {timer:10} recibe {cantidad_castigo} {tipo_castigo}."},
     {"id":"accion_019","papeles":{"actor":"1"},"categorias":["accion"],"humor":2,"hot":1,"texto":"{J1}, haz un striptease sin quitarte nada. Termina en pose de funcionario en huelga o recibes {cantidad_castigo} {tipo_castigo}."},
     {"id":"accion_020","papeles":{"actor":"1"},"categorias":["accion"],"humor":1,"hot":1,"texto":"{J1}, da una clase de perreo con la seriedad de un notario. El grupo te sigue. Si te ríes en {timer:10} o pasas, recibes {cantidad_castigo} {tipo_castigo}."},
     {"id":"accion_021","papeles":{"romance":"1"},"categorias":["accion"],"humor":1,"hot":1,"texto":"{J1}, liga con un cajero automático. Pídele matrimonio y un préstamo o recibes {cantidad_castigo} {tipo_castigo}."},
 
-    // Hot · Giros de guion
+    // Picante · Giros de guion
     {"id":"accion_022","categorias":["accion"],"humor":2,"hot":1,"texto":"{J1}, inventa tu nombre de stripper. {J2}, presenta a la estrella a gritos.","duracion":1,"textoFin":"¡Era una junta de vecinos! {J1}, pide que arreglen el ascensor con tu baile más sexy o recibes {cantidad_castigo} {tipo_castigo}.","etiquetaFin":"GIRO DE GUIÓN"},
     {"id":"accion_023","categorias":["accion"],"humor":1,"hot":1,"texto":"{J1}, pon tu mirada más sexy. {J2}, bautízala.","duracion":1,"textoFin":"{J1}, ponle esa mirada a {J2} para que te devuelva la fianza. Si te ríes o pasas, recibes {cantidad_castigo} {tipo_castigo}.","etiquetaFin":"GIRO DE GUIÓN"},
     {"id":"accion_024","papeles":{"romance":"1"},"categorias":["accion"],"humor":1,"hot":1,"texto":"{J1}, suelta tu mejor frase para ligar. {J2}, nombra una parte del cuerpo.","duracion":1,"textoFin":"{J1}, repite tu frase mientras bailas {timer:10}. Mueve solo la parte que dijo {J2} o recibes {cantidad_castigo} {tipo_castigo}.","etiquetaFin":"GIRO DE GUIÓN"},
@@ -1236,34 +1242,34 @@
     {"id":"accion_035","categorias":["accion"],"humor":2,"hot":0,"minJugadores":3,"texto":"Se acusa a {J1} de hacer un calvo en la foto del DNI.","familia":"juicio","papeles":{"acusado":"1","discurso":"2","autoridad":"3"},"detalle":"{J2} defiende en {timer:15}. {J3} juzga. Condena de {cantidad_castigo} {tipo_castigo}."},
     {"id":"accion_036","categorias":["accion"],"humor":3,"hot":0,"minJugadores":3,"texto":"Se acusa a {J1} de cambiar el vino de misa por calimocho.","familia":"juicio","papeles":{"acusado":"1","discurso":"2","autoridad":"3"},"detalle":"{J2} defiende en {timer:15}. {J3} juzga. Condena de {cantidad_castigo} {tipo_castigo}."},
 
-    // Hot · Improvisación y actuación
-    {"id":"accion_037","categorias":["accion"],"humor":2,"hot":2,"texto":"{J1}, ¿qué canción te daría más vergüenza que sonara en pleno polvo? Tararea el estribillo. Quien la reconozca reparte {cantidad_castigo} {tipo_castigo}."},
+    // Picante · Improvisación y actuación
+    {"id":"accion_037","categorias":["accion"],"humor":2,"hot":1,"texto":"{J1}, ¿qué canción te daría más vergüenza que sonara en pleno polvo? Tararea el estribillo. Quien la reconozca reparte {cantidad_castigo} {tipo_castigo}."},
     {"id":"accion_038","papeles":{"actor":"1"},"categorias":["accion"],"humor":1,"hot":1,"texto":"{J1}, ¿qué es lo más ridículo que has hecho para parecer sexy? Recrea la pose. Si nadie se ríe, reparte {cantidad_castigo} {tipo_castigo}."},
-    {"id":"accion_039","papeles":{"discurso":"1"},"categorias":["accion"],"humor":3,"hot":2,"texto":"{J1}, ¿qué mentira piadosa soltarías si {situacion_hot}? Improvisa sin reírte en {timer:5} o recibes {cantidad_castigo} {tipo_castigo}."},
+    {"id":"accion_039","papeles":{"discurso":"1"},"categorias":["accion"],"humor":3,"hot":1,"texto":"{J1}, ¿qué mentira piadosa soltarías si {situacion_hot}? Improvisa sin reírte en {timer:5} o recibes {cantidad_castigo} {tipo_castigo}."},
     {"id":"accion_040","papeles":{"romance":"12"},"categorias":["accion"],"humor":1,"hot":1,"texto":"{J1}, di 3 cosas atractivas de {J2} en {timer:10}. Si le sacas una sonrisa, reparte {cantidad_castigo} {tipo_castigo}."},
     {"id":"accion_041","papeles":{"discurso":"1"},"categorias":["accion"],"humor":2,"hot":1,"texto":"{J1}, inventa la biografía de Tinder de {J2} en 7 palabras. Si {J2} la usaría, reparte {cantidad_castigo} {tipo_castigo}."},
     {"id":"accion_042","papeles":{"discurso":"1","romance":"12"},"categorias":["accion"],"humor":2,"hot":1,"texto":"{J1}, vende a {J2} una noche de pasión en {lugar_hot} como si fueras agente inmobiliario. Si cuela, reparte {cantidad_castigo} {tipo_castigo}."},
     {"id":"accion_043","papeles":{"actor":"1","romance":"12"},"categorias":["accion"],"humor":1,"hot":1,"texto":"{J1}, dile «{frase_hot}» a {J2} con {emocion}. Si se ríe, recibe {cantidad_castigo} {tipo_castigo}. Si aguanta, te toca a ti."},
     {"id":"accion_044","categorias":["accion"],"humor":3,"hot":1,"texto":"{J1}, presenta a {J2} como estrella de un espectáculo para adultos. Incluye «{apodo_hot}» o recibes {castigo_maximo}."},
-    {"id":"accion_045","papeles":{"discurso":"1"},"categorias":["accion"],"humor":2,"hot":2,"texto":"{J1}, inventa una excusa para justificar que llevas {juguete} a la oficina. {J2} hace de jefe. Si se ríe, reparte {cantidad_castigo} {tipo_castigo}."},
-    {"id":"accion_046","papeles":{"discurso":"1"},"categorias":["accion"],"humor":2,"hot":2,"texto":"{J1}, di qué profesión te pone más. Véndenos sus ventajas en la cama en {timer:5} o recibes {cantidad_castigo} {tipo_castigo}."},
+    {"id":"accion_045","papeles":{"discurso":"1"},"categorias":["accion"],"humor":2,"hot":1,"texto":"{J1}, inventa una excusa para justificar que llevas {juguete} a la oficina. {J2} hace de jefe. Si se ríe, reparte {cantidad_castigo} {tipo_castigo}."},
+    {"id":"accion_046","papeles":{"discurso":"1"},"categorias":["accion"],"humor":2,"hot":1,"texto":"{J1}, di qué profesión te pone más. Véndenos sus ventajas en la cama en {timer:5} o recibes {cantidad_castigo} {tipo_castigo}."},
     {"id":"accion_047","papeles":{"actor":"1"},"categorias":["accion"],"humor":2,"hot":1,"texto":"{J1}, lee la lista de la compra con voz de línea erótica. Incluye {comida} y {bebida} sin reírte o recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"accion_048","papeles":{"discurso":"1"},"categorias":["accion"],"humor":3,"hot":2,"texto":"{J1}, anuncia {juguete} como el regalo estrella del Día de la Madre. Si te ríes antes de decir el precio, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"accion_049","papeles":{"actor":"1"},"categorias":["accion"],"humor":1,"hot":2,"texto":"{J1}, narra {postura} como un partido. Sin gestos. Si cantas gol sin reírte, reparte {cantidad_castigo} {tipo_castigo}."},
-    {"id":"accion_050","papeles":{"discurso":"1","actor":"1"},"categorias":["accion"],"humor":3,"hot":2,"texto":"{J1}, eres {profesion_hot}. Improvisa tu buzón de voz. Di «{palabra}» en {timer:10} o recibes {castigo_maximo}."},
+    {"id":"accion_048","papeles":{"discurso":"1"},"categorias":["accion"],"humor":3,"hot":1,"texto":"{J1}, anuncia {juguete} como el regalo estrella del Día de la Madre. Si te ríes antes de decir el precio, recibes {cantidad_castigo} {tipo_castigo}."},
+    {"id":"accion_049","papeles":{"actor":"1"},"categorias":["accion"],"humor":1,"hot":1,"texto":"{J1}, narra {postura} como un partido. Sin gestos. Si cantas gol sin reírte, reparte {cantidad_castigo} {tipo_castigo}."},
+    {"id":"accion_050","papeles":{"discurso":"1","actor":"1"},"categorias":["accion"],"humor":3,"hot":1,"texto":"{J1}, eres {profesion_hot}. Improvisa tu buzón de voz. Di «{palabra}» en {timer:10} o recibes {castigo_maximo}."},
     {"id":"accion_051","papeles":{"romance":"1"},"categorias":["accion"],"humor":2,"hot":1,"texto":"{J1}, seduce a {objeto} como si fuera el amor de tu vida. Si nadie se ríe en {timer:10}, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"accion_052","papeles":{"discurso":"1","actor":"1"},"categorias":["accion"],"humor":3,"hot":2,"texto":"{J1}, eres un cura que nunca ha visto {juguete}. Da {timer:10} de educación sexual. Si sales del papel, recibes {cantidad_castigo} {tipo_castigo}."},
+    {"id":"accion_052","papeles":{"discurso":"1","actor":"1"},"categorias":["accion"],"humor":3,"hot":1,"texto":"{J1}, eres un cura que nunca ha visto {juguete}. Da {timer:10} de educación sexual. Si sales del papel, recibes {cantidad_castigo} {tipo_castigo}."},
     {"id":"accion_053","papeles":{"actor":"1","romance":"1"},"categorias":["accion"],"humor":1,"hot":1,"texto":"{J1}, canta «{cancion}» para ligar sin despertar a tus padres. Si dejas de susurrar antes de {timer:10}, recibes {castigo_maximo}."},
     {"id":"accion_054","papeles":{"actor":"1"},"categorias":["accion"],"humor":2,"hot":1,"texto":"{J1}, pide una pizza imaginaria como si fuera una proposición indecente. Cuela «extra de salsa» sin reírte y reparte {cantidad_castigo} {tipo_castigo}."},
 
-    // Hot · Giros de guion
-    {"id":"accion_055","papeles":{"discurso":"1"},"categorias":["accion"],"perfilCastigo":"bajo","humor":2,"hot":2,"texto":"{J1}, inventa un perfume y un eslogan sexy en {timer:10} o recibes {cantidad_castigo} {tipo_castigo}.","duracion":1,"textoFin":"¡Tu perfume huele {olor_hot}! {J1}, repite el eslogan con cara de placer. Si haces una mueca, recibes {cantidad_castigo} {tipo_castigo}.","etiquetaFin":"GIRO DE GUIÓN"},
-    {"id":"accion_056","categorias":["accion"],"perfilCastigo":"bajo","humor":2,"hot":2,"texto":"{J1}, tienes {timer:5} para elegir una canción de cama o recibes {cantidad_castigo} {tipo_castigo}.","duracion":1,"textoFin":"¡Se quejan los vecinos! {J1}, canta {timer:5} de tu canción imitando {sonido_hot} o recibes {cantidad_castigo} {tipo_castigo}.","etiquetaFin":"GIRO DE GUIÓN"},
-    {"id":"accion_057","papeles":{"discurso":"1"},"categorias":["accion"],"perfilCastigo":"bajo","humor":1,"hot":2,"texto":"{J1}, inventa un récord mundial en {postura} en {timer:5} o recibes {cantidad_castigo} {tipo_castigo}.","duracion":1,"textoFin":"¡Positivo en dopaje! {J1}, defiende tu récord en rueda de prensa. Si te ríes, recibes {cantidad_castigo} {tipo_castigo}.","etiquetaFin":"GIRO DE GUIÓN"},
-    {"id":"accion_058","categorias":["accion"],"perfilCastigo":"bajo","humor":2,"hot":2,"texto":"{J1} y {J2}, bautizad vuestro hotel del amor en {timer:10} o recibís {cantidad_castigo} {tipo_castigo} cada uno.","duracion":1,"textoFin":"Primera reseña. {J1}, quéjate de {sonido_hot}. {J2}, véndelo como extra de lujo. Quien se ría recibe {cantidad_castigo} {tipo_castigo}.","etiquetaFin":"GIRO DE GUIÓN"},
+    // Picante · Giros de guion
+    {"id":"accion_055","papeles":{"discurso":"1"},"categorias":["accion"],"perfilCastigo":"bajo","humor":2,"hot":1,"texto":"{J1}, inventa un perfume y un eslogan sexy en {timer:10} o recibes {cantidad_castigo} {tipo_castigo}.","duracion":1,"textoFin":"¡Tu perfume huele {olor_hot}! {J1}, repite el eslogan con cara de placer. Si haces una mueca, recibes {cantidad_castigo} {tipo_castigo}.","etiquetaFin":"GIRO DE GUIÓN"},
+    {"id":"accion_056","categorias":["accion"],"perfilCastigo":"bajo","humor":2,"hot":1,"texto":"{J1}, tienes {timer:5} para elegir una canción de cama o recibes {cantidad_castigo} {tipo_castigo}.","duracion":1,"textoFin":"¡Se quejan los vecinos! {J1}, canta {timer:5} de tu canción imitando {sonido_hot} o recibes {cantidad_castigo} {tipo_castigo}.","etiquetaFin":"GIRO DE GUIÓN"},
+    {"id":"accion_057","papeles":{"discurso":"1"},"categorias":["accion"],"perfilCastigo":"bajo","humor":1,"hot":1,"texto":"{J1}, inventa un récord mundial en {postura} en {timer:5} o recibes {cantidad_castigo} {tipo_castigo}.","duracion":1,"textoFin":"¡Positivo en dopaje! {J1}, defiende tu récord en rueda de prensa. Si te ríes, recibes {cantidad_castigo} {tipo_castigo}.","etiquetaFin":"GIRO DE GUIÓN"},
+    {"id":"accion_058","categorias":["accion"],"perfilCastigo":"bajo","humor":2,"hot":1,"texto":"{J1} y {J2}, bautizad vuestro hotel del amor en {timer:10} o recibís {cantidad_castigo} {tipo_castigo} cada uno.","duracion":1,"textoFin":"Primera reseña. {J1}, quéjate de {sonido_hot}. {J2}, véndelo como extra de lujo. Quien se ría recibe {cantidad_castigo} {tipo_castigo}.","etiquetaFin":"GIRO DE GUIÓN"},
 
-    // Hot · Reto individual
-    {"id":"accion_059","categorias":["accion"],"humor":3,"hot":2,"texto":"{J1}, quítate una prenda sin enseñar la ropa interior. Si pasas, recibes {cantidad_castigo} {tipo_castigo}."},
+    // Picante · Reto individual
+    {"id":"accion_059","categorias":["accion"],"humor":3,"hot":1,"texto":"{J1}, quítate una prenda sin enseñar la ropa interior. Si pasas, recibes {cantidad_castigo} {tipo_castigo}."},
 
     // El juicio
     {"id":"accion_060","categorias":["accion"],"humor":1,"hot":0,"familia":"juicio","papeles":{"acusado":"1","discurso":"2","autoridad":"3"},"minJugadores":3,"texto":"Se acusa a {J1} de colarse en la cola del súper con un carro lleno de sandías.","detalle":"{J2} defiende en {timer:15}. {J3} juzga. Condena de {cantidad_castigo} {tipo_castigo}."},
@@ -1377,10 +1383,10 @@
     {"id":"tabu_054","categorias":["tabu"],"humor":1,"hot":0,"texto":"{J1}, da pistas con {emocion}.","pista":"Saludo equivocado\nmano · adiós · confusión · calle · vergüenza"},
 
     // Tabú clásico
-    {"id":"tabu_055","categorias":["tabu"],"humor":3,"hot":2,"texto":"{J1}, haz que adivinen la palabra.","pista":"Un gatillazo\nerección · cama · duro · sexo · pene"},
-    {"id":"tabu_056","categorias":["tabu"],"humor":3,"hot":2,"texto":"{J1}, haz que adivinen la palabra.","pista":"Fingir un orgasmo\nplacer · gemir · acabar · sexo · teatro"},
-    {"id":"tabu_057","categorias":["tabu"],"humor":2,"hot":2,"texto":"{J1}, haz que adivinen la palabra.","pista":"Condón roto\npreservativo · látex · embarazo · sexo · susto"},
-    {"id":"tabu_058","categorias":["tabu"],"humor":3,"hot":2,"texto":"{J1}, haz que adivinen la palabra.","pista":"Polvo de reconciliación\npelea · sexo · pareja · cama · perdón"},
+    {"id":"tabu_055","categorias":["tabu"],"humor":3,"hot":1,"texto":"{J1}, haz que adivinen la palabra.","pista":"Un gatillazo\nerección · cama · duro · sexo · pene"},
+    {"id":"tabu_056","categorias":["tabu"],"humor":3,"hot":1,"texto":"{J1}, haz que adivinen la palabra.","pista":"Fingir un orgasmo\nplacer · gemir · acabar · sexo · teatro"},
+    {"id":"tabu_057","categorias":["tabu"],"humor":2,"hot":1,"texto":"{J1}, haz que adivinen la palabra.","pista":"Condón roto\npreservativo · látex · embarazo · sexo · susto"},
+    {"id":"tabu_058","categorias":["tabu"],"humor":3,"hot":1,"texto":"{J1}, haz que adivinen la palabra.","pista":"Polvo de reconciliación\npelea · sexo · pareja · cama · perdón"},
     {"id":"tabu_059","categorias":["tabu"],"humor":2,"hot":1,"texto":"{J1}, haz que adivinen la palabra.","pista":"Tapar un chupetón\ncuello · morado · beso · maquillaje · marca"},
     {"id":"tabu_060","categorias":["tabu"],"humor":2,"hot":1,"texto":"{J1}, haz que adivinen la palabra.","pista":"Decir otro nombre en la cama\nex · sexo · pareja · equivocarse · gritar"},
     {"id":"tabu_061","categorias":["tabu"],"humor":2,"hot":0,"texto":"{J1}, haz que adivinen la palabra.","pista":"Calvo\npelo · cabeza · brillante · champú · peluquería"},
@@ -1424,10 +1430,10 @@
     {"id":"tabu_095","categorias":["tabu"],"humor":1,"hot":0,"texto":"{J1}, da pistas con {emocion}.","pista":"Multazo\npolicía · pagar · coche · dinero · velocidad"},
     {"id":"tabu_096","categorias":["tabu"],"humor":1,"hot":0,"texto":"{J1}, da pistas con {emocion}.","pista":"Calambre\ndolor · pierna · músculo · deporte · estirar"},
 
-    // Hot · Tabú clásico
-    {"id":"tabu_097","categorias":["tabu"],"humor":1,"hot":2,"texto":"{J1}, haz que adivinen la palabra.","pista":"Satisfyer\njuguete · vibrador · succionador · placer · clítoris"},
+    // Picante · Tabú clásico
+    {"id":"tabu_097","categorias":["tabu"],"humor":1,"hot":1,"texto":"{J1}, haz que adivinen la palabra.","pista":"Satisfyer\njuguete · vibrador · succionador · placer · clítoris"},
     {"id":"tabu_098","categorias":["tabu"],"humor":2,"hot":1,"texto":"{J1}, haz que adivinen la palabra.","pista":"Striptease\nropa · quitar · bailar · desnudo · escenario"},
-    {"id":"tabu_099","categorias":["tabu"],"humor":3,"hot":2,"texto":"{J1}, haz que adivinen la palabra.","pista":"Beso negro\nculo · boca · lengua · lamer · sexo"},
+    {"id":"tabu_099","categorias":["tabu"],"humor":3,"hot":1,"texto":"{J1}, haz que adivinen la palabra.","pista":"Beso negro\nculo · boca · lengua · lamer · sexo"},
     {"id":"tabu_100","categorias":["tabu"],"humor":1,"hot":1,"texto":"{J1}, haz que adivinen la palabra.","pista":"Esposas\npolicía · muñecas · metal · detener · manos"},
 
     // Tabú · Cancelable
@@ -1463,12 +1469,12 @@
     {"id":"duelo_010","papeles":{"rivales":"12","discurso":"12","objetivo":"3","hater":"12"},"categorias":["duelo"],"humor":2,"hot":0,"minJugadores":3,"texto":"{J1} y {J2}, inventad un titular falso sobre {J3}. El resto vota el más creíble. Quien pierda recibe {cantidad_castigo} {tipo_castigo}."},
     {"id":"duelo_011","papeles":{"rivales":"12","discurso":"12"},"categorias":["duelo"],"humor":3,"hot":0,"minJugadores":3,"texto":"{J1} y {J2}, prometed una burrada para ganar la alcaldía de {ciudad}. El grupo vota. Quien pierda recibe {cantidad_castigo} {tipo_castigo}."},
 
-    // Hot · Por turnos
-    {"id":"duelo_012","papeles":{"rivales":"12"},"categorias":["duelo"],"humor":3,"hot":2,"texto":"{J1} contra {J2}. Por turnos, sinónimos de pene. Quien repita o tarde más de 3 s recibe {cantidad_castigo} {tipo_castigo}."},
-    {"id":"duelo_013","papeles":{"rivales":"12"},"categorias":["duelo"],"humor":1,"hot":2,"texto":"{J1} contra {J2}. Por turnos, cosas que jamás diríais durante el sexo. Quien repita o tarde más de 3 s recibe {cantidad_castigo} {tipo_castigo}."},
-    {"id":"duelo_014","papeles":{"rivales":"12"},"categorias":["duelo"],"humor":3,"hot":2,"texto":"{J1} contra {J2}. Por turnos, sitios donde echar un polvo. Quien repita o tarde más de 3 s recibe {cantidad_castigo} {tipo_castigo}."},
-    {"id":"duelo_015","papeles":{"rivales":"12"},"categorias":["duelo"],"humor":3,"hot":2,"texto":"{J1} contra {J2}. Por turnos, inventad títulos porno para una parodia de {famoso}. Quien repita o tarde más de 6 s recibe {cantidad_castigo} {tipo_castigo}."},
-    {"id":"duelo_016","papeles":{"rivales":"12"},"categorias":["duelo"],"humor":3,"hot":2,"texto":"{J1} contra {J2}. Por turnos, motivos para fingir un orgasmo. Quien repita o tarde más de 3 s recibe {cantidad_castigo} {tipo_castigo}."},
+    // Picante · Por turnos
+    {"id":"duelo_012","papeles":{"rivales":"12"},"categorias":["duelo"],"humor":3,"hot":1,"texto":"{J1} contra {J2}. Por turnos, sinónimos de pene. Quien repita o tarde más de 3 s recibe {cantidad_castigo} {tipo_castigo}."},
+    {"id":"duelo_013","papeles":{"rivales":"12"},"categorias":["duelo"],"humor":1,"hot":1,"texto":"{J1} contra {J2}. Por turnos, cosas que jamás diríais durante el sexo. Quien repita o tarde más de 3 s recibe {cantidad_castigo} {tipo_castigo}."},
+    {"id":"duelo_014","papeles":{"rivales":"12"},"categorias":["duelo"],"humor":3,"hot":1,"texto":"{J1} contra {J2}. Por turnos, sitios donde echar un polvo. Quien repita o tarde más de 3 s recibe {cantidad_castigo} {tipo_castigo}."},
+    {"id":"duelo_015","papeles":{"rivales":"12"},"categorias":["duelo"],"humor":3,"hot":1,"texto":"{J1} contra {J2}. Por turnos, inventad títulos porno para una parodia de {famoso}. Quien repita o tarde más de 6 s recibe {cantidad_castigo} {tipo_castigo}."},
+    {"id":"duelo_016","papeles":{"rivales":"12"},"categorias":["duelo"],"humor":3,"hot":1,"texto":"{J1} contra {J2}. Por turnos, motivos para fingir un orgasmo. Quien repita o tarde más de 3 s recibe {cantidad_castigo} {tipo_castigo}."},
 
     // La peor excusa
     {"id":"duelo_017","papeles":{"rivales":"12","acusado":"12","discurso":"12"},"categorias":["duelo"],"humor":2,"hot":0,"texto":"Pillan a {J1} y {J2} en {lugar} con {objeto}. Tenéis {timer:10} cada uno para culpar al otro. {J3} decide quién recibe {cantidad_castigo} {tipo_castigo} por la peor excusa.","minJugadores":3},
@@ -1487,9 +1493,9 @@
     {"id":"duelo_028","categorias":["duelo"],"humor":1,"hot":0,"minJugadores":2,"texto":"{J1} y {J2}, a la de tres.\n¿Qué salsa le echaríais a una cucaracha frita?","familia":"sincronizados","detalle":"Si coincidís, repartid {cantidad_castigo} {tipo_castigo}. Si no, os toca a los dos."},
     {"id":"duelo_029","categorias":["duelo"],"humor":3,"hot":0,"minJugadores":2,"texto":"{J1} y {J2}, a la de tres.\n¿Qué objeto de un hotel robaríais si os cupiera en la maleta?","familia":"sincronizados","detalle":"Si coincidís, repartid {cantidad_castigo} {tipo_castigo}. Si no, os toca a los dos."},
 
-    // Hot · Retos en pareja
+    // Picante · Retos en pareja
     {"id":"duelo_030","categorias":["duelo"],"humor":2,"hot":1,"texto":"{J1} y {J2}, soltad a la vez vuestro mejor nombre artístico de stripper. Quien se ría recibe {cantidad_castigo} {tipo_castigo}."},
-    {"id":"duelo_031","categorias":["duelo"],"humor":1,"hot":2,"texto":"{J1} y {J2}, ¿qué emoji usa {J2} para pedir sexo? Decidlo a la vez. Si coincidís, cada uno elige quién recibe {cantidad_castigo} {tipo_castigo}."},
+    {"id":"duelo_031","categorias":["duelo"],"humor":1,"hot":1,"texto":"{J1} y {J2}, ¿qué emoji usa {J2} para pedir sexo? Decidlo a la vez. Si coincidís, cada uno elige quién recibe {cantidad_castigo} {tipo_castigo}."},
     {"id":"duelo_032","papeles":{"romance":"12","actor":"12"},"categorias":["duelo"],"humor":1,"hot":1,"texto":"{J1}, rompe con {J2} porque te has enamorado de {objeto}. {J2}, intenta recuperarle. Quien se ría antes recibe {cantidad_castigo} {tipo_castigo}."},
     {"id":"duelo_033","papeles":{"actor":"12"},"categorias":["duelo"],"humor":2,"hot":1,"texto":"{J1} y {J2}, discutid en susurros durante {timer:10}. ¿Quién rompió la cama? Quien suba la voz recibe {cantidad_castigo} {tipo_castigo}."},
 
@@ -1875,7 +1881,7 @@
 
     // ── 19 · BOMBA [bomba] ──
     {"humor":1,"hot":0,"minJugadores":3,"perfilCastigo":"alto","juego":"bomba","texto":"¡Redada en {lugar}! Sitios donde esconder {objeto}.\nEmpieza {J1}.","id":"especial_075","categorias":["bomba"]},
-    {"id":"especial_021","categorias":["bomba"],"perfilCastigo":"alto","humor":3,"hot":2,"juego":"bomba","minJugadores":3,"texto":"Excusas para no usar preservativo.\nEmpieza {J1}."},
+    {"id":"especial_021","categorias":["bomba"],"perfilCastigo":"alto","humor":3,"hot":1,"juego":"bomba","minJugadores":3,"texto":"Excusas para no usar preservativo.\nEmpieza {J1}."},
     {"id":"especial_022","categorias":["bomba"],"perfilCastigo":"alto","humor":3,"hot":0,"juego":"bomba","minJugadores":3,"texto":"Cosas que puedes robar en un hospital.\nEmpieza {J1}."},
     {"id":"especial_023","categorias":["bomba"],"perfilCastigo":"alto","humor":2,"hot":0,"juego":"bomba","minJugadores":3,"texto":"Famosos que huelen mal.\nEmpieza {J1}."},
     {"id":"especial_024","categorias":["bomba"],"perfilCastigo":"alto","humor":4,"hot":0,"juego":"bomba","minJugadores":3,"texto":"Sitios donde esconder un cadáver.\nEmpieza {J1}."},
@@ -1886,9 +1892,9 @@
     {"id":"especial_030","categorias":["bomba"],"perfilCastigo":"alto","humor":2,"hot":0,"juego":"bomba","minJugadores":3,"texto":"Frases de borracho.\nEmpieza {J1}."},
     {"id":"especial_031","categorias":["bomba"],"perfilCastigo":"alto","humor":3,"hot":0,"juego":"bomba","minJugadores":3,"texto":"Personas que no deberían reproducirse.\nEmpieza {J1}."},
     {"id":"especial_032","categorias":["bomba"],"perfilCastigo":"alto","humor":1,"hot":1,"juego":"bomba","minJugadores":3,"texto":"Profesiones que te ponen.\nEmpieza {J1}."},
-    {"id":"especial_033","categorias":["bomba"],"perfilCastigo":"alto","humor":3,"hot":2,"juego":"bomba","minJugadores":3,"texto":"Cosas que puedes meterte por el culo.\nEmpieza {J1}."},
-    {"id":"especial_034","categorias":["bomba"],"perfilCastigo":"alto","humor":3,"hot":2,"juego":"bomba","minJugadores":3,"texto":"Frases que cortarían el rollo en pleno sexo.\nEmpieza {J1}."},
-    {"id":"especial_035","categorias":["bomba"],"perfilCastigo":"alto","humor":1,"hot":2,"juego":"bomba","minJugadores":3,"texto":"Fetiches.\nEmpieza {J1}."},
+    {"id":"especial_033","categorias":["bomba"],"perfilCastigo":"alto","humor":3,"hot":1,"juego":"bomba","minJugadores":3,"texto":"Cosas que puedes meterte por el culo.\nEmpieza {J1}."},
+    {"id":"especial_034","categorias":["bomba"],"perfilCastigo":"alto","humor":3,"hot":1,"juego":"bomba","minJugadores":3,"texto":"Frases que cortarían el rollo en pleno sexo.\nEmpieza {J1}."},
+    {"id":"especial_035","categorias":["bomba"],"perfilCastigo":"alto","humor":1,"hot":1,"juego":"bomba","minJugadores":3,"texto":"Fetiches.\nEmpieza {J1}."},
     {"id":"especial_036","categorias":["bomba"],"perfilCastigo":"alto","humor":3,"hot":1,"juego":"bomba","minJugadores":3,"texto":"Nombres para un puticlub.\nEmpieza {J1}."},
     {"id":"especial_037","categorias":["bomba"],"perfilCastigo":"alto","humor":2,"hot":0,"juego":"bomba","minJugadores":3,"texto":"Cosas que no quieres encontrar en un kebab.\nEmpieza {J1}."},
     {"id":"especial_038","categorias":["bomba"],"perfilCastigo":"alto","humor":1,"hot":0,"juego":"bomba","minJugadores":3,"texto":"Motivos para que te expulsen del Mercadona.\nEmpieza {J1}."},
@@ -1911,8 +1917,8 @@
     {"id":"especial_057","categorias":["bomba"],"perfilCastigo":"alto","humor":2,"hot":1,"juego":"bomba","minJugadores":3,"texto":"Frases de alguien desesperado por ligar.\nEmpieza {J1}."},
     {"id":"especial_058","categorias":["bomba"],"perfilCastigo":"alto","humor":2,"hot":1,"juego":"bomba","minJugadores":3,"texto":"Motivos para bloquear a alguien después de una cita.\nEmpieza {J1}."},
     {"id":"especial_059","categorias":["bomba"],"perfilCastigo":"alto","humor":1,"hot":1,"juego":"bomba","minJugadores":3,"texto":"Famosos que te llevarías a una cita.\nEmpieza {J1}."},
-    {"id":"especial_060","categorias":["bomba"],"perfilCastigo":"alto","humor":1,"hot":2,"juego":"bomba","minJugadores":3,"texto":"Cosas que resultan inexplicablemente sexis.\nEmpieza {J1}."},
-    {"id":"especial_061","categorias":["bomba"],"perfilCastigo":"alto","humor":3,"hot":2,"juego":"bomba","minJugadores":3,"texto":"Frases que servirían tanto en la cama como en una entrevista de trabajo.\nEmpieza {J1}."},
+    {"id":"especial_060","categorias":["bomba"],"perfilCastigo":"alto","humor":1,"hot":1,"juego":"bomba","minJugadores":3,"texto":"Cosas que resultan inexplicablemente sexis.\nEmpieza {J1}."},
+    {"id":"especial_061","categorias":["bomba"],"perfilCastigo":"alto","humor":3,"hot":1,"juego":"bomba","minJugadores":3,"texto":"Frases que servirían tanto en la cama como en una entrevista de trabajo.\nEmpieza {J1}."},
     {"id":"especial_062","categorias":["bomba"],"perfilCastigo":"alto","humor":4,"hot":0,"juego":"bomba","minJugadores":3,"texto":"Frases de un nieto al descubrir que su abuela ha dejado todo a una ONG.\nEmpieza {J1}."},
     {"id":"especial_063","categorias":["bomba"],"perfilCastigo":"alto","humor":4,"hot":0,"juego":"bomba","minJugadores":3,"texto":"Nombres para un reality show ambientado en el Vaticano.\nEmpieza {J1}."},
 
@@ -1941,9 +1947,9 @@
   // Peso relativo en sorteos ordinarios. Si se omite, vale 1.
   // 3. CONFIGURACIÓN DE CATEGORÍAS. Para añadir preguntas no hace falta editar esta sección.
   "categorias": {
-    "basica": {
-      "nombre": "Básica",
-      "color": "#D0FA54"
+    "mas_probable": {
+      "nombre": "Más probable",
+      "color": "#FFE14E"
     },
     "accion": {
       "nombre": "Acción",

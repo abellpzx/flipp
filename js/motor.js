@@ -1,7 +1,7 @@
 import { crearMemoria } from "./memoria.js";
 import { crearSelector } from "./selector.js";
 import { crearVariables } from "./variables.js";
-import { nivelHumor, nivelesHot, prepararListas, opcionesHumor } from "./humor.js";
+import { nivelHumor, nivelesHot, normalizarPicante, prepararListas, opcionesHumor } from "./humor.js";
 import { nivelCastigo, nivelEnTurno, rangoCastigo, unidadCastigo, formatoCastigo, castigoPersonalizado } from "./castigos.js";
 import { equilibrio, elegirJugador, importesTraidor } from "./equilibrado.js";
 import { maxJugadores } from "./jugadores.js";
@@ -49,8 +49,8 @@ export function crearMotor(DATA, selector, archivo, capturar) {
     }
     const pesosHumor = nivelHumor(configuracion.humor).pesos;
     const limite = pesosHumor.length;
-    const hot = Math.max(0,nivelesHot.findIndex(n => n.id === configuracion.hot));
-    const pesosHot = nivelesHot[hot].pesos;
+    const hot = normalizarPicante(configuracion.hot);
+    const pesosHot = hot && configuracion.modo==="picante" ? [20,80] : nivelesHot[hot].pesos;
     historial.iniciar(memoriaGuardada);
     listas = prepararListas(DATA.variables ?? {},limite);
     variables = crearVariables(listas,historial);
@@ -553,9 +553,10 @@ export function crearMotor(DATA, selector, archivo, capturar) {
       const v = grupos.get(id);
       if (!v) continue;
       if (!estado.memoria) historial.importar(usadas,anterior);
-      for (const [h,ids,hot=0] of filas) {
-        const n = v.niveles.find(n=>n.humor===h && n.hot===hot);
-        if (!n) continue;
+      // Al unir Hot y Muy Hot, conservar las dos colas antes de añadir cartas nuevas.
+      for (const n of v.niveles) {
+        const ids = filas.filter(([h,,hot])=>h===n.humor && normalizarPicante(hot)===n.hot)
+          .flatMap(([,pendientes])=>pendientes);
         const porId = new Map(n.cartas.map(o=>[o.carta.id,o]));
         if (porId.has(anterior)) v.ultima = porId.get(anterior).carta;
         n.pendientes = ids.map(i=>porId.get(i)).filter(Boolean);

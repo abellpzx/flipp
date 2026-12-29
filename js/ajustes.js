@@ -1,10 +1,11 @@
 import { $, crear, fondos, rutaSimbolo, abrirDialogo, animar, pulso } from "./interfaz.js";
 import { tiposCastigo } from "./storage.js";
-import { nivelesHumor, nivelesHot, hotDisponible } from "./humor.js";
+import { nivelesHumor } from "./humor.js";
+import { prepararModos } from "./carrusel.js";
 import { nivelesCastigo, turnosPorNivel, limitesCastigo, palabraCastigo, sugerirPlural, castigoPersonalizado } from "./castigos.js";
 
 const descripcion = {
-  basica:"Preguntas y situaciones para conocer mejor al grupo.",
+  mas_probable:"A la de tres, señalad a quien creáis que lo haría. Si hay empate, pierden todos los más votados.",
   yo_nunca:"Descubrid quién ha vivido cada experiencia.",
   dilema:"Votad con el pulgar arriba o abajo y adivinad qué elegirían los demás.",
   redes:"Retos sobre mensajes, perfiles y redes sociales.",
@@ -30,7 +31,7 @@ const descripcion = {
 };
 
 const ejemplos = {
-  basica:"Anuncia tu vida con voz de tráiler y ponle título.",
+  mas_probable:"¿Quién es más probable que se duerma en la discoteca al lado del altavoz?",
   yo_nunca:"Yo nunca he fingido estar dormido para evitar una conversación.",
   dilema:"¿Aceptarías no volver a viajar a cambio de una casa?",
   redes:"Recrea tu última foto de perfil.",
@@ -61,11 +62,6 @@ const humor = {
   sin_filtro:"Humor negro y bromas sobre temas sensibles.",
   cancelable:"El límite está en el Código Penal."
 };
-const hot = {
-  no:"Se excluyen las cartas y variantes Hot.",
-  hot:"Preguntas íntimas y situaciones sugerentes.",
-  muy_hot:"El preservativo se vende por separado."
-};
 
 export function prepararAjustes(DATA,{ajustes,disponibles,guardar,jugadores},mensaje,borrarHistorial) {
   const confirmar = $("confirmarHistorial");
@@ -79,6 +75,7 @@ export function prepararAjustes(DATA,{ajustes,disponibles,guardar,jugadores},men
   };
   const personalizado = $("personalizado");
   const progresivo = $("progresivo");
+  const picante = $("modoPicante");
   const singular = $("singular"), plural = $("plural");
   function validarAjustes() {
     const activo = formulario.elements.tipo_castigo.value === "personalizado";
@@ -174,12 +171,12 @@ export function prepararAjustes(DATA,{ajustes,disponibles,guardar,jugadores},men
     const buscar = (lista,valor) => lista.find(o => o.id === valor);
     const intensidad = buscar(intensidades,ajustes.cantidad_castigo);
     const humor = buscar(nivelesHumor,ajustes.humor);
-    const hot = buscar(nivelesHot,ajustes.hot);
     const linea = $("resumen");
-    linea.replaceChildren(...[intensidad,humor,hot].map(o => crear("span","",o.icono)));
+    linea.replaceChildren(...[intensidad,humor].map(o => crear("span","",o.icono)));
+    if (ajustes.hot) linea.append(crear("span","","🌶️"));
     if (ajustes.progresivo) linea.firstChild.prepend("↗ ");
     const nombre = ajustes.progresivo ? "Progresivo hasta " + intensidad.nombre : intensidad.nombre;
-    linea.setAttribute("aria-label",["Personalizar partida",nombre,humor.nombre,hot.id === "no" ? "Sin Hot" : hot.nombre].join(", "));
+    linea.setAttribute("aria-label",["Personalizar partida",nombre,humor.nombre,ajustes.hot ? "Modo Picante activado" : "Modo Picante desactivado"].join(", "));
   }
 
   const formulario = $("personalizar");
@@ -187,6 +184,14 @@ export function prepararAjustes(DATA,{ajustes,disponibles,guardar,jugadores},men
   const pestanas = [$("tabFlipp"),$("tabPropios")];
   const gruposVisibles = [];
   const esPropio = id => !!DATA.categorias[id]?.personalizada;
+  const carrusel = prepararModos({datos:DATA,disponibles,seleccion,picante,actualizarCategorias,
+    verMazos() {
+      const tab=pestanas[seleccion.size && [...seleccion].every(esPropio) ? 1 : 0];
+      cambiarPestana(tab);
+      tab.focus({preventScroll:true});
+      $("tituloCategorias").scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth"});
+    }
+  });
   function visibles() {
     return disponibles.filter(id => esPropio(id) === $("mazosFlipp").hidden);
   }
@@ -197,6 +202,7 @@ export function prepararAjustes(DATA,{ajustes,disponibles,guardar,jugadores},men
     actualizarCategorias();
   }
   function actualizarCategorias() {
+    carrusel.comprobar();
     for (const boton of $("listaCategorias").querySelectorAll(".categoria[data-categoria]")) {
       boton.setAttribute("aria-pressed",String(seleccion.has(boton.dataset.categoria)));
     }
@@ -235,12 +241,13 @@ export function prepararAjustes(DATA,{ajustes,disponibles,guardar,jugadores},men
       };
     }
     const grupos = [
-      ["Clásicas","basica","yo_nunca","dilema","redes"],
-      ["Retos y juegos","accion","mimica","tabu","lectura_labios","quien_soy","duelo"],
+      ["Clásicas","mas_probable","yo_nunca","dilema","quien_soy"],
+      ["Retos","accion","caos","redes","roast"],
+      ["Juegos","mimica","tabu","lectura_labios","duelo"],
       ["Efectos","virus","regla_global"],
       ["Cultura y trivial","cultura_general","cultura_musica","cultura_cine","cultura_deportes"],
-      ["Especial","caos","roast","bomba","castigo_maximo"],
-      ["Extensiones","casino","arcade","traicion"],
+      ["Especial","bomba","castigo_maximo"],
+      ["Extensiones","casino","fiestas_pueblo","tentacion","arcade","traicion"],
     ];
     for (const [titulo,...ids] of grupos) {
       const grupo = crear("section","grupo");
@@ -255,7 +262,10 @@ export function prepararAjustes(DATA,{ajustes,disponibles,guardar,jugadores},men
       gruposVisibles.push({boton,ids:activos});
       encabezado.append(boton);
       grupo.append(encabezado,lista);
-      for (const id of activos) lista.append(botonCategoria(id,titulo==="Extensiones"));
+      for (const id of ids) {
+        if (activos.includes(id)) lista.append(botonCategoria(id,titulo==="Extensiones"));
+        else if (avances[id]) lista.append(botonAvance(id));
+      }
       $("mazosFlipp").append(grupo);
     }
     if (!DATA.editor) $("mazosPropios").append(crear("p","explicacion","El editor de mazos no está disponible en este dispositivo."));
@@ -266,7 +276,7 @@ export function prepararAjustes(DATA,{ajustes,disponibles,guardar,jugadores},men
         intensidad:intensidades[$("cantidadCastigo").querySelector("input").value],
         progresivo:progresivo.checked,
         humor:1 + Number($("humor").querySelector("input").value),
-        hot:Number($("hot").querySelector("input").value)
+        hot:Number(picante.checked)
       })});
     $("btnTodas").onclick = () => alternar(visibles());
     const ayuda = crear("li");
@@ -290,10 +300,61 @@ export function prepararAjustes(DATA,{ajustes,disponibles,guardar,jugadores},men
     $("descripciones").scrollTop = 0;
   }
 
+  const avances = {
+    fiestas_pueblo:{
+      nombre:"Fiestas de Pueblo",color:"#FFCF59",iconos:["trompeta","coheteFiesta"],
+      descripcion:"Pregones, charangas y piques entre peñas.",
+      estilos:["Verbena","La plaza","Charanga"],prefijo:"F",
+      jugador:"Ana",texto:"da el pregón sin decir «viva»."
+    },
+    tentacion:{
+      nombre:"Tentación",color:"#FF77AC",iconos:["cerezas","labios"],
+      descripcion:"Confesiones, citas y secretos del grupo.",
+      estilos:["Cereza","Neón","Terciopelo"],prefijo:"T",
+      jugador:"Álex",texto:"¿qué mensaje borrarías antes de una cita?"
+    }
+  };
+
+  function botonAvance(id) {
+    const avance = avances[id];
+    const boton = crear("button","categoria extension avance");
+    boton.type = "button";
+    boton.style.setProperty("--color",avance.color);
+    boton.setAttribute("aria-haspopup","dialog");
+    boton.setAttribute("aria-controls","avanceMazo");
+    const nombre = crear("span","",avance.nombre);
+    nombre.append(crear("small","",avance.descripcion));
+    const fondo = iconoCategoria(id,1);
+    fondo.classList.add("fondoMazo");
+    boton.append(iconoCategoria(id),nombre,fondo,crear("strong","","Vista previa ›"));
+    boton.onclick = () => {
+      $("tituloAvance").textContent = avance.nombre;
+      const lista = $("disenosMazo");
+      lista.replaceChildren();
+      avance.estilos.forEach((estilo,i)=>{
+        const codigo = avance.prefijo+(i+1);
+        const carta = crear("div","muestraExtension "+codigo);
+        carta.setAttribute("aria-hidden","true");
+        const texto = crear("p");
+        texto.append(crear("mark","",avance.jugador),", "+avance.texto);
+        const inferior = crear("div","fila");
+        inferior.append(crear("b","","←"),crear("b","","Siguiente →"));
+        const adorno = codigo==="F3" ? iconoCategoria("cultura_musica") : iconoCategoria(id,1);
+        carta.append(iconoCategoria(id),adorno,crear("i"),crear("b","","flipp."),texto,inferior);
+        const figura = crear("figure");
+        figura.append(crear("figcaption","",codigo+" · "+estilo),carta);
+        lista.append(figura);
+      });
+      abrirDialogo($("avanceMazo"));
+      lista.scrollTop = 0;
+    };
+    return boton;
+  }
+
   function iconoCategoria(id,indice=0) {
     const dibujo = document.createElementNS("http://www.w3.org/2000/svg","svg");
     const uso = document.createElementNS(dibujo.namespaceURI,"use");
-    const signo = fondos[id][indice];
+    const signo = (fondos[id] ?? avances[id].iconos)[indice];
     uso.setAttribute("href",rutaSimbolo(signo));
     dibujo.setAttribute("aria-hidden","true");
     dibujo.append(uso);
@@ -369,6 +430,8 @@ export function prepararAjustes(DATA,{ajustes,disponibles,guardar,jugadores},men
     seleccion.clear();
     ajustes.categorias.forEach(id => seleccion.add(id));
     progresivo.checked = ajustes.progresivo;
+    picante.checked = !!ajustes.hot;
+    carrusel.cargar(ajustes);
     escalas.forEach(e => e.cargar());
     for (const opcion of formulario.querySelectorAll("input[type=radio]")) {
       opcion.checked = ajustes[opcion.name] === opcion.value;
@@ -396,6 +459,8 @@ export function prepararAjustes(DATA,{ajustes,disponibles,guardar,jugadores},men
     if ($("btnGuardar").disabled) return;
     escalas.forEach(e => e.guardar());
     ajustes.progresivo = progresivo.checked && !progresivo.disabled;
+    ajustes.hot = Number(picante.checked);
+    ajustes.modo = carrusel.id;
     Object.assign(ajustes,Object.fromEntries(new FormData(formulario)),{personalizado,categorias:[...seleccion]});
     guardar();
     resumen();
@@ -406,14 +471,6 @@ export function prepararAjustes(DATA,{ajustes,disponibles,guardar,jugadores},men
   escala("cantidadCastigo","cantidad_castigo",intensidades,$("ayudaProgresivo"),actualizarProgresivo);
   selectorTipo();
   escala("humor","humor",nivelesHumor,$("ayudaHumor"),nivel=>humor[nivel.id]);
-  if (!hotDisponible) {
-    const campo = $("hot").closest("fieldset");
-    campo.disabled = true;
-    campo.querySelector("legend").textContent = "Nivel Hot · Próximamente";
-    campo.querySelector(".explicacion").textContent = "Desactivado durante la beta.";
-    ajustes.hot = "no";
-  }
-  escala("hot","hot",nivelesHot,$("ayudaHot"),nivel=>hot[nivel.id]);
   mostrarCategorias();
   resumen();
   $("btnPersonalizar").onclick = abrirAjustes;

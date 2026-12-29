@@ -6,7 +6,8 @@ globalThis.leerCartas = function leerCartas(fuente, inspeccionar) {
       parte => parte.startsWith('"') ? parte : parte.replace(/[^\r\n]/g," "))
     .replace(/"(?:\\.|[^"\\])*"|,(?=\s*[\]}])/g, parte => parte === "," ? "" : parte);
   const datos = JSON.parse(json);
-  if (!datos?.categorias?.basica || !Array.isArray(datos.cartas) || !datos.cartas.length) {
+  if (!datos?.categorias || typeof datos.categorias !== "object" || Array.isArray(datos.categorias) ||
+      !Array.isArray(datos.cartas) || !datos.cartas.length) {
     throw new Error("Faltan cartas o categorías.");
   }
   const nivelValido = (n,max) => Number.isInteger(n) && n >= 0 && n <= max;
@@ -30,7 +31,7 @@ globalThis.leerCartas = function leerCartas(fuente, inspeccionar) {
   }
   for (const [id,grupos] of Object.entries(datos.variables || {})) {
     if (!/^[a-z][a-z_0-9]*$/.test(id) || !grupos || typeof grupos !== "object" || Array.isArray(grupos) ||
-        !nivelValido(grupos.hot ?? 0,2)) {
+        !nivelValido(grupos.hot ?? 0,1)) {
       throw new Error("Revisa la lista " + id);
     }
     const vistos = new Set();
@@ -86,7 +87,7 @@ globalThis.leerCartas = function leerCartas(fuente, inspeccionar) {
     if (!c?.id || ids.has(c.id) || typeof c.texto !== "string" || !c.texto.trim() ||
         !Array.isArray(c.categorias) || !c.categorias.length ||
         c.categorias.some(k => !Object.prototype.hasOwnProperty.call(datos.categorias,k)) ||
-        !nivelValido(c.humor,4) || !nivelValido(c.hot,2) || !perfilValido(c.perfilCastigo) ||
+        !nivelValido(c.humor,4) || !nivelValido(c.hot,1) || !perfilValido(c.perfilCastigo) ||
         (c.afectados !== undefined && (c.categorias[0] !== "virus" || c.juego === "mision" ||
           c.afectados !== 2 || !c.texto.includes("{J1}") || !c.texto.includes("{J2}"))) ||
         (c.textoSoloReglas !== undefined && (c.categorias[0] !== "regla_global" ||

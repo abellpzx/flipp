@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import "../js/mazo.js";
-import {migrarEspecial} from "../js/storage.js";
+import {migrarCategorias} from "../js/storage.js";
 import {evaluarArcade,agujaArcade} from "../js/juegos.js";
 
 const datos=leerCartas(readFileSync(new URL("../data/cartas.jsonc",import.meta.url),"utf8"));
@@ -25,8 +25,8 @@ test("una sesión de Especial conserva el juego, la cola y el giro pendiente",()
     motor:{colas:[["especial/bomba"],["especial/normal"],["especial/casino"]],
       activos:[["especial_010",{categorias:["especial"]}]]}
   };
-  migrarEspecial(config,sesion,datos);
-  assert.deepEqual(config.categorias,["basica","traicion","casino","bomba"]);
+  migrarCategorias(config,sesion,datos);
+  assert.deepEqual(config.categorias,["mas_probable","traicion","casino","bomba"]);
   assert.equal(sesion.pantalla.categoriaPrincipal,"casino");
   assert.equal(sesion.resultados[0].etiqueta,"EL TRAIDOR");
   assert.equal(sesion.motor.activos[0][1].categorias[0],"traicion");

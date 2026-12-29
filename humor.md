@@ -40,7 +40,7 @@ La broma ya tiene mala leche. Puede señalar una hipocresía, tocar una creencia
 - **Religión y doble moral.** Confesiones incómodas, pecados selectivos, diezmos por Bizum, milagros patrocinados y contradicciones entre el sermón y el after.
 - **Cripto y estafas.** Pirámides, vendehúmos, academias de trading, apuestas, falsos expertos y el que pierde los ahorros de sus amigos y lo llama «corrección del mercado».
 - **Humor negro cotidiano.** Tanatorios, seguros de vida, herencias, ataques de risa en momentos horribles y gente demasiado pendiente de cuánto vale el piso de la abuela.
-- **Sexo y relaciones adultas.** Infidelidades, excusas de cama, expectativas frente a realidad, egos sexuales y dobles vidas. Revisar Hot por separado.
+- **Sexo y relaciones adultas.** Infidelidades, excusas de cama, expectativas frente a realidad, egos sexuales y dobles vidas. Revisar Modo Picante por separado.
 - **Estereotipos y conflictos sociales.** Pijos de barrio obrero, revolucionarios con piso en propiedad, machitos de podcast, rivalidades regionales, clasismo y guerras generacionales.
 - **Personajes polémicos.** Parodias de declaraciones públicas, tertulianos, políticos, gurús y famosos que convierten cualquier escándalo en una exclusiva.
 
@@ -54,7 +54,7 @@ El remate cruza un tabú o pone al jugador en el papel de alguien moralmente ind
 - **Religión y sacrilegio.** Juicio Final, sectas, falsos mesías, compraventa de salvación y encubrimientos ficticios tratados como crisis de relaciones públicas.
 - **Estafas sin escrúpulos.** Vender la recuperación de una estafa en un segundo curso, convertir una colecta ficticia en negocio o seguir pagando dividendos en el más allá.
 - **Prejuicios y reputación.** El «yo no soy racista, pero…», el amigo que mira alrededor antes de hablar, chats filtrados y la distancia entre el discurso público y el grupo privado.
-- **Sexo, poder y escándalo entre adultos.** Moralistas con una doble vida, filtraciones ficticias y coartadas imposibles. Si la única subida de tono es sexual, ajustar Hot.
+- **Sexo, poder y escándalo entre adultos.** Moralistas con una doble vida, filtraciones ficticias y coartadas imposibles. Si la única subida de tono es sexual, ajustar Modo Picante.
 
 ## Un mismo tema en los cuatro niveles
 
@@ -187,12 +187,12 @@ Elige el nivel mínimo al que encaja la carta completa, incluidas las pistas y e
 
 Reserva el valor 0 para contenido neutro. Para los niveles 1 a 4 usa los criterios anteriores. Los tacos por sí solos no convierten una carta Gamberra en Cancelable.
 
-**Hot se decide por separado.** Usa 0 para contenido sin carga picante, 1 para Hot y 2 para Muy Hot. Un funeral puede ser humor 4 y Hot 0. Una insinuación puede ser ligera en humor y requerir Hot. Comprueba los dos ejes aunque solo estés revisando uno.
+**Modo Picante se decide por separado.** Usa `hot: 0` para contenido normal y `hot: 1` para contenido picante, desde insinuaciones hasta contenido sexual explícito. Un funeral puede ser humor 4 y hot 0. Una insinuación ligera puede ser humor 1 y hot 1. Comprueba los dos ejes aunque solo estés revisando uno.
 
 ## Antes de dar por buena una tanda
 
 1. Lee cada carta con nombres reales de ejemplo. Respeta los marcadores y revisa cómo suenan artículos, género, número y puntuación.
-2. Prueba las listas dinámicas con un valor corriente y otro extremo. En «Busco {objeto_nota}. Urge», tanto «una chancla del 47» como «un ataúd de segunda mano» tienen que funcionar. El motor puede elevar el humor según el valor elegido. Revisa también el requisito Hot de la lista.
+2. Prueba las listas dinámicas con un valor corriente y otro extremo. En «Busco {objeto_nota}. Urge», tanto «una chancla del 47» como «un ataúd de segunda mano» tienen que funcionar. El motor puede elevar el humor según el valor elegido. Revisa también el requisito de Modo Picante de la lista.
 3. Compara las respuestas que provocan las cartas. Si dos llevan a contar la misma anécdota o a hacer la misma broma, conserva la mejor o cambia la premisa. Revisa también las palabras que se repiten entre listas.
 
 ## Cómo incorporar el criterio de Abel
@@ -205,7 +205,7 @@ Que una carta esté en el mazo no implica que Abel quiera más como ella. Contra
 
 Estas son las valoraciones de Abel sobre la 1.10.1. Los niveles son los de las cartas que jugó. Las nuevas redacciones quedan pendientes de probar.
 
-| Carta y frase original | Criterio de Abel | Humor / Hot |
+| Carta y frase original | Criterio de Abel | Humor / Hot original |
 | --- | --- | --- |
 | Regla 009 · «Brindad por algo perdido» | Falta cuándo. Brindar cada vez que te castiguen. | 0 / 0 |
 | Regla 014 · «Pide perdón por tu vocabulario de mierda» | Dejarlo en «pide perdón». | 0 / 0 |

@@ -29,7 +29,7 @@ let estado = semilla;
 try {
   Math.random = () => ((estado = (Math.imul(1664525,estado)+1013904223)>>>0)/4294967296);
   for (let partida=0; partida<partidas; partida++) {
-    motor.iniciar({jugadores,categorias,cantidad_castigo:"fuerte",progresivo:true,humor:"cancelable",hot:"muy_hot"});
+    motor.iniciar({jugadores,categorias,cantidad_castigo:"fuerte",progresivo:true,humor:"cancelable",hot:1});
     let turno=0, decision;
     for (let paso=1; turno<rondas; paso++) {
       assert(paso<=rondas*5,"La partida no avanza");

@@ -9,8 +9,8 @@ import {crearPreferencias} from "../js/storage.js";
 
 const datos = leerCartas(readFileSync(new URL("../data/cartas.jsonc",import.meta.url),"utf8"));
 const buscar = id => datos.cartas.find(c => c.id === id);
-const config = {jugadores:["Ana","Pablo","Leo","Eva"],categorias:["basica"],humor:"cancelable",hot:"muy_hot"};
-const basica = {id:"prueba",categorias:["basica"],humor:0,hot:0,texto:"{cantidad_castigo} {tipo_castigo}"};
+const config = {jugadores:["Ana","Pablo","Leo","Eva"],categorias:["mas_probable"],humor:"cancelable",hot:1};
+const basica = {id:"prueba",categorias:["mas_probable"],humor:0,hot:0,texto:"{cantidad_castigo} {tipo_castigo}"};
 const extra = buscar("castigo_maximo_001");
 const niveles = ["suave","normal","fuerte"];
 
@@ -45,11 +45,11 @@ test("Hardcore solo aparece al seleccionarlo y funciona como único mazo",()=>{
   const motor = crearMotor({...datos,cartas:[basica,extra]});
   for (const id of niveles) {
     motor.iniciar({...config,cantidad_castigo:id});
-    assert.deepEqual(motor.exportar().colas.map(f=>f[0]),["basica/normal"]);
+    assert.deepEqual(motor.exportar().colas.map(f=>f[0]),["mas_probable/normal"]);
     motor.iniciar({...config,cantidad_castigo:id,categorias:["castigo_maximo"]});
     assert.match(motor.siguienteCarta().texto,/el castigo máximo/);
-    motor.iniciar({...config,cantidad_castigo:id,categorias:["basica","castigo_maximo"]});
-    assert.deepEqual(motor.exportar().colas.map(f=>f[0]),["basica/normal","castigo_maximo/normal"]);
+    motor.iniciar({...config,cantidad_castigo:id,categorias:["mas_probable","castigo_maximo"]});
+    assert.deepEqual(motor.exportar().colas.map(f=>f[0]),["mas_probable/normal","castigo_maximo/normal"]);
   }
 });
 
@@ -119,7 +119,8 @@ test("las preferencias antiguas empiezan sin progresión y Suave la desactiva",(
     const prefs = crearPreferencias(datos);
     assert.equal(prefs.ajustes.progresivo,false);
     assert.equal(prefs.ajustes.cantidad_castigo,"fuerte");
-    assert.ok(!prefs.ajustes.categorias.includes("castigo_maximo"));
+    assert.ok(prefs.ajustes.categorias.includes("castigo_maximo"));
+    prefs.ajustes.modo="personalizado";
     prefs.ajustes.categorias=["castigo_maximo"];
     prefs.ajustes.progresivo = true;
     prefs.guardar();

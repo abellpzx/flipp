@@ -92,7 +92,7 @@ export function prepararRevision(datos) {
     $("idAdmin").textContent=ficha.id+" · "+ficha.categoria+(ficha.tipo==="cierre" ? " · Cierre" : "");
     $("ejemploAdmin").textContent=[ficha.texto,ficha.detalle,panel.open && ficha.pista].filter(Boolean).join("\n");
     $("contextoAdmin").textContent="v"+ficha.version+" · Ronda "+ficha.ronda+" · "+ficha.jugadores+
-      " jugadores · Humor "+ficha.humor+" · Hot "+ficha.hot;
+      " jugadores · Humor "+ficha.humor+" · Carta picante "+(ficha.hot ? "sí" : "no");
     elegirMotivo(ficha.motivo);
     $("notaAdmin").value=ficha.comentario;
     $("errorAdmin").textContent="";

@@ -31,9 +31,9 @@ test("las cartas, los efectos y Casino comparten el castigo personalizado",() =>
     {...buscar("especial_020"),turnoFijo:2},
     {...buscar("tabu_001"),turnoFijo:3},
     {...buscar("castigo_maximo_001"),turnoFijo:4},
-    buscar("basica_001")
+    buscar("mas_probable_001")
   ]});
-  const opciones = {jugadores,categorias:["basica"],tipo_castigo:"personalizado",humor:"cancelable",hot:"muy_hot"};
+  const opciones = {jugadores,categorias:["mas_probable"],tipo_castigo:"personalizado",humor:"cancelable",hot:1};
   assert.throws(()=>motor.iniciar(opciones),/personalizado/);
   motor.iniciar({...opciones,personalizado:{singular:"flexión",plural:"flexiones"}});
   const regla = motor.siguienteCarta();
@@ -51,15 +51,16 @@ test("las cartas, los efectos y Casino comparten el castigo personalizado",() =>
 // Forzar el orden de las cartas para comprobar las pantallas de una partida real.
 function partida(cartas) {
   const orden = cartas.map((c,i) => ({...c,turnoFijo:i+1}));
-  const motor = crearEscenario({...datos,cartas:[...orden,datos.cartas.find(c => c.id === "basica_001")]});
-  motor.iniciar({jugadores,categorias:["basica"],humor:"cancelable",hot:"muy_hot",tipo_castigo:"trago"});
+  const motor = crearEscenario({...datos,cartas:[...orden,datos.cartas.find(c => c.id === "mas_probable_001")]});
+  motor.iniciar({jugadores,categorias:["mas_probable"],humor:"cancelable",hot:1,tipo_castigo:"trago"});
   return motor;
 }
 
 test("los relojes conservan el texto legible en cartas, detalles y cierres",()=>{
   const buscar = id => datos.cartas.find(c=>c.id===id);
-  const motor = partida([buscar("basica_024"),buscar("accion_027"),buscar("basica_028"),
-    buscar("basica_003"),buscar("mimica_024")]);
+  const conReloj = {id:"temporizador",categorias:["accion"],humor:1,hot:0,texto:"Tenéis {timer:15}. Si hay 3 s de silencio, perdéis."};
+  const motor = partida([conReloj,buscar("accion_027"),buscar("mas_probable_002"),
+    buscar("accion_006"),buscar("mimica_024")]);
   const tiempos = campo => {
     assert.equal(campo.texto,campo.fragmentos.map(f=>f.valor).join(""));
     assert.ok(!campo.texto.includes("{timer:"));
@@ -76,6 +77,23 @@ test("los relojes conservan el texto legible en cartas, detalles y cierres",()=>
   const caos = partida([buscar("caos_023"),buscar("caos_048")]);
   assert.deepEqual(tiempos(caos.siguienteCarta()),[5]);
   assert.deepEqual(tiempos(caos.siguienteCarta().detalle),[30]);
+});
+
+test("Más probable sustituye a Básica con cinco votaciones y un castigo por persona",()=>{
+  assert.equal(datos.categorias.basica,undefined);
+  assert(!datos.cartas.some(c=>c.id.startsWith("basica_")));
+  const mazo = datos.cartas.filter(c=>c.categorias[0]==="mas_probable");
+  assert.equal(mazo.length,5);
+  const motor = crearEscenario(datos);
+  motor.iniciar({jugadores,categorias:["mas_probable"],humor:"basica",hot:0,enOrden:true});
+  for (const {id} of mazo) {
+    const pantalla = motor.siguienteCarta();
+    assert.equal(pantalla.id,id);
+    assert.equal(pantalla.etiqueta,"Más probable");
+    assert.match(pantalla.texto,/^¿Quién es más probable que .+\?$/);
+    assert.match(pantalla.detalle.texto,/Señalad a la de tres.*\d+ castigos? cada uno/);
+  }
+  assert.equal(motor.siguienteCarta(),null);
 });
 
 test("Lectura de labios y ¿Quién soy? tienen tres pistas privadas dinámicas cada una",()=>{

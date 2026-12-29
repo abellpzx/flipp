@@ -1,5 +1,6 @@
 import { nivelCastigo, castigoPersonalizado } from "./castigos.js";
-import { nivelHumor, nivelesHot, hotDisponible } from "./humor.js";
+import { nivelHumor, normalizarPicante } from "./humor.js";
+import { modosDisponibles, modoGuardado } from "./modos.js";
 import { maxJugadores, limpiarNombre as limpiar } from "./jugadores.js";
 
 import { claveLocal } from "./entorno.js";
@@ -21,8 +22,13 @@ export function separarRoast(config) {
   config.roastSeparado = true;
 }
 
-export function migrarEspecial(config,sesion,datos) {
-  if (!Array.isArray(config.categorias) || !config.categorias.includes("especial")) return;
+export function migrarCategorias(config,sesion,datos) {
+  if (!Array.isArray(config.categorias)) return;
+  // Las cartas de Básica se archivaron. Solo se hereda la selección del mazo.
+  if (config.categorias.includes("basica")) {
+    config.categorias = [...new Set(config.categorias.map(id => id==="basica" ? "mas_probable" : id))];
+  }
+  if (!config.categorias.includes("especial")) return;
   config.categorias = [...new Set(config.categorias.flatMap(k =>
     k==="especial" ? ["traicion","casino","bomba"] : [k]))];
   if (!sesion) return;
@@ -61,13 +67,19 @@ export function crearPreferencias(DATA) {
   const jugables = new Set(DATA.cartas.map(c => c.categorias[0]));
   const disponibles = Object.keys(DATA.categorias).filter(id => jugables.has(id));
   if (Array.isArray(datos.categorias) && disponibles.includes("roast")) separarRoast(datos);
-  migrarEspecial(datos);
+  migrarCategorias(datos);
   const previas = Array.isArray(datos.categorias) ? datos.categorias : null;
-  const categorias = disponibles.filter(id => previas ? previas.includes(id) : id !== "castigo_maximo");
+  const opciones = modosDisponibles(disponibles,DATA.categorias);
+  const categorias = previas ? disponibles.filter(id=>previas.includes(id)) : [...(opciones[0]?.mazos ?? disponibles)];
+  // El preajuste Flipp anterior dejaba Hardcore fuera. Respetar las mezclas manuales.
+  if (datos.modo==="flipp" && disponibles.includes("castigo_maximo") && !categorias.includes("castigo_maximo")) {
+    categorias.push("castigo_maximo");
+  }
   // Antes Hot era una categoría y podía ser la única seleccionada.
-  if (!categorias.length) categorias.push("basica");
+  if (!categorias.length) categorias.push("mas_probable");
   const personalizado = castigoPersonalizado(datos.personalizado);
   const intensidad = nivelCastigo(datos.cantidad_castigo).id;
+  const hot = normalizarPicante(datos.hot ?? (previas?.includes("hot") ? 1 : 0));
   const ajustes = {
     roastSeparado:true,
     categorias,
@@ -77,7 +89,8 @@ export function crearPreferencias(DATA) {
     tipo_castigo:datos.tipo_castigo === "personalizado" && personalizado
       ? "personalizado" : datos.tipo_castigo === "trago" ? "trago" : "castigo",
     humor:nivelHumor(datos.humor).id,
-    hot:hotDisponible ? nivelesHot.find(n => n.id === datos.hot)?.id ?? (previas?.includes("hot") ? "muy_hot" : "no") : "no"
+    hot,
+    modo:modoGuardado(datos.modo,hot,new Set(categorias),opciones)
   };
 
   function guardar() {

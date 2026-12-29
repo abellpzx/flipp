@@ -1,0 +1,167 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <defs>
+    <path id="brillo" d="M0-12Q1-2 10 0Q1 2 0 12Q-1 2-10 0Q-1-2 0-12Z"/>
+    <path id="corazonModo" d="M0 10C-22-4-7-15 0-6C7-15 22-4 0 10Z"/>
+    <clipPath id="esfera"><circle cx="81" cy="85" r="48"/></clipPath>
+  </defs>
+
+  <symbol id="flipp" viewBox="0 0 160 160">
+    <g stroke="#1b1629" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+      <g transform="rotate(-16 60 91)">
+        <rect x="25" y="46" width="70" height="90" rx="12" fill="#1b1629"/>
+        <rect x="24" y="41" width="70" height="90" rx="12" fill="#fffdf3"/>
+        <path d="M26 114Q29 125 40 125H92V120L85 129H37Q26 129 26 118" fill="#ddd5fa" stroke="none"/>
+        <use xlink:href="#corazonModo" transform="translate(40 58) scale(.8)" fill="#ff5174" stroke-width="2.5"/>
+        <use xlink:href="#corazonModo" transform="translate(60 88) scale(1.7)" fill="#ff5174" stroke-width="1.8"/>
+      </g>
+      <g transform="rotate(13 91 89)">
+        <rect x="56" y="46" width="75" height="94" rx="13" fill="#1b1629"/>
+        <rect x="54" y="41" width="75" height="94" rx="13" fill="#a788ff"/>
+        <path d="M57 119Q69 127 89 109L127 69V122Q127 133 116 133H68Q57 133 57 119Z" fill="#8261ee" stroke="none"/>
+        <path d="M60 66V55Q60 47 69 47H82" fill="none" stroke="#e7d6ff" stroke-width="3"/>
+        <path d="M72 115V65H114V79H89V85H109V98H89V115Z" fill="#1b1629" stroke-width="3"/>
+        <path d="M69 111V61H111V75H86V81H106V94H86V111Z" fill="#fafff0" stroke-width="3.5"/>
+      </g>
+      <g transform="rotate(10 96 34)">
+        <path d="M75 41L66 16L84 26L94 7L104 26L122 16L115 41Z" fill="#ffcb36"/>
+        <path d="M75 34H115V42H75Z" fill="#ff9831" stroke-width="3"/>
+        <path d="M92 22L94 19" stroke="white" stroke-width="3"/>
+      </g>
+      <use xlink:href="#brillo" transform="translate(32 24)" fill="white" stroke-width="3"/>
+      <use xlink:href="#brillo" transform="translate(136 114)" fill="#fff44a" stroke-width="3"/>
+      <path d="M10 80L4 76M11 92L4 94M139 46L146 40" fill="none"/>
+    </g>
+  </symbol>
+
+  <symbol id="rompehielos" viewBox="0 0 160 160">
+    <g stroke="#191936" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+      <g transform="rotate(-10 80 85)">
+        <path d="M23 51L60 24Q65 20 73 22L132 38Q141 41 140 51L135 113L104 144Q100 149 91 147L28 126Q21 124 21 115Z" fill="#191936"/>
+        <path d="M24 50L60 23Q65 19 73 21L132 37Q140 39 139 50L108 77L23 57Z" fill="#ddffff"/>
+        <path d="M135 40L101 68L99 141L133 111Q136 108 136 101L139 49Q139 42 135 40Z" fill="#4587ff"/>
+        <path d="M22 59Q22 48 32 50L95 65Q105 67 104 78L101 132Q101 145 90 142L30 123Q22 121 22 111Z" fill="#80f6ff"/>
+        <path d="M32 113L98 75L95 127Q95 137 87 134L32 117Z" fill="#47cdfb" stroke="none"/>
+        <path d="M30 81V64Q30 58 36 59L51 63M49 44L66 30L80 34" fill="none" stroke="white" stroke-width="5"/>
+        <path d="M92 26L78 43L87 45L70 59L58 76L57 62L69 51L61 48L78 24" fill="#191936" stroke-width="2"/>
+        <path d="M137 72L119 94L128 94L135 90" fill="none" stroke-width="3"/>
+        <g fill="#191936" stroke="none">
+          <ellipse cx="43" cy="87" rx="5" ry="8"/><ellipse cx="83" cy="96" rx="5" ry="8"/>
+          <ellipse cx="36" cy="98" rx="6" ry="3.5" fill="#ff8fc2"/><ellipse cx="87" cy="107" rx="6" ry="3.5" fill="#ff8fc2"/>
+        </g>
+        <path d="M51 98Q63 115 74 103" fill="none"/>
+      </g>
+      <path d="M38 31L24 15L41 9ZM119 133L145 126L141 142Z" fill="#fff" stroke-width="3.5"/>
+      <path d="M11 113L15 124M96 16L98 9M113 20L123 11"/>
+      <use xlink:href="#brillo" transform="translate(137 44)" fill="#ffff8a" stroke-width="3"/>
+      <use xlink:href="#brillo" transform="translate(37 144) scale(.65)" fill="white" stroke-width="4"/>
+    </g>
+  </symbol>
+
+  <symbol id="fiesta" viewBox="0 0 160 160">
+    <g stroke="#1d1429" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+      <g transform="rotate(13 81 85)">
+        <path d="M81 -5V27" fill="none"/>
+        <rect x="71" y="26" width="20" height="15" rx="5" fill="#ffe064"/>
+        <circle cx="82" cy="90" r="49" fill="#1d1429"/>
+        <circle cx="81" cy="85" r="48" fill="#f2edff"/>
+        <g clip-path="url(#esfera)" stroke="none">
+          <path fill="#9780f6" d="M31 70Q63 115 131 61L134 140H27Z"/>
+          <path fill="#6a52c3" d="M40 104Q95 138 130 63L134 140H35Z"/>
+          <path fill="#ff91d9" d="M48 51L65 56L64 73L45 69ZM83 55L102 52L103 69L83 73ZM104 89L122 84L118 102L103 108ZM67 111L88 111L86 126L72 126Z"/>
+          <path fill="#65e6fc" d="M70 38L84 36L83 54L66 54ZM44 70L63 73L64 91L43 88ZM86 92L103 89L103 108L86 111ZM53 109L69 111L72 126L59 125Z"/>
+          <path fill="#fff" d="M83 73L103 69L104 89L85 92ZM47 90L65 92L69 111L51 106ZM119 53L121 60L103 69L102 52Z"/>
+          <path fill="none" stroke="#1d1429" stroke-width="2.6" d="M45 47Q80 66 124 40M30 61Q80 89 131 55M29 81Q78 106 133 78M32 99Q78 123 133 96M42 117Q81 136 122 115M66 33Q17 84 68 139M74 32Q49 87 77 137M82 34Q82 90 89 137M94 35Q115 85 94 136M102 36Q143 84 105 131"/>
+        </g>
+        <circle cx="81" cy="85" r="48" fill="none"/>
+      </g>
+      <use xlink:href="#brillo" transform="translate(48 58) scale(1.6)" fill="#fff" stroke-width="2"/>
+      <use xlink:href="#brillo" transform="translate(126 110) scale(1.2)" fill="#ffeb60" stroke-width="2.6"/>
+      <use xlink:href="#brillo" transform="translate(130 23) scale(.8)" fill="white" stroke-width="3.5"/>
+      <path d="M20 112L13 125M28 119L27 129M132 56L142 49M137 65L149 63" fill="none"/>
+      <path d="M37 18L47 20L43 33L33 31ZM89 142L102 137L105 145L93 150Z" fill="#fff45c" stroke-width="3"/>
+      <path d="M21 47Q7 49 19 60T11 74M136 136L144 143" stroke="#6735b5" fill="none" stroke-width="5"/>
+    </g>
+  </symbol>
+
+  <symbol id="trivial" viewBox="0 0 160 160">
+    <g stroke="#1b1629" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+      <g transform="rotate(12 80 82)">
+        <path d="M19 48L42 25Q46 20 57 20H119Q139 20 139 39V101Q139 110 133 116L111 137Q105 143 96 143H33Q16 143 16 127V62Q16 54 19 48Z" fill="#1b1629"/>
+        <path d="M21 47L44 24Q49 19 57 19H119Q133 19 136 29L112 57L20 62Z" fill="#e1ceff"/>
+        <path d="M110 52L135 27Q139 31 139 40V100Q139 107 133 113L110 135Z" fill="#6a46d9"/>
+        <rect x="15" y="42" width="100" height="97" rx="16" fill="#a88aff"/>
+        <path d="M22 65V59Q22 49 33 49H55" stroke="#dfcaff" stroke-width="4" fill="none"/>
+        <path d="M45 77Q45 57 67 57C96 57 99 84 78 94Q74 96 74 102H56Q56 90 65 84C76 77 74 71 67 71Q61 71 61 78Z" fill="#fffdf3"/>
+        <rect x="56" y="109" width="18" height="16" rx="5" fill="#fffdf3"/>
+        <path d="M126 59V86M79 30H95" stroke-width="3" fill="none"/>
+      </g>
+      <use xlink:href="#brillo" transform="translate(22 23) scale(1.05)" fill="white" stroke-width="3"/>
+      <use xlink:href="#brillo" transform="translate(127 131)" fill="white" stroke-width="3"/>
+      <path d="M85 9L86 3M103 14L110 5M138 119L147 122M141 107L152 105"/>
+    </g>
+  </symbol>
+
+  <symbol id="show" viewBox="0 0 160 160">
+    <g stroke="#1b1629" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M42 129C13 159 3 114 23 122S71 174 103 141" fill="none" stroke-width="5"/>
+      <g transform="rotate(38 80 80)">
+        <rect x="69" y="126" width="22" height="18" rx="6" fill="#ffb043"/>
+        <path d="M57 69H103L94 132H66Z" fill="#34295e"/>
+        <path d="M61 75L68 130H80L79 75Z" fill="#705bb0" stroke="none"/>
+        <rect x="75" y="93" width="10" height="17" rx="5" fill="#ffe269" stroke-width="3"/>
+        <circle cx="80" cy="50" r="36" fill="#fb82bd"/>
+        <path d="M48 53Q77 69 111 33A35 35 0 0 1 50 68Z" fill="#e74490" stroke="none"/>
+        <path d="M54 38Q60 25 74 23" stroke="white" stroke-width="4" fill="none"/>
+        <path d="M72 40V41M87 31V32M102 39V40M84 67V68M69 64V65" stroke-width="5"/>
+        <rect x="40" y="45" width="80" height="12" rx="6" fill="#ffda54"/>
+        <path d="M59 78Q80 84 101 78L98 88Q80 93 62 88Z" fill="#fffbe7"/>
+      </g>
+      <path d="M17 61L41 28L38 48L55 43L28 80L32 58Z" fill="#ffdb4d" stroke-width="3.5"/>
+      <path d="M108 116V96L131 90V111" fill="none" stroke-width="5"/>
+      <ellipse cx="101" cy="118" rx="8" ry="6" fill="#1b1629" transform="rotate(-20 101 118)"/>
+      <ellipse cx="124" cy="112" rx="8" ry="6" fill="#1b1629" transform="rotate(-20 124 112)"/>
+      <use xlink:href="#brillo" transform="translate(57 20)" fill="white" stroke-width="3"/>
+      <use xlink:href="#brillo" transform="translate(140 75) scale(.8)" fill="white" stroke-width="4"/>
+      <path d="M28 105L18 102M36 94L30 86"/>
+    </g>
+  </symbol>
+
+  <symbol id="picante" viewBox="0 0 160 160">
+    <g stroke="#24132a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M27 109C-4 88 37 65 19 42C42 46 43 67 43 67C58 56 41 36 65 17C62 46 93 41 83 83Z" fill="#ffcf31"/>
+      <path d="M34 99Q25 89 37 77Q40 88 54 70L56 98Z" fill="#fff592" stroke="none"/>
+      <path d="M13 117Q59 120 67 70C74 25 118 18 133 54C148 95 96 153 38 135Q16 129 13 117Z" fill="#24132a"/>
+      <path d="M11 113C51 119 62 91 67 65C75 26 116 22 132 51C148 88 100 149 39 131C28 128 9 120 11 113Z" fill="#fc334d"/>
+      <path d="M28 121C82 137 129 92 131 55Q138 78 115 102Q77 148 28 121Z" fill="#bd184e" stroke="none"/>
+      <path d="M52 108Q65 99 70 82M73 72L74 69" fill="none" stroke="#ffb493" stroke-width="5"/>
+      <path d="M78 40Q85 24 107 29Q113 17 130 10Q140 9 138 21Q123 23 119 34Q141 44 131 65L115 51L108 65L101 46L86 51L89 40Z" fill="#bcf346"/>
+      <path d="M90 64L98 71M116 71L108 77" fill="none" stroke-width="5"/>
+      <path d="M81 77Q96 88 106 86Q89 105 81 77Z" fill="white" stroke-width="3"/>
+      <use xlink:href="#brillo" transform="translate(141 99) scale(.9)" fill="#fff" stroke-width="3.5"/>
+      <use xlink:href="#brillo" transform="translate(41 24) scale(.75)" fill="#fff" stroke-width="4"/>
+      <path d="M109 130L114 139M119 123L131 129"/>
+    </g>
+  </symbol>
+
+  <symbol id="personalizado" viewBox="0 0 160 160">
+    <g stroke="#18162d" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+      <g transform="rotate(-12 68 84)">
+        <rect x="29" y="28" width="84" height="111" rx="15" fill="#18162d"/>
+        <rect x="25" y="23" width="84" height="111" rx="15" fill="#fffdf2"/>
+        <use xlink:href="#corazonModo" transform="translate(43 42) scale(.75)" fill="#ff779b" stroke-width="3"/>
+        <path d="M41 102Q77 58 47 97T66 101" stroke="#8060eb" stroke-width="6" fill="none"/>
+      </g>
+      <g transform="rotate(38 98 76)">
+        <path d="M81 22Q81 14 90 14H106Q115 14 115 22V108L98 134L81 108Z" fill="#ffca4e"/>
+        <path d="M104 44V107" stroke="#ff8e3f" stroke-width="10"/>
+        <path d="M90 49V97" stroke="#fffacc" stroke-width="4"/>
+        <path d="M81 107H115L98 134Z" fill="#fff5c3"/>
+        <path d="M91 123H105L98 134Z" fill="#18162d"/>
+        <path d="M81 34V22Q81 14 90 14H106Q115 14 115 22V34Z" fill="#fa849c"/>
+        <rect x="79" y="32" width="38" height="11" rx="4" fill="#ccc4ff"/>
+      </g>
+      <use xlink:href="#brillo" transform="translate(34 17) scale(.85)" fill="#fff" stroke-width="3"/>
+      <use xlink:href="#brillo" transform="translate(134 111)" fill="#d0fa54" stroke-width="3"/>
+    </g>
+  </symbol>
+</svg>

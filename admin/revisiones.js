@@ -1,6 +1,7 @@
+import { normalizarPicante } from "../js/humor.js";
 export const CLAVE = "flipp_admin_revisiones_v1";
 export const motivos = ["Pendiente de revisar","Modificar","Eliminar","No tiene gracia","Mal explicada",
-  "Demasiado repetitiva","Humor incorrecto","Hot incorrecto","Palabra dinámica"];
+  "Demasiado repetitiva","Humor incorrecto","Clasificación picante incorrecta","Palabra dinámica"];
 
 // Solo se transferirán al informe campos explícitos. Las pantallas completas
 // contienen nombres, votos, opciones y efectos de otros jugadores.
@@ -46,6 +47,7 @@ export function leer() {
   const lista = JSON.parse(localStorage.getItem(CLAVE) ?? "[]");
   if (!Array.isArray(lista) || !lista.every(r=>typeof r?.marca==="string" && typeof r.id==="string" &&
     Array.isArray(r.palabras) && Array.isArray(r.marcadas))) throw Error("Informe no válido");
+  for (const r of lista) if (r.motivo==="Hot incorrecto") r.motivo="Clasificación picante incorrecta";
   return lista;
 }
 
@@ -83,7 +85,7 @@ export function informe(lista) {
       r.fecha.slice(0,10)+" · v"+r.version+" · "+r.motivo+(r.tipo==="cierre" ? " · Cierre" : ""),
       r.texto,r.detalle,r.pista && "Pista · "+r.pista,
       ...r.palabras.map(p=>(r.marcadas.includes(p.token) ? "⚑ " : "")+p.token+" = "+p.valor),
-      r.jugadores+" jugadores · Humor "+r.humor+" ("+r.humorElegido+") · Hot "+r.hot+" ("+r.hotElegido+")",
+      r.jugadores+" jugadores · Humor "+r.humor+" ("+r.humorElegido+") · Carta picante "+(r.hot?"sí":"no")+" (Modo Picante "+(normalizarPicante(r.hotElegido)?"activado":"desactivado")+")",
       r.comentario
     ].filter(Boolean).join("\n"))].join("\n");
   })].join("\n\n");

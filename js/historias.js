@@ -36,7 +36,7 @@ export function logrosGrupo(s,ms) {
   sumar("secta","La secta",c.regla_global,6,"reglas globales","Solo os faltan las túnicas.");
   sumar("ong","Una ONG",sacrificios,3,"sacrificios aceptados","El grupo entero os debe una.");
   sumar("academia","La Real Academia",cultura,15,"cartas de cultura","La próxima, en la biblioteca.");
-  sumar("after","After de madrugada",s.hot,10,"cartas Hot o Muy Hot","El grupo ha subido la temperatura.");
+  sumar("after","After de madrugada",s.hot,10,"cartas picantes","El grupo ha subido la temperatura.");
   sumar("centenario","El centenario",s.rondas,100,"rondas","¿Quién dijo una última?");
   sumar("previa","¿No ibais a salir?",Math.floor(ms/60000),90,"minutos de juego","La previa era el plan.");
   return logros.sort((a,b)=>b.peso-a.peso).slice(0,3);

@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { catalogo, compilar, nuevaCarta, nuevoMazo } from "../personalizados/modelo.js";
 import { crearMotor } from "../js/motor.js";
 
-const datos=()=>({cartas:[],categorias:{},variables:{objeto:{1:["un sofá"],4:["un ataúd"]},picante:{hot:2,2:["ejemplo"]}}});
+const datos=()=>({cartas:[],categorias:{},variables:{objeto:{1:["un sofá"],4:["un ataúd"]},picante:{hot:1,2:["ejemplo"]}}});
 const config=m=>({categorias:[m.id],jugadores:["Lola","Ana","Paco","Leo","Sofía"],humor:"basica",tipo_castigo:"trago"});
 test("los cambios de catálogo se aplican sin recargar ni duplicar cartas",()=>{
   const base=datos(),editor=catalogo(base),motor=crearMotor(base);
@@ -30,7 +30,19 @@ test("los cambios de catálogo se aplican sin recargar ni duplicar cartas",()=>{
   assert.throws(()=>motor.iniciar(config(m)));
 });
 
-test("cada mazo conserva su lista y respeta los filtros de Humor y Hot",()=>{
+test("las cartas personalizadas de nivel 2 se conservan solo en Modo Picante",()=>{
+  const base=datos(),editor=catalogo(base);
+  const m=nuevoMazo();
+  m.cartas.push({...nuevaCarta(),texto:"Prueba",hot:2});
+  editor.aplicar([m]);
+  assert.equal(base.cartas[0].hot,1);
+  const motor=crearMotor(base);
+  assert.throws(()=>motor.iniciar(config(m)),/disponibles/);
+  motor.iniciar({...config(m),hot:1});
+  assert.equal(motor.siguienteCarta().hot,1);
+});
+
+test("cada mazo conserva su lista y respeta los filtros de humor y Modo Picante",()=>{
   const base=datos(),editor=catalogo(base);
   const mazos=["A","B"].map(nombre=>{
     const m=nuevoMazo();
@@ -46,7 +58,7 @@ test("cada mazo conserva su lista y respeta los filtros de Humor y Hot",()=>{
   assert.equal(motor.siguienteCarta(),null);
   const filtrada=base.cartas[1];
   assert.equal(filtrada.humor,2);
-  assert.equal(filtrada.hot,2);
+  assert.equal(filtrada.hot,1);
 });
 
 test("el editor rechaza marcadores rotos, rangos imposibles y dos relojes",()=>{

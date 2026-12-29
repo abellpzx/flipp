@@ -1,4 +1,4 @@
-import { hotDisponible } from "./humor.js";
+import { normalizarPicante } from "./humor.js";
 import { claveLocal } from "./entorno.js";
 export const CLAVE_PARTIDA = claveLocal("flipp_partida_v1");
 const caducidad = 12 * 60 * 60 * 1000;
@@ -25,6 +25,15 @@ export function leerSesion() {
         Array.isArray(s.estadoJuego?.pasos) && Array.isArray(s.estadoJuego.azar) &&
         s.motor?.turno>0 && s.motor.turno===s.pantalla?.turno &&
         Array.isArray(s.stats?.personas) && Array.isArray(s.resultados)) {
+      for (const vista of [s.pantalla,...s.resultados]) {
+        if (vista?.hot===2) vista.hot=1;
+      }
+      // Las claves de reparto por nivel pasaron de tres columnas a dos.
+      const memoria = s.motor.memoria;
+      if (memoria?.saldos && typeof s.config.hot==="string") {
+        memoria.saldos = memoria.saldos.filter(([clave])=>!clave.startsWith("nivel/"));
+      }
+      s.config.hot = normalizarPicante(s.config.hot);
       // Conservar los importes ya repartidos al recuperar una partida antigua.
       if (s.config.cantidad_castigo==="hardcore") s.config.cantidad_castigo="fuerte";
       for (const vista of [s.stats,s.pantalla,...s.resultados]) {
@@ -202,18 +211,4 @@ export function memoriaCaos(s,jugadores) {
   record("protagonista",p=>p?.apariciones ?? 0,2);
   if (grupo.reduce((n,{p})=>n+(p?.juicios ?? 0),0)>=2) record("juicio",p=>p?.juicios ?? 0,1);
   return respuestas;
-}
-
-// Un efecto ya sorteado conserva su texto aunque cambie la configuración.
-export function adaptarHotBeta(s,cartas) {
-  if (hotDisponible) return;
-  s.config.hot="no";
-  const hot = new Set(cartas.filter(c=>c.hot>0).map(c=>c.id));
-  const bloqueada = c=>c.hot>0 || hot.has(c.id?.split("_fin_")[0]);
-  s.motor.activos=s.motor.activos.filter(([id])=>!hot.has(id));
-  s.resultados=s.resultados.filter(c=>!bloqueada(c));
-  if (bloqueada(s.pantalla)) {
-    s.motor.decidir=null;
-    s.pantalla=null;
-  }
 }

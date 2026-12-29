@@ -1,4 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg">
+  <!-- Más probable -->
+  <symbol id="senalar" viewBox="0 0 100 100">
+    <rect x="3" y="40" width="15" height="43" rx="5"/>
+    <path d="M23 43Q23 39 27 35L41 17C47 10 57 16 54 25L50 35H78a8 8 0 0 1 0 16H57Q54 51 54 53.5T57 56H63a6 6 0 0 1 0 12H57Q54 68 54 70T57 72H59a6 6 0 0 1 0 12H54Q52 84 52 86T54 88H55Q55 94 48 94H41Q36 94 31 90L23 83Z"/>
+    <path fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" d="M76 22L79 12M89 29L96 23M89 57L96 63"/>
+  </symbol>
+  <symbol id="diana" viewBox="0 0 100 100">
+    <g fill="none" stroke="currentColor" stroke-linecap="round">
+      <path stroke-width="10" d="M83 42A38 38 0 1 1 58 17M67 47A21 21 0 1 1 53 33"/>
+      <path stroke-width="8" d="M46 54L81 19"/>
+    </g>
+    <circle cx="46" cy="54" r="8"/>
+    <path d="M69 30L70 19L85 4Q89 0 89 6L89 11H95Q100 11 96 15L81 30L70 31Z"/>
+  </symbol>
+
   <!-- Acción -->
   <symbol id="rayo" viewBox="0 0 100 100">
     <path d="M56 3C61-2 68 2 66 9L55 39H84Q93 39 87 47L40 96C35 101 28 97 30 90L42 61H15Q6 61 12 53Z"/>
@@ -254,5 +269,24 @@
     <rect x="7" y="18" width="86" height="64" rx="9" stroke="currentColor" stroke-width="7" fill="none"/>
     <circle cx="33" cy="41" r="10"/>
     <path d="M16 68C16 49 50 49 50 68ZM57 35H83V42H57ZM57 48H83V55H57ZM57 61H74V68H57Z"/>
+  </symbol>
+  <symbol id="trompeta" viewBox="0 0 100 100">
+    <g transform="rotate(-24 50 50)">
+      <path d="M5 38h51Q74 37 89 20v45Q74 48 56 48H5ZM3 33h6v20H3ZM89 17h6v51h-6Z"/>
+      <path fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" d="M24 45q-15 0-15 12t15 12h32q13 0 13-12T56 45M29 30v46m13-46v46m13-46v46M26 27h6m7 0h6m7 0h6"/>
+    </g>
+  </symbol>
+  <symbol id="coheteFiesta" viewBox="0 0 100 100">
+    <g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round">
+      <path d="M50 38V9M50 62v29M38 50H9M62 50h29M41 41 20 20M59 59l21 21M41 59 20 80M59 41l21-21"/>
+      <path stroke-dasharray="11 7 1" d="M50 28V5M50 72v23M28 50H5M72 50h23" transform="rotate(22.5 50 50)"/>
+      <path stroke-dasharray="11 7 1" d="M50 28V5M50 72v23M28 50H5M72 50h23" transform="rotate(-22.5 50 50)"/>
+    </g>
+    <path d="m50 41 3 6 6 3-6 3-3 6-3-6-6-3 6-3Z"/>
+  </symbol>
+  <symbol id="cerezas" viewBox="0 0 100 100">
+    <path d="M54 12Q74-1 94 22Q71 32 54 12Z"/>
+    <path fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" d="M25 62Q27 32 54 11Q52 36 73 54"/>
+    <path fill-rule="evenodd" d="M26 55C4 48-5 80 22 92C48 101 60 49 26 55ZM13 74Q12 60 24 61L24 65Q18 66 17 74ZM72 47C45 42 46 79 70 84C97 87 106 40 72 47ZM59 64Q58 51 71 52L71 56Q64 56 63 64Z"/>
   </symbol>
 </svg>

@@ -53,6 +53,7 @@ dialog.mp.mp-grande {width:min(590px,100vw);height:min(880px,var(--h));--h:min(8
 .mp small:not(.mp-error) {color:#beb9d3;line-height:1.4}
 .mp small:empty,.mp-lista:empty,.mp-rejilla:empty {display:none}
 .mp-campo {display:grid;gap:7px;flex:1;min-width:0;font-size:13px;font-weight:650;color:#d9d4e9}
+.mp-campo.interruptor {margin:0;align-self:stretch;grid-template-rows:auto minmax(44px,1fr);align-items:center;cursor:pointer}
 .mp-campo .mp-linea button {flex:1}
 .mp input,.mp textarea,.mp-escribir,.mp select {width:100%;user-select:text;-webkit-user-select:text;-webkit-touch-callout:default;font-weight:500}
 .mp input:focus,.mp textarea:focus,.mp select:focus,.mp-escribir:focus {outline:2px solid #b9a2ff;outline-offset:0}

@@ -1,6 +1,6 @@
-import { adaptarHotBeta, memoriaCaos, crearEstadisticas, registrarCarta, registrarResultado, registrarEleccion, registrarSalto, crearBloqueo,
+import { memoriaCaos, crearEstadisticas, registrarCarta, registrarResultado, registrarEleccion, registrarSalto, crearBloqueo,
   leerSesion, guardarSesion, borrarSesion } from "./sesion.js";
-import { crearPreferencias, separarRoast, migrarEspecial } from "./storage.js";
+import { crearPreferencias, separarRoast, migrarCategorias } from "./storage.js";
 import { maxJugadores } from "./jugadores.js";
 import { montarJuego, reglasTraidor } from "./juegos.js";
 import { esperaPantalla, esMinijuego } from "./equilibrado.js";
@@ -293,12 +293,12 @@ export function iniciarInterfaz(DATA, motor, revision) {
     const especial = esMinijuego(datos.categoriaPrincipal);
     const cierreNormal = cierre && !maximo && !especial;
     $("partida").classList.toggle("especial",especial);
-    $("partida").dataset.tema = especial ? datos.categoriaPrincipal : "";
+    $("partida").dataset.tema = datos.categoriaPrincipal ?? "";
     $("partida").classList.toggle("maximo",maximo);
     $("partida").classList.toggle("cierre",cierreNormal);
     document.documentElement.style.setProperty("--tema",datos.color);
     const propia = DATA.categorias[datos.categoriaPrincipal]?.personalizada;
-    const par = propia?.simbolos ?? fondos[datos.categoriaPrincipal] ?? fondos.basica;
+    const par = propia?.simbolos ?? fondos[datos.categoriaPrincipal] ?? ["#spark","#spark"];
     $("partida").classList.toggle("mazo-oscuro",!!propia?.oscuro);
     simbolos.forEach((uso,i) => {
       const id = par[i];
@@ -698,9 +698,8 @@ export function iniciarInterfaz(DATA, motor, revision) {
     $("recuperar").onclick=()=>{
       aviso.close();
       try {
-        adaptarHotBeta(sesion,DATA.cartas);
         separarRoast(sesion.config);
-        migrarEspecial(sesion.config,sesion,DATA);
+        migrarCategorias(sesion.config,sesion,DATA);
         const {jugadores:grupo,...opciones}=sesion.config;
         jugadores.splice(0,jugadores.length,...grupo);
         Object.assign(ajustes,opciones);

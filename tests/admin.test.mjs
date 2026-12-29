@@ -10,7 +10,7 @@ const carta = {id:"basica_001",categorias:["basica"],humor:1,hot:0,
   pista:"{J2} esconde {objeto1}.",duracion:1,textoFin:"{J1}, devuelve {objeto1}."};
 const datos = {cartas:[carta],categorias:{basica:{nombre:"Básica",color:"#fff"}},
   variables:{objeto:{1:["un cazo","una cuchara"]}}};
-const config={jugadores:["PrivadoAna","PrivadoLeo"],categorias:["basica"],humor:"basica",hot:"no"};
+const config={jugadores:["PrivadoAna","PrivadoLeo"],categorias:["basica"],humor:"basica",hot:0};
 
 function partida() {
   const motor=crearMotor(datos,undefined,undefined,crearCaptura(datos));
@@ -23,9 +23,9 @@ test("ninguna plantilla del catálogo exporta los nombres de los participantes",
   const capturar=crearCaptura(catalogo);
   const jugadores=Array.from({length:9},(_,i)=>"PRIVADO"+i);
   for (const carta of catalogo.cartas) {
-    const mazo={...catalogo,cartas:[carta,catalogo.cartas.find(c=>c.id!==carta.id && c.categorias[0]==="basica")]};
+    const mazo={...catalogo,cartas:[carta,catalogo.cartas.find(c=>c.id!==carta.id && c.categorias[0]==="mas_probable")]};
     const motor=crearMotor(mazo,()=>()=>({carta,humor:carta.humor,elevan:[]}),undefined,capturar);
-    motor.iniciar({jugadores,humor:"cancelable",hot:"muy_hot",categorias:Object.keys(catalogo.categorias)});
+    motor.iniciar({jugadores,humor:"cancelable",hot:1,categorias:Object.keys(catalogo.categorias)});
     const {revision}=motor.siguienteCarta(0,{[carta.memoria]:jugadores.slice(0,2)});
     assert.equal(revision.id,carta.id);
     assert.ok(revision.texto,carta.id);
@@ -115,7 +115,7 @@ test("Admin recorre las categorías en orden de archivo una sola vez y reanuda e
   const data=leerCartas(readFileSync(new URL("../data/cartas.jsonc",import.meta.url),"utf8"));
   const categorias=Object.keys(data.categorias).filter(id=>id!=="castigo_maximo" && id!=="redes");
   const jugadores=Array.from({length:7},(_,i)=>"Jugador"+i);
-  const ajustes={jugadores,categorias,humor:"cancelable",hot:"muy_hot"};
+  const ajustes={jugadores,categorias,humor:"cancelable",hot:1};
   const esperadas=data.cartas.filter(c=>c.categorias.every(id=>categorias.includes(id)) &&
     (c.minJugadores??2)<=jugadores.length && jugadores.length<=(c.maxJugadores??Infinity) && !c.memoria).map(c=>c.id);
   const motor=crearMotor(data,()=>()=>assert.fail("Se llamó al selector aleatorio"));
