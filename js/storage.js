@@ -21,6 +21,29 @@ export function separarRoast(config) {
   config.roastSeparado = true;
 }
 
+export function migrarEspecial(config,sesion,datos) {
+  if (!Array.isArray(config.categorias) || !config.categorias.includes("especial")) return;
+  config.categorias = [...new Set(config.categorias.flatMap(k =>
+    k==="especial" ? ["traicion","casino","bomba"] : [k]))];
+  if (!sesion) return;
+  const variantes = {normal:"traicion",casino:"casino",bomba:"bomba"};
+  for (const fila of sesion.motor.colas) {
+    const [grupo,tipo] = fila[0].split("/");
+    if (grupo==="especial" && variantes[tipo]) fila[0]=variantes[tipo]+"/normal";
+  }
+  for (const [,efecto] of sesion.motor.activos) {
+    if (efecto.categorias[0]==="especial") efecto.categorias=["traicion"];
+  }
+  for (const pantalla of [sesion.pantalla,...sesion.resultados]) {
+    if (pantalla.categoriaPrincipal!=="especial") continue;
+    const id = variantes[pantalla.subcategoria] ?? "traicion";
+    pantalla.categoriaPrincipal=id;
+    pantalla.categorias=[id];
+    pantalla.color=datos.categorias[id].color;
+    if (pantalla.tipo==="normal") pantalla.etiqueta=datos.categorias[id].nombre;
+  }
+}
+
 export function crearPreferencias(DATA) {
   const jugadores = [];
   const clave = s => s.normalize("NFC").toLocaleLowerCase("es");
@@ -38,6 +61,7 @@ export function crearPreferencias(DATA) {
   const jugables = new Set(DATA.cartas.map(c => c.categorias[0]));
   const disponibles = Object.keys(DATA.categorias).filter(id => jugables.has(id) && id !== "castigo_maximo");
   if (Array.isArray(datos.categorias) && disponibles.includes("roast")) separarRoast(datos);
+  migrarEspecial(datos);
   const previas = Array.isArray(datos.categorias) ? datos.categorias : null;
   const categorias = disponibles.filter(id => !previas || previas.includes(id));
   // Antes Hot era una categoría y podía ser la única seleccionada.

@@ -181,4 +181,78 @@
       <path fill-rule="evenodd" d="M34 55Q50 65 66 55L59 93Q50 99 41 93ZM47 65v12h6V65Z"/>
     </g>
   </symbol>
+  <symbol id="dados" viewBox="0 0 100 100">
+    <g fill="none" stroke="currentColor" stroke-width="3.8" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M48 18 72 5 96 18V46L72 59 48 46ZM48 18 72 31 96 18M72 31V59"/>
+      <path d="M4 54 28 41 52 54V82L28 95 4 82ZM4 54 28 67 52 54M28 67V95"/>
+    </g>
+    <g fill="currentColor">
+      <ellipse cx="72" cy="18" rx="4.3" ry="2.7"/>
+      <g transform="matrix(1 .542 0 1 48 18)">
+        <circle cx="7" cy="8" r="2.65"/><circle cx="17" cy="8" r="2.65"/>
+        <circle cx="7" cy="20" r="2.65"/><circle cx="17" cy="20" r="2.65"/>
+      </g>
+      <g transform="matrix(1 -.542 0 1 72 31)">
+        <circle cx="7" cy="20" r="3"/><circle cx="17" cy="8" r="3"/>
+      </g>
+      <ellipse cx="19" cy="54" rx="3.6" ry="2.4"/><ellipse cx="37" cy="54" rx="3.6" ry="2.4"/>
+      <g transform="matrix(1 .542 0 1 4 54)">
+        <circle cx="6" cy="7" r="2.55"/><circle cx="12" cy="14" r="2.55"/><circle cx="18" cy="21" r="2.55"/>
+      </g>
+      <ellipse cx="40" cy="74.5" rx="3.6" ry="4.4"/>
+    </g>
+  </symbol>
+  <symbol id="ases" viewBox="0 0 100 100">
+    <g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M39 84 26 88Q20 90 18 84L4 29Q3 23 9 21L46 11Q52 10 54 16L55 19"/>
+      <path d="M15 42 17 29 25 39M15 38 22 36" stroke-width="2.6"/>
+    </g>
+    <path d="M34 68C32 67 15 60 17 51C18 45 25 44 29 48C31 42 38 41 41 46C45 53 37 64 34 68Z"/>
+    <g transform="rotate(5 69 57)">
+      <rect x="46" y="24" width="47" height="68" rx="6" fill="none" stroke="currentColor" stroke-width="4"/>
+      <path d="M52 42 57 31 62 42M54 39H60M77 74 82 85 87 74M79 77H85" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"/>
+      <path d="M69 43C65 49 56 54 56 61A7 7 0 0 0 67 66Q67 70 64 73H74Q71 70 71 66A7 7 0 0 0 82 61C82 54 73 49 69 43Z"/>
+    </g>
+  </symbol>
+  <symbol id="trebolSeguro" viewBox="0 0 100 100">
+    <path d="M43 44A21 21 0 1 1 57 44A21 21 0 1 1 55 69Q56 84 68 94H32Q44 84 45 69A21 21 0 1 1 43 44Z"/>
+  </symbol>
+  <symbol id="daga" viewBox="0 0 100 100">
+    <g transform="rotate(32 50 50)" stroke="currentColor" fill="none" stroke-width="4" stroke-linejoin="round">
+      <path d="M39 37V72L50 95 61 72V37ZM50 43V91M28 31Q50 37 72 31L70 39Q50 35 30 39ZM45 32V13H55V32"/>
+      <circle cx="50" cy="9" r="6"/><path d="M45 22 55 18M45 29 55 25" stroke-width="2.5"/>
+    </g>
+  </symbol>
+  <symbol id="serpiente" viewBox="0 0 100 100">
+    <path fill-rule="evenodd" d="M88 26Q86 32 72 30L61 25C47 13 27 26 40 36C51 44 91 37 88 64C84 94 27 71 13 95C15 67 70 76 70 61C70 48 21 62 19 31C18 10 47 3 65 12L77 15ZM70 18a3 3 0 1 0 6 0 3 3 0 1 0-6 0"/>
+    <path d="M85 28 92 33 97 32M92 33 94 39" stroke="currentColor" stroke-width="2.5" fill="none"/>
+  </symbol>
+  <symbol id="joystick" viewBox="0 0 100 100">
+    <g stroke="currentColor" stroke-width="5" stroke-linejoin="round" fill="none">
+      <path d="M9 65 41 48 91 61V78L59 94 9 81ZM9 65 59 78 91 61M59 78V94M40 60 30 35"/>
+      <circle cx="25" cy="22" r="14"/><ellipse cx="65" cy="62" rx="7" ry="4"/>
+      <path d="M17 22Q18 15 25 15M28 62Q38 70 51 60" stroke-width="3"/>
+    </g>
+  </symbol>
+  <symbol id="recreativa" viewBox="0 0 100 100">
+    <g fill="none" stroke="currentColor" stroke-width="4.5" stroke-linejoin="round">
+      <path d="M18 7H82V23L76 46 86 59V67H79V94H21V67H14V59L24 46 18 23ZM18 21H82M24 46H76M14 59H86M21 67H79M44 76H56V85H44Z"/>
+      <path d="M32 53H43M59 53H63M69 53H73M38 14H62M39 30V36M60 30V36"/>
+    </g>
+  </symbol>
+  <symbol id="labios" viewBox="0 0 100 100">
+    <path fill-rule="evenodd" d="M3 47Q19 40 33 29Q42 22 50 30Q58 22 67 29Q81 40 97 47Q50 105 3 47ZM19 48Q50 67 81 48Q65 49 57 45Q50 42 43 45Q35 49 19 48Z"/>
+  </symbol>
+  <symbol id="sinSonido" viewBox="0 0 100 100">
+    <path d="M10 35H26L46 17Q52 12 52 21V79Q52 88 46 83L26 65H10Q5 65 5 60V40Q5 35 10 35Z"/>
+    <path d="M66 38L90 62M90 38L66 62" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="incognita" viewBox="0 0 100 100">
+    <path fill-rule="evenodd" d="M50 5a45 45 0 1 0 0 90A45 45 0 1 0 50 5ZM29 39C29 12 73 12 73 37C73 52 55 53 55 62H43C43 46 60 45 60 37C60 27 41 27 41 39ZM49 68a7 7 0 1 0 0 14a7 7 0 1 0 0-14Z"/>
+  </symbol>
+  <symbol id="identidad" viewBox="0 0 100 100">
+    <rect x="7" y="18" width="86" height="64" rx="9" stroke="currentColor" stroke-width="7" fill="none"/>
+    <circle cx="33" cy="41" r="10"/>
+    <path d="M16 68C16 49 50 49 50 68ZM57 35H83V42H57ZM57 48H83V55H57ZM57 61H74V68H57Z"/>
+  </symbol>
 </svg>

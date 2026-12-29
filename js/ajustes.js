@@ -16,6 +16,8 @@ const descripcion = {
   accion:"Cumple el reto que propone la carta.",
   mimica:"Imita a alguien o representa una escena.",
   tabu:"Da pistas sin usar las palabras prohibidas.",
+  lectura_labios:"Vocaliza una frase sin emitir sonido ni hacer gestos. El resto lee tus labios.",
+  quien_soy:"Descubre tu identidad haciendo preguntas que se respondan con sí o no.",
   duelo:"Enfréntate a otro jugador en una prueba.",
   virus:"Efectos y misiones secretas que afectan a uno o varios jugadores durante varias rondas.",
   regla_global:"Hasta tres reglas compatibles durante 4 a 10 rondas. Si solo jugáis con reglas, cada una sustituye a la anterior.",
@@ -25,7 +27,10 @@ const descripcion = {
   cultura_deportes:"Preguntas sobre deportes, competiciones y deportistas.",
   caos:"Juegos colectivos de reflejos, coordinación y confusión.",
   roast:"Pullas y verdades que nadie te ha pedido. Aquí pilláis todos.",
-  especial:"Minijuegos, decisiones secretas y retos con reglas propias.",
+  bomba:"Pasad el móvil y responded por turnos antes de que explote. Mínimo 3 jugadores.",
+  casino:"Ruleta, dados, monedas y naipes. La suerte decide.",
+  traicion:"Decisiones secretas, pactos y giros inesperados.",
+  arcade:"Pon a prueba tus reflejos, puntería y sentido del tiempo.",
   castigo_maximo:"Cartas de castigo máximo que pueden aparecer en intensidad Fuerte o Hardcore."
 };
 
@@ -171,10 +176,11 @@ export function prepararAjustes(DATA,{ajustes,disponibles,guardar,jugadores},men
   function mostrarCategorias() {
     const grupos = [
       ["Clásicas","basica","yo_nunca","dilema","redes"],
-      ["Retos y juegos","accion","mimica","tabu","duelo"],
+      ["Retos y juegos","accion","mimica","tabu","lectura_labios","quien_soy","duelo"],
       ["Efectos","virus","regla_global"],
       ["Cultura y trivial","cultura_general","cultura_musica","cultura_cine","cultura_deportes"],
-      ["Descontrol","caos","roast","especial"],
+      ["Especial","caos","roast","bomba"],
+      ["Extensiones","casino","arcade","traicion"],
       ...(!DATA.editor ? [["Personalizadas","cartas_personalizadas"]] : [])
     ];
     for (const [titulo,...ids] of grupos) {

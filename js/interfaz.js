@@ -40,6 +40,8 @@ export const fondos = {
   accion:["rayo","explosion"],
   mimica:["mascara","mano"],
   tabu:["cremallera","prohibido"],
+  lectura_labios:["labios","sinSonido"],
+  quien_soy:["incognita","identidad"],
   redes:["corazon","mensaje"],
   dilema:["favor","contra"],
   yo_nunca:["silencio","ojos"],
@@ -52,7 +54,10 @@ export const fondos = {
   cultura_deportes:["balon","trofeo"],
   roast:["diablo","microfono"],
   caos:["espiral","bomba"],
-  especial:["diamante","corona"],
+  bomba:["bomba","explosion"],
+  casino:["dados","ases"],
+  traicion:["daga","serpiente"],
+  arcade:["joystick","recreativa"],
   castigo_maximo:["calavera","alerta"]
 };
 

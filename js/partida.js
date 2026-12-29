@@ -1,9 +1,9 @@
 import { adaptarHotBeta, memoriaCaos, crearEstadisticas, registrarCarta, registrarResultado, registrarEleccion, registrarSalto, crearBloqueo,
   leerSesion, guardarSesion, borrarSesion } from "./sesion.js";
-import { crearPreferencias, separarRoast } from "./storage.js";
+import { crearPreferencias, separarRoast, migrarEspecial } from "./storage.js";
 import { maxJugadores } from "./jugadores.js";
 import { montarJuego, reglasTraidor } from "./juegos.js";
-import { esperaPantalla } from "./equilibrado.js";
+import { esperaPantalla, esMinijuego } from "./equilibrado.js";
 import { nivelesCastigo } from "./castigos.js";
 import { crearReloj } from "./reloj.js";
 import { crearDestacador } from "./destacados.js";
@@ -16,7 +16,15 @@ import { mostrarResumen } from "./finPartida.js";
 const subcategorias = {
   juicio:"El juicio", sincronizados:"Sincronizados", roast:"Roast", senala:"Señala al culpable", herencia:"La herencia",
   mision:"Misión secreta", traidor:"El traidor", sacrificio:"El sacrificio", bomba:"Bomba",
+  reflejos:"Reflejos", precision:"Punto exacto", cronometro:"A ciegas",
   casino:"Casino", mimica:"Mímica", tabu:"Tabú"
+};
+
+const pistasPrivadas = {
+  mimica:{objeto:"pista",titulo:"Solo para quien actúa"},
+  tabu:{objeto:"palabras",titulo:"Tabú · Palabra secreta y cinco prohibidas"},
+  lectura_labios:{objeto:"frase",titulo:"Solo para quien vocaliza"},
+  quien_soy:{objeto:"identidad",titulo:"Solo para el grupo · Ocultadla antes de empezar"}
 };
 
 const instrucciones = {
@@ -100,7 +108,7 @@ export function iniciarInterfaz(DATA, motor, revision) {
   let pista = "";
   const reloj = $("reloj");
   const resultadoTiempo = $("resultadoTiempo");
-  let cuenta = null, esTabu = false;
+  let cuenta = null, privada = null;
   let juego = null, misionPendiente = false;
   const pantallaEncendida = crearBloqueo();
   let stats, estadoJuego, acumulado=0, inicio=null, pausadas=[];
@@ -138,15 +146,15 @@ export function iniciarInterfaz(DATA, motor, revision) {
   }
 
   function mostrarTiempoPista(queda,inicial) {
-    const nombre = esTabu ? "Tabú" : "Mímica";
-    const titulo = esTabu ? "Tabú · Palabra secreta y cinco prohibidas" : "Solo para quien actúa";
+    const {titulo,objeto} = privada;
+    const nombre = pantallaActual.etiqueta;
     $("tituloPista").textContent = inicial ? titulo : nombre+" · "+(queda ? queda+" s" : "¡Tiempo!");
-    const ocultar = inicial ? "Empezar" : esTabu ? "Ocultar palabras" : "Ocultar pista";
+    const ocultar = inicial ? "Empezar" : "Ocultar "+objeto;
     if ($("ocultarPista").textContent!==ocultar) $("ocultarPista").textContent = ocultar;
     if (resultadoTiempo.hidden===!!queda) return;
-    btnPista.textContent = (queda ? "Ver " : "Revisar ")+(esTabu ? "palabras" : "pista");
+    btnPista.textContent = (queda ? "Ver " : "Revisar ")+objeto;
     resultadoTiempo.hidden = !!queda;
-    resultadoTiempo.textContent = queda ? "" : "¡Tiempo!"+(esTabu ? " · "+pista.split("\n")[0] : "");
+    resultadoTiempo.textContent = queda ? "" : "¡Tiempo!"+(objeto==="pista" ? "" : " · "+pista.split("\n")[0]);
   }
 
   let enPartida = false, pantallaActual = null;
@@ -282,9 +290,10 @@ export function iniciarInterfaz(DATA, motor, revision) {
     revision?.mostrar(datos,ajustes,jugadores.length);
     const cierre = datos.tipo === "cierre";
     const maximo = datos.categoriaPrincipal === "castigo_maximo";
-    const especial = datos.categoriaPrincipal === "especial";
+    const especial = esMinijuego(datos.categoriaPrincipal);
     const cierreNormal = cierre && !maximo && !especial;
     $("partida").classList.toggle("especial",especial);
+    $("partida").dataset.tema = especial ? datos.categoriaPrincipal : "";
     $("partida").classList.toggle("maximo",maximo);
     $("partida").classList.toggle("cierre",cierreNormal);
     document.documentElement.style.setProperty("--tema",datos.color);
@@ -317,16 +326,17 @@ export function iniciarInterfaz(DATA, motor, revision) {
     copia.querySelector("#btnInfo").hidden=true;
     // La pista archivada se puede leer sin ejecutar la acción de la carta viva.
     const {categoriaPrincipal,pista:original}=pantallaActual;
-    if (original && ["tabu","mimica"].includes(categoriaPrincipal)) {
+    if (original && pistasPrivadas[categoriaPrincipal]) {
+      const nombre=pantallaActual.etiqueta;
       const boton=copia.querySelector("#btnPista");
       const tabu=categoriaPrincipal==="tabu";
       copia.querySelector("#reloj").hidden=true;
       boton.disabled=false;
-      boton.textContent=tabu ? "Ver palabras" : "Ver pista";
+      boton.textContent="Ver "+pistasPrivadas[categoriaPrincipal].objeto;
       boton.onclick=()=>{
         if (espera || entrada || !distancia) return;
         dialogoPista.classList.toggle("tabu",tabu);
-        $("tituloPista").textContent=tabu ? "Tabú · Carta anterior" : "Mímica · Carta anterior";
+        $("tituloPista").textContent=nombre+" · Carta anterior";
         $("ocultarPista").textContent="Ocultar";
         escribirDestacados($("textoPista"),original);
         abrirDialogo(dialogoPista);
@@ -348,7 +358,7 @@ export function iniciarInterfaz(DATA, motor, revision) {
     ajustarCarta();
     zona.scrollTop=vista.scroll ?? 0;
     if (!distancia) {
-      dialogoPista.classList.toggle("tabu",esTabu);
+      dialogoPista.classList.toggle("tabu",privada===pistasPrivadas.tabu);
       $("tituloPista").textContent=viva.titulo;
       $("ocultarPista").textContent=viva.ocultar;
       viva=null;
@@ -409,13 +419,13 @@ export function iniciarInterfaz(DATA, motor, revision) {
     misionPendiente = datos.juego === "mision" && datos.tipo === "normal";
     prepararDecision(datos.opciones,datos.tipo === "limite");
     limpiarReloj();
-    esTabu = datos.categoriaPrincipal === "tabu";
+    privada = pistasPrivadas[datos.categoriaPrincipal];
     const segundosPista = datos.segundos;
     $("modoPista").hidden = !datos.modo;
     $("modoPista").textContent = datos.modo || "";
-    btnPista.textContent = esTabu ? "Ver palabras" : segundosPista ? "Ver pista" : "Ver pista en privado";
-    dialogoPista.classList.toggle("tabu",esTabu);
-    $("tituloPista").textContent = esTabu ? "Tabú · Palabra secreta y cinco prohibidas" : "Solo para quien actúa";
+    btnPista.textContent = segundosPista ? "Ver "+privada.objeto : "Ver pista en privado";
+    dialogoPista.classList.toggle("tabu",privada===pistasPrivadas.tabu);
+    $("tituloPista").textContent = privada?.titulo ?? "Solo para quien actúa";
     $("ocultarPista").textContent = segundosPista ? "Empezar" : "Ocultar y jugar";
     pista = datos.pista || "";
     $("controlesPista").hidden = !pista;
@@ -444,20 +454,22 @@ export function iniciarInterfaz(DATA, motor, revision) {
     }
     decorar(datos);
     const {tipo,categoriaPrincipal}=datos;
-    const cierre=tipo==="cierre", especial=categoriaPrincipal==="especial";
-    const nombre = ({maldita:"La carta maldita",dados:"Duelo de dados",dadoGrupo:"Número maldito"})[datos.juego] ?? subcategorias[datos.subcategoria ?? datos.juego];
+    const cierre=tipo==="cierre", especial=esMinijuego(categoriaPrincipal);
+    const nombre = subcategorias[datos.subcategoria ?? datos.juego];
     const rotulo = $("etiquetaCarta");
     rotulo.classList.toggle("subcategoria",especial || !!nombre);
-    let etiqueta = cierre ? datos.etiqueta : nombre || (especial ? "Juegos mentales" : "");
+    let etiqueta = cierre ? datos.etiqueta : nombre || (especial ? datos.etiqueta : "");
     if ((datos.categoriaPrincipal==="regla_global" || DATA.categorias[datos.categoriaPrincipal]?.personalizada) && datos.tipo==="normal") etiqueta = datos.etiqueta;
     if (cierre && !especial && !nombre) etiqueta = "ϟ " + etiqueta;
-    $("cabeceraCarta").hidden = !etiqueta;
+    const sinCabecera = categoriaPrincipal==="casino" || categoriaPrincipal==="bomba";
+    $("cabeceraCarta").hidden = sinCabecera || !etiqueta;
     rotulo.textContent = etiqueta;
     escribirEnunciado(datos,montarReloj);
     $("detalleCarta").hidden = !datos.detalle;
     escribirDestacados($("detalleCarta"),datos.detalle?.texto ?? "",datos.detalle?.fragmentos,montarReloj);
     $("carta").classList.remove("entrando");
-    prepararAyuda(datos);
+    if (sinCabecera) $("btnInfo").hidden = true;
+    else prepararAyuda(datos);
     if (datos.juego && !misionPendiente) {
       // Los mandos del minijuego ya ajustan el texto y el desplazamiento.
       juego = montarJuego(datos,estadoJuego,ajustarCarta,actualizarControles,escribirDestacados,
@@ -611,7 +623,7 @@ export function iniciarInterfaz(DATA, motor, revision) {
     misionPendiente = false;
     resultados = [];
     limpiarReloj();
-    esTabu = false;
+    privada = null;
     pista = "";
     if (dialogoPista.open) dialogoPista.close();
     if (efectos.open) efectos.close();
@@ -688,6 +700,7 @@ export function iniciarInterfaz(DATA, motor, revision) {
       try {
         adaptarHotBeta(sesion,DATA.cartas);
         separarRoast(sesion.config);
+        migrarEspecial(sesion.config,sesion,DATA);
         const {jugadores:grupo,...opciones}=sesion.config;
         jugadores.splice(0,jugadores.length,...grupo);
         Object.assign(ajustes,opciones);

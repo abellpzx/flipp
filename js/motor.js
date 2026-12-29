@@ -10,7 +10,6 @@ import { maxJugadores } from "./jugadores.js";
 export function crearMotor(DATA, selector, archivo, capturar) {
   const historial = crearMemoria(DATA,archivo);
   let variables, elegir;
-  const casino = new Set(["ruleta","dados","moneda","naipes","maldita","dadoGrupo"]);
   let tipo_castigo;
   let objetivo, progresivo, nivel, mazoExtra, soloReglas;
   const seleccionar = selector ? selector(extraerCarta) : extraerCarta;
@@ -88,10 +87,9 @@ export function crearMotor(DATA, selector, archivo, capturar) {
       const variantes = grupos.get(id);
       const porFamilia = id === "redes" || id === "dilema";
       const tipo = porFamilia ? carta.familia ?? "normal" :
-        casino.has(carta.juego) ? "casino" :
-        ["bomba","mision"].includes(carta.juego) ? carta.juego : "normal";
+        carta.juego==="mision" ? "mision" : "normal";
       if (!variantes.has(tipo)) {
-        const pesos = porFamilia ? equilibrio[id] : id === "especial" ? equilibrio.especiales : equilibrio.variantes;
+        const pesos = porFamilia ? equilibrio[id] : equilibrio.variantes;
         variantes.set(tipo,{tipo,peso:pesos[tipo] ?? 1,niveles:new Map(),total:0,ineditas:0,ultima:null});
       }
       const variante = variantes.get(tipo);
@@ -116,6 +114,9 @@ export function crearMotor(DATA, selector, archivo, capturar) {
     // Solo comparten el peso si ambas categorías tienen cartas jugables.
     const separadas = mazos.filter(m => m.id==="caos" || m.id==="roast");
     if (separadas.length===2) for (const m of separadas) m.peso /= 2;
+    if (ordinarias.length===1 && ordinarias[0]==="bomba" && jugadores.length<3) {
+      throw new Error("Bomba necesita al menos 3 jugadores. Añade a alguien o elige otra categoría.");
+    }
     if (!(orden?.size ?? mazos.length)) throw new Error("Selecciona al menos una categoría con cartas disponibles.");
   }
 
@@ -465,6 +466,13 @@ export function crearMotor(DATA, selector, archivo, capturar) {
       contenido.fragmentos.push({tipo:"texto",valor:limite});
     }
     if (carta.detalle) contenido.detalle = sustituirVariables(carta.detalle,nombres);
+    if (categoriaPrincipal === "lectura_labios" || categoriaPrincipal === "quien_soy") {
+      const identidad = categoriaPrincipal === "quien_soy";
+      contenido.segundos = identidad ? 60 : 30;
+      contenido.detalle = sustituirVariables(identidad
+        ? "Si aciertas, reparte {cantidad_castigo} {tipo_castigo}. Si fallas, te toca a ti."
+        : "Quien acierte reparte {cantidad_castigo} {tipo_castigo}. Si nadie acierta, te toca a ti.",nombres);
+    }
     if (categoriaPrincipal === "tabu" || carta.actuacion) {
       const pareja = carta.actuacion === "pareja";
       contenido.segundos = carta.actuacion === "individual" ? 30 : 40;
@@ -500,7 +508,7 @@ export function crearMotor(DATA, selector, archivo, capturar) {
       id:carta.id, tipo:"normal", soloReglas, intensidad:nivel.id, humor, hot:carta.hot, categorias:[...carta.categorias],
       categoriaPrincipal, familia:carta.familia, etiqueta:categoria.nombre,
       subcategoria:["tabu","mimica"].includes(categoriaPrincipal) ? categoriaPrincipal :
-        casino.has(carta.juego) ? "casino" : carta.juego ?? carta.familia,
+        categoriaPrincipal==="casino" ? "casino" : carta.juego ?? carta.familia,
       afectados:categoriaPrincipal==="virus" ? activos.get(carta.id)?.afectados : undefined,
       color:categoria.color, ...contenido, turno, efectosVisibles:efectosVisibles()
     };

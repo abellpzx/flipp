@@ -17,7 +17,7 @@ if (![partidas,rondas,n,semilla].every(Number.isSafeInteger) || partidas<1 || ro
 const jugadores = Array.from({length:n},(_,i)=>"J"+(i+1));
 const motor = crearMotor(datos);
 const apariciones = Object.fromEntries(jugadores.map(j=>[j,0]));
-const porCategoria = {}, porNivel = {}, porEspecial = {};
+const porCategoria = {}, porNivel = {}, porMinijuego = {};
 let cierres=0, limites=0, maxPublicos=0;
 function sumar(tabla,clave) {
   tabla[clave] = (tabla[clave] ?? 0)+1;
@@ -39,7 +39,7 @@ try {
         turno++;
         sumar(porCategoria,c.categoriaPrincipal);
         sumar(porNivel,c.intensidad);
-        if (c.categoriaPrincipal==="especial") sumar(porEspecial,c.subcategoria ?? "normal");
+        if (c.juego) sumar(porMinijuego,c.juego);
         const nombres = c.fragmentos.filter(f=>f.tipo==="jugador").map(f=>f.valor);
         for (const nombre of new Set(nombres)) sumar(apariciones,nombre);
       } else if (c.tipo==="limite") limites++;
@@ -56,4 +56,4 @@ try {
   motor.finalizar();
 }
 console.log({partidas,rondas,jugadores:n,semilla,cartas:partidas*rondas,cierres,limites,maxPublicos});
-console.log({porCategoria,porNivel,porEspecial,aparicionesEnCartasNuevas:apariciones});
+console.log({porCategoria,porNivel,porMinijuego,aparicionesEnCartasNuevas:apariciones});

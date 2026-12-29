@@ -1,5 +1,5 @@
 import { formatoCastigo } from "./castigos.js";
-import { crear } from "./interfaz.js";
+import { crear, rutaSimbolo } from "./interfaz.js";
 
 export function reglasTraidor({pacto,doble,penalizacion}) {
   return [
@@ -19,6 +19,22 @@ export function resultadoTraidor({protagonistas:[uno,dos],pacto,doble,penalizaci
 export function ritmoBomba(progreso,azar=Math.random()) {
   const avance=Math.max(0,Math.min(1,progreso));
   return Math.round((850-590*avance**1.25)*(.85+.3*azar));
+}
+
+// La posición va de 0 a 100 y vuelve al origen sin saltos.
+export const agujaArcade = ms => 100-Math.abs(100-(ms/9)%200);
+
+export function evaluarArcade(juego,ms,objetivo) {
+  if (juego==="reflejos") {
+    const reaccion = ms-objetivo;
+    return {acierto:reaccion>=0 && reaccion<=500,
+      marca:reaccion<0 ? "¡Te has adelantado!" : Math.round(reaccion)+" ms"};
+  }
+  if (juego==="precision") {
+    const acierto=Math.abs(agujaArcade(ms)-objetivo)<=10;
+    return {acierto,marca:acierto?"¡En el blanco!":"¡Fuera de la zona!"};
+  }
+  return {acierto:Math.abs(ms-10000)<=500,marca:(ms/1000).toFixed(2).replace(".",",")+" s"};
 }
 
 export function montarJuego(datos,estado,ajustar,actualizar,escribirDestacados,ahora,guardar,resultado) {
@@ -183,10 +199,11 @@ export function montarJuego(datos,estado,ajustar,actualizar,escribirDestacados,a
     const sectores=Array.from({length:9},(_,i)=>i===0?2:i%2?0:1);
     rueda.setAttribute("aria-hidden","true");
     rotor.style.backgroundImage="conic-gradient(from -20deg,"+sectores.map((color,i)=>
-      ["#c72039","#161420","#087353"][color]+" "+i*40+"deg "+(i*40+39)+"deg, #edc46f "+(i*40+39)+"deg "+(i+1)*40+"deg"
+      ["#c72039","#161420","var(--verde-ruleta)"][color]+" "+i*40+"deg "+(i*40+39)+"deg, #edc46f "+(i*40+39)+"deg "+(i+1)*40+"deg"
     ).join(",")+")";
     sectores.forEach((_,i)=>{
       const numero=crear("span","numeroRuleta",String(i));
+      if (i===0) numero.classList.add("cero");
       numero.style.transform="rotate("+i*40+"deg)";
       rotor.append(numero);
     });
@@ -468,25 +485,34 @@ export function montarJuego(datos,estado,ajustar,actualizar,escribirDestacados,a
     const mal = azar(6);
     let quedan = 6;
     // Los dorsos no dependen de la posición de la maldición.
-    const gestos=["duda","rubor","sueno","travesura","mareo","gafas"];
-    function ilustrar(carta,gesto) {
+    function ilustrar(carta,estado) {
       const ns="http://www.w3.org/2000/svg";
       const dibujo=document.createElementNS(ns,"svg");
-      dibujo.setAttribute("viewBox","0 0 100 124");
+      dibujo.setAttribute("viewBox","0 0 100 140");
       dibujo.setAttribute("aria-hidden","true");
-      function usar(id,transform) {
+      function trazo(d,clase="") {
+        const path=document.createElementNS(ns,"path");
+        path.setAttribute("d",d);
+        path.setAttribute("class",clase);
+        dibujo.append(path);
+      }
+      if (!estado) {
+        trazo("M16 7H84Q84 16 93 16V124Q84 124 84 133H16Q16 124 7 124V16Q16 16 16 7Z","filete");
+        trazo("M50 28 83 70 50 112 17 70Z","sello");
+        trazo("M50 13 54 18 50 23 46 18ZM50 117 54 122 50 127 46 122Z");
+        const marca=document.createElementNS(ns,"text");
+        marca.setAttribute("x","48");
+        marca.setAttribute("y","82");
+        marca.setAttribute("text-anchor","middle");
+        marca.textContent="f.";
+        dibujo.append(marca);
+      } else {
         const uso=document.createElementNS(ns,"use");
-        uso.setAttribute("href","#"+id);
-        uso.setAttribute("transform",transform);
+        uso.setAttribute("href",rutaSimbolo(estado==="maldita"?"calavera":"trebolSeguro"));
+        for (const [k,v] of Object.entries({x:21,y:41,width:58,height:58})) uso.setAttribute(k,v);
         dibujo.append(uso);
-        return uso;
+        trazo("M15 10 21 18 15 26 9 18ZM85 114 91 122 85 130 79 122Z");
       }
-      for (const posicion of ["translate(8 8)","translate(75 99)"]) {
-        const estrella=usar("spark",posicion);
-        estrella.setAttribute("width",17);
-        estrella.setAttribute("height",17);
-      }
-      usar(gesto,"translate(50 62) scale(1.47)").setAttribute("class","gesto");
       carta.replaceChildren(dibujo);
     }
     botones.classList.add("mazoMaldito");
@@ -495,7 +521,7 @@ export function montarJuego(datos,estado,ajustar,actualizar,escribirDestacados,a
     opciones(...Array.from({length:6},(_,i)=>["",()=>revelar(i)]));
     const cartas = Array.from(botones.children);
     cartas.forEach((b,i)=>{
-      ilustrar(b,gestos[i]);
+      ilustrar(b);
       b.setAttribute("aria-label","Elegir carta "+(i+1));
     });
     ajustarPanel();
@@ -512,8 +538,9 @@ export function montarJuego(datos,estado,ajustar,actualizar,escribirDestacados,a
         {transform:pose(82,-6,1.05),offset:.93},
         {transform:pose(90,-6,1.05)}],
         quedan<=2 ? 1550 : 1060,()=>{
-          carta.classList.add(i===mal?"maldita":"segura");
-          ilustrar(carta,i===mal?"muerta":"fiesta");
+          const estadoCarta=i===mal?"maldita":"segura";
+          carta.classList.add(estadoCarta);
+          ilustrar(carta,estadoCarta);
           carta.setAttribute("aria-label",i===mal?"Carta maldita":"Carta segura");
           if (i===mal) efectoCasino(true);
           animar(carta,[{transform:pose(-90,-6,1.05)},
@@ -597,7 +624,47 @@ export function montarJuego(datos,estado,ajustar,actualizar,escribirDestacados,a
     opciones(["Lo consiguió",()=>terminar(nombre+" reparte "+penalizacion+".","",{logro:nombre})],
       ["Falló o le pillaron",()=>terminar(nombre+" recibe "+penalizacion+".")]);
   }
-  const modos = {bomba:partidaBomba,ruleta,dados:juegoDados,moneda,naipes,maldita,mision,
+  function arcade() {
+    const reflejos=juego==="reflejos", precision=juego==="precision";
+    const objetivo=reflejos ? 1500+azar(3001) : precision ? 20+azar(61) : 10000;
+    const visor=crear("div",precision?"pistaArcade":"visorArcade");
+    const aguja=crear("i");
+    if (precision) {
+      visor.style.setProperty("--centro",objetivo+"%");
+      visor.append(aguja);
+    } else visor.textContent=reflejos?"¿Listo?":"10,00 s";
+    escena.append(visor);
+    const regla=reflejos?"Tienes medio segundo. Si te adelantas, pierdes.":
+      precision?"Pulsa cuando la aguja esté dentro de la franja.":"Detén la cuenta entre 9,5 y 10,5 segundos.";
+    escribirDestacados(ayuda,regla+" Si fallas, recibes "+penalizacion+".");
+    function pintar(ms) {
+      if (precision) aguja.style.left=agujaArcade(ms)+"%";
+      else if (reflejos) {
+        visor.textContent=ms>=objetivo?"¡YA!":"Espera…";
+        if (ms>=objetivo) clearInterval(pulso);
+        visor.classList.toggle("senal",ms>=objetivo);
+      } else visor.textContent="• • •";
+    }
+    function parar() {
+      clearInterval(pulso);
+      estado.marca ??= ahora()-estado.inicioArcade;
+      const {marca,acierto}=evaluarArcade(juego,estado.marca,objetivo);
+      if (precision) pintar(estado.marca);
+      else visor.textContent=marca;
+      terminar(precision?marca:acierto?"¡Lo has conseguido!":"¡Has fallado!",
+        uno+(acierto?" reparte ":" recibe ")+penalizacion+".");
+    }
+    opciones(["Empezar",()=>{
+      estado.inicioArcade ??= ahora();
+      if (reflejos) texto.textContent="Pulsa al ver la señal.";
+      const avanzar=()=>{if (!pausado) pintar(ahora()-estado.inicioArcade);};
+      avanzar();
+      if (!estado.resuelto && juego!=="cronometro") pulso=setInterval(avanzar,16);
+      opciones([reflejos?"Pulsar":"Parar",parar]);
+    }]);
+  }
+  const modos = {reflejos:arcade,precision:arcade,cronometro:arcade,
+    bomba:partidaBomba,ruleta,dados:juegoDados,moneda,naipes,maldita,mision,
     dadoGrupo:juegoDados,sacrificio,egoista,confianza,traidor};
   modos[juego]();
   for (const i of estado.pasos) botones.children[i].click();

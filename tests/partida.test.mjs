@@ -78,6 +78,23 @@ test("los relojes conservan el texto legible en cartas, detalles y cierres",()=>
   assert.deepEqual(tiempos(caos.siguienteCarta().detalle),[30]);
 });
 
+test("Lectura de labios y ¿Quién soy? tienen tres pistas privadas dinámicas cada una",()=>{
+  for (const [id,segundos] of [["lectura_labios",30],["quien_soy",60]]) {
+    const cartas = datos.cartas.filter(c=>c.categorias[0]===id);
+    assert.equal(cartas.length,3);
+    const motor = partida(cartas);
+    for (const carta of cartas) {
+      const pantalla = motor.siguienteCarta();
+      assert.equal(pantalla.id,carta.id);
+      assert.equal(pantalla.segundos,segundos);
+      assert.match(carta.pista,/\{.+\}/);
+      assert.ok(pantalla.pista && !pantalla.pista.includes("{"));
+      assert.ok(!pantalla.texto.includes(pantalla.pista));
+      assert.match(pantalla.detalle.texto,/\d+ tragos?/);
+    }
+  }
+});
+
 test("las pistas privadas de Tabú y Mímica llevan reloj y una única penalización",() => {
   const cartas = datos.cartas.filter(c => ["mimica","tabu"].includes(c.categorias[0]));
   const motor = partida(cartas);

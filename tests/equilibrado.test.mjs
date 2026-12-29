@@ -60,21 +60,22 @@ test("la elección solo ofrece jugadores y Saltar cancela el giro sin gastar tur
   assert.equal(nueva.texto,"Leo");
 });
 
-test("pesos relativos y categorías bloqueadas, con las variantes de Especial intactas",t=>{
+test("pesos relativos y categorías bloqueadas, con mazos independientes",t=>{
   semilla(t);
   const {disponibles}=crearPreferencias(datos);
-  assert.equal(disponibles.length,17);
+  assert.equal(disponibles.length,22);
+  assert(disponibles.includes("lectura_labios") && disponibles.includes("quien_soy"));
   assert(!disponibles.includes("cartas_personalizadas"));
   assert(!("cartas_personalizadas" in datos.categorias));
   const anterior={...datos,categorias:{...datos.categorias,cartas_personalizadas:{}}};
   assert.deepEqual(crearPreferencias(anterior).disponibles,disponibles);
   for(const id of disponibles){
-    const esperado=id.startsWith("cultura_") ? 0.5 : id==="redes" ? 0.75 : 1;
+    const esperado=["bomba","casino","traicion","arcade"].includes(id) ? 1/3 : id.startsWith("cultura_") ? 0.5 : id==="redes" ? 0.75 : 1;
     assert.equal(datos.categorias[id].peso ?? 1,esperado);
   }
   const m=partida([base,{...base,id:"trivial",categorias:["cultura_cine"]},
     buscar("especial_014"),buscar("especial_017"),buscar("especial_021")],
-    {categorias:["basica","cultura_cine","especial"]});
+    {categorias:["basica","cultura_cine","traicion","casino","bomba"]});
   const total=12000, conteo={};
   for(let i=0;i<total;i++){
     const c=m.siguienteCarta();
@@ -322,7 +323,7 @@ test("El traidor muestra las cuatro resoluciones con la misma unidad y tres impo
     const {pacto,doble,completo}=importesTraidor(n);
     assert(0<pacto && pacto<doble && doble<completo);
   }
-  const m=partida([carta],{categorias:["especial"],cantidad_castigo:"hardcore",
+  const m=partida([carta],{categorias:["traicion"],cantidad_castigo:"hardcore",
     tipo_castigo:"personalizado",personalizado:{singular:"reto",plural:"retos"}});
   const c=m.siguienteCarta(),[uno,dos]=c.protagonistas;
   assert.deepEqual([c.pacto,c.doble,c.penalizacion],["2 retos","6 retos","9 retos"]);
@@ -331,19 +332,19 @@ test("El traidor muestra las cuatro resoluciones con la misma unidad y tres impo
   assert.equal(resultadoTraidor(c,true,false),uno+" se salva. "+dos+" recibe 9 retos.");
   assert.equal(resultadoTraidor(c,false,true),dos+" se salva. "+uno+" recibe 9 retos.");
   assert(reglasTraidor(c).every(s=>s.includes("retos")));
-  m.iniciar({...config,categorias:["especial"],cantidad_castigo:"suave"});
+  m.iniciar({...config,categorias:["traicion"],cantidad_castigo:"suave"});
   const suave=m.siguienteCarta();
   assert.deepEqual([suave.pacto,suave.doble,suave.penalizacion],["1 castigo","2 castigos","3 castigos"]);
 });
 
 test("la espera depende de la pantalla que se deja",()=>{
   assert.equal(esperaPantalla({categoriaPrincipal:"basica"}),650);
-  assert.equal(esperaPantalla({categoriaPrincipal:"especial"}),900);
+  assert.equal(esperaPantalla({categoriaPrincipal:"traicion"}),900);
   assert.equal(esperaPantalla({categoriaPrincipal:"castigo_maximo"}),1200);
-  for (const categoriaPrincipal of ["regla_global","virus","accion","cultura_general","especial"]) {
+  for (const categoriaPrincipal of ["regla_global","virus","accion","cultura_general","traicion"]) {
     assert.equal(esperaPantalla({tipo:"cierre",categoriaPrincipal}),["virus","regla_global"].includes(categoriaPrincipal)?350:500);
   }
-  assert.equal(esperaPantalla({categoriaPrincipal:"especial"},true),500);
+  assert.equal(esperaPantalla({categoriaPrincipal:"traicion"},true),500);
 });
 
 test("Roast y Caos se eligen por separado y comparten peso cuando coinciden",t=>{

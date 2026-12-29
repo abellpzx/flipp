@@ -141,7 +141,7 @@ test("la carta maldita pertenece a Casino y usa el máximo de la ronda",()=>{
   const motor=crearMotor({...datos,cartas:[buscar("especial_064")]});
   for (const [i,id] of niveles.entries()) {
     for (const progresivo of [false,true]) {
-      motor.iniciar({...config,categorias:["especial"],cantidad_castigo:id,progresivo});
+      motor.iniciar({...config,categorias:["casino"],cantidad_castigo:id,progresivo});
       const c=motor.siguienteCarta();
       assert.equal(c.subcategoria,"casino");
       assert.equal(c.penalizacion,progresivo?"3 castigos":["3 castigos","5 castigos","7 castigos","el castigo máximo"][i]);
@@ -154,7 +154,7 @@ test("la carta maldita pertenece a Casino y usa el máximo de la ronda",()=>{
 test("los giros se sortean una vez y conservan la elección al restaurar",t=>{
   let azar;
   t.mock.method(Math,"random",()=>azar);
-  const ajustes={...config,categorias:["especial"]};
+  const ajustes={...config,categorias:["traicion"]};
   for (const carta of datos.cartas.filter(c=>c.giros)) {
     const finales=[carta.textoFin,...carta.giros];
     for (const [i,fin] of finales.entries()) {
@@ -177,7 +177,7 @@ test("los giros se sortean una vez y conservan la elección al restaurar",t=>{
 test("la confianza usa el mínimo y el máximo del nivel activo",()=>{
   const motor=crearMotor({...datos,cartas:[buscar("especial_010")]});
   for (const [i,id] of niveles.entries()) {
-    motor.iniciar({...config,categorias:["especial"],cantidad_castigo:id});
+    motor.iniciar({...config,categorias:["traicion"],cantidad_castigo:id});
     const inicio=motor.siguienteCarta();
     const cierre=motor.siguienteCarta(2);
     assert.equal(cierre.juego,"confianza");
@@ -190,7 +190,7 @@ test("la confianza usa el mínimo y el máximo del nivel activo",()=>{
 test("reparto y subasta muestran el tope numérico del nivel con la unidad elegida",()=>{
   for (const id of ["especial_066","especial_073"]) {
     const motor=crearMotor({...datos,cartas:[buscar(id)]});
-    motor.iniciar({...config,categorias:["especial"],cantidad_castigo:"hardcore",progresivo:true,
+    motor.iniciar({...config,categorias:["traicion"],cantidad_castigo:"hardcore",progresivo:true,
       tipo_castigo:"personalizado",personalizado:{singular:"punto",plural:"puntos"}});
     for (let ronda=0;ronda<31;ronda++) {
       const c=motor.siguienteCarta();
@@ -204,7 +204,7 @@ test("reparto y subasta muestran el tope numérico del nivel con la unidad elegi
 test("el egoísta distingue el coste individual de compartir y de salvarse",()=>{
   const motor=crearMotor({...datos,cartas:[buscar("especial_067")]});
   for (const [i,id] of niveles.entries()) {
-    motor.iniciar({...config,categorias:["especial"],cantidad_castigo:id,tipo_castigo:"trago"});
+    motor.iniciar({...config,categorias:["traicion"],cantidad_castigo:id,tipo_castigo:"trago"});
     const c=motor.siguienteCarta();
     assert.equal(c.solidario,["1 trago","2 tragos","3 tragos","4 tragos"][i]);
     assert.equal(c.penalizacion,[2,3,5,6][i]+" tragos");

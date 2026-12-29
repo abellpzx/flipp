@@ -14,7 +14,7 @@ globalThis.leerCartas = function leerCartas(fuente, inspeccionar) {
   const rondas = n => Number.isSafeInteger(n) && n > 0;
   const duracionValida = d => rondas(d) ||
     (Array.isArray(d) && d.length === 2 && d.every(rondas) && d[0] <= d[1]);
-  const juegos = new Set(["bomba","mision","ruleta","dados","moneda","naipes","maldita",
+  const juegos = new Set(["reflejos","precision","cronometro","bomba","mision","ruleta","dados","moneda","naipes","maldita",
     "dadoGrupo","egoista","sacrificio","traidor"]);
   const reservados = new Set(["record_partida","manos_grupo","cantidad_castigo","tipo_castigo","tipo_castigo_plural","castigo_bajo","castigo_medio","tope_numerico","castigo_maximo"]);
   const perfilValido = perfil => perfil === undefined || ["acumulativo","bajo","normal","alto"].includes(perfil);
@@ -46,10 +46,11 @@ globalThis.leerCartas = function leerCartas(fuente, inspeccionar) {
     }
   }
   // El informe de desarrollo recibe los mismos marcadores que se validan en la PWA.
+  const requierePista = c => c.actuacion || ["tabu","lectura_labios","quien_soy"].includes(c.categorias[0]);
   function revisarTexto(carta, principal) {
     const listas = new Map(), personas = new Set(), vistos = new Set();
     // Texto y detalle se ven juntos. Cada giro se juega en una pantalla independiente.
-    const propio = carta.actuacion || carta.categorias[0]==="tabu" || carta.juego==="bomba";
+    const propio = requierePista(carta) || carta.juego==="bomba";
     const contar = campo => (campo?.match(/\{timer:/g) ?? []).length;
     if (contar(carta.pista) || contar(principal)+contar(carta.detalle) > (propio ? 0 : 1) ||
         [carta.textoFin,...(carta.giros ?? [])].some(t=>contar(t)>1)) {
@@ -96,12 +97,15 @@ globalThis.leerCartas = function leerCartas(fuente, inspeccionar) {
         (c.pista !== undefined && (typeof c.pista !== "string" || !c.pista.trim())) ||
         (c.detalle !== undefined && (typeof c.detalle !== "string" || !c.detalle.trim())) ||
         (c.actuacion !== undefined && (!["individual","pareja"].includes(c.actuacion) || c.categorias[0] !== "mimica")) ||
-        ((c.actuacion || c.categorias[0] === "tabu") && !c.pista) ||
+        (requierePista(c) && !c.pista) ||
         (c.textoFin !== undefined && typeof c.textoFin !== "string")) {
       throw new Error("Carta incorrecta o repetida: " + c?.id);
     }
-    if (typeof c.id !== "string" || !c.id.startsWith(c.categorias[0]+"_") ||
-        !/^(?!000$)\d{3}$/.test(c.id.slice(c.categorias[0].length+1))) {
+    // El historial y las revisiones usan los identificadores anteriores a la separación.
+    const prefijo = ["bomba","casino","traicion"].includes(c.categorias[0]) &&
+      /^especial_\d{3}$/.test(c.id) ? "especial" : c.categorias[0];
+    if (typeof c.id !== "string" || !c.id.startsWith(prefijo+"_") ||
+        !/^(?!000$)\d{3}$/.test(c.id.slice(prefijo.length+1))) {
       throw new Error("Identificador incorrecto: " + c.id);
     }
     if (c.categorias[0]==="dilema") {

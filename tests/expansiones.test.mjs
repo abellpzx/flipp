@@ -1,0 +1,48 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import "../js/mazo.js";
+import {migrarEspecial} from "../js/storage.js";
+import {evaluarArcade,agujaArcade} from "../js/juegos.js";
+
+const datos=leerCartas(readFileSync(new URL("../data/cartas.jsonc",import.meta.url),"utf8"));
+
+test("cada modalidad se selecciona por separado sin duplicar la antigua Especial",()=>{
+  assert.equal(datos.categorias.especial,undefined);
+  for (const [id,n] of Object.entries({casino:6,traicion:16,bomba:40,arcade:3})) {
+    const cartas=datos.cartas.filter(c=>c.categorias[0]===id);
+    assert.equal(cartas.length,n);
+    if (id==="bomba") assert(cartas.every(c=>c.juego==="bomba"));
+    if (id==="arcade") assert.deepEqual(cartas.map(c=>c.juego),["reflejos","precision","cronometro"]);
+  }
+});
+
+test("una sesión de Especial conserva el juego, la cola y el giro pendiente",()=>{
+  const config={categorias:["basica","especial"]};
+  const sesion={
+    pantalla:{categoriaPrincipal:"especial",subcategoria:"casino",tipo:"normal"},
+    resultados:[{categoriaPrincipal:"especial",tipo:"cierre",etiqueta:"EL TRAIDOR"}],
+    motor:{colas:[["especial/bomba"],["especial/normal"],["especial/casino"]],
+      activos:[["especial_010",{categorias:["especial"]}]]}
+  };
+  migrarEspecial(config,sesion,datos);
+  assert.deepEqual(config.categorias,["basica","traicion","casino","bomba"]);
+  assert.equal(sesion.pantalla.categoriaPrincipal,"casino");
+  assert.equal(sesion.resultados[0].etiqueta,"EL TRAIDOR");
+  assert.equal(sesion.motor.activos[0][1].categorias[0],"traicion");
+  assert.deepEqual(sesion.motor.colas.map(f=>f[0]),["bomba/normal","traicion/normal","casino/normal"]);
+});
+
+test("Arcade mide la reacción, los dos sentidos de la aguja y el margen del reloj",()=>{
+  for (const ms of [1999,2000,2500,2501]) {
+    assert.equal(evaluarArcade("reflejos",ms,2000).acierto,ms>=2000 && ms<=2500);
+  }
+  assert.equal(agujaArcade(900),100);
+  assert.equal(agujaArcade(1800),0);
+  assert(evaluarArcade("precision",450,50).acierto);
+  assert(evaluarArcade("precision",1350,50).acierto);
+  assert(!evaluarArcade("precision",900,50).acierto);
+  for (const ms of [9499,9500,10000,10500,10501]) {
+    assert.equal(evaluarArcade("cronometro",ms).acierto,ms>=9500 && ms<=10500);
+  }
+});

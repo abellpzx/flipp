@@ -7,10 +7,10 @@ export const equilibrio = {
   cargaMaxima:6,
   variantes:{normal:80, mision:20},
   dilema:{prefieres:35, conoces:30, precio:20, mente_colectiva:15},
-  redes:{notas:25, mensajes:25, audios:20, inspeccion:20, control_remoto:10},
-  especiales:{normal:1, bomba:1, casino:1}
+  redes:{notas:25, mensajes:25, audios:20, inspeccion:20, control_remoto:10}
 };
 
+export const esMinijuego = id => ["casino","traicion","arcade","bomba"].includes(id);
 const esperas = {normal:650, especial:900, hardcore:1200, fin:350, resultado:500};
 
 export function esperaPantalla(pantalla, juegoTerminado = false) {
@@ -22,7 +22,7 @@ export function esperaPantalla(pantalla, juegoTerminado = false) {
       ? esperas.fin : esperas.resultado;
   }
   if (categoriaPrincipal === "castigo_maximo") return esperas.hardcore;
-  return categoriaPrincipal === "especial" ? esperas.especial : esperas.normal;
+  return esMinijuego(categoriaPrincipal) ? esperas.especial : esperas.normal;
 }
 
 // Tres importes distintos incluso en Suave. El máximo de la intensidad sigue vigente.

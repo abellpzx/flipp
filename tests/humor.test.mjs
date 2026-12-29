@@ -57,7 +57,7 @@ test("Hot no pondera las categorías ni las variantes disponibles",t => {
   ];
   const motor = crearMotor({...datos,cartas});
   for (const {id:hot} of nivelesHot) {
-    motor.iniciar({jugadores,categorias:["basica","cultura_cine","especial"],humor:"cancelable",hot});
+    motor.iniciar({jugadores,categorias:["basica","cultura_cine","traicion","casino","bomba"],humor:"cancelable",hot});
     const total = 12000, conteo = {};
     for (let i=0; i<total; i++) {
       const id = motor.siguienteCarta().id.replace(/_hot$/,"");
@@ -74,6 +74,10 @@ test("las doce combinaciones permiten jugar cada categoría con dos y seis perso
   const motor = crearMotor(datos);
   for (const [i,h] of nivelesHumor.entries()) for (const [j,z] of nivelesHot.entries()) {
     for (const categoria of categorias) for (const n of [2,6]) {
+      if (categoria==="bomba" && n===2) {
+        assert.throws(()=>motor.iniciar({jugadores:jugadores.slice(0,n),categorias:[categoria],humor:h.id,hot:z.id}),/3 jugadores/);
+        continue;
+      }
       motor.iniciar({jugadores:jugadores.slice(0,n),categorias:[categoria],humor:h.id,hot:z.id});
       let ronda=0;
       for (let paso=1; ronda<100; paso++) {
