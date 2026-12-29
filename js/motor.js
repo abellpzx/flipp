@@ -59,7 +59,8 @@ export function crearMotor(DATA, selector, archivo, capturar) {
     if (configuracion.enOrden) orden = new Map();
     else elegir = crearSelector(historial,variables,pesosHumor,pesosHot,barajar);
     const activas = Object.keys(DATA.categorias).filter(id => {
-      if (id === "castigo_maximo") return objetivo.probabilidadHardcore > 0;
+      if (id === "castigo_maximo") return objetivo.probabilidadHardcore > 0 &&
+        configuracion.categorias.some(k=>!DATA.categorias[k]?.personalizada);
       return configuracion.categorias.includes(id);
     });
     const ordinarias = activas.filter(id => id !== "castigo_maximo");
@@ -173,13 +174,14 @@ export function crearMotor(DATA, selector, archivo, capturar) {
 
   // Solo se reconocen marcadores completos. Los valores no se vuelven a interpretar.
   const patron = /(\{[^{}\r\n]+\})/g;
-  const participante = /^\{J[1-4]\}$/;
+  const participante = /^\{J[1-9]\d*\}$/;
+  const puestos = Array.from({length:maxJugadores},(_,i)=>"{J"+(i+1)+"}");
   const castigos = new Set(["{record_partida}","{manos_grupo}","{cantidad_castigo}","{tipo_castigo}","{tipo_castigo_plural}","{castigo_bajo}","{castigo_medio}","{tope_numerico}","{castigo_maximo}"]);
 
   function marcadores(carta) {
     if (!tokens.has(carta)) {
       const textos = [carta.texto, carta.detalle || "", carta.textoFin || "", ...(carta.giros ?? []), carta.pista || ""];
-      tokens.set(carta,new Set(textos.flatMap(t => t.match(patron) || []).filter(t=>!t.startsWith("{timer:"))));
+      tokens.set(carta,new Set(textos.flatMap(t => t.match(patron) || []).filter(t=>!t.startsWith("{timer:") && !carta.importes?.[t])));
     }
     return tokens.get(carta);
   }
@@ -205,7 +207,7 @@ export function crearMotor(DATA, selector, archivo, capturar) {
     const obligados = mision ? 1 : esVirus ? carta.afectados ?? 1 : 0;
     const usados = new Set();
     // Repartir primero las obligaciones, luego las meras referencias a otros jugadores.
-    for (const token of ["{J1}","{J2}","{J3}","{J4}"]) {
+    for (const token of puestos) {
       if (!marcadores(carta).has(token) || (carta.eleccion && token === "{J2}")) continue;
       let candidatos = jugadores.filter(n => !usados.has(n));
       const protagonistaRedes = !orden && carta.categorias[0]==="redes" && token==="{J1}";
@@ -448,6 +450,11 @@ export function crearMotor(DATA, selector, archivo, capturar) {
     const traidor = carta.juego === "traidor" ? importesTraidor(sorteo) : null;
     const cantidad = traidor?.completo ?? sorteo;
     const {nombres,palabras} = asignarVariables(opcion,cantidad,estado);
+    if (carta.importes) {
+      for (const [clave,rango] of Object.entries(carta.importes)) {
+        nombres.set(clave,formatoCastigo(tipo_castigo,entero(...rango)));
+      }
+    }
     if (carta.memoria) nombres.set("{record_partida}",memoria[carta.memoria]);
     const contenido = sustituirVariables(carta.texto,nombres);
     if (perfil === "acumulativo" && categoriaPrincipal === "regla_global") {

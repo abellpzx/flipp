@@ -288,10 +288,13 @@ export function iniciarInterfaz(DATA, motor, revision) {
     $("partida").classList.toggle("maximo",maximo);
     $("partida").classList.toggle("cierre",cierreNormal);
     document.documentElement.style.setProperty("--tema",datos.color);
-    const par = fondos[datos.categoriaPrincipal] ?? fondos.basica;
+    const propia = DATA.categorias[datos.categoriaPrincipal]?.personalizada;
+    const par = propia?.simbolos ?? fondos[datos.categoriaPrincipal] ?? fondos.basica;
+    $("partida").classList.toggle("mazo-oscuro",!!propia?.oscuro);
     simbolos.forEach((uso,i) => {
       const id = par[i];
-      uso.setAttribute("href",rutaSimbolo(id));
+      if (DATA.editor) DATA.editor.ponerSimbolo(uso.parentNode,id);
+      else uso.setAttribute("href",rutaSimbolo(id));
     });
     $("numeroTurno").textContent = "Ronda " + String(datos.turno).padStart(2,"0");
     if (ajustes.progresivo && nivelActual.dataset.nivel !== datos.intensidad) {
@@ -446,7 +449,7 @@ export function iniciarInterfaz(DATA, motor, revision) {
     const rotulo = $("etiquetaCarta");
     rotulo.classList.toggle("subcategoria",especial || !!nombre);
     let etiqueta = cierre ? datos.etiqueta : nombre || (especial ? "Juegos mentales" : "");
-    if (datos.categoriaPrincipal==="regla_global" && datos.tipo==="normal") etiqueta = datos.etiqueta;
+    if ((datos.categoriaPrincipal==="regla_global" || DATA.categorias[datos.categoriaPrincipal]?.personalizada) && datos.tipo==="normal") etiqueta = datos.etiqueta;
     if (cierre && !especial && !nombre) etiqueta = "ϟ " + etiqueta;
     $("cabeceraCarta").hidden = !etiqueta;
     rotulo.textContent = etiqueta;

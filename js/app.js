@@ -33,6 +33,16 @@ async function iniciar() {
   const respuesta = await fetch(new URL("../data/cartas.jsonc",import.meta.url));
   if (!respuesta.ok) throw new Error("No se pudo leer el mazo.");
   const datos = globalThis.leerCartas(await respuesta.text());
+  // Desactivar el editor aquí recupera el catálogo y el menú originales.
+  const mazosPersonalizados = true;
+  if (mazosPersonalizados) {
+    try {
+      const { instalar } = await import("../personalizados/index.js");
+      await instalar(datos);
+    } catch (error) {
+      console.warn("No se pudieron cargar los mazos personales.",error);
+    }
+  }
   await bienvenida;
   const revision = admin?.prepararRevision(datos);
   iniciarInterfaz(datos, crearMotor(datos,undefined,historialLocal,revision?.capturar),revision);

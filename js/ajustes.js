@@ -175,7 +175,7 @@ export function prepararAjustes(DATA,{ajustes,disponibles,guardar,jugadores},men
       ["Efectos","virus","regla_global"],
       ["Cultura y trivial","cultura_general","cultura_musica","cultura_cine","cultura_deportes"],
       ["Descontrol","caos","roast","especial"],
-      ["Personalizadas","cartas_personalizadas"]
+      ...(!DATA.editor ? [["Personalizadas","cartas_personalizadas"]] : [])
     ];
     for (const [titulo,...ids] of grupos) {
       const grupo = crear("section","grupo");
@@ -186,6 +186,15 @@ export function prepararAjustes(DATA,{ajustes,disponibles,guardar,jugadores},men
       }
       if (lista.childElementCount) $("listaCategorias").append(grupo);
     }
+    DATA.editor?.montar({seleccion,disponibles,actualizarCategorias,ajustes,guardar,jugadores,
+      configuracion:()=>({
+        tipo:formulario.elements.tipo_castigo.value,
+        personalizado:castigoPersonalizado({singular:singular.value,plural:plural.value}),
+        intensidad:intensidades[$("cantidadCastigo").querySelector("input").value],
+        progresivo:progresivo.checked,
+        humor:1 + Number($("humor").querySelector("input").value),
+        hot:Number($("hot").querySelector("input").value)
+      })});
     $("btnTodas").onclick = () => {
       pulso();
       if (seleccion.size === disponibles.length) seleccion.clear();

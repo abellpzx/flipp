@@ -1,0 +1,129 @@
+/* Solo afecta al editor y a las cartas que usan un fondo oscuro. */
+.mp-fila,.mp-linea,.mp-paleta,.mp-barra {display:flex;align-items:center;gap:8px;min-width:0}
+.mp-fila,.mp-nuevo {margin-top:8px}
+.mp-grupo {padding-bottom:20px}
+.mp-fila .categoria {flex:1}
+.mp-fila b {font-size:23px}
+.mp-fila small {font-weight:500;white-space:nowrap}
+.mp-fila [aria-pressed=true]:after {content:"✓";color:var(--color)}
+.mp-mas,.mp-nuevo {min-height:48px;color:var(--secundario);background:var(--panel);border-radius:14px}
+.mp-mas {width:46px}
+.mp-nuevo {width:100%;border:1px dashed #81739e;font-weight:700;color:#e3dafb}
+.mp-nuevo:hover {background:var(--superficie)}
+dialog.mp[open] {
+  --h:min(94dvh, var(--alto-mp) - 16px);
+  display:flex;flex-direction:column;position:fixed;inset-inline:0;margin:0 auto;
+  transform:translateY(calc((var(--alto-mp) - var(--h))/2));max-height:var(--h);
+  width:min(440px,96vw);max-width:100%;padding:0;text-align:left;overflow:hidden;
+  box-shadow:0 20px 70px #08061177;
+}
+dialog.mp:not(.mp-grande)[open] {top:var(--mp-top,0px)!important;bottom:calc(100dvh - var(--alto-mp) - var(--mp-top,0px))!important;margin:auto;transform:none}
+dialog.mp.mp-grande {width:min(590px,100vw);height:min(880px,var(--h));--h:min(880px,94dvh,var(--alto-mp) - 12px)}
+.mp>.mp-linea {padding:12px 16px;border-bottom:1px solid var(--borde)}
+.mp h2,.mp h3 {flex:1;letter-spacing:-.03em;overflow-wrap:anywhere}
+.mp h2 {font-size:19px}
+.mp h3 {font-size:15px}
+.mp button,.mp input,.mp select,.mp textarea,.mp-escribir {
+  font:inherit;font-size:16px;min-width:0;min-height:44px;background:var(--superficie);
+  color:var(--texto);border-radius:13px;border:1px solid transparent;padding:10px 12px
+}
+.mp button {font-size:14px;font-weight:700;overflow-wrap:anywhere}
+.mp button:hover {border-color:#ffffff50}
+.mp button:disabled {opacity:.33}
+.mp .principal {width:auto;box-shadow:none;margin:0;background:var(--acento);color:var(--tinta);font-weight:800;padding-inline:17px}
+.mp .peligro,.mp-error {color:#ffa7b5}
+.mp .mp-icon {width:40px;min-height:38px;font-size:24px;padding:0;background:transparent}
+.mp .mp-logo {font-size:26px;padding:5px;width:52px}
+.mp .mp-enlace {background:none;align-self:start;color:#d9c6ff;padding:0}
+.mp-cuerpo {display:flex;flex-direction:column;gap:14px;padding:16px 18px 22px;overscroll-behavior:contain;min-height:0}
+.mp-cuerpo>* {flex-shrink:0}
+.mp-error:not(:empty) {padding:10px 18px;overflow-wrap:anywhere}
+.mp small:not(.mp-error) {color:#beb9d3;line-height:1.4}
+.mp small:empty,.mp-lista:empty,.mp-rejilla:empty {display:none}
+.mp-campo {display:grid;gap:7px;flex:1;min-width:0;font-size:13px;font-weight:650;color:#d9d4e9}
+.mp-campo .mp-linea button {flex:1}
+.mp input,.mp textarea,.mp-escribir,.mp select {width:100%;user-select:text;-webkit-user-select:text;-webkit-touch-callout:default;font-weight:500}
+.mp input:focus,.mp textarea:focus,.mp select:focus,.mp-escribir:focus {outline:2px solid #b9a2ff;outline-offset:0}
+.mp .mp-cuerpo svg {fill:currentColor;width:24px;height:24px}
+.mp .mp-paleta {justify-content:space-between;gap:5px}
+.mp-paleta button,.mp-paleta input {border-radius:50%;width:min(9vw,42px);aspect-ratio:1;min-height:0;padding:0;height:auto}
+.mp-paleta button[aria-pressed=true] {outline:2px solid white;outline-offset:2px}
+.mp-paleta input {background:conic-gradient(#ff6982,#ffdc6a,#80ef98,#5bccff,#bf95ff,#ff6982);padding:5px;cursor:pointer}
+.mp-paleta input::-webkit-color-swatch-wrapper {padding:0}
+.mp-paleta input::-webkit-color-swatch {border-radius:50%;border:2px solid var(--panel)}
+.mp-rejilla {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.mp-rejilla button {font-size:17px;padding:7px}
+.mp-lista {display:grid;gap:6px;min-width:0}
+.mp-lista button {text-align:left;justify-content:start}
+.mp-lista .mp-linea button:first-child {flex:1}
+.mp-lista span,.mp-lista small {overflow:hidden;white-space:nowrap;text-overflow:ellipsis;max-width:100%}
+.mp-lista .mp-opcion {display:grid;grid-template-columns:1fr;gap:4px}
+.mp summary {cursor:pointer;color:#c8bfdc;font-size:14px;padding-block:10px}
+.mp details .mp-linea {margin-top:9px}
+.mp-vista {
+  background:var(--tema);color:var(--tinta);position:relative;isolation:isolate;overflow:hidden;flex:none;
+  width:calc(100% - 32px);margin:14px auto 0;border-radius:20px;display:grid;place-items:center;
+  height:clamp(120px,calc(var(--alto-mp)*.32),280px);container-type:size
+}
+.mp-vista.mp-portada {height:118px;width:100%;margin:0}
+.mp-vista>.mp-linea {position:absolute;right:7px;top:7px;gap:4px}
+.mp-vista>.mp-linea button {width:34px;min-height:34px;padding:0;border-radius:50%;color:inherit;background:#17152515;font-size:21px}
+.mp .mp-vista>svg {position:absolute;z-index:-1;opacity:.1;width:36%;height:auto;fill:currentColor;top:-8%;left:-6%;rotate:-15deg}
+.mp .mp-vista>svg+svg {top:auto;bottom:-12%;left:auto;right:-4%;rotate:14deg;width:31%}
+.mp-interior {width:100%;max-height:100%;padding:40px 5% 12px;overflow:auto;text-align:center;overflow-wrap:anywhere;white-space:pre-line;text-wrap:balance}
+.mp-portada .mp-interior {padding:8px 10%}
+.mp-marca {display:inline-block;border:1px solid;border-radius:30px;font-weight:800;font-size:11px;text-transform:uppercase;letter-spacing:.07em;padding:5px 12px;max-width:100%}
+.mp-portada .mp-marca {font-size:16px}
+.mp-texto,.mp-detalle:not(:empty) {margin-top:9px;font-weight:850;font-size:clamp(17px,min(6cqw,11cqh),44px);line-height:1.18;letter-spacing:-.04em}
+.mp-detalle:not(:empty) {font-size:clamp(13px,4cqw,24px);font-weight:650}
+.mp-vista.ampliada {position:absolute;inset:0;z-index:5;height:100%;width:100%;margin:0}
+.mp-vista .temporizador {display:inline-flex;font:inherit;vertical-align:baseline;line-height:1;gap:2px;min-height:0;padding:.15em .4em;border-radius:24px;background:white;color:var(--tinta)}
+.mp-vista .temporizador svg {width:1em;height:1em}
+.mp-vista.mazo-oscuro,#partida.mazo-oscuro {color:white}
+.mazo-oscuro .nombre-destacado,.mazo-oscuro #btnSiguiente {background:white;color:var(--tema)}
+.mazo-oscuro #btnPausa {background:#fff2}
+.mp-editor .mp-cuerpo {flex:1;gap:8px;padding-top:6px}
+.mp-escribir {white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto;max-height:170px;line-height:1.8;min-height:82px;cursor:text}
+.mp-escribir.vacio:before {content:attr(data-placeholder);color:#aaa5bf;pointer-events:none}
+.mp-barra {padding:10px 12px max(12px,env(safe-area-inset-bottom));border-top:1px solid var(--borde);gap:6px}
+.mp-barra button {flex:1;flex-direction:column;gap:4px;padding:8px 1px;font-size:12px}
+.mp-barra span {font-size:19px}
+.mp .Jugador {--tono:#8dcaff}
+.mp .Tiempo {--tono:#70e8bb}
+.mp .Palabra {--tono:#ccaaff}
+.mp .Castigo {--tono:#ffc885}
+.mp .Error {--tono:#ff869e}
+.mp-barra button,.mp-token {color:var(--tono);background:color-mix(in srgb,var(--tono) 13%,var(--panel))}
+.mp-token {display:inline-block;font-size:0;cursor:pointer;border-radius:7px;line-height:1.35;max-width:100%}
+.mp-token:before {content:attr(data-nombre);display:inline-block;font-size:14px;font-weight:750;padding:3px 7px}
+@media (max-width:600px) {
+  dialog.mp.mp-grande[open] {--h:var(--alto-mp);border:none;border-radius:0;height:var(--h)}
+}
+@media (max-height:550px) {
+  .mp>.mp-linea {padding:4px 10px}
+}
+.mp-editor:has(.mp-escribir:focus) .mp-barra button {flex-direction:row;gap:3px}
+.mp-editor:has(.mp-escribir:focus) .mp-barra span {font-size:14px}
+.mp-editor:has(.mp-escribir:focus) .mp-vista:not(.ampliada) {height:clamp(92px,27% ,205px);margin-top:7px}
+.mp-editor:has(.mp-escribir:focus) .mp-marca {display:none}
+.mp-editor:has(.mp-escribir:focus) .mp-interior {padding:8px 44px 8px 10px}
+.mp-editor:has(.mp-escribir:focus) .mp-vista>.mp-linea {flex-direction:column}
+.mp-editor:has(.mp-escribir:focus) .mp-texto {margin-top:0}
+.mp-azar {cursor:pointer;text-decoration:underline dotted;text-underline-offset:.16em;text-decoration-thickness:1px}
+.mp .mp-cuerpo .mp-linea svg {flex:none}
+.mp-vista .mp-interior .grupo-destacado {max-width:100%}
+.mp button:focus-visible {outline-offset:-2px}
+.mp-vista.ampliada .mp-interior {padding:52px 7%}
+@media (max-width:360px) {
+  .mp-cuerpo {padding-inline:12px}
+  .mp .mp-barra {padding-inline:6px;gap:4px}
+  .mp .mp-barra button {font-size:11px}
+  .mp-rejilla {gap:4px}
+}
+@media (max-height:380px) {
+  .mp-editor .mp-barra {padding:4px}
+  .mp-editor .mp-barra button {flex-direction:row;gap:2px}
+  .mp-editor .mp-escribir {min-height:50px}
+  .mp-editor .mp-vista:not(.ampliada) {height:84px}
+}
+

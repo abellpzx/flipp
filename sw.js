@@ -10,6 +10,7 @@ const CACHE = PREFIJO + "v" + globalThis.FLIPP_VERSION + "-r" + globalThis.FLIPP
 const inicio = ruta(admin ? "admin/index.html" : "index.html");
 const mazo = ruta("data/cartas.jsonc");
 const archivos = [
+  "personalizados/index.js","personalizados/modelo.js","personalizados/editor.js","personalizados/estilos.css",
   ...(admin ? ["admin/index.html","admin/manifest.json","admin/inicio.js","admin/admin.js","admin/revisiones.js",
     "admin/admin.css","admin/icon-192.png","admin/icon-512.png","admin/apple-touch-icon.png"] : []),
   "js/entorno.js","js/reloj.js",
