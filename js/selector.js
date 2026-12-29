@@ -60,11 +60,10 @@ export function crearSelector(memoria,variables,pesosHumor,pesosHot,barajar) {
     return opcion;
   }
 
-  function elegir(grupos,libre,extra,ultimaFamiliaRedes) {
+  function elegir(grupos,libre,ultimaFamiliaRedes) {
     const viable = v=>v.niveles.some(n=>n.cartas.some(libre));
-    let disponibles = grupos.filter(m=>m.variantes.some(viable));
+    const disponibles = grupos.filter(m=>m.variantes.some(viable));
     if (!disponibles.length) return null;
-    if (extra && extra.variantes.some(viable)) disponibles=[extra];
     // El historial entre partidas se relaja antes que el de esta partida.
     // Nunca se relajan el filtro de jugadores, los efectos ni los límites de nivel.
     const nueva = o=>!memoria.usos(o.carta.id);

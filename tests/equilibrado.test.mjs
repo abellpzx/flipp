@@ -63,7 +63,7 @@ test("la elección solo ofrece jugadores y Saltar cancela el giro sin gastar tur
 test("pesos relativos y categorías bloqueadas, con mazos independientes",t=>{
   semilla(t);
   const {disponibles}=crearPreferencias(datos);
-  assert.equal(disponibles.length,22);
+  assert.equal(disponibles.length,23);
   assert(disponibles.includes("lectura_labios") && disponibles.includes("quien_soy"));
   assert(!disponibles.includes("cartas_personalizadas"));
   assert(!("cartas_personalizadas" in datos.categorias));
@@ -91,7 +91,7 @@ test("pesos relativos y categorías bloqueadas, con mazos independientes",t=>{
 
 test("solo reglas sustituye directamente, sin duraciones, brindis ni mazo Hardcore",t=>{
   semilla(t);
-  const ajustes={categorias:["regla_global"],cantidad_castigo:"hardcore",progresivo:true};
+  const ajustes={categorias:["regla_global"],cantidad_castigo:"fuerte",progresivo:true};
   const m=partida(datos.cartas,ajustes);
   for(let i=1;i<=200;i++){
     const c=m.siguienteCarta();
@@ -100,7 +100,7 @@ test("solo reglas sustituye directamente, sin duraciones, brindis ni mazo Hardco
     assert.equal(c.turno,i);
     assert.deepEqual(c.efectosVisibles,[]);
     assert.doesNotMatch(c.texto,/rondas|undefined|[{}]/i);
-    if(i===31)assert.equal(c.intensidad,"hardcore");
+    if(i===31)assert.equal(c.intensidad,"fuerte");
   }
   for(const regla of datos.cartas.filter(c=>c.textoSoloReglas)){
     const c=partida([regla],ajustes).siguienteCarta();
@@ -323,14 +323,14 @@ test("El traidor muestra las cuatro resoluciones con la misma unidad y tres impo
     const {pacto,doble,completo}=importesTraidor(n);
     assert(0<pacto && pacto<doble && doble<completo);
   }
-  const m=partida([carta],{categorias:["traicion"],cantidad_castigo:"hardcore",
+  const m=partida([carta],{categorias:["traicion"],cantidad_castigo:"fuerte",
     tipo_castigo:"personalizado",personalizado:{singular:"reto",plural:"retos"}});
   const c=m.siguienteCarta(),[uno,dos]=c.protagonistas;
-  assert.deepEqual([c.pacto,c.doble,c.penalizacion],["2 retos","6 retos","9 retos"]);
+  assert.deepEqual([c.pacto,c.doble,c.penalizacion],["2 retos","5 retos","7 retos"]);
   assert.match(resultadoTraidor(c,false,false),/2 retos/);
-  assert.match(resultadoTraidor(c,true,true),/6 retos/);
-  assert.equal(resultadoTraidor(c,true,false),uno+" se salva. "+dos+" recibe 9 retos.");
-  assert.equal(resultadoTraidor(c,false,true),dos+" se salva. "+uno+" recibe 9 retos.");
+  assert.match(resultadoTraidor(c,true,true),/5 retos/);
+  assert.equal(resultadoTraidor(c,true,false),uno+" se salva. "+dos+" recibe 7 retos.");
+  assert.equal(resultadoTraidor(c,false,true),dos+" se salva. "+uno+" recibe 7 retos.");
   assert(reglasTraidor(c).every(s=>s.includes("retos")));
   m.iniciar({...config,categorias:["traicion"],cantidad_castigo:"suave"});
   const suave=m.siguienteCarta();

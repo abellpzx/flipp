@@ -22,8 +22,8 @@ let estado;
 function simular(crear,mazo,h,z) {
   estado = 1957;
   const motor = crear(mazo);
-  motor.iniciar({jugadores,categorias:Object.keys(mazo.categorias).filter(id=>id!=="castigo_maximo"),
-    humor:h.id,hot:z.id,cantidad_castigo:"hardcore",progresivo:true});
+  motor.iniciar({jugadores,categorias:Object.keys(mazo.categorias),
+    humor:h.id,hot:z.id,cantidad_castigo:"fuerte",progresivo:true});
   const matriz = Array.from({length:5},() => [0,0,0]);
   const categorias = {}, variantes = {};
   const inicio = performance.now();

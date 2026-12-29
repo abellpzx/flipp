@@ -218,7 +218,7 @@ fieldset:disabled #hot {opacity:.55;pointer-events:none}
 #ayudaCastigo.error {color:#ff9daf}
 .selector input:checked+span {background:var(--acento);color:var(--tinta)}
 .selector input:focus-visible+span {outline:2px solid white;outline-offset:1px}
-.cabeceraCategorias {gap:0;flex-wrap:wrap}
+.cabeceraCategorias {gap:0;flex-wrap:wrap;justify-content:flex-start}
 #infoCategorias {width:44px;height:44px;background:transparent;color:#c3a9ff}
 #btnTodas {margin-left:auto;font-size:14px;font-weight:700;background:transparent;color:var(--acento);min-height:44px;padding:0}
 #guiaCategorias[open] {display:flex;flex-direction:column;text-align:left;padding:0;max-height:min(80dvh,720px)}
@@ -230,8 +230,20 @@ fieldset:disabled #hot {opacity:.55;pointer-events:none}
 #descripciones svg {width:24px;height:24px;flex:none;color:var(--color)}
 #descripciones svg:not(.icono) {fill:currentColor}
 #descripciones p {font-size:14px;color:#c8c1da;margin:3px 0 0}
-.grupo h4 {margin:20px 2px 9px;color:#b7afcd;font-size:12px;font-weight:750;letter-spacing:.09em;text-transform:uppercase}
-.grupo:first-child h4 {margin-top:8px}
+#descripciones .ejemploMazo {margin-top:7px;color:var(--texto);line-height:1.35}
+.pestanasMazos {display:grid;grid-template-columns:1fr 1fr;padding:4px;gap:4px;background:#100e1c99;border:1px solid #433c57;border-radius:18px;margin:6px 0}
+.pestanasMazos button {background:transparent;color:#c9c4da;font-size:15px;font-weight:800;min-height:44px;border-radius:13px;letter-spacing:-.025em}
+.pestanasMazos button[aria-selected=true] {background:var(--acento);color:var(--tinta)}
+.pestanasMazos span {padding:2px 6px;min-width:22px;border-radius:20px;background:#ffffff16;font-size:12px}
+.pestanasMazos [aria-selected=true] span {background:#1715251a}
+#listaCategorias {margin-bottom:24px}
+.grupo h4 {margin:8px 0 0}
+.seleccionarGrupo {background:transparent;padding:0 2px;color:#c1b9d5;min-height:42px;width:100%;justify-content:flex-start;font-size:12px;font-weight:750;letter-spacing:.09em;text-transform:uppercase}
+.seleccionarGrupo::after {content:"";flex:1;height:1px;background:var(--borde)}
+.seleccionarGrupo::before {content:"";order:1;width:13px;height:13px;border:1.5px solid #817998;border-radius:5px}
+.seleccionarGrupo[aria-pressed=true]::before {background:var(--acento);box-shadow:inset 0 0 0 3px var(--panel);border-color:var(--acento)}
+.seleccionarGrupo[aria-pressed=mixed]::before {background:linear-gradient(var(--acento),var(--acento)) center/7px 2px no-repeat}
+
 .categorias-grupo {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
 .categorias-grupo .categoria:last-child:nth-child(odd) {grid-column:1/-1}
 .categoria {border:1px solid var(--borde);border-radius:15px;min-height:58px;padding:8px 10px;background:var(--panel);text-align:left;color:#c9c4da;font-size:clamp(13px,3.5vmin,16px);font-weight:700;min-width:0;letter-spacing:-.02em}
@@ -244,8 +256,15 @@ fieldset:disabled #hot {opacity:.55;pointer-events:none}
   transition:background-color .15s,border-color .15s,stroke .15s
 }
 .categoria[aria-pressed=true] .seleccion {background:var(--color);border-color:var(--color);stroke:var(--tinta)}
-.categoria:disabled {grid-column:1/-1;color:var(--secundario);border-style:dashed}
-.categoria:disabled svg {fill:none}
+.categoria.extension,.mp-fila .categoria {position:relative;overflow:hidden;isolation:isolate}
+.categoria.extension {grid-column:1/-1;padding:14px;gap:12px}
+.categoria svg.fondoMazo {position:absolute;z-index:-1;pointer-events:none;width:84px;height:84px;right:22px;bottom:-16px;rotate:14deg;opacity:.10}
+.categoria.extension svg:first-child {width:30px;height:30px}
+.extension small {display:block;margin-top:4px;color:#c9c4da;font-size:13px;font-weight:500;line-height:1.35;letter-spacing:0}
+@media (max-width:360px) {
+  .categoria.extension {gap:7px;padding:11px 8px}
+  .categoria.extension svg:first-child {width:23px}
+}
 #personalizar footer {padding-top:14px}
 .menu .pendiente {
   -webkit-mask-image:linear-gradient(black calc(100% - 18px),transparent);

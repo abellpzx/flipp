@@ -3,11 +3,6 @@ import { tiposCastigo } from "./storage.js";
 import { nivelesHumor, nivelesHot, hotDisponible } from "./humor.js";
 import { nivelesCastigo, turnosPorNivel, limitesCastigo, palabraCastigo, sugerirPlural, castigoPersonalizado } from "./castigos.js";
 
-// Los botones de futuras categorías no forman parte del mazo jugable.
-const proximamente = {
-  cartas_personalizadas:{nombre:"Cartas personalizadas",color:"#BFA0FF"}
-};
-
 const descripcion = {
   basica:"Preguntas y situaciones para conocer mejor al grupo.",
   yo_nunca:"Descubrid quién ha vivido cada experiencia.",
@@ -31,7 +26,33 @@ const descripcion = {
   casino:"Ruleta, dados, monedas y naipes. La suerte decide.",
   traicion:"Decisiones secretas, pactos y giros inesperados.",
   arcade:"Pon a prueba tus reflejos, puntería y sentido del tiempo.",
-  castigo_maximo:"Cartas de castigo máximo que pueden aparecer en intensidad Fuerte o Hardcore."
+  castigo_maximo:"El grupo decide qué es el castigo máximo. Se aplica en todas las cartas de este mazo, con cualquier intensidad."
+};
+
+const ejemplos = {
+  basica:"Anuncia tu vida con voz de tráiler y ponle título.",
+  yo_nunca:"Yo nunca he fingido estar dormido para evitar una conversación.",
+  dilema:"¿Aceptarías no volver a viajar a cambio de una casa?",
+  redes:"Recrea tu última foto de perfil.",
+  accion:"Pon nombre a tu partido y haz una promesa electoral.",
+  mimica:"Imita a un pingüino intentando ligar.",
+  tabu:"Haz que adivinen «resaca moral» sin decir «ayer» ni «fiesta».",
+  lectura_labios:"Vocaliza «Me voy a Madrid».",
+  quien_soy:"Eres Cleopatra. ¿Eres una persona real? ¿Sigues con vida?",
+  duelo:"Alternad nombres de cantantes sin repetir.",
+  virus:"Consigue que alguien te preste algo sin pedírselo directamente.",
+  regla_global:"Antes de hablar, hay que levantar la mano.",
+  cultura_general:"¿Cuál es el océano más grande?",
+  cultura_musica:"¿Qué grupo cantaba Bohemian Rhapsody?",
+  cultura_cine:"¿Cómo se llama el colegio de Harry Potter?",
+  cultura_deportes:"¿Cuántos jugadores tiene un equipo de baloncesto en pista?",
+  caos:"¡Manos arriba! Pierde la última persona en levantarlas.",
+  roast:"Improvisa una pulla sobre la persona de tu derecha.",
+  bomba:"Decid por turnos excusas para llegar tarde.",
+  casino:"Elige un color y gira la ruleta.",
+  arcade:"Intenta parar el cronómetro a los 10 segundos sin mirarlo.",
+  traicion:"Elegid en secreto si cooperáis o traicionáis al otro.",
+  castigo_maximo:"Quien haya llegado más tarde a la quedada recibe el castigo máximo."
 };
 
 const humor = {
@@ -141,7 +162,7 @@ export function prepararAjustes(DATA,{ajustes,disponibles,guardar,jugadores},men
   }
 
   const intensidades = nivelesCastigo.map((n,i) => ({
-    ...n, icono:n.id === "hardcore" ? "💀" : "🔥".repeat(i + 1)
+    ...n, icono:"🔥".repeat(i + 1)
   }));
   function actualizarProgresivo(nivel) {
     progresivo.disabled = nivel.id === "suave";
@@ -163,36 +184,82 @@ export function prepararAjustes(DATA,{ajustes,disponibles,guardar,jugadores},men
 
   const formulario = $("personalizar");
   const seleccion = new Set();
+  const pestanas = [$("tabFlipp"),$("tabPropios")];
+  const gruposVisibles = [];
+  const esPropio = id => !!DATA.categorias[id]?.personalizada;
+  function visibles() {
+    return disponibles.filter(id => esPropio(id) === $("mazosFlipp").hidden);
+  }
+  function alternar(ids) {
+    pulso();
+    const quitar = ids.every(id=>seleccion.has(id));
+    for (const id of ids) quitar ? seleccion.delete(id) : seleccion.add(id);
+    actualizarCategorias();
+  }
   function actualizarCategorias() {
-    for (const boton of $("listaCategorias").querySelectorAll(".categoria:enabled")) {
+    for (const boton of $("listaCategorias").querySelectorAll(".categoria[data-categoria]")) {
       boton.setAttribute("aria-pressed",String(seleccion.has(boton.dataset.categoria)));
     }
+    for (const {boton,ids} of gruposVisibles) {
+      const n = ids.filter(id=>seleccion.has(id)).length;
+      boton.setAttribute("aria-pressed",n===ids.length ? "true" : n ? "mixed" : "false");
+    }
+    const propios = [...seleccion].filter(esPropio).length;
     $("contadorCategorias").textContent = seleccion.size;
-    $("btnTodas").textContent = seleccion.size === disponibles.length ? "Quitar todas" : "Marcar todas";
+    pestanas[0].querySelector("span").textContent = seleccion.size-propios;
+    pestanas[1].querySelector("span").textContent = propios;
+    const ids = visibles();
+    $("btnTodas").hidden = !ids.length;
+    $("btnTodas").textContent = ids.every(id=>seleccion.has(id)) ? "Quitar todos" : "Marcar todos";
     validarAjustes();
     $("avisoCategorias").hidden = !!seleccion.size;
   }
-
+  function cambiarPestana(activa) {
+    for (const tab of pestanas) {
+      const actual = tab===activa;
+      tab.setAttribute("aria-selected",String(actual));
+      tab.tabIndex = actual ? 0 : -1;
+      $(tab.getAttribute("aria-controls")).hidden = !actual;
+    }
+    actualizarCategorias();
+  }
   function mostrarCategorias() {
+    for (const tab of pestanas) {
+      tab.onclick = () => cambiarPestana(tab);
+      tab.onkeydown = e => {
+        if (!["ArrowLeft","ArrowRight","Home","End"].includes(e.key)) return;
+        e.preventDefault();
+        const destino = e.key==="Home" ? pestanas[0] : e.key==="End" ? pestanas[1] : pestanas.find(t=>t!==tab);
+        cambiarPestana(destino);
+        destino.focus({preventScroll:true});
+      };
+    }
     const grupos = [
       ["Clásicas","basica","yo_nunca","dilema","redes"],
       ["Retos y juegos","accion","mimica","tabu","lectura_labios","quien_soy","duelo"],
       ["Efectos","virus","regla_global"],
       ["Cultura y trivial","cultura_general","cultura_musica","cultura_cine","cultura_deportes"],
-      ["Especial","caos","roast","bomba"],
+      ["Especial","caos","roast","bomba","castigo_maximo"],
       ["Extensiones","casino","arcade","traicion"],
-      ...(!DATA.editor ? [["Personalizadas","cartas_personalizadas"]] : [])
     ];
     for (const [titulo,...ids] of grupos) {
       const grupo = crear("section","grupo");
       const lista = crear("div","categorias-grupo");
-      grupo.append(crear("h4","",titulo),lista);
-      for (const id of ids) {
-        if (disponibles.includes(id) || proximamente[id]) lista.append(botonCategoria(id));
-      }
-      if (lista.childElementCount) $("listaCategorias").append(grupo);
+      const activos = ids.filter(id=>disponibles.includes(id));
+      if (!activos.length) continue;
+      const encabezado = crear("h4");
+      const boton = crear("button","seleccionarGrupo",titulo);
+      boton.type = "button";
+      boton.setAttribute("aria-label","Seleccionar grupo "+titulo);
+      boton.onclick = () => alternar(activos);
+      gruposVisibles.push({boton,ids:activos});
+      encabezado.append(boton);
+      grupo.append(encabezado,lista);
+      for (const id of activos) lista.append(botonCategoria(id,titulo==="Extensiones"));
+      $("mazosFlipp").append(grupo);
     }
-    DATA.editor?.montar({seleccion,disponibles,actualizarCategorias,ajustes,guardar,jugadores,
+    if (!DATA.editor) $("mazosPropios").append(crear("p","explicacion","El editor de mazos no está disponible en este dispositivo."));
+    DATA.editor?.montar({panel:$("mazosPropios"),marcaSeleccion,seleccion,disponibles,actualizarCategorias,ajustes,guardar,jugadores,
       configuracion:()=>({
         tipo:formulario.elements.tipo_castigo.value,
         personalizado:castigoPersonalizado({singular:singular.value,plural:plural.value}),
@@ -201,27 +268,34 @@ export function prepararAjustes(DATA,{ajustes,disponibles,guardar,jugadores},men
         humor:1 + Number($("humor").querySelector("input").value),
         hot:Number($("hot").querySelector("input").value)
       })});
-    $("btnTodas").onclick = () => {
-      pulso();
-      if (seleccion.size === disponibles.length) seleccion.clear();
-      else disponibles.forEach(id => seleccion.add(id));
-      actualizarCategorias();
-    };
-    const guia = $("guiaCategorias");
-    $("infoCategorias").onclick = () => {
-      abrirDialogo(guia);
-      $("descripciones").scrollTop = 0;
-    };
-    agregarDescripcion("castigo_maximo");
+    $("btnTodas").onclick = () => alternar(visibles());
+    const ayuda = crear("li");
+    ayuda.dataset.mazo = "propios";
+    const texto = crear("div");
+    texto.append(crear("strong","","Tus cartas, tus reglas"),
+      crear("p","","Pulsa «Crear mazo» para elegir el nombre, el diseño y la frecuencia. Añade al menos una carta para poder seleccionarlo."),
+      crear("p","","Toca un mazo para incluirlo en la partida. Usa los tres puntos para editarlo, duplicarlo o eliminarlo."),
+      crear("p","","Tus mazos se guardan en este dispositivo."));
+    ayuda.append(texto);
+    $("descripciones").append(ayuda);
+    $("infoCategorias").onclick = () => abrirGuia($("mazosFlipp").hidden ? "propios" : null);
   }
 
-  function iconoCategoria(id) {
+  function abrirGuia(id) {
+    $("tituloGuia").textContent = id==="propios" ? "Mis mazos" : id ? "Vista del mazo" : "Guía de mazos";
+    for (const fila of $("descripciones").children) {
+      fila.hidden = id ? fila.dataset.mazo!==id : fila.dataset.mazo==="propios";
+    }
+    abrirDialogo($("guiaCategorias"));
+    $("descripciones").scrollTop = 0;
+  }
+
+  function iconoCategoria(id,indice=0) {
     const dibujo = document.createElementNS("http://www.w3.org/2000/svg","svg");
     const uso = document.createElementNS(dibujo.namespaceURI,"use");
-    const signo = fondos[id]?.[0];
-    uso.setAttribute("href",proximamente[id] ? "#lock" : rutaSimbolo(signo));
+    const signo = fondos[id][indice];
+    uso.setAttribute("href",rutaSimbolo(signo));
     dibujo.setAttribute("aria-hidden","true");
-    if (proximamente[id]) dibujo.classList.add("icono");
     dibujo.append(uso);
     return dibujo;
   }
@@ -229,41 +303,61 @@ export function prepararAjustes(DATA,{ajustes,disponibles,guardar,jugadores},men
   function agregarDescripcion(id) {
     const cat = DATA.categorias[id];
     const fila = crear("li");
+    fila.dataset.mazo = id;
     fila.style.setProperty("--color",cat.colorMenu ?? cat.color);
     const texto = crear("div");
     texto.append(crear("strong","",cat.nombre),crear("p","",descripcion[id]));
+    texto.append(crear("p","ejemploMazo","«"+ejemplos[id]+"»"));
     fila.append(iconoCategoria(id),texto);
     $("descripciones").append(fila);
   }
 
-  function botonCategoria(id) {
-    const cat = proximamente[id] ?? DATA.categorias[id];
+  function marcaSeleccion() {
+    const marca = document.createElementNS("http://www.w3.org/2000/svg","svg");
+    marca.classList.add("seleccion");
+    marca.setAttribute("aria-hidden","true");
+    marca.setAttribute("viewBox","0 0 20 20");
+    const trazo = document.createElementNS(marca.namespaceURI,"path");
+    trazo.setAttribute("d","M4 10l4 4 8-8");
+    marca.append(trazo);
+    return marca;
+  }
+
+  function botonCategoria(id,extension) {
+    const cat = DATA.categorias[id];
     const boton = crear("button","categoria");
     boton.type = "button";
     boton.dataset.categoria = id;
+    boton.title = "Mantén pulsado para ver un ejemplo";
     boton.style.setProperty("--color",cat.colorMenu ?? cat.color);
-    const dibujo = iconoCategoria(id);
-    boton.append(dibujo,crear("span","",cat.nombre));
-    if (proximamente[id]) {
-      boton.disabled = true;
-      boton.append(crear("small","","Próximamente"));
-    } else {
-      agregarDescripcion(id);
-      const marca = document.createElementNS(dibujo.namespaceURI,"svg");
-      marca.classList.add("seleccion");
-      marca.setAttribute("aria-hidden","true");
-      marca.setAttribute("viewBox","0 0 20 20");
-      const trazo = document.createElementNS(dibujo.namespaceURI,"path");
-      trazo.setAttribute("d","M4 10l4 4 8-8");
-      marca.append(trazo);
-      boton.append(marca);
-      boton.onclick = () => {
-        pulso();
-        if (seleccion.has(id)) seleccion.delete(id);
-        else seleccion.add(id);
-        actualizarCategorias();
-      };
+    const nombre = crear("span","",cat.nombre);
+    boton.append(iconoCategoria(id),nombre);
+    if (extension) {
+      boton.classList.add("extension");
+      nombre.append(crear("small","",descripcion[id]));
+      const fondo = iconoCategoria(id,1);
+      fondo.classList.add("fondoMazo");
+      boton.append(fondo);
     }
+    agregarDescripcion(id);
+    boton.append(marcaSeleccion());
+    let espera, consulta = false;
+    boton.onpointerdown = e => {
+      if (!e.isPrimary || e.button!==0) return;
+      consulta = false;
+      espera = setTimeout(()=>{
+        if (formulario.hidden || $("mazosFlipp").hidden || document.querySelector("dialog[open]")) return;
+        consulta = true;
+        pulso();
+        abrirGuia(id);
+      },550);
+    };
+    boton.onpointerup = boton.onpointerleave = boton.onpointercancel = () => clearTimeout(espera);
+    boton.oncontextmenu = e => e.preventDefault();
+    boton.onclick = e => {
+      if (!consulta || !e.detail) alternar([id]);
+      consulta = false;
+    };
     return boton;
   }
 
@@ -281,7 +375,7 @@ export function prepararAjustes(DATA,{ajustes,disponibles,guardar,jugadores},men
     }
     singular.value = ajustes.personalizado?.singular ?? "";
     plural.value = ajustes.personalizado?.plural ?? "";
-    actualizarCategorias();
+    cambiarPestana(pestanas[0]);
     $("lobby").hidden = true;
     formulario.hidden = false;
     animar(formulario,[{opacity:0,translate:"22px 0"},{opacity:1,translate:"0 0"}]);
@@ -327,7 +421,7 @@ export function prepararAjustes(DATA,{ajustes,disponibles,guardar,jugadores},men
   $("btnAtras").onclick = cerrarAjustes;
   formulario.onsubmit = guardarAjustes;
   document.addEventListener("keydown",evento => {
-    if (!formulario.hidden && evento.key === "Escape" && !$("guiaCategorias").open && !confirmar.open) cerrarAjustes();
+    if (!formulario.hidden && evento.key === "Escape" && !document.querySelector("dialog[open]")) cerrarAjustes();
   });
   return resumen;
 }

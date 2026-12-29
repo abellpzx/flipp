@@ -102,7 +102,7 @@ export function ponerSimbolo(svg,k) {
   texto.textContent=k.slice(6);
   svg.append(texto);
 }
-function simbolo(k) {
+export function simbolo(k) {
   const svg = document.createElementNS("http://www.w3.org/2000/svg","svg");
   svg.setAttribute("viewBox","0 0 100 100");
   const use = document.createElementNS(svg.namespaceURI,"use");

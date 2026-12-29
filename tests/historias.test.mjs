@@ -48,7 +48,7 @@ test("el perfil usa los hechos de la partida y los umbrales de las categorías a
   const solidarios=partida();
   solidarios.personas[1].sacrificios=2;
   assert.equal(perfil(solidarios).titulo,"Vecinos ejemplares.");
-  assert.equal(perfil(partida({intensidad:"hardcore",rondas:60})).titulo,"Sin miedo al rojo.");
+  assert.equal(perfil(partida({porCategoria:{castigo_maximo:8},rondas:30})).titulo,"Sin miedo al rojo.");
   assert.equal(perfil(partida(),100*60000).titulo,"¿No ibais a salir?");
 });
 

@@ -1,7 +1,7 @@
 import { $, crear } from "../js/interfaz.js";
 import { claveLocal } from "../js/entorno.js";
 import { catalogo, nuevoMazo, id } from "./modelo.js";
-import { abrirEditor, boton, confirmar, modal, ponerSimbolo } from "./editor.js";
+import { abrirEditor, boton, confirmar, modal, ponerSimbolo, simbolo } from "./editor.js";
 
 function abrirBase() {
   return new Promise((resolve,reject)=>{
@@ -42,8 +42,7 @@ export async function instalar(datos) {
     // El borrado general enumera los datos que elimina. Los mazos se gestionan aparte.
     if (db) $("confirmarBorrado").querySelector("p").append(" Los mazos personalizados y sus borradores se conservan.");
     const {seleccion,disponibles,actualizarCategorias,ajustes,guardar} = ctx;
-    const grupo = crear("section","grupo mp-grupo");
-    $("listaCategorias").append(grupo);
+    const grupo = ctx.panel;
     const predefinidas = disponibles.filter(k=>!datos.categorias[k].personalizada);
     async function cambiar(m,eliminar=false) {
       const anterior = mazos.find(x=>x.id===m.id);
@@ -85,11 +84,25 @@ export async function instalar(datos) {
       );
     }
     function pintar() {
-      grupo.replaceChildren(crear("h4","","Mazos personalizados"));
+      grupo.replaceChildren();
       if (!db) {
         grupo.append(crear("small","","No se pudo abrir el almacenamiento de mazos en este dispositivo."));
         return;
       }
+      if (!mazos.length) {
+        const vacio = crear("div","mp-vacio");
+        const cartas = crear("div","mp-abanico");
+        cartas.setAttribute("aria-hidden","true");
+        for (const signo of ["diamante","corona","#spark"]) {
+          const carta = crear("i");
+          carta.append(simbolo(signo));
+          cartas.append(carta);
+        }
+        vacio.append(cartas,crear("strong","","Crea tu primer mazo"),
+          crear("p","explicacion","Escribe tus cartas, elige un color y añade los símbolos de tu grupo."));
+        grupo.append(vacio);
+      }
+      grupo.append(boton("＋ Crear mazo",()=>editar(nuevoMazo()),"mp-nuevo"));
       for (const m of mazos) {
         const fila = crear("div","mp-fila");
         const activar = boton("",()=>{
@@ -97,17 +110,26 @@ export async function instalar(datos) {
           if (!seleccion.delete(m.id)) seleccion.add(m.id);
           actualizarCategorias();
         },"categoria");
-        activar.dataset.categoria = m.id;
-        activar.style.setProperty("--color",m.color);
         const n = m.cartas.length;
-        activar.append(crear("b","",m.logo),crear("span","",m.nombre),
-          crear("small","",n ? n+(n===1?" carta":" cartas") : "Añadir cartas"));
+        const nombre = crear("span","",m.nombre);
+        nombre.append(crear("small","",n ? n+(n===1?" carta":" cartas") : "Añadir cartas"));
+        activar.style.setProperty("--color",m.color);
+        activar.append(crear("b","",m.logo),nombre);
+        for (const signo of m.simbolos) {
+          const fondo = simbolo(signo);
+          fondo.setAttribute("aria-hidden","true");
+          fondo.classList.add("fondoMazo");
+          activar.append(fondo);
+        }
+        if (n) {
+          activar.dataset.categoria = m.id;
+          activar.append(ctx.marcaSeleccion());
+        }
         const mas = boton("•••",()=>opciones(m),"mp-mas");
         mas.setAttribute("aria-label","Opciones de "+m.nombre);
         fila.append(activar,mas);
         grupo.append(fila);
       }
-      grupo.append(boton("＋ Crear mazo",()=>editar(nuevoMazo()),"mp-nuevo"));
     }
     pintar();
   }

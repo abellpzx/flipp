@@ -202,16 +202,22 @@
       </fieldset>
       <section aria-labelledby="tituloCategorias">
         <div class="fila cabeceraCategorias">
-          <h3 id="tituloCategorias">Categorías <span id="contadorCategorias" class="contador"></span></h3>
-          <button type="button" id="infoCategorias" aria-label="Guía de categorías" aria-haspopup="dialog" aria-controls="guiaCategorias">
+          <h3 id="tituloCategorias">Mazos <span id="contadorCategorias" class="contador"></span></h3>
+          <button type="button" id="infoCategorias" aria-label="Guía de mazos" aria-haspopup="dialog" aria-controls="guiaCategorias">
             <svg class="icono" viewBox="0 0 24 24" aria-hidden="true">
               <circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.3"/>
             </svg>
           </button>
           <button type="button" id="btnTodas">Todas</button>
         </div>
-        <p class="explicacion">Selecciona los tipos de cartas que quieres incluir.</p>
-        <div id="listaCategorias"></div>
+        <div class="pestanasMazos" role="tablist" aria-label="Tipo de mazo">
+          <button type="button" role="tab" id="tabFlipp" aria-selected="true" aria-controls="mazosFlipp">Flipp <span>0</span></button>
+          <button type="button" role="tab" id="tabPropios" aria-selected="false" aria-controls="mazosPropios" tabindex="-1">Mis mazos <span>0</span></button>
+        </div>
+        <div id="listaCategorias">
+          <div id="mazosFlipp" role="tabpanel" aria-labelledby="tabFlipp"></div>
+          <div id="mazosPropios" role="tabpanel" aria-labelledby="tabPropios" hidden></div>
+        </div>
       </section>
       <section aria-labelledby="tituloHistorial">
         <h3 id="tituloHistorial">Historial de cartas</h3>
@@ -220,7 +226,7 @@
       </section>
     </div>
     <footer>
-      <p id="avisoCategorias" role="status" hidden>Selecciona al menos una categoría.</p>
+      <p id="avisoCategorias" role="status" hidden>Selecciona al menos un mazo.</p>
       <button id="btnGuardar" class="principal" type="submit">Guardar ajustes <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg></button>
     </footer>
   </form>
@@ -276,7 +282,7 @@
 </main>
 <dialog id="guiaCategorias" class="menuModal" aria-labelledby="tituloGuia">
   <header class="fila">
-    <h2 id="tituloGuia">Guía de categorías</h2>
+    <h2 id="tituloGuia">Guía de mazos</h2>
     <form method="dialog"><button aria-label="Cerrar guía" autofocus>×</button></form>
   </header>
   <ul id="descripciones" class="scroll" tabindex="0"></ul>

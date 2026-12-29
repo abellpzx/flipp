@@ -25,6 +25,11 @@ export function leerSesion() {
         Array.isArray(s.estadoJuego?.pasos) && Array.isArray(s.estadoJuego.azar) &&
         s.motor?.turno>0 && s.motor.turno===s.pantalla?.turno &&
         Array.isArray(s.stats?.personas) && Array.isArray(s.resultados)) {
+      // Conservar los importes ya repartidos al recuperar una partida antigua.
+      if (s.config.cantidad_castigo==="hardcore") s.config.cantidad_castigo="fuerte";
+      for (const vista of [s.stats,s.pantalla,...s.resultados]) {
+        if (vista?.intensidad==="hardcore") vista.intensidad="fuerte";
+      }
       // Los duelos antiguos guardaban dos lanzamientos y un botón de repetición.
       if (s.pantalla.juego==="dados" && !s.estadoJuego.simultaneo) {
         s.estadoJuego.pasos=Array(Math.ceil(s.estadoJuego.pasos.length/3)).fill(0);

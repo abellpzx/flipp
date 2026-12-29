@@ -402,8 +402,7 @@
   // El motor reserva estos cuatro marcadores. No se declaran como listas:
   // {cantidad_castigo} y {tipo_castigo} mantienen la cantidad y la unidad en toda la carta.
   // {tipo_castigo_plural} fuerza el plural. {castigo_maximo} usa el máximo del nivel actual
-  // o «el castigo máximo» en cartas Hardcore o con intensidad actual Hardcore.
-  // Las cartas Hardcore solo pueden salir en Fuerte o Hardcore y nunca en el modo de solo reglas.
+  // salvo en la categoría Hardcore, donde se muestra «el castigo máximo».
   // perfilCastigo opcional en cartas y categorías. La carta tiene prioridad y el valor por defecto es "normal".
   // "bajo" y "alto" usan los dos valores inferiores o superiores. "acumulativo" limita cada fallo y el total por persona.
   // Separa los objetos con coma. Las líneas que empiezan por // son comentarios.
@@ -1922,8 +1921,6 @@
     {"id":"arcade_002","categorias":["arcade"],"humor":0,"hot":0,"juego":"precision","texto":"{J1}, detén la aguja en la zona rosa."},
     {"id":"arcade_003","categorias":["arcade"],"humor":0,"hot":0,"juego":"cronometro","texto":"{J1}, cuenta 10 segundos sin mirar el reloj."},
 
-    // ══ MAZO INTERNO DE FUERTE Y HARDCORE ══
-
     // ── 21 · HARDCORE [castigo_maximo] ──
     // Elecciones y castigos directos
     {"id":"castigo_maximo_001","papeles":{"autoridad":"1"},"categorias":["castigo_maximo"],"humor":0,"hot":0,"texto":"{J1}, elige quién recibe {castigo_maximo}."},
@@ -2017,7 +2014,7 @@
     "arcade": {"nombre":"Arcade","color":"#470681","colorMenu":"#ED78FF","peso":0.3333333333333333},
     "castigo_maximo": {
       "nombre": "Hardcore",
-      "color": "#BE1025"
+      "color": "#BE1025", "colorMenu":"#FF697E"
     }
   }
 }

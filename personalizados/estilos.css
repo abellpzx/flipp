@@ -1,15 +1,27 @@
 /* Solo afecta al editor y a las cartas que usan un fondo oscuro. */
 .mp-fila,.mp-linea,.mp-paleta,.mp-barra {display:flex;align-items:center;gap:8px;min-width:0}
-.mp-fila,.mp-nuevo {margin-top:8px}
-.mp-grupo {padding-bottom:20px}
-.mp-fila .categoria {flex:1}
-.mp-fila b {font-size:23px}
-.mp-fila small {font-weight:500;white-space:nowrap}
-.mp-fila [aria-pressed=true]:after {content:"✓";color:var(--color)}
+#mazosPropios {padding-top:10px}
+.mp-fila {margin-top:10px}
+.mp-fila .categoria {flex:1;min-height:74px;padding:12px;gap:12px}
+.mp-fila .categoria[aria-pressed=true] {border-color:color-mix(in srgb,var(--color) 70%,white);background:color-mix(in srgb,var(--color) 18%,var(--panel))}
+.mp-fila .categoria[aria-pressed=true] .seleccion {background:color-mix(in srgb,var(--color) 65%,white);border-color:transparent}
+.mp-fila b {font-size:24px;line-height:1}
+.mp-fila small {display:block;margin-top:3px;color:#cdc7dc;font-size:13px;font-weight:500}
+.mp-fila svg.fondoMazo {width:64px;height:64px;right:34px;bottom:-12px}
+.mp-fila svg.fondoMazo+svg.fondoMazo {right:auto;left:-12px;top:-13px;rotate:-20deg}
 .mp-mas,.mp-nuevo {min-height:48px;color:var(--secundario);background:var(--panel);border-radius:14px}
-.mp-mas {width:46px}
-.mp-nuevo {width:100%;border:1px dashed #81739e;font-weight:700;color:#e3dafb}
+.mp-mas {width:44px;align-self:stretch}
+.mp-nuevo {width:100%;border:1px dashed #81739e;font-weight:750;color:#e3dafb}
 .mp-nuevo:hover {background:var(--superficie)}
+.mp-vacio {text-align:center;padding:22px 10px 6px}
+.mp-vacio strong {font-size:18px;letter-spacing:-.03em}
+.mp-vacio p {max-width:275px;margin:7px auto 16px}
+.mp-vacio+.mp-nuevo {background:var(--acento);border:0;color:var(--tinta)}
+.mp-abanico {display:flex;justify-content:center;margin:0 auto 23px}
+.mp-abanico i {display:grid;place-items:center;width:47px;height:65px;background:#bc9aff;border-radius:9px;color:var(--tinta);border:2px solid #201b31;rotate:-19deg}
+.mp-abanico i:nth-child(2) {background:var(--acento);rotate:0deg;translate:0 -8px;z-index:1;margin:0 -12px}
+.mp-abanico i:last-child {background:#ff89ad;rotate:19deg}
+.mp-abanico svg {width:26px;height:26px;fill:currentColor}
 dialog.mp[open] {
   --h:min(94dvh, var(--alto-mp) - 16px);
   display:flex;flex-direction:column;position:fixed;inset-inline:0;margin:0 auto;

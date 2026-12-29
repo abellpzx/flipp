@@ -13,7 +13,7 @@ async function prueba(){
   const check=(v,msg)=>{if(!v) throw Error(msg)};
   const espera=ms=>new Promise(r=>setTimeout(r,ms));
   localStorage.setItem("flipp_fase1_configuracion_v1",JSON.stringify({
-    jugadores:["Alejandrisimo","Maximiliano"],progresivo:true,intensidad:"hardcore"
+    jugadores:["Alejandrisimo","Maximiliano"],progresivo:true,intensidad:"fuerte"
   }));
   let n=0;
   function generar(){
@@ -27,11 +27,11 @@ async function prueba(){
         efectosVisibles:[],resultados:[]};
     }
     const juego=["ruleta","moneda","naipes","maldita","dadoGrupo"][n-7];
-    if(juego) return {tipo:"normal",turno,color:"#abcdef",intensidad:"hardcore",fragmentos:[],
+    if(juego) return {tipo:"normal",turno,color:"#abcdef",intensidad:"fuerte",fragmentos:[],
       categoriaPrincipal:"especial",subcategoria:"casino",juego,protagonistas:["Alejandro","Maximiliano"],
       texto:"Carta "+n+" Alejandro, juega por 2 castigos.",penalizacion:"2 castigos",resultados:[]};
     const texto=n===2?"Carta 2 Alejandro contra Pino. Quien saque menos recibe 2 castigos.":"Carta "+n+" "+"Alejandrisimo reparte 9 penitencias. ".repeat(6);
-    return {tipo:"normal",turno,color:"#abcdef",intensidad:"hardcore",texto,fragmentos:[],
+    return {tipo:"normal",turno,color:"#abcdef",intensidad:"fuerte",texto,fragmentos:[],
       ...(n===1?{detalle:{texto:"En 10 s. Máximo 3 s por turno.",fragmentos:[
         {tipo:"texto",valor:"En "},{tipo:"timer",valor:"10 s",segundos:10},{tipo:"texto",valor:". Máximo 3 s por turno."}
       ]}}:{}),

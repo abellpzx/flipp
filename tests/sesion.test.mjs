@@ -22,7 +22,7 @@ function partida(...ids) {
 test("un guardado conserva efectos, barajas y reparto en 150 rondas",t=>{
   let seed=44;
   t.mock.method(Math,"random",()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296));
-  const opciones={...config,categorias:Object.keys(datos.categorias),cantidad_castigo:"hardcore",progresivo:true};
+  const opciones={...config,categorias:Object.keys(datos.categorias),cantidad_castigo:"fuerte",progresivo:true};
   const m=crearMotor(datos),otro=crearMotor(datos);
   m.iniciar(opciones);
   let c=m.siguienteCarta();
@@ -154,6 +154,18 @@ test("los cierres y las recargas no duplican estadísticas y se reconoce al rein
   assert.equal(s.personas[0].apariciones,6);
   assert(!premios(s).some(p=>p.id==="ausencias"));
   assert.deepEqual(premios(s).find(p=>p.id==="logros").nombres,["leo"]);
+});
+
+test("la intensidad Hardcore antigua pasa a Fuerte sin activar el mazo",t=>{
+  const s={config:{...config,cantidad_castigo:"hardcore"},stats:{...crearEstadisticas(),intensidad:"hardcore"},
+    motor:{turno:1,colas:[]},pantalla:{turno:1,intensidad:"hardcore"},fecha:Date.now(),
+    tiempo:0,estadoJuego:{pasos:[],azar:[]},resultados:[{intensidad:"hardcore"}]};
+  Object.defineProperty(globalThis,"localStorage",{configurable:true,value:{getItem:()=>JSON.stringify(s)}});
+  t.after(()=>delete globalThis.localStorage);
+  const partida=leerSesion();
+  assert.equal(partida.config.cantidad_castigo,"fuerte");
+  assert.deepEqual(partida.config.categorias,config.categorias);
+  for (const vista of [partida.stats,partida.pantalla,...partida.resultados]) assert.equal(vista.intensidad,"fuerte");
 });
 
 test("la recuperación elimina la opción antigua sin perder a un jugador llamado Pasar",t=>{

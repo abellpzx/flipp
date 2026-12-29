@@ -11,7 +11,7 @@ export function crearMotor(DATA, selector, archivo, capturar) {
   const historial = crearMemoria(DATA,archivo);
   let variables, elegir;
   let tipo_castigo;
-  let objetivo, progresivo, nivel, mazoExtra, soloReglas;
+  let objetivo, progresivo, nivel, soloReglas;
   const seleccionar = selector ? selector(extraerCarta) : extraerCarta;
   const activos = new Map();
   const reglasPorId = new Map(DATA.cartas.filter(c=>c.categorias[0]==="regla_global").map(c=>[c.id,c]));
@@ -28,7 +28,6 @@ export function crearMotor(DATA, selector, archivo, capturar) {
     ultimaRedes = null;
     posicion = 0;
     mazos = [];
-    mazoExtra = null;
     activos.clear();
     ultima.clear();
     recienCurados.clear();
@@ -57,13 +56,8 @@ export function crearMotor(DATA, selector, archivo, capturar) {
     variables = crearVariables(listas,historial);
     if (configuracion.enOrden) orden = new Map();
     else elegir = crearSelector(historial,variables,pesosHumor,pesosHot,barajar);
-    const activas = Object.keys(DATA.categorias).filter(id => {
-      if (id === "castigo_maximo") return objetivo.probabilidadHardcore > 0 &&
-        configuracion.categorias.some(k=>!DATA.categorias[k]?.personalizada);
-      return configuracion.categorias.includes(id);
-    });
-    const ordinarias = activas.filter(id => id !== "castigo_maximo");
-    soloReglas = ordinarias.length === 1 && ordinarias[0] === "regla_global";
+    const activas = Object.keys(DATA.categorias).filter(id => configuracion.categorias.includes(id));
+    soloReglas = activas.length === 1 && activas[0] === "regla_global";
     // La primera categoría decide el mazo. Las demás son requisitos.
     const grupos = new Map(activas.map(id => [id, new Map()]));
     for (const [indice,original] of DATA.cartas.entries()) {
@@ -108,13 +102,12 @@ export function crearMotor(DATA, selector, archivo, capturar) {
       if (!variantes.size) continue;
       const mazo = {id,peso:DATA.categorias[id].peso ?? 1,variantes:[...variantes.values()]};
       for (const variante of mazo.variantes) variante.niveles = [...variante.niveles.values()];
-      if (id === "castigo_maximo") mazoExtra = mazo;
-      else mazos.push(mazo);
+      mazos.push(mazo);
     }
     // Solo comparten el peso si ambas categorías tienen cartas jugables.
     const separadas = mazos.filter(m => m.id==="caos" || m.id==="roast");
     if (separadas.length===2) for (const m of separadas) m.peso /= 2;
-    if (ordinarias.length===1 && ordinarias[0]==="bomba" && jugadores.length<3) {
+    if (activas.length===1 && activas[0]==="bomba" && jugadores.length<3) {
       throw new Error("Bomba necesita al menos 3 jugadores. Añade a alguien o elige otra categoría.");
     }
     if (!(orden?.size ?? mazos.length)) throw new Error("Selecciona al menos una categoría con cartas disponibles.");
@@ -167,10 +160,8 @@ export function crearMotor(DATA, selector, archivo, capturar) {
     return {libre,virus,misiones};
   }
 
-  function extraerCarta(intensidad,libre) {
-    const extra = intensidad.probabilidadHardcore>0 && mazoExtra &&
-      Math.random()<intensidad.probabilidadHardcore ? mazoExtra : null;
-    return elegir(mazos,libre,extra,ultimaRedes?.familia);
+  function extraerCarta(_nivel,libre) {
+    return elegir(mazos,libre,ultimaRedes?.familia);
   }
 
   // Solo se reconocen marcadores completos. Los valores no se vuelven a interpretar.
@@ -237,7 +228,7 @@ export function crearMotor(DATA, selector, archivo, capturar) {
 
   function asignarVariables(opcion,cantidad,estado) {
     const {carta} = opcion;
-    const maximo = carta.categorias[0] === "castigo_maximo" || nivel.id === "hardcore"
+    const maximo = carta.categorias[0] === "castigo_maximo"
       ? "el castigo máximo" : formatoCastigo(tipo_castigo,nivel.max);
     const valores = new Map([
       ["{cantidad_castigo}",String(cantidad)],
@@ -519,7 +510,7 @@ export function crearMotor(DATA, selector, archivo, capturar) {
   // Solo se guardan referencias al mazo. Las variables ya repartidas de un efecto
   // se conservan hasta el cierre aunque cambie la intensidad o se recargue la app.
   function variantes() {
-    return (mazoExtra ? [...mazos,mazoExtra] : mazos).flatMap(m =>
+    return mazos.flatMap(m =>
       m.variantes.map(v=>[m.id+"/"+v.tipo,v]));
   }
 

@@ -81,8 +81,8 @@ function personalidad(s,categorias) {
     c.dilema+" dilemas · "+traiciones,"cuernos","Rosa","La sobremesa promete.","En Navidad, mesas separadas.");
   proponer(sacrificios/2,"Vecinos ejemplares.",sacrificios+" sacrificios","corazon","Menta",
     "Hoy nadie se quedó atrás.","Tanta bondad empieza a ser sospechosa.");
-  if (s.intensidad==="hardcore") proponer(s.rondas/50,"Sin miedo al rojo.",s.rondas+" rondas · Hardcore",
-    "calavera","Hardcore","Suave quedaba muy lejos.","Mañana negaremos todo.");
+  proponer((c.castigo_maximo ?? 0)/umbral,"Sin miedo al rojo.",c.castigo_maximo+" cartas Hardcore",
+    "calavera","Hardcore","Las cartas rojas son lo vuestro.","Mañana negaremos todo.");
   return opciones.sort((a,b)=>b.peso-a.peso)[0] ?? {
     titulo:"El comité de fiestas.",dato:s.personas.length+" jugadores · "+s.rondas+" rondas",
     icono:"trofeo",color:"Noche",suave:"Queda aprobada otra partida.",atrevida:"Nadie recuerda quién convocó la reunión."

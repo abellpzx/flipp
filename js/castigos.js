@@ -1,13 +1,13 @@
 export const nivelesCastigo = [
-  {id:"suave", nombre:"Suave", min:1, max:3, maxPorFallo:1, probabilidadHardcore:0},
-  {id:"normal", nombre:"Normal", min:2, max:5, maxPorFallo:1, probabilidadHardcore:0},
-  {id:"fuerte", nombre:"Fuerte", min:3, max:7, maxPorFallo:2, probabilidadHardcore:0.02},
-  {id:"hardcore", nombre:"Hardcore", min:4, max:9, maxPorFallo:2, probabilidadHardcore:0.08}
+  {id:"suave", nombre:"Suave", min:1, max:3, maxPorFallo:1},
+  {id:"normal", nombre:"Normal", min:2, max:5, maxPorFallo:1},
+  {id:"fuerte", nombre:"Fuerte", min:3, max:7, maxPorFallo:2}
 ];
 
 export const turnosPorNivel = 10;
 
 export function nivelCastigo(id = "normal") {
+  if (id === "hardcore") id = "fuerte"; // Preferencias anteriores
   return nivelesCastigo.find(n => n.id === id) ?? nivelesCastigo.find(n => n.id === "normal");
 }
 
