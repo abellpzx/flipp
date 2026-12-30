@@ -6,8 +6,10 @@ import { egoista, confianza, sacrificio, traidor } from "./traicion.js";
 import { maldita } from "./maldita.js";
 import { mision } from "./mision.js";
 import { arcade } from "./arcade.js";
+import { partidaPenaltis } from "./penaltis.js";
 
-export { ritmoBomba } from "./bomba.js";
+export { ritmoBomba, trazarMecha, estadoMecha, carreraBomba } from "./bomba.js";
+export { recorridoRuleta, caidaRuleta } from "./ruleta.js";
 export { agujaArcade, evaluarArcade } from "./arcade.js";
 export { reglasTraidor, resultadoTraidor } from "./traicion.js";
 
@@ -19,7 +21,7 @@ export function montarJuego(datos,estado,ajustar,actualizar,escribirDestacados,a
   const panel = document.getElementById("minijuego");
   const reducido = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let terminado=false;
-  const vida={pausado:false,cerrado:false,reproduciendo:true,audio:null,pulso:null};
+  const vida={pausado:false,cerrado:false,reproduciendo:true,audio:null,salida:null,pulso:null};
   // Reproducir sin animaciones solo los pasos de la carta en curso. Así una
   // recarga conserva las tiradas, el bote y las decisiones que siguen ocultas.
   let posicion=0;
@@ -78,7 +80,7 @@ export function montarJuego(datos,estado,ajustar,actualizar,escribirDestacados,a
   function vibrar(patron) {
     try { navigator.vibrate?.(patron); } catch { /* No disponible. */ }
   }
-  const modos = {reflejos:arcade,precision:arcade,cronometro:arcade,
+  const modos = {reflejos:arcade,precision:arcade,cronometro:arcade,penaltis:partidaPenaltis,
     bomba:partidaBomba,ruleta,dados:juegoDados,moneda,naipes,maldita,mision,
     dadoGrupo:juegoDados,sacrificio,egoista,confianza,traidor};
   modos[juego]({
@@ -95,7 +97,7 @@ export function montarJuego(datos,estado,ajustar,actualizar,escribirDestacados,a
     for (const b of botones.children) b.disabled=true;
     for (const a of panel.getAnimations({subtree:true})) a.pause();
     clearInterval(vida.pulso);
-    if (juego==="bomba") vibrar(0);
+    if (["bomba","ruleta","penaltis"].includes(juego)) vibrar(0);
     liberarAudio();
   }
   return {
@@ -113,7 +115,7 @@ export function montarJuego(datos,estado,ajustar,actualizar,escribirDestacados,a
     cerrar() {
       detener();
       for (const a of panel.getAnimations({subtree:true})) a.cancel();
-      if (juego==="ruleta") panel.classList.remove("casinoRuleta");
+      if (juego==="ruleta") panel.classList.remove("casinoRuleta","saleRuleta","aciertoRuleta","falloRuleta");
       panel.replaceChildren();
       panel.hidden = true;
     }

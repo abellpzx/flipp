@@ -19,7 +19,7 @@ globalThis.leerCartas = function leerCartas(fuente, inspeccionar) {
   const rondas = n => Number.isSafeInteger(n) && n > 0;
   const duracionValida = d => rondas(d) ||
     (Array.isArray(d) && d.length === 2 && d.every(rondas) && d[0] <= d[1]);
-  const juegos = new Set(["reflejos","precision","cronometro","bomba","mision","ruleta","dados","moneda","naipes","maldita",
+  const juegos = new Set(["reflejos","precision","cronometro","penaltis","bomba","mision","ruleta","dados","moneda","naipes","maldita",
     "dadoGrupo","egoista","sacrificio","traidor"]);
   const reservados = new Set(["record_partida","manos_grupo","cantidad_castigo","tipo_castigo","tipo_castigo_plural","castigo_bajo","castigo_medio","tope_numerico","castigo_maximo"]);
   const perfilValido = perfil => perfil === undefined || ["acumulativo","bajo","normal","alto"].includes(perfil);

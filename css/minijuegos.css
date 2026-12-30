@@ -13,25 +13,92 @@
 .mandos button:disabled {opacity:.55}
 .categoria[data-categoria="bomba"] > svg:first-child {filter:drop-shadow(0 0 5px #ff832960)}
 .fila .iconoBomba {width:1.15em;height:1.15em;vertical-align:-.16em;margin-right:.45em;fill:currentColor;color:#ff9b53}
-.mecha {display:block;width:calc(min(44dvmin,24dvmax,260px) * var(--escala));color:#ffaa57;pointer-events:none}
-.mecha svg {display:block;width:100%;overflow:visible}
-.mecha.encendida {color:#ff872b;filter:drop-shadow(0 0 12px #ff722980)}
-.mecha.peligro {color:#ff4936;filter:drop-shadow(0 0 18px #ff321aab)}
-.encendida .chispa {filter:drop-shadow(0 0 6px #ffcb45)}
-.mecha:not(.explosion) .estampa,.explosion .carcasa {display:none}
-.estampa,.onda {transform-origin:center}
-#partida[data-tema="bomba"] .entrando #textoCarta {animation:none}
-#carta:has(.mecha) {
-  display:grid;grid-template-columns:34% 1fr;align-items:center;justify-items:center;
-  row-gap:calc(2.5dvmin * var(--escala));max-width:980px
+/* Bomba · La pantalla entera es la bomba y el texto va escrito encima. */
+.mecha {--calor:0;position:absolute;inset:0;overflow:hidden;z-index:-1;display:block;pointer-events:none}
+.mecha::before,.mecha::after {content:"";position:absolute;inset:0;z-index:-1}
+.mecha::before {
+  background:radial-gradient(ellipse at 50% 38%,#ff8a30,#d92f28 45%,#7d1226);
+  opacity:var(--calor);transition:opacity .4s
 }
-#carta:has(.mecha) #minijuego {display:contents}
-#carta:has(.mecha) .escena {grid-area:1/1/5/2}
-#carta:has(.mecha) :is(#cabeceraCarta,#textoCarta,.ayuda,.mandos) {grid-column:2;margin:0}
-#carta:has(.mecha) #textoCarta {font-size:max(17px,calc(min(8dvmin,4.2dvmax,50px) * var(--escala)))}
-#carta:has(.mecha) .mandos button {min-width:9em;min-height:44px}
-#carta:has(.explosion) #textoCarta {font-size:calc(15dvmin * var(--escala))}
+.mecha::after {background:repeating-conic-gradient(from 7deg at 50% 38%,#ffb65c1c 0 12.857deg,transparent 0 25.714deg)}
+.mecha svg {position:absolute;display:block;overflow:visible}
+.bola {width:calc(844 * var(--u));height:calc(390 * var(--u));left:calc(50% - 422 * var(--u));bottom:0}
+.cuerpo {transform-origin:422px 390px}
+.calor {opacity:var(--calor);transition:opacity .4s}
+.chispa {display:none;transform:translate(744px,58px)}
+.encendida .chispa,.encendida.corre .boca.susto {display:block}
+.ceja,.pupila,.ojo {transition:transform .2s}
+.ceja {transform:rotate(10deg)}
+.ceja.derecha {transform:rotate(-10deg)}
+.pupila {transform:translate(0,3px)}
+.boca:not(.pilla),.gota {display:none}
+.nerviosa .ceja {transform:translateY(-5px) rotate(-15deg)}
+.nerviosa .ceja.derecha {transform:translateY(-5px) rotate(15deg)}
+.peligro .ceja {transform:translateY(-11px) rotate(-22deg)}
+.peligro .ceja.derecha {transform:translateY(-11px) rotate(22deg)}
+.peligro .bola .ojo {transform:scale(1.13)}
+.peligro .pupila {transform:scale(.62)}
+.nerviosa .boca.ola,.peligro .boca.dientes,.nerviosa .gota {display:block}
+:is(.nerviosa,.corre) .boca.pilla,.peligro .boca.ola,.corre .boca:not(.susto) {display:none!important}
+.corre .bola .pupila {transform:translate(0,-12px) scale(.5)}
+.onda {
+  position:absolute;left:calc(50% - 281 * var(--u));bottom:calc(-229 * var(--u));
+  width:calc(562 * var(--u));aspect-ratio:1;border:calc(9 * var(--u)) solid #ffcb3b;border-radius:50%;opacity:0
+}
+.estrella,.hollin,.destello,.explosion :is(.bola,.onda) {display:none!important}
+.explosion :is(.estrella,.hollin,.destello) {display:block!important}
+.estrella {inset:0;width:100%;height:100%;background:#e2352a}
+.hollin {left:0;bottom:0;width:100%}
+.trozos,.destello {opacity:0}
+.destello {position:absolute;inset:0;background:#fffbe2}
+
+#partida[data-tema="bomba"] {--u:min(calc(100dvmin / 390),calc(100dvmax / 712))}
+#partida[data-tema="bomba"] #firma {visibility:hidden}
+/* Los dos dibujos del mazo son la marca de agua de Flipp: también van aquí. */
+#partida[data-tema="bomba"] .simbolo-fondo {color:#ffad67;opacity:.3;transform:translate(-8%,2%) rotate(-14deg)}
+#partida[data-tema="bomba"] .simbolo-fondo+.simbolo-fondo {transform:translate(6%,-14%) rotate(13deg)}
+#partida[data-tema="bomba"]:has(.explosion) .simbolo-fondo {z-index:0;color:#3a0d16;opacity:.2}
+#partida[data-tema="bomba"]:has(.explosion) .simbolo-fondo+.simbolo-fondo {bottom:24dvmin}
+/* El logo va grabado en el tapón; tras la explosión vuelve a la cabecera. */
+.marcaBomba {font-size:36px;font-weight:1000;font-style:italic;letter-spacing:-.085em;fill:#2a0810}
+#partida[data-tema="bomba"] .mini {opacity:1;color:#3a0d16}
+#partida[data-tema="bomba"]:not(:has(.explosion)) .mini {visibility:hidden}
+#partida[data-tema="casino"]:has(.casinoRuleta) .mini {opacity:1}
+#partida[data-tema="bomba"] #zonaCarta {
+  inset:0;scrollbar-gutter:auto;
+  padding:calc(100dvmin - 212 * var(--u)) calc(50% - 222 * var(--u)) calc(28 * var(--u))
+}
+#partida[data-tema="bomba"] #carta {animation:none;margin:0 auto auto;color:#fff8ea}
+#partida[data-tema="bomba"] :is(#minijuego,.escena) {display:contents}
+#partida[data-tema="bomba"] #cabeceraCarta {position:absolute;left:var(--espacio);top:62px}
+#partida[data-tema="bomba"] #textoCarta {
+  animation:none;margin:0;font-weight:800;letter-spacing:-.04em;line-height:1.12;
+  font-size:max(16px,calc(40 * var(--u) * var(--escala)))
+}
+#partida[data-tema="bomba"] .ayuda {
+  margin:calc(7 * var(--u) * var(--escala)) auto 0;line-height:1.5;letter-spacing:-.015em;
+  font-size:max(13px,calc(17 * var(--u) * var(--escala)))
+}
+#partida[data-tema="bomba"] .ayuda .nombre-destacado {font-weight:800}
+#partida[data-tema="bomba"] .mandos {margin-top:calc(9 * var(--u) * var(--escala))}
+#partida[data-tema="bomba"] .mandos button {
+  min-width:9em;font-weight:800;box-shadow:0 4px 0 #7a2c17;
+  font-size:max(15px,calc(18 * var(--u) * var(--escala)));padding:.55em 1.6em
+}
+#partida[data-tema="bomba"] #carta:has(.encendida) {margin-top:calc(10 * var(--u))}
+#partida[data-tema="bomba"] #carta:has(.encendida) #textoCarta {font-size:max(18px,calc(46 * var(--u) * var(--escala)))}
+#partida[data-tema="bomba"] #carta:has(.encendida) .ayuda {font-size:max(14px,calc(20 * var(--u) * var(--escala)));margin-top:calc(12 * var(--u) * var(--escala))}
+#partida[data-tema="bomba"] #zonaCarta:has(.explosion) {padding:46px 24px 34px}
+#partida[data-tema="bomba"] #carta:has(.explosion) {
+  display:flex;flex-direction:column;align-items:center;justify-content:space-between;height:calc(100dvmin - 94px)
+}
 #carta:has(.explosion) #cabeceraCarta {display:none}
+#partida[data-tema="bomba"] #carta:has(.explosion) #textoCarta {
+  font-size:min(26dvmin,16dvmax);font-weight:900;line-height:1.05;letter-spacing:-.055em;white-space:nowrap;color:#fffbe2;
+  -webkit-text-stroke:.14em #3a0d16;paint-order:stroke fill;text-shadow:.05em .07em 0 #3a0d16;
+  transform:rotate(-3deg) skewX(-9deg)
+}
+#partida[data-tema="bomba"] #carta:has(.explosion) .ayuda {max-width:13em;margin:0 0 -5px;line-height:1.25;font-weight:800;font-size:min(calc(27 * var(--u)),3.2dvmax)}
 #minijuego:has(.moneda,.cartaCasino) {
   --pieza:max(60px,calc(min(36dvmin,20dvmax,190px) * var(--escala)));
   grid-template-columns:1.2fr 1fr;width:min(100%,800px);margin:calc(3dvmin * var(--escala)) auto 0;
@@ -58,41 +125,53 @@
 .ladoMoneda small {font-size:calc(var(--pieza)*.096);letter-spacing:.16em;text-transform:uppercase;margin-top:4px}
 .ladoMoneda:last-child {transform:rotateX(180deg) translateZ(1px)}
 .ladoMoneda:last-child b {font-style:normal;letter-spacing:0}
-#minijuego.casinoRuleta {
-  --verde-ruleta:#70ef9b;
-  --diametro:max(94px,calc(min(49dvmin,32dvmax,256px) * var(--escala)));
-  grid-template-columns:var(--diametro) minmax(0,1fr);
-  width:min(100%,760px);margin:calc(3dvmin * var(--escala)) auto 0;column-gap:4dvmax;row-gap:12px;
+/* Ruleta · La rueda queda a un lado y la apuesta, en fichas, al otro. */
+#carta:has(.casinoRuleta) {
+  --diametro:min(calc(100dvmin - 138px),41dvmax,560px);
+  display:grid;grid-template:min-content auto auto auto / var(--diametro) minmax(0,1fr);align-items:center;column-gap:4dvmax;max-width:1150px
 }
-.casinoRuleta .escena {grid-area:1/1/3/2}
-.casinoRuleta .ayuda {align-self:end}
-.casinoRuleta .mandos {align-self:start;gap:6px}
-.casinoRuleta .mandos button {padding:8px clamp(10px,2dvmax,24px);color:white;border:1px solid #fff5}
-.casinoRuleta .mandos button:first-child {background:#bb1431}
-.casinoRuleta .mandos button:nth-child(2) {background:#161420}
-.casinoRuleta .mandos button:nth-child(3) {background:var(--verde-ruleta);color:#082d23}
-.casinoRuleta .numeroRuleta.cero {color:#082d23;text-shadow:none}
-.casinoRuleta:has(.mandos:empty) .ayuda {grid-row:1/3;align-self:center}
-.rueda {
-  position:relative;width:var(--diametro);aspect-ratio:1;border-radius:50%;
-  background:linear-gradient(145deg,#fff1ad,#9a541b 38%,#ffdb76 66%,#703716);
-  box-shadow:0 4px 0 #57260f,inset 0 0 0 2px #fff3bb;
+#carta:has(.casinoRuleta) #minijuego {display:contents}
+#carta:has(.casinoRuleta) .escena {grid-area:1/1/5/2}
+#carta:has(.casinoRuleta) :is(#cabeceraCarta,#textoCarta,.ayuda,.mandos) {grid-column:2;margin:0}
+#carta:has(.casinoRuleta) #cabeceraCarta {grid-row:1}
+#partida #carta:has(.casinoRuleta) #textoCarta {grid-row:2;align-self:end;font-size:max(18px,calc(clamp(22px,min(4.4dvmax,8.4dvmin),62px) * var(--escala)))}
+#carta:has(.casinoRuleta) .ayuda {grid-row:3;margin-block:calc(2.6dvmin * var(--escala))}
+#carta:has(.casinoRuleta) .mandos {grid-row:4;align-self:start;flex-wrap:nowrap;gap:clamp(8px,2dvmax,26px)}
+#partida #carta:has(.saleRuleta) #textoCarta {font-size:max(28px,calc(min(17dvmin,9dvmax) * var(--escala)));font-weight:900;line-height:1}
+.rueda {position:relative;width:var(--diametro);aspect-ratio:1;border-radius:50%;filter:drop-shadow(0 6px 0 #00241a80)}
+.huecoRuleta {position:absolute;inset:0;overflow:hidden;border-radius:50%}
+#zonaCarta:has(.saleRuleta) {overflow:visible}
+.rueda svg,.platoRuleta,.orbitaRuleta {position:absolute;inset:0;width:100%;height:100%}
+.bolaRuleta {
+  position:absolute;left:50%;top:50%;width:6.6%;aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle at 35% 28%,#fff 30%,#ddd5ea 65%,#a99dbd);box-shadow:0 0 0 calc(var(--diametro)*.006) #1a0c0a,0 calc(var(--diametro)*.01) calc(var(--diametro)*.016) #000a
 }
-.rueda::before {
-  content:"";position:absolute;z-index:1;left:43%;top:-4%;width:14%;height:19%;
-  background:linear-gradient(90deg,#ffefae 50%,#e69b36 50%);clip-path:polygon(0 0,100% 0,50% 100%);
-}
-.rotor {overflow:hidden;position:absolute;inset:5%;border-radius:50%;box-shadow:0 0 0 2px #522409,inset 0 0 10px #000b}
-.numeroRuleta {position:absolute;inset:0;padding-top:6%;color:white;font-size:calc(var(--diametro)*.093);text-shadow:0 1px 3px #000}
 .ejeRuleta {
-  position:absolute;inset:28%;border-radius:50%;display:grid;place-items:center;
-  background:radial-gradient(circle at 35% 20%,#955233,#3b160e 70%);border:3px solid #f6cf73;
-  box-shadow:0 2px 6px #0009,inset 0 0 0 3px #672915,inset 0 0 0 4px #dca855;
-  font-size:calc(var(--diametro)*.21);font-style:italic;color:#ffe395;
+  position:absolute;inset:40.5%;border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle at 35% 22%,#fff0b4,#f0b949 55%,#b87323);border:calc(var(--diametro)*.009) solid #1a0c0a;
+  font-size:calc(var(--diametro)*.115);font-weight:900;font-style:italic;letter-spacing:-.06em;line-height:1;color:#4a1b0c
 }
-@media (max-aspect-ratio: 3/2) and (min-aspect-ratio: 2/3) {
-  #minijuego.casinoRuleta {--diametro:max(90px,calc(min(39dvmin,200px) * var(--escala)));column-gap:12px}
+.rueda .premioRuleta {fill:#fff3;stroke:#fff6cf;stroke-width:7;stroke-linejoin:round;opacity:0}
+.saleRuleta .premioRuleta {opacity:1}
+.monedasRuleta {position:absolute;inset:0;display:none}
+.monedasRuleta i {
+  position:absolute;left:47%;top:47%;width:6%;aspect-ratio:1;border-radius:50%;opacity:0;
+  background:radial-gradient(circle,#ffe58c 42%,#f0a92f 46%);box-shadow:0 0 0 calc(var(--diametro)*.006) #4a1b0c
 }
+#partida .fichaRuleta {
+  --ficha-ruleta:#d3213d;--canto:#fffaf0;position:relative;isolation:isolate;flex:none;
+  display:grid;place-items:center;width:clamp(52px,min(23dvmin,12.5dvmax,calc(100dvmin - 228px)),132px);min-width:0;height:auto;aspect-ratio:1;padding:0;border:0;border-radius:50%;
+  color:#fffaf0;font-size:clamp(14px,min(4.3dvmin,2.4dvmax),25px);font-weight:850;letter-spacing:-.03em;
+  background:repeating-conic-gradient(from -11deg,var(--canto) 0 22deg,var(--ficha-ruleta) 0 60deg);
+  box-shadow:0 0 0 2.5px #0d0913,0 5px 0 2.5px #0d0913
+}
+#partida .fichaRuleta::before {
+  content:"";position:absolute;inset:13%;z-index:-1;border-radius:50%;background:var(--ficha-ruleta);
+  box-shadow:inset 0 0 0 2px #fff5,0 0 0 2px #0003
+}
+#partida .fichaRuleta.negro {--ficha-ruleta:#1f1a2c}
+#partida .fichaRuleta.verde {--ficha-ruleta:#129257}
+.saleRuleta .fichaRuleta {font-size:clamp(24px,8dvmin,50px)!important}
 .escena:has(.cubo) {--lado-dado:max(32px,calc(min(22dvmin,12dvmax,110px) * var(--escala)));gap:6dvmax;padding:calc(1dvmin * var(--escala)) 0}
 .tirador {
   --material:#fff9e9;--sombra:#d5c6ae;
@@ -143,13 +222,72 @@
   .tirador {font-size:13px}
 }
 @media (prefers-reduced-motion:no-preference) {
-  .estalla .estampa {animation:estallido .68s cubic-bezier(.15,.7,.25,1) both}
-  .estalla .onda {animation:onda .62s ease-out both}
-  .estalla .estampa path[stroke] {animation:onda .75s ease-out both;transform-origin:center}
-  .explosion:not(.estalla) .onda {opacity:0}
+  .mecha:not(.encendida,.explosion) .bola {animation:subirBomba .55s cubic-bezier(.2,1.3,.4,1) both}
+  .ojo {animation:parpadeo 4.4s infinite}
+  .bola .pupila {animation:mirar 5.2s ease-in-out infinite}
+  .encendida .bola .pupila {animation:mirarLados 1.9s ease-in-out infinite}
+  .nerviosa .bola .pupila {animation-duration:1.1s}
+  .peligro .bola .ojo {animation:none}
+  .peligro .bola .pupila {animation:temblarOjos .16s steps(1) infinite}
+  .corre .bola .pupila {animation:none}
+  .peligro .bola {animation:temblar .14s linear infinite}
+  .gota {animation:sudar 1.1s ease-in var(--d) infinite}
+  .llama {animation:arder .24s steps(1) infinite}
+  .chispas circle {animation:saltar .55s ease-out var(--d) infinite}
+  .encendida .chispa {transition:transform .05s linear}
+  .encendida .cuerda path:not(.trenza) {transition:stroke-dasharray .05s linear}
+  .corre .llama {animation:arder .12s steps(1) infinite}
+  .estalla .destello {animation:destello .45s ease-out both}
+  .estalla .punta {animation:estallido .5s cubic-bezier(.15,.7,.25,1) both}
+  .estalla .punta:nth-child(2) {animation-delay:.05s}
+  .estalla .punta:nth-child(3) {animation-delay:.1s}
+  .estalla .trozos {opacity:1}
+  .estalla .trozos path {animation:volar .95s cubic-bezier(.15,.7,.5,1) both}
+  .estalla .hollin {animation:subirHollin .5s cubic-bezier(.2,1.3,.4,1) .75s both}
+  .estalla .hollin .ojo {animation:abrirOjos .3s ease-out 1.35s both,parpadeo 3.2s 2s infinite}
+  .hollin .pupila {animation:mirar 4.2s ease-in-out infinite}
+  .tos {transform-origin:422px 240px}
+  .estalla .tos {animation:toser .2s ease-in-out 1.4s 2}
+  #partida[data-tema="bomba"] #carta:has(.estalla) #textoCarta {animation:boom .5s ease-out .12s both}
+  #partida[data-tema="bomba"] #carta:has(.estalla) .ayuda {animation:entrada .3s ease-out 1.1s both}
 }
-@keyframes onda {from{transform:scale(.3)}to{transform:scale(1.3);opacity:0}}
-@keyframes estallido {0%{transform:scale(.35);filter:brightness(2)}34%{transform:scale(1.1)}100%{transform:scale(.85)}}
+@media (prefers-reduced-motion:no-preference) {
+  .rueda:not(.girando) .platoRuleta {animation:rondaRuleta 26s linear infinite}
+  button.fichaRuleta {animation:ponerFicha .34s cubic-bezier(.2,1.4,.4,1) both}
+  button.fichaRuleta:nth-child(2) {animation-delay:.07s}
+  button.fichaRuleta:nth-child(3) {animation-delay:.14s}
+  span.fichaRuleta {animation:ponerFicha .3s cubic-bezier(.2,1.4,.4,1) both}
+  .saleRuleta .premioRuleta {animation:premioRuleta .5s ease-in-out 5 alternate}
+  #carta:has(.saleRuleta) #textoCarta {animation:cantarRuleta .42s cubic-bezier(.2,1.4,.4,1) both!important}
+  .falloRuleta .rueda {animation:temblarRuleta .34s linear}
+  .aciertoRuleta .monedasRuleta {display:block}
+  .aciertoRuleta .monedasRuleta i {animation:saltarMoneda 1.05s cubic-bezier(.2,.7,.5,1) var(--d) both}
+}
+@keyframes rondaRuleta {to{transform:rotate(360deg)}}
+@keyframes ponerFicha {from{opacity:0;transform:translateY(-34px) scale(1.25)}}
+@keyframes premioRuleta {from{opacity:1}to{opacity:.25}}
+@keyframes cantarRuleta {from{opacity:0;transform:scale(.4)}}
+@keyframes temblarRuleta {20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+@keyframes saltarMoneda {
+  0%{opacity:0;transform:scale(.3)}15%{opacity:1}70%{opacity:1}
+  100%{opacity:0;transform:translate(calc(var(--x)*var(--diametro)),calc((var(--y) + .22)*var(--diametro))) scale(.8)}
+}
+@keyframes subirBomba {from{transform:translateY(100%)}}
+@keyframes parpadeo {0%,94%,100%{transform:none}97%{transform:scaleY(.08)}}
+@keyframes mirar {0%,34%,100%{transform:translate(0,3px)}40%,58%{transform:translate(-8px,1px)}64%,84%{transform:translate(8px,1px)}}
+@keyframes mirarLados {0%,42%,100%{transform:translate(9px,0)}50%,92%{transform:translate(-9px,0)}}
+@keyframes temblarOjos {0%{transform:translate(3px,-1px) scale(.62)}50%{transform:translate(-3px,1px) scale(.62)}}
+@keyframes temblar {25%{transform:translateX(-.35%)}75%{transform:translateX(.35%)}}
+@keyframes sudar {0%{transform:translateY(-8px);opacity:0}20%{opacity:1}80%{opacity:1}100%{transform:translateY(38px);opacity:0}}
+@keyframes arder {0%{transform:rotate(0) scale(1)}25%{transform:rotate(40deg) scale(1.18)}50%{transform:rotate(95deg) scale(.92)}75%{transform:rotate(150deg) scale(1.1)}}
+@keyframes saltar {from{transform:none;opacity:1}to{transform:translate(var(--x),var(--y));opacity:0}}
+@keyframes destello {from{opacity:1}to{opacity:0}}
+@keyframes volar {from{transform:scale(.4)}80%{opacity:1}to{transform:translate(var(--x),var(--y)) rotate(var(--g));opacity:0}}
+@keyframes subirHollin {from{transform:translateY(105%)}}
+@keyframes abrirOjos {from{transform:scaleY(.08)}}
+@keyframes toser {50%{transform:scale(1.7)}}
+@keyframes boom {0%{opacity:0;transform:rotate(-9deg) skewX(-9deg) scale(.2)}45%{opacity:1;transform:rotate(-1deg) skewX(-9deg) scale(1.18)}70%{transform:rotate(-4deg) skewX(-9deg) scale(.95)}}
+@keyframes estallido {from{scale:.05}70%{scale:1.07}}
 
 #partida.especial {
   --oro:#ffca44;
@@ -159,10 +297,8 @@
 #partida.especial .simbolo-fondo {opacity:.19}
 #partida[data-tema="bomba"] {
   --oro:#ffbc64;transition:background-color .22s;
-  background-image:radial-gradient(ellipse at 22% 50%,#a83f22,#62172a 46%,#351126)
+  background-image:radial-gradient(ellipse at 50% 38%,#b0472a,#721a2d 45%,#351126)
 }
-#partida[data-tema="bomba"] .simbolo-fondo {opacity:.09;color:#ffad67}
-#partida[data-tema="bomba"]:has(.peligro) {background-image:radial-gradient(ellipse at 22% 50%,#cd3021,#841629 46%,#481124)}
 #partida[data-tema="casino"] .simbolo-fondo {
   width:min(20dvmax,40dvmin);transform:translate(1%,10%) rotate(9deg)
 }
@@ -198,6 +334,53 @@
   box-shadow:0 0 0 2px #fff5;margin:8px
 }
 .pistaArcade i {position:absolute;left:0;top:-6px;bottom:-6px;width:5px;translate:-50% 0;background:#fff;border-radius:6px;box-shadow:0 0 10px var(--oro)}
+/* Penaltis · La portería ocupa la pantalla y los mandos son sus tres huecos. */
+#partida:has(.cancha) {--u:min(calc(100dvmin / 390),calc(100dvmax / 712));--techo:calc(100dvmin - 390 * var(--u))}
+#partida:has(.cancha) #firma {visibility:hidden}
+#partida:has(.cancha) .mini {opacity:1;color:#fff}
+#partida:has(.cancha) .simbolo-fondo {z-index:0;transform:translate(-20%,-10%) rotate(-14deg) scale(.86)}
+#partida:has(.cancha) .simbolo-fondo+.simbolo-fondo {transform:translate(4%,-3%) rotate(8deg) scale(.86)}
+#partida:has(.cancha) #zonaCarta {inset:0;padding:0;scrollbar-gutter:auto;overflow:hidden}
+#partida:has(.cancha) #carta {animation:none;margin:0;padding:0;max-width:none;color:#fff}
+#partida:has(.cancha) :is(#minijuego,.escena) {display:contents}
+#partida:has(.cancha) #cabeceraCarta {position:absolute;right:calc(var(--espacio) + 52px);top:10px;min-height:44px;margin:0;z-index:3}
+.cancha {position:absolute;inset:0;overflow:hidden;z-index:-1;pointer-events:none}
+.cancha svg {position:absolute;display:block;overflow:visible;width:calc(844 * var(--u));height:calc(390 * var(--u));left:calc(50% - 422 * var(--u));bottom:0}
+.cancha i {position:absolute;top:calc(var(--techo) + 150 * var(--u));width:calc(8 * var(--u));height:calc(13 * var(--u));border-radius:2px}
+#partida:has(.cancha) #carta :is(#textoCarta,.ayuda) {position:absolute;inset-inline:0;margin:0 auto;width:max-content;max-width:min(calc(660 * var(--u)),94%);text-align:center}
+#partida:has(.cancha) #carta #textoCarta {
+  top:max(48px,calc(var(--techo) + 54 * var(--u)));font-size:max(18px,calc(25 * var(--u)));font-weight:850;line-height:1.2;letter-spacing:-.035em;animation:none
+}
+#partida:has(.cancha) #carta .ayuda {top:calc(max(48px,calc(var(--techo) + 54 * var(--u))) + max(22px,calc(31 * var(--u))));font-size:max(12px,calc(13.5 * var(--u)));font-weight:700;line-height:1.3}
+#partida:has(.cancha) .mandos {
+  position:absolute;margin:0;left:calc(50% - 194 * var(--u));top:calc(var(--techo) + 127 * var(--u));
+  width:calc(388 * var(--u));height:calc(136 * var(--u));display:grid;grid-template-columns:repeat(3,1fr);gap:calc(6 * var(--u))
+}
+#partida:has(.cancha) .mandos:empty {display:none}
+#partida:has(.cancha.zonas) .mandos button {
+  display:grid;place-items:end center;min-width:0;height:100%;margin:0;padding:0 0 calc(8 * var(--u));border-radius:calc(12 * var(--u));
+  background:#52f7ff14;border:2.5px dashed #52f7ffcc;box-shadow:none;color:#fff;font-size:max(12px,calc(13 * var(--u)));font-weight:800;text-shadow:0 0 5px #16022e,0 0 5px #16022e,0 0 9px #16022e
+}
+#partida:has(.cancha.zonas) .mandos button:is(:active,:focus-visible) {background:#52f7ff59;border-style:solid;box-shadow:0 0 18px #52f7ff99,inset 0 0 22px #52f7ff66}
+@media (hover:hover) {
+  #partida:has(.cancha.zonas) .mandos button:hover {background:#52f7ff3d;border-style:solid}
+}
+#partida:has(.cancha.pase) .mandos {display:grid;grid-template-columns:auto;place-content:center;background:#16022ef2;border:2px solid #52f7ff99;border-radius:calc(14 * var(--u))}
+#partida:has(.cancha.pase) .mandos button {font-size:max(16px,calc(19 * var(--u)));padding:.7em 1.7em}
+#partida:has(.cancha:is(.gol,.parada)) #carta #textoCarta {
+  top:max(46px,calc(var(--techo) + 57 * var(--u)));font-size:calc(54 * var(--u));line-height:1;font-weight:1000;font-style:italic;letter-spacing:-.05em;white-space:nowrap;
+  -webkit-text-stroke:.09em var(--brillo);paint-order:stroke fill;text-shadow:0 0 .1em var(--brillo),0 0 .33em var(--brillo),0 0 .6em var(--brillo)
+}
+#partida:has(.cancha.gol) {--brillo:#ff4ddf}
+#partida:has(.cancha.parada) {--brillo:#10b6d6}
+#partida:has(.cancha:is(.gol,.parada)) #carta .ayuda {
+  top:calc(var(--techo) + 277 * var(--u));font-size:max(17px,calc(24 * var(--u)));font-weight:850;letter-spacing:-.03em;
+  background:#1a0333e6;border:1.5px solid #ff4ddf99;border-radius:.65em;padding:.28em .75em
+}
+@media (prefers-reduced-motion:no-preference) {
+  #partida:has(.cancha:is(.gol,.parada)) #carta #textoCarta {animation:gritoPenalti .5s cubic-bezier(.2,1.5,.4,1)}
+}
+@keyframes gritoPenalti {from{transform:scale(.2) rotate(-9deg);opacity:0}}
 #etiquetaCarta.subcategoria {
   display:block;padding:0;border:0;background:none;color:inherit;
   font-size:clamp(12px,3.2dvmin,17px);font-weight:750;letter-spacing:.08em
@@ -208,11 +391,6 @@
 .especial #btnSiguiente,.especial .nombre-destacado {color:#261038;background:var(--oro)}
 #partida.especial footer {--opacidad:.9}
 .especial #progreso {color:var(--oro)}
-#partida.especial:has(.mecha.explosion) {
-  --oro:#fff0ac;
-  background-image:radial-gradient(ellipse at 50% 40%,#c82b36,#870e21 68%,#5f0e20);
-}
-#partida:has(.mecha.explosion) #textoCarta {color:#fff6e8}
 @media (prefers-reduced-motion:no-preference) {
   .especial .entrando #textoCarta {animation:revelar .65s ease-out both}
 }

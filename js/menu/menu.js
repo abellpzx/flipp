@@ -108,13 +108,13 @@ export function prepararMenu({jugadores,limpiar,existe,guardar},empezar,botonOrd
     scrollAnterior ??= lobby.scrollTop;
     ajustarTeclado();
   };
-  formulario.onfocusout=()=> {
+  formulario.addEventListener("focusout",()=> {
     // Dejar que termine el clic en los controles contiguos antes de plegar.
     setTimeout(()=>{
       if (document.activeElement!==campo) cerrarTeclado();
       if (!campo.value && !formulario.contains(document.activeElement)) entrada(false);
     },0);
-  };
+  });
   function entrada(abierta) {
     editando=abierta && jugadores.length<maxJugadores;
     formulario.hidden=jugadores.length>=2 && !editando;

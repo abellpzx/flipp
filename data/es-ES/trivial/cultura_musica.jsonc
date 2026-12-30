@@ -25,11 +25,11 @@
     {"id":"cultura_musica_015","humor":0,"hot":0,"texto":"Canciones con la palabra «amor». En círculo desde {J1}. Si fallas, repites o tardas más de 3 s, recibes {cantidad_castigo} {tipo_castigo}."},
 
     // Trivial
-    {"id":"cultura_musica_016","humor":0,"hot":0,"texto":"{J1}, ¿qué grupo cantaba Bohemian Rhapsody? Tienes {timer:5}.","duracion":1,"etiquetaFin":"RESPUESTA","textoFin":"Queen.\n{J1}, si no acertaste a tiempo, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"cultura_musica_017","humor":0,"hot":0,"texto":"{J1}, ¿cuántas cuerdas tiene una guitarra clásica? Tienes {timer:5}.","duracion":1,"etiquetaFin":"RESPUESTA","textoFin":"Seis.\n{J1}, si no acertaste a tiempo, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"cultura_musica_018","humor":0,"hot":0,"texto":"{J1}, ¿qué grupo cantaba «La raja de tu falda»? Tienes {timer:5}.","duracion":1,"etiquetaFin":"RESPUESTA","textoFin":"Estopa.\n{J1}, si no acertaste a tiempo, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"cultura_musica_019","humor":0,"hot":0,"texto":"{J1}, ¿qué cantante se llama en realidad Abel Tesfaye? Tienes {timer:5}.","duracion":1,"etiquetaFin":"RESPUESTA","textoFin":"The Weeknd.\n{J1}, si no acertaste a tiempo, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"cultura_musica_020","humor":0,"hot":0,"texto":"{J1}, ¿en qué isla nació Bad Bunny? Tienes {timer:5}.","duracion":1,"etiquetaFin":"RESPUESTA","textoFin":"Puerto Rico.\n{J1}, si no acertaste a tiempo, recibes {cantidad_castigo} {tipo_castigo}."},
+    {"id":"cultura_musica_016","humor":0,"hot":0,"texto":"{J1}, ¿qué grupo cantaba Bohemian Rhapsody?","duracion":1,"etiquetaFin":"RESPUESTA","textoFin":"Queen.\n{J1}, si no acertaste, recibes {cantidad_castigo} {tipo_castigo}."},
+    {"id":"cultura_musica_017","humor":0,"hot":0,"texto":"{J1}, ¿cuántas cuerdas tiene una guitarra clásica?","duracion":1,"etiquetaFin":"RESPUESTA","textoFin":"Seis.\n{J1}, si no acertaste, recibes {cantidad_castigo} {tipo_castigo}."},
+    {"id":"cultura_musica_018","humor":0,"hot":0,"texto":"{J1}, ¿qué grupo cantaba «La raja de tu falda»?","duracion":1,"etiquetaFin":"RESPUESTA","textoFin":"Estopa.\n{J1}, si no acertaste, recibes {cantidad_castigo} {tipo_castigo}."},
+    {"id":"cultura_musica_019","humor":0,"hot":0,"texto":"{J1}, ¿qué cantante se llama en realidad Abel Tesfaye?","duracion":1,"etiquetaFin":"RESPUESTA","textoFin":"The Weeknd.\n{J1}, si no acertaste, recibes {cantidad_castigo} {tipo_castigo}."},
+    {"id":"cultura_musica_020","humor":0,"hot":0,"texto":"{J1}, ¿en qué isla nació Bad Bunny?","duracion":1,"etiquetaFin":"RESPUESTA","textoFin":"Puerto Rico.\n{J1}, si no acertaste, recibes {cantidad_castigo} {tipo_castigo}."},
 
     // Pruebas y contrarreloj
     {"id":"cultura_musica_021","humor":0,"hot":0,"texto":"{J1}, tararea una canción. Si {J2} no la adivina en {timer:15}, recibís {cantidad_castigo} {tipo_castigo} cada uno."},

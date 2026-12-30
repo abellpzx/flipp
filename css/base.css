@@ -22,7 +22,8 @@ body {
 :root:has(#partida[data-tema="arcade"]) {--fondo-carta:#22043e}
 :root:has(#partida[data-tema="bomba"]) {--fondo-carta:#421325}
 :root:has(#partida.maximo) {--fondo-carta:#760415}
-:root:has(#partida .mecha.explosion) {--fondo-carta:#870e21}
+:root:has(#partida .mecha.peligro) {--fondo-carta:#7d1226}
+:root:has(#partida .mecha.explosion) {--fondo-carta:#e2352a}
 :is(html,body):has(#partida:not([hidden])) {
   background:var(--fondo-carta);transition:background-color .22s
 }

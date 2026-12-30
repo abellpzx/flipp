@@ -113,8 +113,8 @@
     "cultura_general": {
       "nombre": "Cultura general",
       "archivo": "trivial/cultura_general.jsonc",
-      "revision": 1,
-      "sha256": "882b71dd8758caa78e7ccd17ad8ec1b9ef396687401b9588db9957617f2dbf6d",
+      "revision": 2,
+      "sha256": "d73de39ec4bce242b00d65a0804c64e861597b0a9b85ec70bfb166e9eb058427",
       "cartas": 25,
       "humorAcido": false,
       "picante": false
@@ -122,8 +122,8 @@
     "cultura_musica": {
       "nombre": "Música",
       "archivo": "trivial/cultura_musica.jsonc",
-      "revision": 1,
-      "sha256": "58be6c6d0bffb8e6dff1cd068894dbfd4a202b7152d86784c4b840debc0f0c2f",
+      "revision": 2,
+      "sha256": "0a9925435a54906e799f614b9978d25194e60c63e1e9d605a42759a8145d6e4c",
       "cartas": 25,
       "humorAcido": false,
       "picante": false
@@ -131,8 +131,8 @@
     "cultura_cine": {
       "nombre": "Cine y series",
       "archivo": "trivial/cultura_cine.jsonc",
-      "revision": 1,
-      "sha256": "4c4f9624671b6ce942a756c413355bfc363209ca203dea41ee515f903477b226",
+      "revision": 2,
+      "sha256": "7c0632a809d8318f7eb3d1074b6278b6fed6f4c4d960f3aebd973aca680f9433",
       "cartas": 25,
       "humorAcido": true,
       "picante": false
@@ -140,10 +140,10 @@
     "cultura_deportes": {
       "nombre": "Deportes",
       "archivo": "trivial/cultura_deportes.jsonc",
-      "revision": 1,
-      "sha256": "132cb96caadaabc9bb80d77b572ea2d5206cbb403a1209402f3cb0a55d1ff4dd",
-      "cartas": 25,
-      "humorAcido": true,
+      "revision": 2,
+      "sha256": "f502b2d2930eb43424312b7fd1b7666799e47b037b79036be5b426b960729f5c",
+      "cartas": 256,
+      "humorAcido": false,
       "picante": false
     },
     "caos": {
@@ -194,9 +194,9 @@
     "arcade": {
       "nombre": "Arcade",
       "archivo": "packs/arcade.jsonc",
-      "revision": 1,
-      "sha256": "d8321df82b0a140cfe49fe1db8e07abdfde3ea61e8065bb6d3cb5c11f7ec1738",
-      "cartas": 3,
+      "revision": 2,
+      "sha256": "3c1eb428df0d7a10083b235d6fb9ab2d1619a8c886ab02ce22595b12da260d62",
+      "cartas": 4,
       "humorAcido": false,
       "picante": false
     },

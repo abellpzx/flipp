@@ -23,7 +23,9 @@ self.recursos = {
     "js/minijuegos/index.js",
     "js/minijuegos/maldita.js",
     "js/minijuegos/mision.js",
+    "js/minijuegos/penaltis.js",
     "js/minijuegos/ruleta.js",
+    "js/minijuegos/sonido.js",
     "js/minijuegos/traicion.js",
     "js/motor/castigos.js",
     "js/motor/equilibrado.js",
@@ -82,5 +84,5 @@ self.recursos = {
     "admin/manifest.json",
     "admin/revisiones.js"
   ],
-  "firma": "a9c868d9a49b1048df11249846fc4aaaa013d2bd77ccc7ea9fcf82205a11ed5f"
+  "firma": "740d8be780ed6067ca3d0d77df0dfea897d14382a2c30e0972315e95f766b3f2"
 };

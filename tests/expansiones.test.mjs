@@ -10,11 +10,11 @@ const datos=leerCartas(fuente);
 
 test("cada modalidad se selecciona por separado sin duplicar la antigua Especial",()=>{
   assert.equal(datos.categorias.especial,undefined);
-  for (const [id,n] of Object.entries({casino:6,traicion:16,bomba:40,arcade:3})) {
+  for (const [id,n] of Object.entries({casino:6,traicion:16,bomba:40,arcade:4})) {
     const cartas=datos.cartas.filter(c=>c.categorias[0]===id);
     assert.equal(cartas.length,n);
     if (id==="bomba") assert(cartas.every(c=>c.juego==="bomba"));
-    if (id==="arcade") assert.deepEqual(cartas.map(c=>c.juego),["reflejos","precision","cronometro"]);
+    if (id==="arcade") assert.deepEqual(cartas.map(c=>c.juego),["reflejos","precision","cronometro","penaltis"]);
   }
 });
 

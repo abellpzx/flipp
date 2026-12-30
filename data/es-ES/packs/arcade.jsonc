@@ -9,6 +9,7 @@
     // ── 20 · ARCADE [arcade] ──
     {"id":"arcade_001","humor":0,"hot":0,"juego":"reflejos","texto":"{J1}, pulsa en cuanto aparezca «¡YA!»."},
     {"id":"arcade_002","humor":0,"hot":0,"juego":"precision","texto":"{J1}, detén la aguja en la zona rosa."},
-    {"id":"arcade_003","humor":0,"hot":0,"juego":"cronometro","texto":"{J1}, cuenta 10 segundos sin mirar el reloj."}
+    {"id":"arcade_003","humor":0,"hot":0,"juego":"cronometro","texto":"{J1}, cuenta 10 segundos sin mirar el reloj."},
+    {"id":"arcade_004","humor":0,"hot":0,"juego":"penaltis","texto":"{J1}, ¿dónde tiras?\nQue no lo vea {J2}."},
   ]
 }

@@ -483,6 +483,11 @@ export function crearMotor(DATA, selector, archivo, capturar) {
         contenido.solidario = nombres.get("{castigo_bajo}");
         contenido.penalizacion = nombres.get("{castigo_medio}");
       }
+      if (carta.juego === "penaltis") {
+        // Parar es más difícil que marcar: una de cada tres. Por eso vale el doble.
+        contenido.penalizacion = formatoCastigo(tipo_castigo,nivel.min);
+        contenido.parada = formatoCastigo(tipo_castigo,nivel.min*2);
+      }
       if (carta.juego === "naipes") contenido.limiteBote = nivel.max;
       if (traidor) {
         contenido.pacto = formatoCastigo(tipo_castigo,traidor.pacto);

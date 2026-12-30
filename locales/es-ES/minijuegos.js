@@ -1,7 +1,7 @@
 export const subcategorias = {
   juicio:"El juicio", sincronizados:"Sincronizados", roast:"Roast", senala:"Señala al culpable", herencia:"La herencia",
   mision:"Misión secreta", traidor:"El traidor", sacrificio:"El sacrificio", bomba:"Bomba",
-  reflejos:"Reflejos", precision:"Punto exacto", cronometro:"A ciegas",
+  reflejos:"Reflejos", precision:"Punto exacto", cronometro:"A ciegas", penaltis:"Penaltis",
   casino:"Casino", mimica:"Mímica", tabu:"Tabú"
 };
 
@@ -29,9 +29,14 @@ export const instrucciones = {
     "Quien acierte reparte. Si dices una prohibida, revelas la solución o se acaba el tiempo, te toca a ti."
   ],
   bomba:[
-    "Pulsad «Iniciar». Empieza la persona de la carta.",
+    "Pulsad «Encender la mecha». Empieza la persona de la carta.",
     "Dad una respuesta nueva y pasad el móvil en círculo.",
     "El tiempo es secreto. Pierde quien tenga el móvil cuando explote."
+  ],
+  penaltis:[
+    "Quien tira elige un lado en secreto y pasa el móvil.",
+    "Quien para elige hacia dónde se lanza. Después mira todo el grupo.",
+    "Si es gol, paga quien para. Si adivina el lado, paga quien tira, y el doble."
   ],
   mision:[
     "Solo la persona elegida debe leer la misión.",
@@ -52,7 +57,7 @@ export const instrucciones = {
     "El público decide si ha tenido gracia. Si no le convences, te toca a ti."
   ],
   ruleta:["La persona indicada elige por todo el grupo. Al tocar un color gira la ruleta.",
-    "Hay cuatro casillas rojas, cuatro negras y una verde. Si acertáis, os salváis. Si falláis, la penalización es para cada uno."],
+    "Hay ocho casillas rojas, ocho negras y dos verdes. Si acertáis, os salváis. Si falláis, la penalización es para cada uno."],
   moneda:["Elige cara o cruz. Si aciertas, eliges quién recibe la penalización. Si fallas, la recibes tú."],
   dados:["Pulsad una vez para lanzar los dos dados.","Pierde el número más bajo. Si empatáis, repetid la tirada."],
   dadoGrupo:["Mostrad a la vez del 1 al 6 con los dedos. No cambiéis de número.","Lanzad el dado. Pierden quienes coincidan con el resultado."],

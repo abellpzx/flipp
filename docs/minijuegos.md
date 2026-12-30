@@ -6,6 +6,8 @@ La entrada estable es montarJuego en js/minijuegos/index.js. Recibe los datos re
 | --- | --- |
 | bomba.js | Bomba, audio y ritmo |
 | arcade.js | Reflejos, precisión y cronómetro |
+| penaltis.js | Penaltis entre dos personas |
+| sonido.js | Sonidos compartidos por bomba, ruleta y penaltis |
 | casino.js | Moneda, dados, dado de grupo, naipes y efecto de sonido compartido |
 | ruleta.js y maldita.js | Ruleta y carta maldita |
 | traicion.js | Egoísta, confianza, sacrificio y traidor |

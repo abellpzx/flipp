@@ -237,13 +237,13 @@ async function prueba(){
   // Reconstruir las decisiones ya guardadas sin volver a sortear ni puntuar.
   const {montarJuego}=await import("flipp/js/minijuegos/index.js");
   const recorridos={
-    reflejos:[0,0],precision:[0,0],cronometro:[0,0],bomba:[0],mision:[0],
+    reflejos:[0,0],precision:[0,0],cronometro:[0,0],penaltis:[1,0,1],bomba:[0],mision:[0],
     ruleta:[0],moneda:[0],dados:[0],dadoGrupo:[0],naipes:[1],maldita:[0],
     egoista:[0,0,0],confianza:[0,0,0],sacrificio:[0],traidor:[0,0,0,0,0]
   };
   for (const [juego,pasos] of Object.entries(recorridos)) {
     const datos={juego,texto:"Prueba",protagonistas:["Ana","Leo"],fragmentos:[{tipo:"jugador",valor:"Ana"}],
-      tipo_castigo:"castigo",limiteBote:5,penalizacion:"2",pacto:"1",doble:"4",solidario:"1",costeLealtad:"1"};
+      tipo_castigo:"castigo",limiteBote:5,penalizacion:"2",pacto:"1",doble:"4",solidario:"1",costeLealtad:"1",parada:"4"};
     const estado={pasos,azar:[0,1],resuelto:true,fin:1000,inicioBomba:0,inicioArcade:0,marca:500};
     const fallo=()=>{throw Error("Resultado duplicado "+juego);};
     const controlador=montarJuego(datos,estado,()=>{},()=>{},(el,t)=>el.textContent=t,()=>500,()=>{},fallo);
