@@ -100,14 +100,22 @@
 }
 #partida[data-tema="bomba"] #carta:has(.explosion) .ayuda {max-width:13em;margin:0 0 -5px;line-height:1.25;font-weight:800;font-size:min(calc(27 * var(--u)),3.2dvmax)}
 #minijuego:has(.moneda,.cartaCasino) {
-  --pieza:max(60px,calc(min(36dvmin,20dvmax,190px) * var(--escala)));
+  --pieza:max(60px,calc(min(36dvmin,20dvmax,250px) * var(--escala)));
   grid-template-columns:1.2fr 1fr;width:min(100%,800px);margin:calc(3dvmin * var(--escala)) auto 0;
 }
 #minijuego:has(.moneda,.cartaCasino) .escena {grid-area:1/1/3/2;perspective:700px;gap:1.5dvmax}
-#minijuego:has(.moneda,.cartaCasino) .ayuda {align-self:end}
-#minijuego:has(.moneda,.cartaCasino) .mandos {align-self:start;gap:8px}
+/* La moneda y los botones quedan a la misma distancia del centro. */
+#minijuego:has(.moneda) {grid-template-columns:1fr 1fr;width:min(100%,max(500px,66dvmax))}
+#minijuego:has(.cartaCasino) {width:min(100%,max(800px,70dvmax))}
+#minijuego:has(.moneda,.cartaCasino) .ayuda {align-self:end;font-size:max(14px,calc(clamp(15px,4.8dvmin,34px) * var(--escala)))}
+#minijuego:has(.moneda,.cartaCasino) .mandos {align-self:start;gap:max(8px,1.4dvmax)}
 #minijuego:has(.moneda):has(.ayuda:empty) .mandos {grid-row:1/3;align-self:center}
-#minijuego:has(.moneda,.cartaCasino) button {padding-inline:clamp(10px,2.4dvmax,32px)}
+#minijuego:has(.moneda,.cartaCasino) button {
+  min-width:4.9em;padding:.6em .8em;border-radius:1.6em;font-weight:800;
+  font-size:max(16px,calc(clamp(17px,5.6dvmin,38px) * var(--escala)))
+}
+#minijuego:has(.cartaCasino) .mandos {flex-wrap:nowrap}
+#minijuego:has(.cartaCasino) button {min-width:0;white-space:nowrap;font-size:max(15px,calc(clamp(16px,4.7dvmin,32px) * var(--escala)))}
 #minijuego:has(.moneda,.cartaCasino):has(.mandos:empty) .ayuda {grid-row:1/3;align-self:center}
 .moneda,.cartaCasino {position:relative;transform-style:preserve-3d;flex:none}
 .moneda {width:var(--pieza);aspect-ratio:1}
@@ -131,21 +139,25 @@
 /* Ruleta · La rueda queda a un lado y la apuesta, en fichas, al otro. */
 #carta:has(:is(.casinoRuleta,.casinoDado)) {
   --diametro:min(calc(100dvmin - 138px),41dvmax,560px);
-  display:grid;grid-template:min-content auto auto auto / var(--diametro) minmax(0,1fr);align-items:center;column-gap:4dvmax;max-width:1150px
+  display:grid;grid-template:minmax(0,1fr) auto auto auto minmax(0,1fr) / var(--diametro) minmax(0,1fr);align-items:center;column-gap:4dvmax;max-width:1150px
 }
+/* Con la etiqueta visible, el aire sobrante va arriba y no se reserva otro igual debajo. */
+#carta:has(:is(.casinoRuleta,.casinoDado)):has(#cabeceraCarta:not([hidden])) {grid-template-rows:minmax(0,1fr) auto auto auto 0}
 #carta:has(:is(.casinoRuleta,.casinoDado)) #minijuego {display:contents}
-#carta:has(:is(.casinoRuleta,.casinoDado)) .escena {grid-area:1/1/5/2}
+#carta:has(:is(.casinoRuleta,.casinoDado)) .escena {grid-area:1/1/6/2}
 #carta:has(:is(.casinoRuleta,.casinoDado)) :is(#cabeceraCarta,#textoCarta,.ayuda,.mandos) {grid-column:2;margin:0}
-#carta:has(:is(.casinoRuleta,.casinoDado)) #cabeceraCarta {grid-row:1}
+#carta:has(:is(.casinoRuleta,.casinoDado)) #cabeceraCarta {grid-row:1;align-self:end}
 #partida #carta:has(:is(.casinoRuleta,.casinoDado)) #textoCarta {grid-row:2;align-self:end;font-size:max(18px,calc(clamp(22px,min(4.4dvmax,8.4dvmin),62px) * var(--escala)))}
-#carta:has(:is(.casinoRuleta,.casinoDado)) .ayuda {grid-row:3;margin-block:calc(2.6dvmin * var(--escala))}
+#partida #carta:has(:is(.casinoRuleta,.casinoDado)) .ayuda {grid-row:3;margin-block:calc(2.6dvmin * var(--escala)) calc(3.4dvmin * var(--escala))}
 #carta:has(:is(.casinoRuleta,.casinoDado)) .mandos {grid-row:4;align-self:start;flex-wrap:nowrap;gap:clamp(8px,2dvmax,26px)}
-#partida #carta:has(.saleRuleta) #textoCarta {font-size:max(28px,calc(min(17dvmin,9dvmax) * var(--escala)));font-weight:900;line-height:1}
+#partida #carta:has(.saleRuleta) #textoCarta {font-size:max(28px,calc(min(17dvmin,9dvmax) * var(--escala)));font-weight:900;line-height:1.2}
+#partida #carta:has(.saleRuleta) .ayuda {margin-block:calc(1.6dvmin * var(--escala)) calc(4.4dvmin * var(--escala));font-size:max(14px,calc(clamp(15px,4.4dvmin,30px) * var(--escala)))}
 /* Dado del grupo · Misma mesa que la ruleta: el dado a un lado y las reglas al otro. */
 .mesaDado {position:relative;width:var(--diametro);aspect-ratio:1}
 .lienzoPieza {position:absolute;left:-25%;bottom:0;width:150%;height:150%;pointer-events:none}
 #carta:has(.casinoDado) .ayuda:empty {display:none}
-.salidaDado {position:absolute;inset:auto 0 0;text-align:center;white-space:nowrap;font-weight:800;font-size:calc(var(--diametro)*.085);line-height:1.1;letter-spacing:-.04em}
+/* El hueco de abajo evita que la letra asome y la carta se encoja entera. */
+.salidaDado {position:absolute;inset:auto 0 .3em;text-align:center;white-space:nowrap;font-weight:800;font-size:calc(var(--diametro)*.085);line-height:1.1;letter-spacing:-.04em}
 .salidaDado b {margin-left:.08em;color:#ffcb45;font-size:1.5em;font-weight:900}
 #zonaCarta:has(.casinoDado,.moneda) {overflow:visible}
 .rueda {position:relative;width:var(--diametro);aspect-ratio:1;border-radius:50%;filter:drop-shadow(0 6px 0 #00241a80)}
@@ -170,7 +182,7 @@
 }
 #partida .fichaRuleta {
   --ficha-ruleta:#d3213d;--canto:#fffaf0;position:relative;isolation:isolate;flex:none;
-  display:grid;place-items:center;width:clamp(52px,min(23dvmin,12.5dvmax,calc(100dvmin - 228px)),132px);min-width:0;height:auto;aspect-ratio:1;padding:0;border:0;border-radius:50%;
+  display:grid;place-items:center;width:max(52px,calc(min(23dvmin,12.5dvmax,calc(100dvmin - 228px),132px) * var(--escala)));min-width:0;height:auto;aspect-ratio:1;padding:0;border:0;border-radius:50%;
   color:#fffaf0;font-size:clamp(14px,min(4.3dvmin,2.4dvmax),25px);font-weight:850;letter-spacing:-.03em;
   background:repeating-conic-gradient(from -11deg,var(--canto) 0 22deg,var(--ficha-ruleta) 0 60deg);
   box-shadow:0 0 0 2.5px #0d0913,0 5px 0 2.5px #0d0913
