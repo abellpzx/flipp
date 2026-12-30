@@ -1,8 +1,24 @@
 /* El resumen sigue abierto mientras se gira el móvil. */
 .avisoGiro {display:none}
+.giroPreparacion #app > :is(#lobby,#personalizar,#ajustesGenerales),
+.giroPreparacion dialog[data-vertical][open] > :not(.avisoGiro) {display:none!important}
+.giroPreparacion #app:has(> :is(#lobby,#personalizar,#ajustesGenerales):not([hidden])) > #girarMenu,
+.giroPreparacion dialog[data-vertical][open] > .avisoGiro {
+  display:grid;justify-items:center;gap:8px;padding:16px;text-align:center;text-wrap:balance
+}
+html.giroPreparacion dialog[data-vertical][open] {
+  inset:0!important;margin:auto!important;transform:none!important;
+  display:grid!important;place-items:center;width:min(500px,100vw)!important;
+  height:auto!important;max-height:100dvh!important;max-width:100vw!important;
+  padding:0!important;border:0!important;box-shadow:none!important;background:transparent!important;
+  overflow:auto!important
+}
+.giroPreparacion dialog[data-vertical]::backdrop {
+  background:radial-gradient(ellipse at 50% 0%,var(--inicio-menu),var(--fondo) 75%);backdrop-filter:none
+}
 @media (orientation:landscape) and (any-pointer:coarse) {
-  #lobby:not(:has(#nombreJugador:focus)),#finPartida[open] > :is(#detalleFin,#accionesFin,#galeria) {display:none}
-  #lobby:not([hidden]):not(:has(#nombreJugador:focus)) + #girarMenu,#finPartida[open] .avisoGiro {
+  #finPartida[open] > :is(#detalleFin,#accionesFin,#galeria) {display:none}
+  #finPartida[open] .avisoGiro {
     display:grid;justify-items:center;gap:8px;padding:16px;
     text-align:center;text-wrap:balance
   }
@@ -31,7 +47,6 @@
 #contenidoBienvenida:focus-visible {outline:0;box-shadow:inset 3px 0 #b79bff66}
 .cabecera-bienvenida {display:flex;justify-content:center;align-items:center;gap:12px;margin-bottom:14px}
 .cabecera-bienvenida .marca {font-size:34px;gap:6px}
-.beta {color:#ceb7ff;background:#b79bff1a;border:1px solid #b79bff50;padding:4px 8px;border-radius:8px;font-size:11px;font-weight:800;letter-spacing:.08em}
 #tituloBienvenida {text-align:center;font-size:clamp(21px,5.8vmin,25px);margin-bottom:13px}
 #contenidoBienvenida h3 {margin-top:16px;font-size:16px;font-weight:800;letter-spacing:-.02em}
 #contenidoBienvenida p {margin:6px 0 0;color:#d0ccdf;font-size:15px;line-height:1.48}

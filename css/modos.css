@@ -66,12 +66,16 @@
   grid-column:1/-1;display:flex;align-items:center;gap:6px;flex-wrap:wrap;
   font-size:clamp(11px,3.35cqw,15px);letter-spacing:-.02em;font-weight:800;line-height:1.2
 }
-.cantidadCartas span {padding:6px 10px;border-radius:20px;background:#1a152514}
-.cantidadCartas .premiumModo {background:#fff5}
-.premiumModo::before {
-  content:"";display:inline-block;width:1em;height:.84em;background:currentColor;margin-right:.35em;
-  clip-path:polygon(0 13%,28% 42%,50% 0,72% 42%,100% 13%,87% 78%,87% 100%,13% 100%)
+.cantidadCartas span {padding:6px clamp(7px,2.7cqw,10px);border-radius:20px;background:#1a152514}
+.cantidadCartas .flippPlusModo {background:var(--tinta);color:white}
+.simboloPlus {
+  display:inline-block;position:relative;width:.85em;height:.85em;vertical-align:-.025em;
+  transform:rotate(-12deg);color:transparent;margin-left:.1em;flex:none
 }
+.simboloPlus::before,.simboloPlus::after {
+  content:"";position:absolute;inset:0 35%;background:var(--acento);border-radius:.07em
+}
+.simboloPlus::after {transform:rotate(90deg)}
 .portadaModo svg {
   position:absolute;z-index:0;right:1%;width:48%;height:auto;aspect-ratio:1;top:1%;
   filter:drop-shadow(0 6px 0 #22113426);transform-origin:50% 55%

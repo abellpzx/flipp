@@ -59,7 +59,8 @@ export function prepararModos({datos,disponibles,seleccion,picante,alElegir,verM
     portada.style.setProperty("--tono",modo.color);
     const nombre=crear("strong","",modo.id==="flipp" ? "flipp." : modo.nombre);
     const cantidad=crear("span","cantidadCartas");
-    cantidad.append(crear("span","","X cartas")," · ",crear("span","premiumModo","X cartas con Premium"));
+    const gratis=crear("span"), flippPlus=crear("span","flippPlusModo");
+    cantidad.append(gratis," · ",flippPlus);
     portada.append(nombre,crear("span","fraseModo",modo.texto),cantidad,ilustracion(modo.id));
     const punto=crear("button","puntoModo");
     punto.type="button";
@@ -69,7 +70,7 @@ export function prepararModos({datos,disponibles,seleccion,picante,alElegir,verM
     portada.onclick=()=>modo===actual ? verMazos() : elegir(modo);
     pista.append(portada);
     puntos.append(punto);
-    return {modo,portada,punto};
+    return {modo,portada,punto,gratis,flippPlus};
   });
 
   const total=()=>opciones.length+Number(manual);
@@ -77,7 +78,10 @@ export function prepararModos({datos,disponibles,seleccion,picante,alElegir,verM
   function mostrar(animar) {
     const n=total(), centro=indice();
     pista.classList.toggle("sinTransicion",!animar);
-    tarjetas.forEach(({modo,portada,punto},i)=>{
+    tarjetas.forEach(({modo,portada,punto,gratis,flippPlus},i)=>{
+      const totalCartas=datos.cartas.filter(c=>c.categorias.every(id=>modo.mazos.includes(id))).length;
+      gratis.textContent=totalCartas+(totalCartas===1 ? " carta" : " cartas");
+      flippPlus.replaceChildren(gratis.textContent+" con Flipp",crear("i","simboloPlus","+"));
       punto.hidden=portada.hidden=i>=n;
       const activo=modo===actual;
       let lado=i-centro;
@@ -89,7 +93,7 @@ export function prepararModos({datos,disponibles,seleccion,picante,alElegir,verM
       portada.tabIndex=activo ? 0 : -1;
       portada.setAttribute("aria-hidden",String(!activo));
       punto.setAttribute("aria-pressed",String(activo));
-      portada.setAttribute("aria-label",modo.nombre+". "+modo.texto+" Ver mazos.");
+      portada.setAttribute("aria-label",modo.nombre+". "+modo.texto+" "+gratis.textContent+". "+flippPlus.textContent+". Ver mazos.");
       if (activo) $("estadoModo").textContent=modo.nombre;
     });
     $("ayudaPicante").textContent=actual.id==="picante"

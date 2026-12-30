@@ -1,3 +1,4 @@
+import { preferenciasGenerales } from "../almacenamiento/generales.js";
 import { crear } from "../comun/interfaz.js";
 import { partidaBomba } from "./bomba.js";
 import { ruleta } from "./ruleta.js";
@@ -80,7 +81,7 @@ export function montarJuego(datos,estado,ajustar,actualizar,escribirDestacados,a
     vida.audio = null;
   }
   function vibrar(patron) {
-    try { navigator.vibrate?.(patron); } catch { /* No disponible. */ }
+    try { if (preferenciasGenerales.vibracion || patron===0) navigator.vibrate?.(patron); } catch { /* No disponible. */ }
   }
   const modos = {reflejos:arcade,precision:arcade,cronometro:arcade,penaltis:partidaPenaltis,
     bomba:partidaBomba,ruleta,dados:dadosDuelo,moneda,naipes,maldita,mision,

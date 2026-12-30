@@ -47,6 +47,49 @@ async function prueba(){
   $("app").inert=false;
   window.frameElement.style.cssText="width:390px;height:844px";
   await espera(60);
+  // Ajustes generales: guardado inmediato y aviso de giro sin perder la pantalla.
+  function comprobarDegradado(panel) {
+    for (const posicion of [60,0]) {
+      panel.scrollTop=posicion;
+      panel.dispatchEvent(new Event("scroll"));
+      check(panel.classList.contains("desplazado")===!!posicion &&
+        getComputedStyle(panel).maskImage.includes("linear-gradient"),"degradado "+panel.parentElement.id);
+    }
+  }
+  $("btnAjustesGenerales").click();
+  comprobarDegradado(document.querySelector(".ajustesGeneralesContenido"));
+  check(!$("ajustesGenerales").hidden && $("lobby").hidden,"abrir ajustes generales");
+  for (const id of ["sugerencias","problema"]) {
+    $(id).click();
+    check($("dialogoSoporte").open && !!$("datosSoporte").textContent===(id==="problema"),"soporte "+id);
+    $("cerrarSoporte").click();
+  }
+  $("novedades").click();
+  check($("dialogoNovedades").open,"novedades");
+  $("dialogoNovedades").close();
+  $("preferenciaSonido").click();
+  check(JSON.parse(localStorage.getItem("flipp_ajustes_generales_v1")).sonido===false,"preferencia de sonido guardada");
+  $("preferenciaSonido").click();
+  const raiz=document.documentElement;
+  const visible=id=>getComputedStyle($(id)).display!=="none";
+  raiz.classList.add("giroPreparacion");
+  check(!visible("ajustesGenerales") && visible("girarMenu"),"giro ajustes generales");
+  raiz.classList.remove("giroPreparacion");
+  check(visible("ajustesGenerales"),"volver a ajustes generales al girar");
+  $("volverGenerales").click();
+  check(!$("lobby").hidden && $("ajustesGenerales").hidden,"regresar desde ajustes generales");
+  $("btnPersonalizar").click();
+  comprobarDegradado($("opciones"));
+  raiz.classList.add("giroPreparacion");
+  check(!visible("personalizar") && visible("girarMenu"),"giro personalización");
+  raiz.classList.remove("giroPreparacion");
+  $("guiaCategorias").showModal();
+  raiz.classList.add("giroPreparacion");
+  check(getComputedStyle($("guiaCategorias").querySelector(".avisoGiro")).display==="grid" &&
+    getComputedStyle($("guiaCategorias").querySelector("header")).display==="none","giro diálogo de mazos");
+  raiz.classList.remove("giroPreparacion");
+  $("guiaCategorias").close();
+  $("btnAtras").click();
   // El modo del menú se aplica antes de entrar en ajustes o comenzar la partida.
   const modo=()=>document.querySelector(".portadaModo.central").dataset.modo;
   const elegir=id=>document.querySelector('.portadaModo[data-modo="'+id+'"]').click();
@@ -58,8 +101,30 @@ async function prueba(){
   check(modo()==="picante" && $("modoPicante").checked,"volver sin guardar");
   elegir("flipp");
   check(!$("modoPicante").checked,"salir de Picante");
+  function comprobarCantidad(total) {
+    const [gratis,flippPlus]=document.querySelectorAll(".portadaModo.central .cantidadCartas span");
+    check(gratis.textContent===total+" cartas" && flippPlus.textContent===gratis.textContent+" con Flipp+",
+      "recuento de "+modo());
+  }
+  comprobarCantidad(data.cartas.length);
+  $("btnPersonalizar").click();
+  $("btnTodas").click();
+  document.querySelector('.categoria[data-categoria="cultura_general"]').click();
+  $("personalizar").requestSubmit();
+  check(modo()==="personalizado","mezcla personalizada");
+  comprobarCantidad(data.cartas.filter(c=>c.categorias.length===1 && c.categorias[0]==="cultura_general").length);
+  elegir("flipp");
+  comprobarCantidad(data.cartas.length);
+  window.frameElement.style.cssText="width:320px;height:568px";
+  await espera(60);
+  const [gratis,flippPlus]=document.querySelectorAll(".portadaModo.central .cantidadCartas span");
+  check(Math.abs(gratis.offsetTop-flippPlus.offsetTop)<=1,"recuentos en la misma fila");
+  window.frameElement.style.cssText="width:390px;height:844px";
+  await espera(60);
   const campo=$("nombreJugador"),lista=$("listaJugadores");
+  const lobby=$("lobby");
   check(!$("formJugador").getClientRects().length,"entrada oculta");
+  const scrollPrevio=$("lobby").scrollTop;
   $("abrirJugador").click();
   check(lista.querySelectorAll(".jugador").length===2 && lista.getBoundingClientRect().bottom<=campo.getBoundingClientRect().top,"nombres encima del campo");
   check(document.activeElement===campo,"foco al abrir");
@@ -69,6 +134,18 @@ async function prueba(){
   await espera(60);
   check(Math.abs(campo.getBoundingClientRect().bottom-478)<2 && campo.getBoundingClientRect().top>=0,
     "campo visible al reducir la altura");
+  function gestoDesplazamiento(destino) {
+    const gesto=new Event("touchmove",{bubbles:true,cancelable:true});
+    Object.defineProperty(gesto,"touches",{value:[{}]});
+    destino.dispatchEvent(gesto);
+    return gesto.defaultPrevented;
+  }
+  const posicion=campo.getBoundingClientRect().bottom;
+  lobby.scrollTop=100;
+  window.visualViewport.dispatchEvent(new Event("scroll"));
+  check(getComputedStyle(lobby).overflowY==="clip" && lobby.scrollTop===0 &&
+    gestoDesplazamiento($("tituloJugadores")) && gestoDesplazamiento(lista) &&
+    campo.getBoundingClientRect().bottom===posicion,"edición sin desplazamiento del menú");
   for (const nombre of ["Lola","lola","Eva"]) {
     campo.value=nombre;
     campo.dispatchEvent(new Event("input"));
@@ -76,8 +153,8 @@ async function prueba(){
   }
   check(lista.querySelectorAll(".jugador").length===4 && document.activeElement===campo,"alta consecutiva sin duplicados");
   window.frameElement.style.height="844px";
-  await espera(60);
-  check($("formJugador").hidden && $("lobby").scrollTop===0,"restaurar tras cerrar el teclado");
+  await espera(100);
+  check($("formJugador").hidden && $("lobby").scrollTop===scrollPrevio,"restaurar tras cerrar el teclado "+[$("formJugador").hidden,$("lobby").scrollTop,scrollPrevio]);
   check($("modos").offsetHeight && $("btnEmpezar").offsetHeight && modo()==="flipp","volver al modo elegido");
   $("abrirJugador").click();
   $("formJugador").requestSubmit();
@@ -86,7 +163,7 @@ async function prueba(){
   for(let i=0;i<2;i++) lista.querySelector(".jugador:nth-last-child(2) button").click();
   $("abrirJugador").click();
   for(let i=0;i<18;i++) {
-    campo.value=String(i).padStart(16,"W");
+    campo.value=i===0?"iiiiiiiiiiiiiiii":String(i).padStart(16,"W");
     $("formJugador").requestSubmit();
     if (i===12) {
       window.frameElement.style.height="370px";
@@ -96,6 +173,22 @@ async function prueba(){
       check(zona.height>=3*ultimo.height+12 && zona.top>=0 && ultimo.bottom<=zona.bottom+1 &&
         ultimo.top>=zona.top-1 && campo.getBoundingClientRect().bottom<=370,
         "filas al escribir "+[zona.top,zona.height,ultimo.top,ultimo.bottom,campo.getBoundingClientRect().bottom]);
+      const estrecho=lista.querySelector(".largo");
+      check(Math.abs(estrecho.getBoundingClientRect().right-estrecho.querySelector("button").getBoundingClientRect().right)<1,
+        "eliminar alineado al borde de la burbuja larga");
+      const final=lista.scrollTop;
+      lista.scrollTop=0;
+      check(final>0 && lista.scrollTop===0 && !gestoDesplazamiento(lista),"lista desplazable sin mover el menú");
+      lista.scrollTop=final;
+      window.frameElement.style.height="220px";
+      await espera(100);
+      campo.value="iiiiiiiiiiiiiiii";
+      $("formJugador").requestSubmit();
+      await espera(50);
+      check(campo.getBoundingClientRect().top>=0 && campo.getBoundingClientRect().bottom<=220 &&
+        $("mensajeJugadores").offsetHeight>0 && $("mensajeJugadores").getBoundingClientRect().bottom<=220,"campo y aviso visibles con poca altura");
+      window.frameElement.style.height="370px";
+      await espera(100);
     }
   }
   await espera(30);

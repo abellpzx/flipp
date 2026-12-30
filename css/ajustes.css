@@ -1,4 +1,57 @@
 /* Ajustes */
+#lobby header {display:flex;align-items:center;gap:12px}
+#lobby header h1 {flex:1;min-width:0}
+#btnAjustesGenerales,#volverGenerales {
+  flex:none;width:44px;height:44px;border-radius:14px;background:var(--superficie);
+  color:#c3a9ff;border:1px solid var(--borde)
+}
+#btnAjustesGenerales .icono {width:24px;height:24px}
+#ajustesGenerales {overflow:hidden;padding-top:max(var(--vertical),env(safe-area-inset-top))}
+#ajustesGenerales header {display:flex;align-items:center;gap:12px;padding-bottom:16px}
+#volverGenerales {border-radius:50%;color:var(--texto)}
+#volverGenerales svg {transform:rotate(180deg)}
+.ajustesGeneralesContenido {flex:1;min-height:0;margin-inline:-5px;padding:0 5px 12px}
+.ajustesGeneralesContenido h3 {
+  color:var(--secundario);font-size:12px;font-weight:800;text-transform:uppercase;
+  letter-spacing:.075em;margin:19px 4px 9px
+}
+.grupoGeneral {border:1px solid var(--borde);border-radius:18px;background:var(--panel);padding:0 13px}
+.filaGeneral,#borrarHistorial.filaGeneral {
+  width:100%;display:flex;align-items:center;justify-content:flex-start;gap:12px;
+  min-height:57px;background:transparent;color:var(--texto);font-size:15px;
+  font-weight:650;text-align:left;padding:10px 0;border-radius:0
+}
+.filaGeneral+.filaGeneral,#borrarHistorial.filaGeneral+.filaGeneral {border-top:1px solid var(--borde)}
+.filaGeneral > span {flex:1;min-width:0}
+.filaGeneral > .icono {color:#b79bff;width:22px;height:22px}
+.filaGeneral > .flechaGeneral {color:var(--secundario);width:16px;height:16px}
+.filaGeneral.interruptor {cursor:pointer}
+.filaGeneral.interruptor input[type=checkbox] {width:42px;height:24px}
+.filaGeneral.interruptor input::before {width:18px;height:18px}
+.filaGeneral.interruptor input:checked::before {transform:translateX(18px)}
+.filaGeneral:disabled,.filaGeneral small {color:var(--secundario)}
+.filaGeneral small {font-size:12px}
+.filaGeneral .simboloPlus {width:22px;height:22px;margin:0;font-size:22px}
+#mensajeSoporte {
+  width:100%;margin-top:16px;resize:vertical;font:inherit;color:inherit;padding:12px;
+  background:var(--superficie);border:1px solid var(--borde);border-radius:12px;
+  user-select:text;-webkit-user-select:text;outline-color:var(--acento)
+}
+#dialogoSoporte p {font-size:14px;margin:10px 0}
+#dialogoSoporte p:empty {display:none}
+#dialogoNovedades h3 {margin-top:18px;color:var(--acento);font-size:16px}
+#compartirSoporte {background:var(--acento);color:var(--tinta)}
+#btnBorrarDatosGeneral {color:#ffafbb}
+#estadoHistorial,#estadoCompartirFlipp {margin:8px 4px;color:var(--secundario);font-size:13px;line-height:1.4}
+#estadoHistorial:empty,#estadoCompartirFlipp:empty {display:none}
+#enlaceFlipp {width:100%;margin-top:8px;padding:10px;border:1px solid var(--borde);background:var(--superficie);border-radius:12px;user-select:text;-webkit-user-select:text}
+.pieGeneral {display:grid;justify-items:center;gap:6px;padding:28px 0 12px;color:var(--secundario)}
+.pieGeneral .marca {font-size:33px;color:var(--texto)}
+.pieGeneral small {font-size:12px}
+@media (max-width:360px) {
+  #lobby header {gap:8px}
+  #lobby .marca {font-size:32px}
+}
 #personalizar header {display:flex;align-items:center;gap:12px;padding-bottom:16px}
 #personalizar h2 {font-size:clamp(21px,6vmin,28px)}
 #btnAtras {width:44px;height:44px;background:var(--superficie);border-radius:50%}
@@ -175,9 +228,12 @@ h3 {display:flex;gap:9px;align-items:center;margin:0}
 .T3 i::after {content:"♡";font-size:8cqw;bottom:0;left:50%;transform:translateX(-50%);color:var(--marca)}
 .T3 svg {display:none}
 #personalizar footer {padding-top:14px}
-.menu .pendiente {
-  -webkit-mask-image:linear-gradient(black calc(100% - 18px),transparent);
-  mask-image:linear-gradient(black calc(100% - 18px),transparent)
+.menu .pendiente {--fade-inferior:18px}
+.menu .desplazado {--fade-superior:18px}
+.menu :is(.pendiente,.desplazado) {
+  --fade:linear-gradient(transparent,black var(--fade-superior,0px),black calc(100% - var(--fade-inferior,0px)),transparent);
+  -webkit-mask-image:var(--fade);
+  mask-image:var(--fade)
 }
 #avisoCategorias {margin:0 0 8px;text-align:center}
 #btnGuardar {min-height:56px;font-size:19px}

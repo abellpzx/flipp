@@ -2,7 +2,7 @@ import { $, crear } from "../js/comun/interfaz.js";
 import { claveLocal } from "../js/entorno.js";
 import { catalogo, nuevoMazo } from "./modelo.js";
 import { abrirEditor, boton, confirmar, modal, ponerSimbolo, simbolo } from "./editor.js";
-import { exportar, importar, limite } from "./archivo.js";
+import { exportar, importar, limite, prepararEdicion } from "./archivo.js";
 
 function abrirBase() {
   return new Promise((resolve,reject)=>{
@@ -47,6 +47,10 @@ export async function instalar(datos) {
     const predefinidas = disponibles.filter(k=>!datos.categorias[k].personalizada);
     async function cambiar(m,eliminar=false) {
       const anterior = mazos.find(x=>x.id===m.id);
+      if (anterior && !eliminar) {
+        m=prepararEdicion(anterior,m);
+        if (m===anterior) return;
+      }
       if (!anterior) m.fecha ??= Date.now();
       if (anterior || !m.modificado) m.modificado=Date.now();
       const nuevos = anterior ? mazos.flatMap(x=>x.id!==m.id?[x]:eliminar?[]:[m]) : [...mazos,m];
@@ -68,7 +72,7 @@ export async function instalar(datos) {
     }
     function ficha(panel,m) {
       const fecha=n=>new Date(n).toLocaleDateString("es-ES");
-      panel.cuerpo.append(crear("small","",[m.autor,m.cartas.length+(m.cartas.length===1?" carta":" cartas")].filter(Boolean).join(" · ")));
+      panel.cuerpo.append(crear("small","",[m.autor || (m.importado?"Sin autor":""),m.editado?"Modificado":"",m.cartas.length+(m.cartas.length===1?" carta":" cartas")].filter(Boolean).join(" · ")));
       if (m.descripcion) panel.cuerpo.append(crear("p","mp-descripcion",m.descripcion));
       if (m.fecha) panel.cuerpo.append(crear("small","","Creado el "+fecha(m.fecha)+(m.modificado?" · Editado el "+fecha(m.modificado):"")));
     }
@@ -166,7 +170,7 @@ export async function instalar(datos) {
         },"categoria");
         const n = m.cartas.length;
         const nombre = crear("span","",m.nombre);
-        nombre.append(crear("small","",n ? n+(n===1?" carta":" cartas")+(m.autor?" · "+m.autor:"") : "Añadir cartas"));
+        nombre.append(crear("small","",[n ? n+(n===1?" carta":" cartas") : "Añadir cartas",m.autor,m.editado?"Modificado":""].filter(Boolean).join(" · ")));
         activar.style.setProperty("--color",m.color);
         activar.append(crear("b","",m.logo),nombre);
         for (const signo of m.simbolos) {

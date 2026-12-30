@@ -48,7 +48,7 @@ export function pintarJugadores(lista,grupo,quitar) {
   });
 }
 
-// Desplazar exclusivamente el lobby: scrollIntoView también puede mover el
+// Desplazar exclusivamente el lobby fuera de la edición: scrollIntoView también puede mover el
 // documento y provocar un segundo desplazamiento del teclado en WebKit.
 export function mostrarEnMenu(lobby,control,extra) {
   const zona=lobby.getBoundingClientRect();
@@ -111,12 +111,23 @@ export function prepararMenu({jugadores,limpiar,existe,guardar},empezar,botonOrd
   campo.onkeydown=e=>{
     if (e.key==="Escape") campo.blur();
   };
-  const panel=$("opciones");
-  const actualizar = ()=>panel.classList.toggle("pendiente",panel.scrollHeight-panel.clientHeight-panel.scrollTop>1);
-  panel.addEventListener("scroll",actualizar,{passive:true});
-  const observador = new ResizeObserver(actualizar);
-  observador.observe(panel);
-  for (const hijo of panel.children) observador.observe(hijo);
+  // Evitar que Safari arrastre la ventana visual al tocar fuera de una lista desplazable.
+  lobby.addEventListener("touchmove",evento=>{
+    if (formulario.hidden || evento.touches.length!==1 || evento.target===campo) return;
+    if (evento.cancelable && (!lista.contains(evento.target) || lista.scrollHeight<=lista.clientHeight+1)) {
+      evento.preventDefault();
+    }
+  },{passive:false});
+  for (const panel of [$("opciones"),document.querySelector(".ajustesGeneralesContenido")]) {
+    const actualizar=()=>{
+      panel.classList.toggle("desplazado",panel.scrollTop>1);
+      panel.classList.toggle("pendiente",panel.scrollHeight-panel.clientHeight-panel.scrollTop>1);
+    };
+    panel.addEventListener("scroll",actualizar,{passive:true});
+    const observador=new ResizeObserver(actualizar);
+    observador.observe(panel);
+    for (const hijo of panel.children) observador.observe(hijo);
+  }
 
   // La caja de nombres avisa de que hay más debajo.
   const revisarLista=()=>lista.classList.toggle("pendiente",lista.scrollHeight-lista.clientHeight-lista.scrollTop>2);
@@ -163,9 +174,6 @@ export function prepararMenu({jugadores,limpiar,existe,guardar},empezar,botonOrd
       encajarLista();
       lista.scrollTop=lista.scrollHeight;
     }
-    if (!ventana || Math.abs(ventana.scale-1)<.01) {
-      mostrarEnMenu(lobby,formulario,avisoJugadores.textContent ? avisoJugadores : null);
-    }
   }
   function cerrarTeclado() {
     if (formulario.hidden) return;
@@ -203,7 +211,7 @@ export function prepararMenu({jugadores,limpiar,existe,guardar},empezar,botonOrd
     encajarLista();
     if (error && !lobby.hidden) {
       if (document.activeElement===campo) ajustarTeclado();
-      else mostrarEnMenu(lobby,avisoJugadores);
+      else if (formulario.hidden) mostrarEnMenu(lobby,avisoJugadores);
     }
   }
 

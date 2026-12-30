@@ -10,12 +10,25 @@ const simbolo = s => typeof s==="string" && s.length<=24 && s.trim() && (!segmen
 const entero = (n,min,max) => Number.isInteger(n) && n>=min && n<=max;
 const nombre = s => typeof s==="string" && s.trim() && s.length<=32;
 
-export function exportar(m) {
-  const {nombre,autor="",descripcion="",logo,color,simbolos,frecuencia,listas,fecha,modificado}=m;
+function contenidoMazo(m) {
+  const {nombre,autor="",descripcion="",logo,color,simbolos,frecuencia,listas}=m;
   const cartas=m.cartas.map(({texto,detalle,min,max,hot,humor})=>
     ({texto,detalle,min,max,hot:normalizarPicante(hot),humor:normalizarHumor(humor)}));
+  return {nombre,autor,descripcion,logo,color,simbolos,frecuencia,listas,cartas};
+}
+
+// Comparar solo lo que se comparte, sin fechas ni identificadores locales.
+export function prepararEdicion(anterior,m) {
+  if (!anterior.importado) return m;
+  const copia={...m,importado:true,autor:anterior.autor};
+  const comparar=mazo=>JSON.stringify({...contenidoMazo(mazo),color:mazo.color.toUpperCase()});
+  if (comparar(copia)===comparar(anterior)) return anterior;
+  return {...copia,editado:true};
+}
+
+export function exportar(m) {
   const contenido=JSON.stringify({formato:"flipp",version:1,mazo:{
-    nombre,autor,descripcion,logo,color,simbolos,frecuencia,listas,cartas,fecha,modificado
+    ...contenidoMazo(m),fecha:m.fecha,modificado:m.modificado,editado:m.editado || undefined
   }});
   const archivo=new Blob([contenido],{type:"application/octet-stream"});
   if (archivo.size>limite) throw Error("El mazo supera los 5 MB.");
@@ -25,9 +38,11 @@ export function exportar(m) {
 export function importar(texto,oficiales) {
   let datos;
   try { datos=JSON.parse(texto); } catch { throw Error("El archivo está dañado o no es un mazo de Flipp."); }
-  if (datos?.formato!=="flipp" || !datos.mazo) throw Error("El archivo no es un mazo de Flipp.");
+  if (datos?.formato!=="flipp" || !datos.mazo || typeof datos.mazo!=="object") throw Error("El archivo no es un mazo de Flipp.");
   if (datos.version!==1) throw Error("Versión de archivo incompatible. Prueba a actualizar Flipp.");
   const m=datos.mazo;
+  if (m.autor===undefined) m.autor="";
+  if (m.descripcion===undefined) m.descripcion="";
   if (!nombre(m.nombre) || typeof m.autor!=="string" || m.autor.length>32 ||
       typeof m.descripcion!=="string" || m.descripcion.length>150 ||
       !simbolo(m.logo) || typeof m.color!=="string" || !/^#[a-f0-9]{6}$/i.test(m.color) ||
@@ -45,7 +60,7 @@ export function importar(texto,oficiales) {
     return {nombre:l.nombre,clave:l.clave,valores:l.valores};
   });
   // Reconstruir solo campos conocidos y asignar identificadores locales nuevos.
-  const nuevo={id:id(),nombre:m.nombre.trim(),autor:m.autor.trim(),descripcion:m.descripcion.trim(),
+  const nuevo={id:id(),importado:true,editado:m.editado===true,nombre:m.nombre.trim(),autor:m.autor.trim(),descripcion:m.descripcion.trim(),
     logo:m.logo,color:m.color,simbolos:m.simbolos,frecuencia:m.frecuencia,listas};
   for (const k of ["fecha","modificado"]) if (entero(m[k],1,8640000000000000)) nuevo[k]=m[k];
   const convertir=prepararCompilador(nuevo,oficiales);

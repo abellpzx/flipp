@@ -71,7 +71,7 @@ test("el editor rechaza marcadores rotos, rangos imposibles y dos relojes",()=>{
   assert.equal(convertir("<J2> <t>").texto,"{J2} {timer:15}");
 });
 
-import { exportar, importar } from "../personalizados/archivo.js";
+import { exportar, importar, prepararEdicion } from "../personalizados/archivo.js";
 
 test("un archivo .flipp conserva el mazo sin compartir identificadores ni listas locales",async ()=>{
   const original={...nuevoMazo(),nombre:"Peña",autor:"@ana",descripcion:"Una previa",fecha:123,modificado:456,
@@ -109,4 +109,40 @@ test("rechaza archivos dañados, versiones incompatibles y contenido inválido",
     s.replace("diamante","https://example.org"),s.replace("#C6A7FF","red"),s.replace('"max":20','"max":1'),
     s.replace("<j1>","<sin_lista>"),s.replace('"listas":[]','"listas":[{"nombre":"Test","clave":"j1","valores":["a"]}]')])
     assert.throws(()=>importar(texto,{}));
+});
+
+test("la autoría y la marca de edición sobreviven a sucesivos intercambios",async ()=>{
+  const propio={...nuevoMazo(),nombre:"Grupo",autor:"Ana",modificado:123,
+    cartas:[{...nuevaCarta(),texto:"<j1>"}]};
+  const compartir=async m=>importar(await exportar(m).text(),{});
+  const recibido=await compartir(propio);
+  assert.equal(recibido.importado,true);
+  assert.equal(recibido.editado,false);
+  assert.equal(prepararEdicion(recibido,{...structuredClone(recibido),autor:"Otro",color:"#c6a7ff"}),recibido);
+  const cambio=structuredClone(recibido);
+  cambio.cartas[0].texto="<j2>";
+  cambio.autor="Otro";
+  const editado=prepararEdicion(recibido,cambio);
+  assert.equal(recibido.cartas[0].texto,"<j1>");
+  assert.equal(editado.autor,"Ana");
+  assert.equal(editado.editado,true);
+  const siguiente=await compartir(await compartir(editado));
+  assert.equal(siguiente.autor,"Ana");
+  assert.equal(siguiente.editado,true);
+  assert.equal(siguiente.cartas[0].texto,"<j2>");
+  assert.equal(prepararEdicion(siguiente,structuredClone(siguiente)),siguiente);
+  for (const cambio of [{color:"#113355"},{nombre:"Otro"},{frecuencia:3},{descripcion:"Grupo"}])
+    assert.equal(prepararEdicion(recibido,{...recibido,...cambio}).editado,true);
+  const local=prepararEdicion(propio,{...propio,autor:"Eva"});
+  assert.equal(local.autor,"Eva");
+  assert.equal(local.editado,undefined);
+});
+
+test("los archivos anteriores sin campos opcionales se abren sin atribuirles cambios",async ()=>{
+  const datos=JSON.parse(await exportar({...nuevoMazo(),nombre:"Antes"}).text());
+  for (const k of ["autor","descripcion","editado"]) delete datos.mazo[k];
+  const m=importar(JSON.stringify(datos),{});
+  assert.equal(m.autor,"");
+  assert.equal(m.editado,false);
+  assert.equal(m.importado,true);
 });

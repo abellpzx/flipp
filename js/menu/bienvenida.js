@@ -3,6 +3,7 @@ import { $, abrirDialogo, notificar } from "../comun/interfaz.js";
 import { CLAVE_STORAGE, CLAVE_AVISO_IOS } from "../almacenamiento/storage.js";
 import { CLAVE_PARTIDA } from "../almacenamiento/sesion.js";
 
+import { CLAVE_GENERALES } from "../almacenamiento/generales.js";
 import { claveLocal } from "../entorno.js";
 const CLAVE_BIENVENIDA = claveLocal("flipp_bienvenida_v1");
 
@@ -13,11 +14,11 @@ function prepararAcerca() {
     $("instalacion").textContent = "Estás usando Flipp desde la pantalla de inicio.";
   }
   const borrar = $("confirmarBorrado");
-  $("borrarDatos").onclick = () => abrirDialogo(borrar);
+  $("btnBorrarDatosGeneral").onclick = () => abrirDialogo(borrar);
   $("cancelarBorrado").onclick = () => borrar.close();
   $("confirmarDatos").onclick = () => {
     try {
-      for (const clave of [CLAVE_HISTORIAL,CLAVE_STORAGE,CLAVE_PARTIDA,CLAVE_BIENVENIDA,CLAVE_AVISO_IOS]) localStorage.removeItem(clave);
+      for (const clave of [CLAVE_HISTORIAL,CLAVE_STORAGE,CLAVE_PARTIDA,CLAVE_BIENVENIDA,CLAVE_AVISO_IOS,CLAVE_GENERALES]) localStorage.removeItem(clave);
       sessionStorage.removeItem(CLAVE_BIENVENIDA);
       location.reload();
     } catch {
@@ -39,11 +40,11 @@ export function prepararBienvenida() {
     try { aceptado = sessionStorage.getItem(CLAVE_BIENVENIDA) === "1"; } catch {}
   }
 
-  function abrir() {
+  function abrir(evento) {
     dialogo.setAttribute("closedby",aceptado ? "closerequest" : "none");
     if (aceptado) accion.textContent = "Cerrar";
     $("acerca").hidden = !aceptado;
-    $("acerca").open = false;
+    $("acerca").open = evento?.currentTarget === $("btnAcerca");
     abrirDialogo(dialogo);
     contenido.scrollTop = 0;
   }
@@ -53,7 +54,7 @@ export function prepararBienvenida() {
     accion.textContent = "Baja hasta el final";
     function comprobarFinal() {
       // Admite el redondeo de scrollTop y el caso en que todo el aviso cabe en pantalla.
-      if (!dialogo.open || contenido.scrollHeight - contenido.clientHeight - contenido.scrollTop > 1) return;
+      if (!dialogo.open || !contenido.getClientRects().length || contenido.scrollHeight - contenido.clientHeight - contenido.scrollTop > 1) return;
       contenido.removeEventListener("scroll",comprobarFinal);
       window.removeEventListener("resize",comprobarFinal);
       function contar(segundos) {
@@ -72,6 +73,7 @@ export function prepararBienvenida() {
     comprobarFinal();
   }
   $("btnFlipp").onclick = abrir;
+  $("btnAcerca").onclick = abrir;
   dialogo.oncancel = evento => {
     if (!aceptado) evento.preventDefault();
   };

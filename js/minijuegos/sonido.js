@@ -1,7 +1,9 @@
+import { preferenciasGenerales } from "../almacenamiento/generales.js";
 // Sonidos creados al momento, sin archivos de audio. Comparten vida.audio, así que
 // index.js los pausa y los libera con el resto de recursos de la carta.
 export function crearSonido({vida}) {
   function prepararAudio() {
+    if (!preferenciasGenerales.sonido) return;
     const Contexto=window.AudioContext || window.webkitAudioContext;
     if (!Contexto) return;
     vida.audio=new Contexto();

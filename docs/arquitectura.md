@@ -1,4 +1,4 @@
-# Arquitectura de Flipp 1.13
+# Arquitectura de Flipp 1.14.0
 
 ## Del arranque a la primera carta
 
@@ -28,4 +28,4 @@ El campo orden conserva el recorrido de Admin. posicion empieza en uno dentro de
 
 js/entorno.js distingue las dos instalaciones con el prefijo admin_. Mantén el origen, las rutas de entrada, los identificadores de los manifiestos y las claves existentes para conservar datos. Las preferencias se leen en almacenamiento/storage.js. El historial persistente de memoria.js guarda identificadores y contadores. La sesión de sesion.js contiene jugadores, estado y pantalla, y caduca a las doce horas. No confundas esos datos con las copias visuales usadas al pulsar Atrás.
 
-Los mazos propios se guardan en la base flipp_mazos, con el prefijo correspondiente. Los borradores del editor y las revisiones de Admin tienen sus propias claves. Antes de cambiar un formato, añade la migración en el lector y una prueba con datos de la versión anterior. Nunca borres almacenes para resolver una actualización de caché.
+Los mazos propios se guardan en la base flipp_mazos, con el prefijo correspondiente. El campo local importado protege el autor de los archivos recibidos desde 1.14.0. El indicador opcional editado viaja en el archivo .flipp de formato 1 y es independiente de la fecha modificado. Los registros previos sin procedencia mantienen la edición local. Los borradores del editor y las revisiones de Admin tienen sus propias claves. Antes de cambiar un formato, añade la migración en el lector y una prueba con datos de la versión anterior. Nunca borres almacenes para resolver una actualización de caché.

@@ -17,8 +17,22 @@ export async function montarInterfaz() {
   orden.id = "btnOrden";
   orden.disabled = true;
   $("btnEmpezar").after(orden);
-  document.querySelector("#btnFlipp .beta").remove();
-  document.querySelector("#lobby header").append($("abrirAdmin"));
+  $("versionAdmin").textContent="FLIPP ADMIN · "+globalThis.FLIPP_VERSION;
+  // Atajo exclusivo de la interfaz Admin.
+  const version=crear("button");
+  version.id="versionGenerales";
+  version.type="button";
+  $("versionGenerales").replaceWith(version);
+  let toques=0, ultimo=0;
+  version.onclick=()=>{
+    const ahora=performance.now();
+    toques=ahora-ultimo<800 ? toques+1 : 1;
+    ultimo=ahora;
+    if (toques===5) {
+      toques=0;
+      $("abrirAdmin").click();
+    }
+  };
   const barra = $("herramientasAdmin");
   document.querySelector("#partida header").append(barra);
   barra.prepend($("btnEfectos"));

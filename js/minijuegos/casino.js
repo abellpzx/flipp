@@ -1,9 +1,11 @@
+import { preferenciasGenerales } from "../almacenamiento/generales.js";
 import { crear } from "../comun/interfaz.js";
 import { formatoCastigo } from "../motor/castigos.js";
 
 export function efectoCasino({vida,vibrar,juego,liberarAudio},final=false) {
   if (vida.reproduciendo) return;
   if (final) vibrar(35);
+  if (!preferenciasGenerales.sonido) return;
   try {
     const Contexto=window.AudioContext || window.webkitAudioContext;
     if (!Contexto) return;

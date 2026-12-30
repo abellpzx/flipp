@@ -1,3 +1,4 @@
+import { prepararOrientacion } from "./comun/orientacion.js";
 import { historialLocal } from "./almacenamiento/memoria.js";
 import "./motor/mazo.js";
 import { crearMotor } from "./motor/motor.js";
@@ -29,6 +30,7 @@ async function iniciar() {
       console.warn("No se pudo preparar el modo sin conexión.", error)
     );
   }
+  prepararOrientacion();
   const bienvenida = prepararBienvenida();
   const datos = await cargarRegion(async archivo=>{
     const respuesta=await fetch(new URL("../data/"+archivo,import.meta.url),{cache:"no-cache"});

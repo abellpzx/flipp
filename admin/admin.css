@@ -81,3 +81,5 @@ dialog#editarAdmin.dePartida {width:min(660px,var(--disponible-x));max-height:va
   background:var(--superficie); color:var(--acento); font-weight:750;
 }
 #btnOrden:disabled {color:#aca5bd}
+
+#versionGenerales {background:transparent;font-size:12px;min-height:44px}

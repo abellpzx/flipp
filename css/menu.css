@@ -31,11 +31,6 @@
 .fondoMenu svg:nth-child(4) {--tam:20%;--giro:16deg;--tiempo:15s;right:9%;top:60%}
 .fondoMenu svg:nth-child(5) {--tam:21%;--giro:-22deg;--tiempo:19s;left:15%;bottom:8%}
 @keyframes flotar {to {translate:8px -16px;rotate:calc(var(--giro) + 10deg)}}
-#btnFlipp .beta {animation:brilloBeta 14s ease-in-out infinite}
-@keyframes brilloBeta {
-  0%,78%,100% {box-shadow:0 0 0 transparent}
-  89% {box-shadow:0 0 14px #b79bff45}
-}
 .participantes {position:relative}
 .marca,.mini {font-size:clamp(39px,11vmin,52px);font-weight:1000;font-style:italic;line-height:1;letter-spacing:-.085em}
 .marca svg {width:1.04em;transform:rotate(-8deg)}
@@ -57,13 +52,18 @@
   min-height:calc(41px + var(--nombre) + var(--aviso,0px))
 }
 /* El formulario ocupa el pie de la ventana visible mientras se escribe. */
-#lobby:has(#formJugador:not([hidden])) {padding-bottom:12px}
+#lobby:has(#formJugador:not([hidden])) {padding-bottom:12px;overflow:clip;overscroll-behavior:none}
 #lobby:has(#formJugador:not([hidden])) > :is(#modos,footer) {display:none}
 #lobby .participantes:has(#formJugador:not([hidden])) {
   flex:1;margin:clamp(12px,3cqh,24px) 0 0;
-  min-height:calc(51px + var(--nombre) + var(--lado) + var(--aviso,0px))
+  min-height:0
 }
 .zonaJugadores:has(#formJugador:not([hidden])) {flex:1}
+#lobby:has(#formJugador:not([hidden])) #listaJugadores {min-height:0;overscroll-behavior:none}
+#nombreJugador {touch-action:pan-x pinch-zoom}
+@container (max-height:180px) {
+  #lobby:has(#formJugador:not([hidden])) > header {display:none}
+}
 #formJugador {margin-top:auto}
 .participantes:has(#mensajeJugadores:not(:empty)) {--aviso:27px}
 .participantes>:not(.zonaJugadores) {flex:none}
@@ -93,7 +93,7 @@ h2 {font-size:clamp(24px,6.6vmin,30px);letter-spacing:-.045em;font-weight:800}
 #listaJugadores .jugador {max-width:calc(50% - 3px);min-width:0;padding-left:12px;font-size:14px}
 #listaJugadores .jugador.largo {width:calc(50% - 3px)}
 #listaJugadores .jugador span {padding:0;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#listaJugadores .jugador button {width:30px;height:100%}
+#listaJugadores .jugador button {width:30px;height:100%;margin-left:auto}
 #abrirJugador {
   height:100%;padding:0 14px;justify-content:center;gap:5px;border-radius:30px;
   background:#ffffff12;font-size:14px;font-weight:700;outline-offset:-3px

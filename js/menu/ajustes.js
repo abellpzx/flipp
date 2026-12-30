@@ -7,16 +7,7 @@ import { nivelesCastigo, turnosPorNivel, limitesCastigo, palabraCastigo, sugerir
 import { descripcion, ejemplos, humor, titulosGrupo } from "../../locales/index.js";
 import { gruposMenu } from "../comun/catalogo.js";
 
-export function prepararAjustes(DATA,{ajustes,disponibles,guardar,jugadores},mensaje,borrarHistorial) {
-  const confirmar = $("confirmarHistorial");
-  $("borrarHistorial").onclick = () => abrirDialogo(confirmar);
-  $("cancelarHistorial").onclick = () => confirmar.close();
-  $("aceptarHistorial").onclick = () => {
-    confirmar.close();
-    $("estadoHistorial").textContent = borrarHistorial()
-      ? "Historial borrado. Se conservan los jugadores y los ajustes."
-      : "No se pudo borrar el historial. Revisa los permisos del navegador.";
-  };
+export function prepararAjustes(DATA,{ajustes,disponibles,guardar,jugadores},mensaje) {
   const personalizado = $("personalizado");
   const progresivo = $("progresivo");
   const picante = $("modoPicante");
@@ -227,8 +218,8 @@ export function prepararAjustes(DATA,{ajustes,disponibles,guardar,jugadores},men
     const texto = crear("div");
     texto.append(crear("strong","","Tus cartas, tus reglas"),
       crear("p","","Pulsa «Crear mazo» para elegir el nombre, el diseño y la frecuencia. Añade al menos una carta para poder seleccionarlo."),
-      crear("p","","Toca un mazo para incluirlo en la partida. Usa los tres puntos para editarlo, duplicarlo o eliminarlo."),
-      crear("p","","Tus mazos se guardan en este dispositivo."));
+      crear("p","","Toca un mazo para incluirlo en la partida. Usa los tres puntos para editarlo, compartirlo o eliminarlo."),
+      crear("p","","Los cambios se guardan en este dispositivo. Al editar un mazo importado se conserva su autor original."));
     ayuda.append(texto);
     $("descripciones").append(ayuda);
     $("infoCategorias").onclick = () => abrirGuia($("mazosFlipp").hidden ? "propios" : null);
@@ -367,7 +358,6 @@ export function prepararAjustes(DATA,{ajustes,disponibles,guardar,jugadores},men
 
   let desdePortada;
   function abrirAjustes(portada=false) {
-    $("estadoHistorial").textContent = "";
     desdePortada=portada;
     $("nombreJugador").blur();
     progresivo.checked = ajustes.progresivo;

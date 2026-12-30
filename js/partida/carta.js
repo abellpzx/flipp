@@ -3,8 +3,7 @@ import { reglasTraidor } from "../minijuegos/traicion.js";
 import { instrucciones, subcategorias } from "../../locales/index.js";
 
 // Medidas locales para que el giro de la PWA no intercambie los ejes.
-export function ajustarCarta() {
-  const zona = $("zonaCarta"), carta = $("carta");
+export function ajustarCarta(zona=$("zonaCarta"), carta=$("carta")) {
   if (!zona.clientHeight) return;
   // Dejar aire a ambos lados para sombras y redondeos de WebKit.
   const alto = zona.clientHeight - 12;

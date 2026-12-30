@@ -1,7 +1,9 @@
+import { dialogoVertical } from "../js/comun/orientacion.js";
 import { crear, fondos, rutaSimbolo } from "../js/comun/interfaz.js";
 import { nivelEnTurno, formatoCastigo } from "../js/motor/castigos.js";
 import { normalizarHumor, normalizarPicante, nivelesHumor } from "../js/motor/humor.js";
 import { crearDestacador } from "../js/partida/destacados.js";
+import { ajustarCarta } from "../js/partida/carta.js";
 import { crearReloj } from "../js/partida/reloj.js";
 import { claveLocal } from "../js/entorno.js";
 import { maxJugadores } from "../js/comun/jugadores.js";
@@ -57,6 +59,7 @@ export function modal(titulo,grande=false) {
   aviso.setAttribute("role","alert");
   const panel = {d,cabecera,cuerpo,cerrar,salir:cerrar,error:t=>aviso.textContent=t};
   d.append(cabecera,cuerpo,aviso);
+  dialogoVertical(d);
   d.onkeydown = e=>e.stopPropagation();
   d.oncancel = e=>{e.preventDefault();panel.salir();};
   const v = window.visualViewport;
@@ -140,7 +143,9 @@ function apariencia(m,p,cambio) {
   const nombre = entrada(m.nombre,"Nombre del mazo");
   nombre.oninput = ()=>{m.nombre=nombre.value;refrescar();};
   const autor=entrada(m.autor??"","Nombre o @usuario");
-  autor.oninput=()=>{m.autor=autor.value;refrescar();};
+  autor.readOnly=!!m.importado;
+  if (autor.readOnly) autor.placeholder="Sin autor";
+  else autor.oninput=()=>{m.autor=autor.value;refrescar();};
   const descripcion=crear("textarea");
   descripcion.rows=2;
   descripcion.maxLength=150;
@@ -171,14 +176,18 @@ function apariencia(m,p,cambio) {
   const libre = entrada(m.color);
   libre.type="color";
   libre.setAttribute("aria-label","Color personalizado");
-  libre.oninput = ()=>{m.color=libre.value;refrescar();};
+  libre.oninput=libre.onchange=()=>{
+    if (m.color!==libre.value) {m.color=libre.value;refrescar();}
+  };
   for (const c of colores) {
     const b = boton("",()=>{libre.value=m.color=c;refrescar();});
     b.style.background = c;
     b.setAttribute("aria-label","Color "+c);
     paleta.append(b);
   }
-  paleta.append(libre);
+  const personalizado=crear("label","mp-color");
+  personalizado.append(libre);
+  paleta.append(personalizado);
   const signos = m.simbolos.map((s,i)=>{
     const b = boton("",()=>{
       const menu = modal("Símbolo "+(i+1));
@@ -210,16 +219,19 @@ function apariencia(m,p,cambio) {
   function portada() {
     vista.actualizar();
     const n=m.cartas.length;
-    vista.texto.textContent=[m.autor?.trim(),n+(n===1?" carta":" cartas")].filter(Boolean).join(" · ");
+    vista.texto.textContent=[m.autor?.trim(),m.editado?"Modificado":"",n+(n===1?" carta":" cartas")].filter(Boolean).join(" · ");
   }
   function refrescar() {
     signos.forEach((b,i)=>b.replaceChildren(simbolo(m.simbolos[i])));
+    const personalizadoActivo=!colores.includes(m.color.toUpperCase());
+    personalizado.classList.toggle("elegido",personalizadoActivo);
+    personalizado.style.setProperty("--elegido",m.color);
     colores.forEach((c,i)=>paleta.children[i].setAttribute("aria-pressed",c===m.color.toUpperCase()));
     portada();
     cambio();
   }
   p.cuerpo.append(vista.caja,bloque(logo,nombre),
-    desplegable("Autor y descripción",campo("Autor",autor),campo("Descripción",descripcion)),
+    desplegable("Autor y descripción",campo(m.importado?"Autor original":"Autor",autor),campo("Descripción",descripcion)),
     desplegable("Apariencia",crear("h3","","Color de fondo"),paleta,campo("Símbolos",bloque(...signos))));
   refrescar();
   return {portada,ajustes:desplegable("Ajustes avanzados",campo("Frecuencia",frecuencia))};
@@ -264,6 +276,7 @@ export async function abrirEditor(m,ctx) {
   try { borrador = JSON.parse(localStorage.getItem(clave)); } catch {}
   if (borrador) {
     if (await confirmar("Hay un borrador de «"+(borrador.m.nombre||"Mi mazo")+"»","Continuar","Descartar")) {
+      if (m.importado) Object.assign(borrador.m,{importado:true,autor:m.autor,editado:m.editado});
       m=borrador.m;
       pendiente=borrador.carta;
       for (const carta of m.cartas) { carta.hot = normalizarPicante(carta.hot); carta.humor=normalizarHumor(carta.humor); }
@@ -538,12 +551,42 @@ function previsualizar(m,c,ctx,p) {
   }
   const renovar=boton("⟳",()=>{repartir();pintar();});
   renovar.setAttribute("aria-label","Cambiar ejemplos");
-  const ampliar=boton("⛶",()=>{
-    const grande=vista.caja.classList.toggle("ampliada");
-    ampliar.textContent=grande?"×":"⛶";
-    if (grande) document.activeElement?.blur();
-  });
-  ampliar.setAttribute("aria-label","Ampliar o reducir vista");
+  function abrir() {
+    // La misma vista pasa a un diálogo de partida. El editor queda detrás, intacto.
+    const grande=crear("dialog","dePartida mp-ampliada");
+    grande.setAttribute("aria-label","Vista ampliada");
+    const hueco=crear("div","mp-vista");
+    const interior=vista.texto.parentElement;
+    const posiciones=[...document.querySelectorAll("dialog.mp[open] .mp-cuerpo"),interior]
+      .map(nodo=>[nodo,nodo.scrollTop]);
+    document.activeElement?.blur();
+    vista.caja.replaceWith(hueco);
+    grande.append(vista.caja);
+    document.body.append(grande);
+    ampliar.textContent="×";
+    ampliar.setAttribute("aria-label","Cerrar vista ampliada");
+    ampliar.onclick=()=>grande.close();
+    grande.onkeydown=e=>e.stopPropagation();
+    const ajustar=()=>ajustarCarta(vista.caja,interior);
+    const medidas=new ResizeObserver(ajustar);
+    grande.onclose=()=>{
+      medidas.disconnect();
+      interior.style.removeProperty("--escala");
+      hueco.replaceWith(vista.caja);
+      grande.remove();
+      ampliar.textContent="⛶";
+      ampliar.setAttribute("aria-label","Ampliar vista");
+      ampliar.onclick=abrir;
+      for (const [nodo,y] of posiciones) nodo.scrollTop=y;
+      ampliar.focus({preventScroll:true});
+    };
+    grande.showModal();
+    interior.scrollTop=0;
+    ajustar();
+    medidas.observe(vista.caja);
+  }
+  const ampliar=boton("⛶",abrir);
+  ampliar.setAttribute("aria-label","Ampliar vista");
   vista.caja.append(bloque(renovar,ampliar));
   p.d.addEventListener("close",()=>reloj?.cerrar());
   p.cabecera.after(vista.caja);

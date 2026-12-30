@@ -8,6 +8,9 @@ import { nivelesCastigo } from "../motor/castigos.js";
 import { crearReloj } from "./reloj.js";
 import { crearDestacador } from "./destacados.js";
 import { $, crear, abrirDialogo, fondos, rutaSimbolo, nivelNombre, animar, pulso } from "../comun/interfaz.js";
+import { prepararGenerales } from "../menu/generales.js";
+import { preferenciasGenerales } from "../almacenamiento/generales.js";
+import { prepararOrientacion } from "../comun/orientacion.js";
 import { prepararMenu } from "../menu/menu.js";
 import { prepararAjustes } from "../menu/ajustes.js";
 import { prepararPausa } from "./pausa.js";
@@ -18,13 +21,15 @@ import { actualizarEfectos, mostrarEfectos } from "./efectos.js";
 import { ajustarCarta as ajustarContenido, prepararAyuda, escribirEnunciado } from "./carta.js";
 
 export function iniciarInterfaz(DATA, motor, revision) {
+  prepararOrientacion();
+  prepararGenerales(motor.borrarHistorial);
   const preferencias = crearPreferencias(DATA);
   const {jugadores,ajustes,guardar} = preferencias;
   let escribirDestacados = crearDestacador();
   const simbolos = document.querySelectorAll("#partida .simbolo-fondo use");
   const nivelActual = $("nivelActual");
   const {mensaje,mostrarJugadores}=prepararMenu(preferencias,empezar,revision?.botonOrden);
-  const resumen=prepararAjustes(DATA,preferencias,mensaje,motor.borrarHistorial);
+  const resumen=prepararAjustes(DATA,preferencias,mensaje);
   const {dialogo,abrir,continuar}=prepararPausa(preferencias,{
     alPausar(){ actualizarTiempo(); actualizarControles(); guardarPartida(); },
     alContinuar(){ actualizarTiempo(); actualizarControles(); },
@@ -50,7 +55,8 @@ export function iniciarInterfaz(DATA, motor, revision) {
   const resultadoTiempo = $("resultadoTiempo");
   let cuenta = null, privada = null;
   let juego = null, misionPendiente = false;
-  const pantallaEncendida = crearBloqueo();
+  const bloqueo = crearBloqueo();
+  const pantallaEncendida = activo => bloqueo(activo && preferenciasGenerales.pantalla);
   let stats, estadoJuego, acumulado=0, inicio=null, pausadas=[];
   const ahora = () => acumulado + (inicio===null ? 0 : performance.now()-inicio);
   function actualizarTiempo() {
