@@ -2,7 +2,7 @@ import { premios, mensajeFinal } from "./resumen.js";
 import { prepararCompartir } from "./compartir.js";
 import { crearHistorias, logrosGrupo } from "./historias.js";
 import { iconoPremio } from "./imagen.js";
-import { $, crear, abrirDialogo, duracion, nivelNombre } from "./interfaz.js";
+import { $, crear, abrirDialogo, rutaSimbolo, duracion, nivelNombre } from "./interfaz.js";
 
 export function mostrarResumen(DATA,stats,humor,ms,categoriasActivas) {
   if (stats.rondas<5) return;
@@ -34,18 +34,28 @@ export function mostrarResumen(DATA,stats,humor,ms,categoriasActivas) {
   $("estadisticasFin").open=!lista.length && !logros.length;
   const filas=$("filasFin");
   filas.replaceChildren();
-  function fila(nombre,valor) {
+  function fila(nombre,valor,icono) {
     const item=crear("div","fila");
-    item.append(crear("span","",nombre),crear("strong","",String(valor)));
+    const etiqueta=crear("span","",nombre);
+    if (icono) {
+      const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
+      const uso=document.createElementNS(svg.namespaceURI,"use");
+      uso.setAttribute("href",rutaSimbolo(icono));
+      svg.setAttribute("aria-hidden","true");
+      svg.classList.add("iconoBomba");
+      svg.append(uso);
+      etiqueta.prepend(svg);
+    }
+    item.append(etiqueta,crear("strong","",String(valor)));
     filas.append(item);
   }
   fila("Tiempo de juego",duracion(ms));
   fila("Intensidad alcanzada",nivelNombre(stats.intensidad));
-  for (const [titulo,valor] of [["Virus activados",stats.virus],
+  for (const [titulo,valor,icono] of [["Virus activados",stats.virus],
     ["Misiones completadas",stats.misiones && stats.logros+" de "+stats.misiones],
       ["Cartas picantes",stats.hot],["Sacrificios aceptados",stats.personas.reduce((n,p)=>n+(p.sacrificios??0),0)],
-      ["Bombas explotadas",stats.bombas],["Traiciones",stats.traiciones],["Juegos de casino",stats.casino]]) {
-    if (valor) fila(titulo,valor);
+      ["Bombas explotadas",stats.bombas,"bomba"],["Traiciones",stats.traiciones],["Juegos de casino",stats.casino]]) {
+    if (valor) fila(titulo,valor,icono);
   }
   filas.append(crear("h4","","Cartas por categoría"));
   let pendientes=stats.rondas;

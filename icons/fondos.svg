@@ -164,7 +164,7 @@
     <path d="M92 46C92 19 63 2 38 11C2 23-3 72 30 88C63 104 96 73 79 42C65 16 24 24 26 54C28 76 60 79 62 57Q63 43 49 49" stroke="currentColor" stroke-width="12" stroke-linecap="round" fill="none"/>
   </symbol>
   <symbol id="bomba" viewBox="0 0 100 100">
-    <path fill-rule="evenodd" d="M78 60a37 37 0 1 1-74 0 37 37 0 1 1 74 0ZM15 53Q20 36 34 35Q42 36 37 42Q26 45 22 56Q15 60 15 53Z"/>
+    <path fill-rule="evenodd" d="M78 60a37 37 0 1 1-74 0 37 37 0 1 1 74 0ZM30 78V55Q30 41 43 41H51V49H44Q38 49 38 55H48V63H38V78ZM53 70a4 4 0 1 0 .01 0Z"/>
     <rect x="50" y="19" width="23" height="16" rx="4" transform="rotate(32 61 27)"/>
     <path d="M63 24Q69 9 78 15M84 9L86 4M89 16L96 14M86 23L91 28" stroke="currentColor" stroke-width="6" stroke-linecap="round" fill="none"/>
   </symbol>

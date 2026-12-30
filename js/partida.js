@@ -44,7 +44,7 @@ const instrucciones = {
     "Quien acierte reparte. Si dices una prohibida, revelas la solución o se acaba el tiempo, te toca a ti."
   ],
   bomba:[
-    "Pulsad «Iniciar bomba». Empieza la persona de la carta.",
+    "Pulsad «Iniciar». Empieza la persona de la carta.",
     "Dad una respuesta nueva y pasad el móvil en círculo.",
     "El tiempo es secreto. Pierde quien tenga el móvil cuando explote."
   ],
@@ -461,7 +461,7 @@ export function iniciarInterfaz(DATA, motor, revision) {
     let etiqueta = cierre ? datos.etiqueta : nombre || (especial ? datos.etiqueta : "");
     if ((datos.categoriaPrincipal==="regla_global" || DATA.categorias[datos.categoriaPrincipal]?.personalizada) && datos.tipo==="normal") etiqueta = datos.etiqueta;
     if (cierre && !especial && !nombre) etiqueta = "ϟ " + etiqueta;
-    const sinCabecera = categoriaPrincipal==="casino" || categoriaPrincipal==="bomba";
+    const sinCabecera = categoriaPrincipal==="casino";
     $("cabeceraCarta").hidden = sinCabecera || !etiqueta;
     rotulo.textContent = etiqueta;
     escribirEnunciado(datos,montarReloj);

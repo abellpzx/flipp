@@ -14,7 +14,7 @@ test("la bomba vibra, respeta la pausa, registra una sola explosión y no la rep
   function nodo() {
     return {
       children:[],className:"",style:{setProperty(){}},
-      classList:{add(){}},
+      animate(){},classList:{add(){}},
       append(...hijos){this.children.push(...hijos);},
       replaceChildren(...hijos){this.children=hijos;},
       click(){this.onclick?.();},
@@ -39,10 +39,13 @@ test("la bomba vibra, respeta la pausa, registra una sola explosión y no la rep
   const montar=()=>montarJuego(datos,estado,()=>{},()=>{},(n,txt)=>{n.textContent=txt;},()=>reloj,()=>{},()=>cuentas++);
   const juego=montar();
   nodos.minijuego.children[2].children[0].click();
+  assert.equal(vibraciones.at(-1),20);
+  const escena=nodos.minijuego.children[0];
+  assert.match(escena.children[0].innerHTML,/<svg /);
   assert.equal(estado.fin,15000);
   reloj=10000;
   activar();
-  assert.equal(vibraciones.at(-1),35);
+  assert.equal(vibraciones.at(-1),18);
   juego.pausar(true);
   assert.equal(vibraciones.at(-1),0);
   reloj=15000;
@@ -50,15 +53,17 @@ test("la bomba vibra, respeta la pausa, registra una sola explosión y no la rep
   assert.equal(cuentas,0);
   juego.pausar(false);
   activar();
-  assert.deepEqual(vibraciones.at(-1),[400,80,350,80,350]);
+  assert.deepEqual(vibraciones.at(-1),[160,60,100]);
+  assert.match(escena.children[0].className,/estalla/);
   assert.equal(cuentas,1);
   assert.equal(juego.activo,false);
-  assert.equal(nodos.textoCarta.textContent,"¡BOOOOM!");
+  assert.equal(nodos.textoCarta.textContent,"¡BOOM!");
   juego.cerrar();
   assert.equal(vibraciones.at(-1),0);
   const antes=vibraciones.length;
   const recuperado=montar();
   assert.equal(recuperado.activo,false);
+  assert.equal(nodos.minijuego.children[0].children[0].className,"mecha explosion");
   assert.equal(vibraciones.length,antes);
   assert.equal(cuentas,1);
   recuperado.cerrar();

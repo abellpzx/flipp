@@ -22,7 +22,7 @@ body {
 :root:has(#partida[data-tema="casino"]) {--fondo-carta:#003c2d}
 :root:has(#partida[data-tema="traicion"]) {--fondo-carta:#0b0b0f}
 :root:has(#partida[data-tema="arcade"]) {--fondo-carta:#22043e}
-:root:has(#partida[data-tema="bomba"]) {--fondo-carta:#87240f}
+:root:has(#partida[data-tema="bomba"]) {--fondo-carta:#421325}
 :root:has(#partida.maximo) {--fondo-carta:#760415}
 :root:has(#partida .mecha.explosion) {--fondo-carta:#870e21}
 :is(html,body):has(#partida:not([hidden])) {
@@ -535,10 +535,27 @@ h3 {display:flex;gap:9px;align-items:center;margin:0}
 .mandos button+button {background:#fffaf0}
 .cierre .mandos button {background:var(--tema);color:var(--tinta)}
 .mandos button:disabled {opacity:.55}
-.mecha {font-size:calc(var(--ficha)*.86);line-height:1.12;--ritmo:850ms;--brillo:8px}
-.mecha.encendida {filter:drop-shadow(0 0 var(--brillo) #ff563e)}
-.mecha.peligro {filter:drop-shadow(0 0 var(--brillo) #ff3a22)}
-.mecha.explosion {filter:drop-shadow(0 0 14px #ff9a42)}
+.categoria[data-categoria="bomba"] > svg:first-child {filter:drop-shadow(0 0 5px #ff832960)}
+.fila .iconoBomba {width:1.15em;height:1.15em;vertical-align:-.16em;margin-right:.45em;fill:currentColor;color:#ff9b53}
+.mecha {display:block;width:calc(min(44dvmin,24dvmax,260px) * var(--escala));color:#ffaa57;pointer-events:none}
+.mecha svg {display:block;width:100%;overflow:visible}
+.mecha.encendida {color:#ff872b;filter:drop-shadow(0 0 12px #ff722980)}
+.mecha.peligro {color:#ff4936;filter:drop-shadow(0 0 18px #ff321aab)}
+.encendida .chispa {filter:drop-shadow(0 0 6px #ffcb45)}
+.mecha:not(.explosion) .estampa,.explosion .carcasa {display:none}
+.estampa,.onda {transform-origin:center}
+#partida[data-tema="bomba"] .entrando #textoCarta {animation:none}
+#carta:has(.mecha) {
+  display:grid;grid-template-columns:34% 1fr;align-items:center;justify-items:center;
+  row-gap:calc(2.5dvmin * var(--escala));max-width:980px
+}
+#carta:has(.mecha) #minijuego {display:contents}
+#carta:has(.mecha) .escena {grid-area:1/1/5/2}
+#carta:has(.mecha) :is(#cabeceraCarta,#textoCarta,.ayuda,.mandos) {grid-column:2;margin:0}
+#carta:has(.mecha) #textoCarta {font-size:max(17px,calc(min(8dvmin,4.2dvmax,50px) * var(--escala)))}
+#carta:has(.mecha) .mandos button {min-width:9em;min-height:44px}
+#carta:has(.explosion) #textoCarta {font-size:calc(15dvmin * var(--escala))}
+#carta:has(.explosion) #cabeceraCarta {display:none}
 #minijuego:has(.moneda,.cartaCasino) {
   --pieza:max(60px,calc(min(36dvmin,20dvmax,190px) * var(--escala)));
   grid-template-columns:1.2fr 1fr;width:min(100%,800px);margin:calc(3dvmin * var(--escala)) auto 0;
@@ -650,11 +667,13 @@ h3 {display:flex;gap:9px;align-items:center;margin:0}
   .tirador {font-size:13px}
 }
 @media (prefers-reduced-motion:no-preference) {
-  .encendida {animation:tic var(--ritmo) ease-in-out infinite}
-  .explosion {animation:estallido .8s cubic-bezier(.15,.7,.25,1) both}
+  .estalla .estampa {animation:estallido .68s cubic-bezier(.15,.7,.25,1) both}
+  .estalla .onda {animation:onda .62s ease-out both}
+  .estalla .estampa path[stroke] {animation:onda .75s ease-out both;transform-origin:center}
+  .explosion:not(.estalla) .onda {opacity:0}
 }
-@keyframes tic {50%{transform:rotate(9deg) scale(1.12)}}
-@keyframes estallido {0%{transform:scale(.45)}35%{transform:scale(1.65)}100%{transform:scale(1)}}
+@keyframes onda {from{transform:scale(.3)}to{transform:scale(1.3);opacity:0}}
+@keyframes estallido {0%{transform:scale(.35);filter:brightness(2)}34%{transform:scale(1.1)}100%{transform:scale(.85)}}
 
 #partida.especial {
   --oro:#ffca44;
@@ -662,6 +681,12 @@ h3 {display:flex;gap:9px;align-items:center;margin:0}
   background-image:radial-gradient(ellipse 68% 98% at 50% 48%,var(--tema),transparent);
 }
 #partida.especial .simbolo-fondo {opacity:.19}
+#partida[data-tema="bomba"] {
+  --oro:#ffbc64;transition:background-color .22s;
+  background-image:radial-gradient(ellipse at 22% 50%,#a83f22,#62172a 46%,#351126)
+}
+#partida[data-tema="bomba"] .simbolo-fondo {opacity:.09;color:#ffad67}
+#partida[data-tema="bomba"]:has(.peligro) {background-image:radial-gradient(ellipse at 22% 50%,#cd3021,#841629 46%,#481124)}
 #partida[data-tema="casino"] .simbolo-fondo {
   width:min(20dvmax,40dvmin);transform:translate(1%,10%) rotate(9deg)
 }
@@ -903,10 +928,10 @@ html.instalada #carrusel,html.instalada #carrusel *,#carrusel {touch-action:pan-
 }
 @media (max-height:340px),(max-width:340px) {
   #zonaCarta {inset-inline:var(--espacio);scrollbar-gutter:auto}
-  #minijuego:has(.tirador,.mecha):has(.mandos button) {
+  #minijuego:has(.tirador):has(.mandos button) {
     grid-template-columns:auto auto;justify-content:center;column-gap:4dvmax
   }
-  #minijuego:has(.tirador,.mecha):has(.mandos button) .escena {grid-row:1/3}
+  #minijuego:has(.tirador):has(.mandos button) .escena {grid-row:1/3}
 }
 @media (max-height:310px),(max-width:310px) {
   #partida header{top:6px}#partida footer{bottom:6px}#zonaCarta{top:54px;bottom:54px}#textoCarta{margin-top:9px}
