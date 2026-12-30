@@ -15,7 +15,7 @@ const archivos = [
     "admin/admin.css","admin/icon-192.png","admin/icon-512.png","admin/apple-touch-icon.png"] : []),
   "js/entorno.js","js/reloj.js","js/modos.js","js/carrusel.js","css/modos.css","icons/modos.svg",
   "js/historias.js","js/imagen.js",
-  "js/jugadores.js","js/baraja.js",
+  "js/jugadores.js",
   "index.html","manifest.json","css/styles.css","js/app.js","js/version.js","js/sesion.js","js/resumen.js","js/compartir.js","js/partida.js","js/destacados.js",
   "js/interfaz.js","js/menu.js","js/ajustes.js","js/pausa.js","js/finPartida.js","js/bienvenida.js","js/actualizaciones.js",
   "js/mazo.js","js/storage.js","js/motor.js","js/memoria.js","js/selector.js","js/variables.js","js/equilibrado.js","js/juegos.js","js/castigos.js","js/humor.js","data/cartas.jsonc","icons/icon-192.png",

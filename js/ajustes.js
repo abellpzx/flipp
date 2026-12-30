@@ -172,11 +172,9 @@ export function prepararAjustes(DATA,{ajustes,disponibles,guardar,jugadores},men
     const intensidad = buscar(intensidades,ajustes.cantidad_castigo);
     const humor = buscar(nivelesHumor,ajustes.humor);
     const linea = $("resumen");
-    linea.replaceChildren(...[intensidad,humor].map(o => crear("span","",o.icono)));
-    if (ajustes.hot) linea.append(crear("span","","🌶️"));
-    if (ajustes.progresivo) linea.firstChild.prepend("↗ ");
-    const nombre = ajustes.progresivo ? "Progresivo hasta " + intensidad.nombre : intensidad.nombre;
-    linea.setAttribute("aria-label",["Personalizar partida",nombre,humor.nombre,ajustes.hot ? "Modo Picante activado" : "Modo Picante desactivado"].join(", "));
+    const nivel=ajustes.progresivo ? "Progresiva hasta " : "Intensidad ";
+    const tono={basica:"básico",gamberra:"gamberro"}[humor.id] ?? humor.nombre.toLowerCase();
+    linea.textContent=nivel+intensidad.nombre.toLowerCase()+" · Humor "+tono+(ajustes.hot && ajustes.modo!=="picante"?" · Picante":"");
   }
 
   const formulario = $("personalizar");
@@ -184,8 +182,17 @@ export function prepararAjustes(DATA,{ajustes,disponibles,guardar,jugadores},men
   const pestanas = [$("tabFlipp"),$("tabPropios")];
   const gruposVisibles = [];
   const esPropio = id => !!DATA.categorias[id]?.personalizada;
-  const carrusel = prepararModos({datos:DATA,disponibles,seleccion,picante,actualizarCategorias,
+  const carrusel = prepararModos({datos:DATA,disponibles,seleccion,picante,
+    alElegir() {
+      ajustes.modo=carrusel.id;
+      ajustes.hot=Number(picante.checked);
+      ajustes.categorias=[...seleccion];
+      guardar();
+      resumen();
+      mensaje();
+    },
     verMazos() {
+      abrirAjustes(true);
       const tab=pestanas[seleccion.size && [...seleccion].every(esPropio) ? 1 : 0];
       cambiarPestana(tab);
       tab.focus({preventScroll:true});
@@ -422,16 +429,12 @@ export function prepararAjustes(DATA,{ajustes,disponibles,guardar,jugadores},men
     return boton;
   }
 
-  let origen;
-  function abrirAjustes(evento) {
+  let desdePortada;
+  function abrirAjustes(portada=false) {
     $("estadoHistorial").textContent = "";
-    origen = evento.currentTarget;
+    desdePortada=portada;
     $("nombreJugador").blur();
-    seleccion.clear();
-    ajustes.categorias.forEach(id => seleccion.add(id));
     progresivo.checked = ajustes.progresivo;
-    picante.checked = !!ajustes.hot;
-    carrusel.cargar(ajustes);
     escalas.forEach(e => e.cargar());
     for (const opcion of formulario.querySelectorAll("input[type=radio]")) {
       opcion.checked = ajustes[opcion.name] === opcion.value;
@@ -446,10 +449,20 @@ export function prepararAjustes(DATA,{ajustes,disponibles,guardar,jugadores},men
     $("btnAtras").focus({preventScroll:true});
   }
 
+  function restaurarModo() {
+    seleccion.clear();
+    ajustes.categorias.forEach(id=>seleccion.add(id));
+    picante.checked=!!ajustes.hot;
+    carrusel.cargar(ajustes);
+    resumen();
+  }
+
   function cerrarAjustes() {
+    restaurarModo();
     formulario.hidden = true;
     $("lobby").hidden = false;
     animar($("lobby"),[{opacity:0,translate:"-22px 0"},{opacity:1,translate:"0 0"}]);
+    const origen=desdePortada ? $("portadasModo").querySelector(".central") : $("btnPersonalizar");
     origen.focus({preventScroll:true});
   }
 
@@ -463,7 +476,6 @@ export function prepararAjustes(DATA,{ajustes,disponibles,guardar,jugadores},men
     ajustes.modo = carrusel.id;
     Object.assign(ajustes,Object.fromEntries(new FormData(formulario)),{personalizado,categorias:[...seleccion]});
     guardar();
-    resumen();
     mensaje();
     cerrarAjustes();
   }
@@ -472,13 +484,12 @@ export function prepararAjustes(DATA,{ajustes,disponibles,guardar,jugadores},men
   selectorTipo();
   escala("humor","humor",nivelesHumor,$("ayudaHumor"),nivel=>humor[nivel.id]);
   mostrarCategorias();
-  resumen();
-  $("btnPersonalizar").onclick = abrirAjustes;
-  $("resumen").onclick = abrirAjustes;
+  restaurarModo();
+  $("btnPersonalizar").onclick = ()=>abrirAjustes();
   $("btnAtras").onclick = cerrarAjustes;
   formulario.onsubmit = guardarAjustes;
   document.addEventListener("keydown",evento => {
     if (!formulario.hidden && evento.key === "Escape" && !document.querySelector("dialog[open]")) cerrarAjustes();
   });
-  return resumen;
+  return restaurarModo;
 }

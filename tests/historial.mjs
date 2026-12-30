@@ -43,7 +43,34 @@ async function prueba(){
   iniciarInterfaz(data,{iniciar(){},exportar:()=>({turno:n}),siguienteCarta:generar,
     saltarCarta:generar,finalizar(){}});
   $("app").inert=false;
+  window.frameElement.style.cssText="width:390px;height:844px";
+  await espera(60);
+  // El modo del menú se aplica antes de entrar en ajustes o comenzar la partida.
+  const modo=()=>document.querySelector(".portadaModo.central").dataset.modo;
+  const elegir=id=>document.querySelector('.portadaModo[data-modo="'+id+'"]').click();
+  elegir("picante");
+  check(modo()==="picante" && JSON.parse(localStorage.getItem("flipp_fase1_configuracion_v1")).hot===1,"modo directo");
+  $("btnPersonalizar").click();
+  $("modoPicante").click();
+  $("btnAtras").click();
+  check(modo()==="picante" && $("modoPicante").checked,"volver sin guardar");
+  elegir("flipp");
+  check(!$("modoPicante").checked,"salir de Picante");
+  const campo=$("nombreJugador"),lista=$("listaJugadores");
+  check($("formJugador").hidden && !$("abrirJugador").hidden,"grupo recuperado");
+  $("abrirJugador").click();
+  for (const nombre of ["Lola","lola","Eva"]) {
+    campo.value=nombre;
+    campo.dispatchEvent(new Event("input"));
+    $("formJugador").requestSubmit();
+  }
+  check(lista.children.length===4 && document.activeElement===campo,"alta consecutiva sin duplicados");
+  $("formJugador").requestSubmit();
+  check($("formJugador").hidden,"plegar campo");
+  lista.lastElementChild.querySelector("button").click();
+  lista.lastElementChild.querySelector("button").click();
   $("btnEmpezar").click();
+  window.frameElement.style.cssText="";
   const back=$("btnAnterior"),next=$("btnSiguiente");
   const sesion=()=>localStorage.getItem("flipp_partida_v1");
   async function listo(){
@@ -216,7 +243,7 @@ for(const name of readdirSync("js")){
   imports[name]="data:text/javascript;base64,"+Buffer.from(source).toString("base64");
 }
 const html=readFileSync("index.html","utf8").replace(/<link[^>]*>/g,"")
-  .replace("</head>",`<style>${readFileSync("css/styles.css")}</style></head>`)
+  .replace("</head>",`<style>${readFileSync("css/styles.css","utf8").replace('@import url("./modos.css");',readFileSync("css/modos.css","utf8"))}</style></head>`)
   .replace('<script type="module" src="./js/app.js"></script>',
     `<script type="importmap">${JSON.stringify({imports})}</script>
     <script>window.mazo=${JSON.stringify(readFileSync("data/cartas.jsonc","utf8"))};

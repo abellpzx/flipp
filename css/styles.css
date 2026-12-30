@@ -60,7 +60,15 @@ button {justify-content:center}
   overflow-y:auto;overscroll-behavior:contain
 }
 .menu header,.menu footer {flex:none}
-#lobby {position:relative;isolation:isolate}
+#lobby {
+  position:relative;isolation:isolate;align-self:start;max-height:var(--alto-visible,100%);
+  padding-top:max(var(--vertical),env(safe-area-inset-top));
+  padding-bottom:max(var(--vertical),calc(env(safe-area-inset-bottom) + 10px));
+  overflow-x:hidden;scroll-padding-block:12px;overflow-anchor:none
+}
+#lobby footer {margin-top:auto;display:grid;gap:clamp(10px,1.8dvh,16px)}
+#lobby h2 {font-size:clamp(21px,6cqw,27px);line-height:1.16;letter-spacing:-.05em}
+#btnEmpezar:disabled svg {display:none}
 .fondoMenu {position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:-1}
 .fondoMenu svg {
   position:absolute;fill:#c5a5ff;opacity:.035;width:var(--tam);height:auto;aspect-ratio:1;
@@ -83,7 +91,7 @@ button {justify-content:center}
 .marca b {color:var(--acento)}
 #btnFlipp {width:100%;padding:0;background:transparent;border-radius:12px}
 #btnFlipp .marca {margin-right:auto}
-#version,#versionAcerca {font-size:12px;color:#c3b9da;font-weight:600;white-space:nowrap}
+#versionAcerca {font-size:12px;color:#c3b9da;font-weight:600;white-space:nowrap}
 #acerca {margin-top:14px;padding:0 12px;border:1px solid var(--borde);border-radius:14px;background:var(--superficie)}
 #acerca summary {cursor:pointer;padding:13px 0;font-weight:750;font-size:15px}
 #versionAcerca {float:right}
@@ -91,11 +99,12 @@ button {justify-content:center}
 #borrarDatos,#borrarHistorial {background:transparent;padding:0;min-height:48px;font-size:14px;font-weight:700}
 #borrarDatos,#borrarHistorial,#aceptarHistorial,#confirmarDatos,#errorBorrado {color:#ffafbb}
 #actualizacion button:disabled {opacity:.55}
-.participantes {display:flex;flex-direction:column;flex:1;min-height:200px;margin:clamp(18px,5dvh,52px) 0 16px}
+.participantes {flex:none;margin:0 0 clamp(16px,3dvh,30px)}
+.participantes>.fila {min-height:29px}
 h2 {font-size:clamp(24px,6.6vmin,30px);letter-spacing:-.045em;font-weight:800}
 .contador {background:#ffffff12;color:#c3bbdc;padding:5px 12px;border-radius:30px;font-size:14px;letter-spacing:0;font-weight:800}
 .valido {color:var(--acento);background:#d0fa541a}
-#formJugador {gap:10px;margin-top:16px;--lado:clamp(50px,7dvh,58px)}
+#formJugador {gap:10px;flex:1 0 min(100%,235px);--lado:clamp(48px,14cqw,60px);min-width:0}
 #nombreJugador,#nombrePausa {flex:1;min-width:0;height:var(--lado);padding:0 16px;border:1px solid #49425f;border-radius:16px;background:#242035;font-size:17px}
 #nombreJugador::placeholder {color:#ada6c5}
 #btnAnadir,.principal,#confirmarFinalizacion,#actualizar {background:var(--acento);color:var(--tinta);font-weight:850}
@@ -104,22 +113,13 @@ h2 {font-size:clamp(24px,6.6vmin,30px);letter-spacing:-.045em;font-weight:800}
 #mensajeJugadores,#avisoCategorias {color:#b7afcd;font-size:13px;line-height:1.35;margin:8px 2px 0}
 #mensajeJugadores.error,#avisoCategorias {color:#ff9daf}
 #mensajeJugadores:empty {display:none}
-#listaJugadores,#listaPausa {display:flex;flex-wrap:wrap;align-content:flex-start;align-items:center;gap:8px;min-height:0;margin:14px -3px 0;padding:3px}
-.zonaJugadores {position:relative;flex:1;min-height:0;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr)}
-#listaJugadores,.baraja {grid-area:1/1}
-#listaJugadores:empty {display:none}
-.baraja {
-  position:relative;width:min(70%,245px);min-height:0;justify-self:center;
-  transition:opacity .26s ease-out,transform .3s ease-out,visibility 0s
-}
-#listaJugadores:not(:empty)+.baraja {
-  opacity:0;transform:translateY(5px) scale(.97);visibility:hidden;pointer-events:none;
-  transition:opacity .18s ease-out,transform .2s ease-out,visibility 0s .2s
-}
-.baraja svg {position:absolute;inset:12px 0;width:100%;height:calc(100% - 24px);overflow:visible;filter:drop-shadow(0 10px 24px #100c214a)}
-.naipe {transform-box:fill-box;transform-origin:center}
-.baraja [role=button] {cursor:pointer;touch-action:manipulation}
-.baraja [role=button]:focus-visible {outline:3px solid white;outline-offset:3px}
+#listaPausa {display:flex;flex-wrap:wrap;align-content:flex-start;align-items:center;gap:8px;min-height:0;margin:14px -3px 0;padding:3px}
+.zonaJugadores {display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin-top:12px;min-height:clamp(48px,14cqw,60px)}
+#listaJugadores {display:contents;list-style:none}
+#listaJugadores .jugador {min-height:40px}
+#abrirJugador {padding:0 14px;min-height:40px;border-radius:22px;border:1px dashed #7e7596;background:#221e31;color:#dfd9f0;font-weight:650;font-size:15px}
+#listaJugadores:not(:empty) ~ #formJugador {--lado:46px;gap:7px}
+#listaJugadores:not(:empty) ~ #formJugador input {font-size:16px;padding-inline:12px}
 #btnAnadir:disabled,#anadirPausa:disabled {opacity:.45}
 .jugador {
   max-width:100%;padding-left:14px;gap:0;border-radius:100px;
@@ -131,12 +131,10 @@ h2 {font-size:clamp(24px,6.6vmin,30px);letter-spacing:-.045em;font-weight:800}
 .jugador button:is(:hover,:focus-visible,:active) {opacity:1}
 .jugador button:focus-visible {outline-color:var(--color);outline-offset:-4px}
 #btnPersonalizar,.principal {width:100%;border-radius:18px;letter-spacing:-.025em}
-#btnPersonalizar {min-height:54px;background:#272338;border:1px solid #504865;font-size:17px;font-weight:700;gap:12px;padding:0 16px;justify-content:flex-start}
+#btnPersonalizar {min-height:62px;background:#272338;border:1px solid #504865;font-size:17px;font-weight:700;gap:12px;padding:11px 15px;text-align:left;justify-content:flex-start}
 #btnPersonalizar svg:first-child {color:#c3a9ff}
 #btnPersonalizar svg:last-child {margin-left:auto;color:var(--secundario)}
-#resumen {width:100%;gap:0;background:transparent;border-radius:12px;min-height:clamp(46px,7dvh,64px);font-size:16px;letter-spacing:-.06em}
-#resumen span {display:flex;align-items:center}
-#resumen span+span:before {content:"";width:4px;height:4px;border-radius:50%;background:#766e8f;margin:0 13px}
+#resumen {display:block;color:#bfb8d5;margin-top:4px;font-size:clamp(12px,3.55cqw,14px);line-height:1.3;font-weight:500;letter-spacing:-.012em}
 .principal {min-height:clamp(58px,8.5dvh,74px);font-size:clamp(20px,5.8vmin,25px);gap:14px;box-shadow:0 4px 0 #91b42b;margin-bottom:4px}
 .principal:disabled {background:#393449;color:#aca5bd;box-shadow:none}
 
@@ -325,13 +323,28 @@ h3 {display:flex;gap:9px;align-items:center;margin:0}
 #btnGuardar {min-height:56px;font-size:19px}
 
 @container (max-height:640px) {
-  .menu {--vertical:12px}
-  .participantes {margin:16px 0 10px}
-  #formJugador {margin-top:10px}
+  #personalizar {--vertical:12px}
 }
-@container (max-height:490px) {
-  #lobby:focus-within .participantes {min-height:170px}
-  #lobby:focus-within .marca {font-size:30px}
+/* El teclado solo cambia el área desplazable, sin redimensionar las tarjetas. */
+@media (max-height:700px) {
+  #lobby {--vertical:12px}
+  .participantes {margin-bottom:14px}
+  #lobby .marca {font-size:clamp(32px,5.6dvh,39px)}
+  #modos {margin-block:12px 4px}
+  #portadasModo {margin-top:8px}
+  #portadasModo .portadaModo {min-height:clamp(162px,min(62cqw,30dvh),209px)}
+  .portadaModo svg {max-height:77%;width:45%}
+  .portadaModo .fraseModo {margin-block:5px 12px}
+  .zonaJugadores {margin-top:8px}
+  #btnPersonalizar {padding:9px 12px;gap:8px}
+  #lobby footer {gap:10px}
+}
+@media (max-height:600px) {
+  #btnPersonalizar {min-height:54px}
+  #lobby .principal {min-height:52px;font-size:19px}
+  #lobby .participantes {margin-bottom:10px}
+  #puntosModo button {min-height:30px}
+  #lobby h2 {font-size:20px}
 }
 @container (max-width:320px) {
   .categoria {padding:6px;gap:5px}
@@ -881,8 +894,8 @@ html.instalada #carrusel,html.instalada #carrusel *,#carrusel {touch-action:pan-
 /* El resumen sigue abierto mientras se gira el móvil. */
 .avisoGiro {display:none}
 @media (orientation:landscape) and (any-pointer:coarse) {
-  #lobby,#finPartida[open] > :is(#detalleFin,#accionesFin,#galeria) {display:none}
-  #lobby:not([hidden]) + #girarMenu,#finPartida[open] .avisoGiro {
+  #lobby:not(:has(#nombreJugador:focus)),#finPartida[open] > :is(#detalleFin,#accionesFin,#galeria) {display:none}
+  #lobby:not([hidden]):not(:has(#nombreJugador:focus)) + #girarMenu,#finPartida[open] .avisoGiro {
     display:grid;justify-items:center;gap:8px;padding:16px;
     text-align:center;text-wrap:balance
   }

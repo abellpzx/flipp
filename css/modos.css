@@ -1,76 +1,69 @@
-/* Portadas de los modos de partida. La pista se extiende hasta los bordes del móvil. */
-#modos {margin:0 calc(-1 * var(--margen)) 12px}
+/* El contenedor del menú determina el ancho incluso en tableta o escritorio. */
+#modos {flex:none;margin:clamp(16px,2.4dvh,26px) 0 clamp(6px,1.3dvh,14px)}
 #portadasModo {
-  display:grid;grid-template-columns:100%;isolation:isolate;overflow:hidden;
-  padding:3px calc(var(--margen) + 5px) 7px;touch-action:pan-y pinch-zoom;
-  -webkit-touch-callout:none;cursor:grab
+  display:grid;grid-template-columns:100%;isolation:isolate;overflow:clip;
+  margin:clamp(11px,2dvh,20px) calc(-1 * var(--margen)) 0;
+  padding:4px calc(var(--margen) + 6px) 9px;
+  touch-action:pan-y pinch-zoom;-webkit-touch-callout:none;cursor:grab
 }
-.portadaModo {
-  --canto:color-mix(in srgb,var(--tono) 68%,#211530);
+#portadasModo .portadaModo {
   --desplazar:calc(var(--lado) * (100% + 10px) + var(--arrastre,0px));
-  grid-area:1/1;display:grid;grid-template-columns:59% 41%;grid-template-rows:auto auto auto;
-  align-content:center;justify-items:start;gap:0;position:relative;overflow:hidden;
-  min-width:0;width:100%;min-height:clamp(138px,43cqw,184px);
-  padding:clamp(14px,4.6cqw,23px) 0 clamp(14px,4.6cqw,23px) clamp(16px,5.4cqw,26px);
-  border-radius:clamp(20px,6.6cqw,29px);text-align:left;color:#1b1729;
-  background:
-    radial-gradient(ellipse at 85% 50%,#ffffff45,transparent 52%),
-    linear-gradient(118deg,#ffffff22,transparent 50%),var(--tono);
-  box-shadow:inset 0 1.5px 0 #ffffff66,0 4px 0 var(--canto);
-  transform:translateX(var(--desplazar)) scaleY(.88);opacity:.64;
+  grid-area:1/1;display:grid;grid-template-columns:54% 46%;grid-template-rows:1fr auto auto;
+  align-items:end;justify-items:start;gap:0;position:relative;overflow:hidden;
+  min-width:0;width:100%;min-height:clamp(188px,68cqw,303px);
+  padding:clamp(15px,5.5cqw,26px) 0 clamp(15px,5cqw,24px) clamp(16px,5.6cqw,26px);
+  border-radius:clamp(23px,7.6cqw,34px);text-align:left;color:#1b1729;
+  background:radial-gradient(ellipse at 87% 35%,#ffffff39,transparent 58%),
+    linear-gradient(132deg,#ffffff22,transparent 58%),var(--tono);
+  box-shadow:inset 0 2px 0 #ffffff66,0 4px 0 color-mix(in srgb,var(--tono) 68%,#211530);
+  transform:translateX(var(--desplazar)) scaleY(.88);opacity:.62;
   transition:transform .32s cubic-bezier(.2,.8,.2,1),opacity .24s;
+  touch-action:pan-y pinch-zoom
 }
 .portadaModo::before {
-  content:"";position:absolute;inset:0;pointer-events:none;opacity:.14;
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.13;
   background:radial-gradient(circle,#241533 1px,transparent 1.4px) 100% 0/7px 7px;
-  -webkit-mask-image:linear-gradient(112deg,transparent 53%,black 112%);
-  mask-image:linear-gradient(112deg,transparent 53%,black 112%)
+  -webkit-mask-image:linear-gradient(112deg,transparent 51%,black 112%);
+  mask-image:linear-gradient(112deg,transparent 51%,black 112%)
 }
-.portadaModo.central {opacity:1;transform:translateX(var(--desplazar));z-index:1}
+#portadasModo .portadaModo.central {opacity:1;transform:translateX(var(--desplazar));z-index:1}
 .portadaModo.lejana {visibility:hidden}
 .portadaModo:focus-visible {outline:3px solid white;outline-offset:1px}
-#portadasModo .portadaModo:active {transform:translateX(var(--desplazar))}
 #portadasModo:is(.arrastrando,.sinTransicion) .portadaModo {transition:none}
 #portadasModo.arrastrando .portadaModo {cursor:grabbing}
-.portadaModo > * {grid-column:1;pointer-events:none}
+.portadaModo > * {grid-column:1;pointer-events:none;position:relative;z-index:1}
 .portadaModo strong {
-  font-size:clamp(28px,9.3cqw,43px);font-weight:1000;line-height:1.04;
-  letter-spacing:-.055em;overflow-wrap:anywhere;position:relative;z-index:1
+  font-size:clamp(30px,12cqw,56px);font-weight:1000;line-height:1.04;
+  letter-spacing:-.06em;overflow-wrap:anywhere;max-width:100%
 }
 .portadaModo[data-modo="flipp"] strong {
-  font-size:clamp(37px,12cqw,52px);font-style:italic;letter-spacing:-.082em;line-height:.98
+  font-size:clamp(41px,16cqw,74px);font-style:italic;letter-spacing:-.085em;line-height:.98
 }
 .portadaModo:is([data-modo="rompehielos"],[data-modo="personalizado"]) strong {
-  font-size:clamp(20px,6.65cqw,32px)
+  font-size:7.05cqw;letter-spacing:-.055em
 }
 .portadaModo .fraseModo {
-  font-size:clamp(12px,3.98cqw,17px);font-weight:600;letter-spacing:-.017em;
-  line-height:1.24;text-wrap:pretty;max-width:21ch;margin:6px 0 clamp(12px,4cqw,20px)
+  font-size:clamp(13px,4.35cqw,20px);font-weight:600;letter-spacing:-.023em;
+  line-height:1.22;text-wrap:pretty;max-width:18ch;margin:7px 0 clamp(12px,4.7cqw,22px)
 }
-.cantidadMazos {
-  display:flex;align-items:center;gap:5px;border-radius:20px;padding:5px 10px 5px 9px;
-  font-size:clamp(11px,3.35cqw,14px);letter-spacing:-.01em;font-weight:800;
-  line-height:1.25;background:#1a152515
+.cantidadCartas {
+  grid-column:1/-1;display:flex;align-items:center;gap:6px;flex-wrap:wrap;
+  font-size:clamp(11px,3.35cqw,15px);letter-spacing:-.02em;font-weight:800;line-height:1.2
 }
-.cantidadMazos::before {
-  content:"";width:.69em;height:.84em;border-radius:.16em;background:currentColor;
-  transform:rotate(9deg);box-shadow:-2px 1px 0 var(--tono),-3.5px 1px 0 currentColor;margin:0 2px 0 3px
-}
-.cantidadMazos::after {
-  content:"";width:.39em;height:.39em;border:solid currentColor;
-  border-width:1.7px 1.7px 0 0;transform:rotate(45deg);margin:0 1px 0 2px
+.cantidadCartas span {padding:6px 10px;border-radius:20px;background:#1a152514}
+.cantidadCartas .premiumModo {background:#fff5}
+.premiumModo::before {
+  content:"";display:inline-block;width:1em;height:.84em;background:currentColor;margin-right:.35em;
+  clip-path:polygon(0 13%,28% 42%,50% 0,72% 42%,100% 13%,87% 78%,87% 100%,13% 100%)
 }
 .portadaModo svg {
-  position:absolute;right:1%;width:43%;height:100%;top:0;overflow:visible;
-  transform:rotate(7deg) scale(.86);transition:transform .48s cubic-bezier(.18,1.52,.38,1)
+  position:absolute;z-index:0;right:1%;width:48%;height:auto;aspect-ratio:1;top:1%;
+  filter:drop-shadow(0 6px 0 #22113426);transform-origin:50% 55%
 }
-.portadaModo.central svg {transform:none}
-.navegarModos,#puntosModo {display:flex;align-items:center;justify-content:center;gap:0}
-.navegarModos {margin-top:1px}
-.navegarModos button {background:transparent;padding:0;min-height:40px;border-radius:12px}
-.navegarModos .flechaModo {color:#bdb5d2;width:44px}
-.flechaModo svg {stroke-width:2.5}
-.puntoModo {width:clamp(24px,7.6cqw,32px)}
+.portadaModo:is([data-modo="rompehielos"],[data-modo="personalizado"]) svg {width:44%;right:0}
+.portadaModo[data-modo="fiesta"] svg {top:-2%;transform-origin:60% 0}
+#puntosModo {display:flex;align-items:center;justify-content:center}
+.puntoModo {background:transparent;padding:0;min-height:36px;border-radius:12px;width:clamp(25px,7.6cqw,32px)}
 .puntoModo::before {
   content:"";width:7px;height:7px;border-radius:99px;background:#5d556f;
   transition:width .22s,background-color .22s
@@ -78,11 +71,20 @@
 .puntoModo[aria-pressed=true]::before {width:20px;background:var(--tono)}
 #estadoModo {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 #tituloCategorias {scroll-margin-top:16px}
-@media (hover:hover) {
-  .puntoModo:hover::before {background:var(--tono)}
-  .flechaModo:hover {background:#ffffff12;color:white}
-  .portadaModo:hover .cantidadMazos {background:#1a152528}
+@media (hover:hover) {.puntoModo:hover::before {background:var(--tono)}}
+@media (prefers-reduced-motion:no-preference) {
+  .portadaModo.central svg {animation:abanicoModo 4.5s ease-in-out infinite}
+  .central[data-modo="rompehielos"] svg {animation-name:hieloModo}
+  .central[data-modo="fiesta"] svg {animation:balanceoModo 3.8s ease-in-out infinite alternate}
+  .central[data-modo="trivial"] svg {animation-name:dadoModo}
+  .central[data-modo="show"] svg {animation-name:microModo}
+  .central[data-modo="picante"] svg {animation:calorModo 3.4s ease-in-out infinite}
+  .central[data-modo="personalizado"] svg {animation-name:mezclaModo}
 }
-@media (prefers-reduced-motion:reduce) {
-  #portadasModo .portadaModo,.portadaModo svg,.puntoModo::before {transition:none}
-}
+@keyframes abanicoModo {50%{transform:translateY(-2%) rotate(3deg)}}
+@keyframes hieloModo {50%{transform:translateY(3%) rotate(-2deg)}}
+@keyframes balanceoModo {from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+@keyframes dadoModo {35%,65%{transform:rotate(5deg) translateY(-2%)}}
+@keyframes microModo {35%{transform:rotate(-5deg)}55%{transform:rotate(2deg)}}
+@keyframes calorModo {50%{transform:scale(1.035) rotate(-3deg)}}
+@keyframes mezclaModo {50%{transform:rotate(-3deg) translateX(-2%)}}

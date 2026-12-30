@@ -9,7 +9,7 @@ body > :is(#abrirAdmin,#herramientasAdmin) {display:none!important}
 }
 #abrirAdmin .icono {width:17px}
 #cuentaAdmin {background:var(--oro);border-radius:8px;min-width:20px;padding:3px 4px;color:var(--tinta);font-size:12px}
-@media (max-width:360px) {#lobby #version {display:none}}
+@media (max-width:360px) {#lobby .marca {font-size:32px} #abrirAdmin {padding:0 7px}}
 #herramientasAdmin {justify-self:end;display:flex;gap:6px;position:relative}
 #marcarAdmin {width:44px;background:#17152515;border:1px solid currentColor;touch-action:none}
 #marcarAdmin .icono {width:23px;height:23px;pointer-events:none}

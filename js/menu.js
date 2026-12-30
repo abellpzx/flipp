@@ -1,6 +1,5 @@
 import { $, crear, notificar, animar, pulso, abrirDialogo } from "./interfaz.js";
 import { actualizarEntrada, maxJugadores } from "./jugadores.js";
-import { prepararBaraja } from "./baraja.js";
 import { CLAVE_AVISO_IOS } from "./storage.js";
 
 const colores = ["#D0FA54","#FF94CA","#74D6FF","#FFCB69","#BEA4FF","#85F0D3","#FF817B","#F9A9F0"];
@@ -50,80 +49,85 @@ export function pintarJugadores(lista,grupo,quitar) {
 
 export function prepararMenu({jugadores,limpiar,existe,guardar},empezar,botonOrden) {
   const campo = $("nombreJugador");
-  const reiniciarBaraja = prepararBaraja();
-  const baraja = document.querySelector(".baraja");
-  baraja.addEventListener("transitionend",evento=>{
-    if (evento.target===baraja && evento.propertyName==="opacity" && baraja.inert) reiniciarBaraja();
-  });
-  for (const panel of [$("opciones"),$("listaJugadores")]) {
-    const actualizar = ()=>panel.classList.toggle("pendiente",panel.scrollHeight-panel.clientHeight-panel.scrollTop>1);
-    panel.addEventListener("scroll",actualizar,{passive:true});
-    const observador = new ResizeObserver(actualizar);
-    observador.observe(panel);
-    for (const hijo of panel.children) observador.observe(hijo);
-    new MutationObserver(actualizar).observe(panel,{childList:true});
+  const lista=$("listaJugadores"), formulario=$("formJugador"), abrir=$("abrirJugador");
+  const boton=$("btnAnadir"), empezarPartida=$("btnEmpezar");
+  const lobby=$("lobby");
+  let editando=false;
+  const panel=$("opciones");
+  const actualizar = ()=>panel.classList.toggle("pendiente",panel.scrollHeight-panel.clientHeight-panel.scrollTop>1);
+  panel.addEventListener("scroll",actualizar,{passive:true});
+  const observador = new ResizeObserver(actualizar);
+  observador.observe(panel);
+  for (const hijo of panel.children) observador.observe(hijo);
+
+  // El teclado puede reducir solo la ventana visual, especialmente en la PWA de iOS.
+  function ajustarTeclado() {
+    const v=window.visualViewport;
+    if (document.activeElement===campo && v && Math.abs(v.scale-1)<.01) {
+      lobby.style.setProperty("--alto-visible",v.height+"px");
+      formulario.scrollIntoView({block:"nearest",behavior:"instant"});
+    } else lobby.style.removeProperty("--alto-visible");
   }
+  window.visualViewport?.addEventListener("resize",ajustarTeclado);
+  campo.onfocus=ajustarTeclado;
+  formulario.onfocusout=()=> {
+    lobby.style.removeProperty("--alto-visible");
+    // Dejar que termine el clic en los controles contiguos antes de plegar.
+    setTimeout(()=>{
+      if (!campo.value && !formulario.contains(document.activeElement)) entrada(false);
+    },0);
+  };
+  function entrada(abierta) {
+    editando=abierta && jugadores.length<maxJugadores;
+    formulario.hidden=jugadores.length>=2 && !editando;
+    abrir.hidden=!formulario.hidden || jugadores.length>=maxJugadores;
+    const listo=jugadores.length>=2 && !campo.value.trim();
+    boton.setAttribute("aria-label",listo?"Terminar de añadir":"Añadir jugador");
+    boton.querySelector("path").setAttribute("d",listo?"M4 12l5 5L20 6":"M12 4v16M4 12h16");
+  }
+  abrir.onclick=()=>{
+    entrada(true);
+    campo.focus({preventScroll:true});
+  };
+  // Mantener el teclado abierto al añadir con el botón.
+  boton.onpointerdown=e=>{ if (e.button===0) e.preventDefault(); };
   function mensaje(error="") {
-    const ayuda = jugadores.length === 0 ? "Añade al menos 2 jugadores." :
-      jugadores.length === 1 ? "Falta 1 jugador para empezar." : "";
-    notificar($("mensajeJugadores"),error || ayuda,Boolean(error));
+    notificar($("mensajeJugadores"),error,Boolean(error));
+    if (error) $("mensajeJugadores").scrollIntoView({block:"nearest"});
   }
 
   function mostrarJugadores(cambio) {
-    baraja.inert = jugadores.length>0;
-    if (baraja.inert && (!cambio || matchMedia("(prefers-reduced-motion: reduce)").matches)) reiniciarBaraja();
+    const n=jugadores.length;
     actualizarEntrada(campo,jugadores);
-    const lista = $("listaJugadores");
-    // Guardar las posiciones antes de que los nombres cambien de fila.
-    const anteriores = new Map();
-    if (cambio === "quitar") {
-      for (const item of lista.children) {
-        anteriores.set(item.firstChild.textContent,item.getBoundingClientRect());
-      }
-    }
+    campo.placeholder="Escribe un nombre";
     pintarJugadores(lista,jugadores,i=>{
-      const item = lista.children[i];
-      const rect = item.getBoundingClientRect();
-      const padre = lista.parentElement;
-      const caja = padre.getBoundingClientRect();
-      // La copia solo es visual. El jugador sale del grupo inmediatamente.
-      item.inert = true;
-      Object.assign(item.style,{position:"absolute",left:rect.left-caja.left+"px",top:rect.top-caja.top+"px",
-        width:rect.width+"px",pointerEvents:"none"});
-      padre.append(item);
-      const salida = animar(item,[{opacity:1,scale:1},{opacity:0,scale:.75}],140);
-      if (salida) salida.onfinish = salida.oncancel = () => item.remove();
-      else item.remove();
       jugadores.splice(i,1);
       mostrarJugadores("quitar");
       guardar();
     });
-    const contador = $("contadorJugadores");
-    contador.textContent = jugadores.length;
-    contador.classList.toggle("valido",jugadores.length >= 2);
-    $("btnEmpezar").disabled = jugadores.length < 2;
-    if (botonOrden) botonOrden.disabled = jugadores.length < 2;
+    entrada(cambio==="añadir" || (cambio==="quitar" && editando));
+    const contador=$("contadorJugadores");
+    contador.hidden=!n;
+    contador.textContent=n;
+    contador.classList.toggle("valido",n>=2);
+    empezarPartida.disabled=n<2;
+    empezarPartida.querySelector("span").textContent=n>=2?"Empezar partida":n?"Añade 1 jugador":"Añade 2 jugadores";
+    if (botonOrden) botonOrden.disabled=n<2;
     mensaje();
-    if (!cambio) return;
-    animar(contador,[{scale:1},{scale:1.16},{scale:1}]);
-    if (cambio === "añadir") {
-      lista.scrollTop = lista.scrollHeight;
-      animar(lista.lastElementChild,[{opacity:0,scale:.8},{opacity:1,scale:1.04},{scale:1}],250);
-      if (jugadores.length === 2) animar($("btnEmpezar"),[{scale:.97},{scale:1.02},{scale:1}],310);
-      return;
-    }
-    for (const item of lista.children) {
-      const antes = anteriores.get(item.firstChild.textContent);
-      const ahora = item.getBoundingClientRect();
-      if (!antes || (antes.left === ahora.left && antes.top === ahora.top)) continue;
-      animar(item,[{translate:(antes.left-ahora.left)+"px "+(antes.top-ahora.top)+"px"},{translate:"0 0"}],220);
-    }
+    if (cambio==="añadir") animar(lista.lastElementChild,[{opacity:0,scale:.94},{opacity:1,scale:1}],160);
   }
 
   function anadir(evento) {
     evento.preventDefault();
     if (jugadores.length >= maxJugadores) return;
     const nombre = limpiar(campo.value);
+    if (!nombre && jugadores.length>=2) {
+      campo.value="";
+      entrada(false);
+      mensaje();
+      abrir.focus({preventScroll:true});
+      return;
+    }
     if (!nombre || existe(nombre)) {
       mensaje(nombre ? "Ese nombre ya está en la lista." : "Escribe un nombre antes de añadirlo.");
       campo.focus();
@@ -135,10 +139,13 @@ export function prepararMenu({jugadores,limpiar,existe,guardar},empezar,botonOrd
     mostrarJugadores("añadir");
     pulso();
     guardar();
-    campo.focus({preventScroll:true});
+    if (!campo.disabled) {
+      campo.focus({preventScroll:true});
+      formulario.scrollIntoView({block:"nearest"});
+    }
   }
 
-  campo.oninput = () => mensaje();
+  campo.oninput = () => {entrada(true);mensaje();};
   $("formJugador").onsubmit = anadir;
   $("btnEmpezar").onclick = prepararAvisoIOS(empezar);
   if (botonOrden) botonOrden.onclick = $("btnEmpezar").onclick;
