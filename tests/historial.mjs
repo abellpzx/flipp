@@ -63,9 +63,11 @@ async function prueba(){
   $("abrirJugador").click();
   check(lista.querySelectorAll(".jugador").length===2 && lista.getBoundingClientRect().bottom<=campo.getBoundingClientRect().top,"nombres encima del campo");
   check(document.activeElement===campo,"foco al abrir");
+  check(!$("modos").offsetHeight && !$("btnEmpezar").offsetHeight && !$("btnPersonalizar").offsetHeight,
+    "edición sin modos ni acciones de partida");
   window.frameElement.style.height="490px";
   await espera(60);
-  check(campo.getBoundingClientRect().bottom<=490 && campo.getBoundingClientRect().top>=0,
+  check(Math.abs(campo.getBoundingClientRect().bottom-478)<2 && campo.getBoundingClientRect().top>=0,
     "campo visible al reducir la altura");
   for (const nombre of ["Lola","lola","Eva"]) {
     campo.value=nombre;
@@ -76,6 +78,7 @@ async function prueba(){
   window.frameElement.style.height="844px";
   await espera(60);
   check($("formJugador").hidden && $("lobby").scrollTop===0,"restaurar tras cerrar el teclado");
+  check($("modos").offsetHeight && $("btnEmpezar").offsetHeight && modo()==="flipp","volver al modo elegido");
   $("abrirJugador").click();
   $("formJugador").requestSubmit();
   await espera(30);
@@ -85,6 +88,15 @@ async function prueba(){
   for(let i=0;i<18;i++) {
     campo.value=String(i).padStart(16,"W");
     $("formJugador").requestSubmit();
+    if (i===12) {
+      window.frameElement.style.height="370px";
+      await espera(80);
+      const ultimo=lista.querySelector(".jugador:nth-last-child(2)").getBoundingClientRect();
+      const zona=lista.getBoundingClientRect();
+      check(zona.height>=3*ultimo.height+12 && zona.top>=0 && ultimo.bottom<=zona.bottom+1 &&
+        ultimo.top>=zona.top-1 && campo.getBoundingClientRect().bottom<=370,
+        "filas al escribir "+[zona.top,zona.height,ultimo.top,ultimo.bottom,campo.getBoundingClientRect().bottom]);
+    }
   }
   await espera(30);
   check(campo.disabled && !$("abrirJugador").offsetHeight,"límite de jugadores");

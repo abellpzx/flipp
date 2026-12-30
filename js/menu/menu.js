@@ -97,13 +97,14 @@ export function prepararMenu({jugadores,limpiar,existe,guardar},empezar,botonOrd
   abrir.setAttribute("aria-controls","formJugador");
   entrada.append(abrir);
   let scrollAnterior=null;
-  let altoInicial=0, tecladoVisible=false;
+  let altoInicial=0, altoAnterior=0, tecladoVisible=false;
   abrir.onclick=()=>{
     scrollAnterior=lobby.scrollTop;
     altoInicial=window.visualViewport?.height || 0;
     entrada.hidden=true;
     formulario.hidden=false;
     campo.focus({preventScroll:true});
+    animar(lista.closest(".participantes"),[{opacity:.4},{opacity:1}],180);
     encajarLista();
     lista.scrollTop=lista.scrollHeight;
   };
@@ -124,6 +125,7 @@ export function prepararMenu({jugadores,limpiar,existe,guardar},empezar,botonOrd
   function encajarLista() {
     if (!lista.clientHeight) return;
     const altura=lista.scrollTop;
+    const alFinal=lista.scrollHeight-lista.clientHeight-altura<=2;
     for (const nombre of lista.querySelectorAll("span")) {
       nombre.style.fontSize="";
       for (const letra of [13,12]) if (nombre.scrollWidth>nombre.clientWidth) nombre.style.fontSize=letra+"px";
@@ -135,7 +137,7 @@ export function prepararMenu({jugadores,limpiar,existe,guardar},empezar,botonOrd
       const filas=Math.max(1,Math.floor((lista.clientHeight+hueco+1)/fila));
       lista.style.maxHeight=filas*fila-hueco+"px";
     }
-    lista.scrollTop=altura;
+    lista.scrollTop=alFinal ? lista.scrollHeight : altura;
     revisarLista();
   }
   const medidas=new ResizeObserver(encajarLista);
@@ -156,6 +158,11 @@ export function prepararMenu({jugadores,limpiar,existe,guardar},empezar,botonOrd
     }
     recolocarDocumento(ventana);
     ajustarVentanaJugadores(lobby,ventana);
+    if (lobby.clientHeight!==altoAnterior) {
+      altoAnterior=lobby.clientHeight;
+      encajarLista();
+      lista.scrollTop=lista.scrollHeight;
+    }
     if (!ventana || Math.abs(ventana.scale-1)<.01) {
       mostrarEnMenu(lobby,formulario,avisoJugadores.textContent ? avisoJugadores : null);
     }
@@ -164,6 +171,9 @@ export function prepararMenu({jugadores,limpiar,existe,guardar},empezar,botonOrd
     if (formulario.hidden) return;
     tecladoVisible=false;
     formulario.hidden=true;
+    for (const bloque of lobby.querySelectorAll("#modos,footer")) {
+      animar(bloque,[{opacity:0},{opacity:1}],180);
+    }
     entrada.hidden=campo.disabled;
     if (avisoJugadores.classList.contains("error")) mensaje();
     recolocarDocumento(window.visualViewport);
