@@ -59,18 +59,54 @@ async function prueba(){
   elegir("flipp");
   check(!$("modoPicante").checked,"salir de Picante");
   const campo=$("nombreJugador"),lista=$("listaJugadores");
-  check(lista.children.length===2 && lista.getBoundingClientRect().bottom<=campo.getBoundingClientRect().top,"nombres encima del campo");
-  campo.focus();
+  check(!$("formJugador").getClientRects().length,"entrada oculta");
+  $("abrirJugador").click();
+  check(lista.querySelectorAll(".jugador").length===2 && lista.getBoundingClientRect().bottom<=campo.getBoundingClientRect().top,"nombres encima del campo");
+  check(document.activeElement===campo,"foco al abrir");
+  window.frameElement.style.height="490px";
+  await espera(60);
+  check(campo.getBoundingClientRect().bottom<=490 && campo.getBoundingClientRect().top>=0,
+    "campo visible al reducir la altura");
   for (const nombre of ["Lola","lola","Eva"]) {
     campo.value=nombre;
     campo.dispatchEvent(new Event("input"));
     $("formJugador").requestSubmit();
   }
-  check(lista.children.length===4 && document.activeElement===campo,"alta consecutiva sin duplicados");
+  check(lista.querySelectorAll(".jugador").length===4 && document.activeElement===campo,"alta consecutiva sin duplicados");
+  window.frameElement.style.height="844px";
+  await espera(60);
+  check($("formJugador").hidden && $("lobby").scrollTop===0,"restaurar tras cerrar el teclado");
+  $("abrirJugador").click();
   $("formJugador").requestSubmit();
-  check(document.activeElement!==campo && campo.getBoundingClientRect().height>0,"campo siempre visible");
-  lista.lastElementChild.querySelector("button").click();
-  lista.lastElementChild.querySelector("button").click();
+  await espera(30);
+  check($("formJugador").hidden && $("abrirJugador").offsetHeight,"volver a añadir");
+  for(let i=0;i<2;i++) lista.querySelector(".jugador:nth-last-child(2) button").click();
+  $("abrirJugador").click();
+  for(let i=0;i<18;i++) {
+    campo.value=String(i).padStart(16,"W");
+    $("formJugador").requestSubmit();
+  }
+  await espera(30);
+  check(campo.disabled && !$("abrirJugador").offsetHeight,"límite de jugadores");
+  for(const [w,h] of [[320,568],[375,667],[430,932],[390,844]]) {
+    window.frameElement.style.cssText="width:"+w+"px;height:"+h+"px";
+    await espera(60);
+    lista.querySelector(".largo button").click();
+    $("abrirJugador").click();
+    campo.value=String(h).padStart(16,"W");
+    $("formJugador").requestSubmit();
+    const largos=lista.querySelectorAll(".largo");
+    check(largos[0].offsetTop===largos[1].offsetTop && largos[2].offsetTop>largos[1].offsetTop,
+      "dos nombres largos por fila "+w);
+    check(lista.scrollWidth<=lista.clientWidth && $("btnEmpezar").getBoundingClientRect().bottom<=h,
+      "menú con veinte jugadores "+w);
+    if (h===932) check(lista.clientHeight>=6*largos[0].offsetHeight+30,"más de cinco filas");
+    const hueco=$("btnPersonalizar").getBoundingClientRect().top-lista.getBoundingClientRect().bottom;
+    const margen=parseFloat(getComputedStyle(lista.closest(".participantes")).marginBottom);
+    check(hueco>=0 && (lista.scrollHeight<=lista.clientHeight+1 || hueco-margen<largos[0].offsetHeight+7),
+      "aprovechar todas las filas disponibles "+w);
+  }
+  while(lista.querySelector(".largo")) lista.querySelector(".largo button").click();
   $("btnEmpezar").click();
   window.frameElement.style.cssText="";
   const back=$("btnAnterior"),next=$("btnSiguiente");

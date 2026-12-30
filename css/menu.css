@@ -14,7 +14,7 @@
 #lobby {
   position:relative;top:var(--inicio-visible,0px);isolation:isolate;align-self:start;max-height:var(--alto-visible,100%);
   padding-top:max(var(--vertical),env(safe-area-inset-top));
-  padding-bottom:max(var(--vertical),calc(env(safe-area-inset-bottom) + 10px));
+  padding-bottom:calc(5px + max(var(--vertical),env(safe-area-inset-bottom) + 10px));
   overflow-x:hidden;scroll-padding-block:12px;overflow-anchor:none
 }
 #lobby footer {margin-top:auto;display:grid;gap:clamp(10px,1.8dvh,16px)}
@@ -50,16 +50,13 @@
 #borrarDatos,#borrarHistorial {background:transparent;padding:0;min-height:48px;font-size:14px;font-weight:700}
 #borrarDatos,#borrarHistorial,#aceptarHistorial,#confirmarDatos,#errorBorrado {color:#ffafbb}
 #actualizacion button:disabled {opacity:.55}
-/* Los nombres se desplazan dentro de su caja: si falta sitio encoge ella, no el menú. */
+/* Reservar una fila y, solo al editar, el espacio del formulario. */
 .participantes {
   --lado:clamp(48px,14cqw,60px);--nombre:33px;
   flex:0 1 auto;display:flex;flex-direction:column;margin:0 0 clamp(16px,3dvh,30px);
-  min-height:calc(41px + var(--lado) + var(--caja,0px) + var(--aviso,0px))
+  min-height:calc(41px + var(--nombre) + var(--editor,0px) + var(--aviso,0px))
 }
-/* Los seis primeros nombres se ven siempre: si falta sitio, encoge la portada. */
-.participantes:has(.jugador) {--caja:calc(var(--nombre) + 26px)}
-.participantes:has(.jugador:nth-child(3)) {--caja:calc(2 * var(--nombre) + 31px)}
-.participantes:has(.jugador:nth-child(5)) {--caja:calc(3 * var(--nombre) + 36px)}
+.participantes:has(#formJugador:not([hidden])) {--editor:calc(var(--lado) + 10px)}
 .participantes:has(#mensajeJugadores:not(:empty)) {--aviso:27px}
 .participantes>:not(.zonaJugadores) {flex:none}
 .participantes>.fila {min-height:29px}
@@ -77,17 +74,24 @@ h2 {font-size:clamp(24px,6.6vmin,30px);letter-spacing:-.045em;font-weight:800}
 #mensajeJugadores:empty {display:none}
 #listaPausa {display:flex;flex-wrap:wrap;align-content:flex-start;align-items:center;gap:8px;min-height:0;margin:14px -3px 0;padding:3px}
 .zonaJugadores {display:flex;flex-direction:column;gap:10px;min-height:0;margin-top:12px}
-/* Siempre dos nombres por fila. El menú encaja la altura para no cortar ninguna fila. */
 #listaJugadores {
-  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:var(--nombre);align-content:start;gap:5px;list-style:none;
-  min-height:0;max-height:calc(5 * var(--nombre) + 36px);padding:7px;overflow-y:auto;overscroll-behavior:contain;
-  scroll-snap-type:y proximity;scroll-padding:7px;
-  border:1px solid #49425f;border-radius:16px;background:#1c1929b3;scrollbar-width:thin;scrollbar-color:#5b5375 transparent
+  display:flex;flex-wrap:wrap;align-content:start;gap:6px;list-style:none;
+  min-height:var(--nombre);
+  overflow-y:auto;overscroll-behavior:contain;scroll-snap-type:y proximity;
+  scrollbar-width:thin;scrollbar-color:#5b5375 transparent
 }
-#listaJugadores:empty {display:none}
-#listaJugadores .jugador {justify-content:space-between;min-width:0;padding-left:12px;border-radius:10px;font-size:14px;scroll-snap-align:start}
-#listaJugadores .jugador span {flex:1;padding:0;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#listaJugadores .jugador button {width:30px;height:100%;border-radius:10px}
+#listaJugadores:not(:has(>li:not([hidden]))) {display:none}
+#listaJugadores li {flex:none;height:var(--nombre);scroll-snap-align:start}
+#listaJugadores .jugador {max-width:calc(50% - 3px);min-width:0;padding-left:12px;font-size:14px}
+#listaJugadores .jugador.largo {width:calc(50% - 3px)}
+#listaJugadores .jugador span {padding:0;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#listaJugadores .jugador button {width:30px;height:100%}
+#abrirJugador {
+  height:100%;padding:0 14px;justify-content:center;gap:5px;border-radius:30px;
+  background:#ffffff12;font-size:14px;font-weight:700;outline-offset:-3px
+}
+#abrirJugador svg {width:16px;height:16px;stroke-width:2.5}
+#listaJugadores li:only-child,#listaJugadores li:only-child button {width:100%;height:var(--lado)}
 #btnAnadir:disabled,#anadirPausa:disabled {opacity:.45}
 .jugador {
   max-width:100%;padding-left:14px;gap:0;border-radius:100px;

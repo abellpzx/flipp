@@ -1,5 +1,5 @@
 import { $, crear, notificar, animar, pulso, abrirDialogo } from "../comun/interfaz.js";
-import { actualizarEntrada, maxJugadores } from "../comun/jugadores.js";
+import { actualizarEntrada, maxJugadores, maxNombre } from "../comun/jugadores.js";
 import { CLAVE_AVISO_IOS } from "../almacenamiento/storage.js";
 
 const colores = ["#D0FA54","#FF94CA","#74D6FF","#FFCB69","#BEA4FF","#85F0D3","#FF817B","#F9A9F0"];
@@ -37,6 +37,7 @@ export function pintarJugadores(lista,grupo,quitar) {
   lista.replaceChildren();
   grupo.forEach((nombre,i) => {
     const item = crear("li","jugador");
+    item.classList.toggle("largo",nombre.length===maxNombre);
     item.style.setProperty("--color",colores[i % colores.length]);
     const eliminar = crear("button","","×");
     eliminar.setAttribute("aria-label","Eliminar a " + nombre);
@@ -90,7 +91,25 @@ export function prepararMenu({jugadores,limpiar,existe,guardar},empezar,botonOrd
   const boton=$("btnAnadir"), empezarPartida=$("btnEmpezar");
   const lobby=$("lobby");
   const avisoJugadores=$("mensajeJugadores");
+  const entrada=crear("li"), abrir=crear("button");
+  abrir.id="abrirJugador";
+  abrir.type="button";
+  abrir.setAttribute("aria-controls","formJugador");
+  entrada.append(abrir);
   let scrollAnterior=null;
+  let altoInicial=0, tecladoVisible=false;
+  abrir.onclick=()=>{
+    scrollAnterior=lobby.scrollTop;
+    altoInicial=window.visualViewport?.height || 0;
+    entrada.hidden=true;
+    formulario.hidden=false;
+    campo.focus({preventScroll:true});
+    encajarLista();
+    lista.scrollTop=lista.scrollHeight;
+  };
+  campo.onkeydown=e=>{
+    if (e.key==="Escape") campo.blur();
+  };
   const panel=$("opciones");
   const actualizar = ()=>panel.classList.toggle("pendiente",panel.scrollHeight-panel.clientHeight-panel.scrollTop>1);
   panel.addEventListener("scroll",actualizar,{passive:true});
@@ -103,6 +122,7 @@ export function prepararMenu({jugadores,limpiar,existe,guardar},empezar,botonOrd
   lista.addEventListener("scroll",revisarLista,{passive:true});
   // Encoge la letra de los nombres que van justos y ajusta la caja a filas enteras.
   function encajarLista() {
+    if (!lista.clientHeight) return;
     const altura=lista.scrollTop;
     for (const nombre of lista.querySelectorAll("span")) {
       nombre.style.fontSize="";
@@ -110,10 +130,10 @@ export function prepararMenu({jugadores,limpiar,existe,guardar},empezar,botonOrd
     }
     lista.style.maxHeight="";
     if (lista.scrollHeight>lista.clientHeight+1) {
-      const {rowGap,paddingTop,gridAutoRows}=getComputedStyle(lista);
-      const hueco=parseFloat(rowGap), margen=2*parseFloat(paddingTop), fila=parseFloat(gridAutoRows)+hueco;
-      const filas=Math.max(1,Math.floor((lista.clientHeight-margen+hueco+1)/fila));
-      lista.style.maxHeight=filas*fila-hueco+margen+lista.offsetHeight-lista.clientHeight+"px";
+      const {rowGap}=getComputedStyle(lista);
+      const hueco=parseFloat(rowGap), fila=lista.firstElementChild.offsetHeight+hueco;
+      const filas=Math.max(1,Math.floor((lista.clientHeight+hueco+1)/fila));
+      lista.style.maxHeight=filas*fila-hueco+"px";
     }
     lista.scrollTop=altura;
     revisarLista();
@@ -126,6 +146,14 @@ export function prepararMenu({jugadores,limpiar,existe,guardar},empezar,botonOrd
   function ajustarTeclado() {
     if (document.activeElement!==campo || lobby.hidden) return;
     const ventana=window.visualViewport;
+    // Android puede ocultar el teclado con Atrás sin retirar el foco.
+    if (ventana && Math.abs(ventana.scale-1)<.01) {
+      if (altoInicial-ventana.height>120) tecladoVisible=true;
+      else if (tecladoVisible && ventana.height>=altoInicial-40) {
+        campo.blur();
+        return;
+      }
+    }
     recolocarDocumento(ventana);
     ajustarVentanaJugadores(lobby,ventana);
     if (!ventana || Math.abs(ventana.scale-1)<.01) {
@@ -133,8 +161,15 @@ export function prepararMenu({jugadores,limpiar,existe,guardar},empezar,botonOrd
     }
   }
   function cerrarTeclado() {
+    if (formulario.hidden) return;
+    tecladoVisible=false;
+    formulario.hidden=true;
+    entrada.hidden=campo.disabled;
+    if (avisoJugadores.classList.contains("error")) mensaje();
     recolocarDocumento(window.visualViewport);
     ajustarVentanaJugadores(lobby);
+    encajarLista();
+    lista.scrollTop=lista.scrollHeight;
     if (scrollAnterior!==null) lobby.scrollTop=scrollAnterior;
     scrollAnterior=null;
   }
@@ -149,7 +184,7 @@ export function prepararMenu({jugadores,limpiar,existe,guardar},empezar,botonOrd
   };
   formulario.addEventListener("focusout",()=> {
     // Dejar que termine el clic en los controles contiguos antes de recolocar.
-    setTimeout(()=>{ if (document.activeElement!==campo) cerrarTeclado(); },0);
+    setTimeout(()=>{ if (!formulario.contains(document.activeElement)) cerrarTeclado(); },0);
   });
   // Mantener el teclado abierto al añadir con el botón.
   boton.onpointerdown=e=>{ if (e.button===0) e.preventDefault(); };
@@ -172,6 +207,10 @@ export function prepararMenu({jugadores,limpiar,existe,guardar},empezar,botonOrd
       mostrarJugadores("quitar");
       guardar();
     });
+    const ultimo=lista.lastElementChild;
+    abrir.replaceChildren(boton.querySelector("svg").cloneNode(true),n?"Añadir":"Añadir jugadores");
+    entrada.hidden=campo.disabled || !formulario.hidden;
+    lista.append(entrada);
     encajarLista();
     lista.scrollTop=cambio==="añadir" ? lista.scrollHeight : altura;
     revisarLista();
@@ -183,7 +222,7 @@ export function prepararMenu({jugadores,limpiar,existe,guardar},empezar,botonOrd
     empezarPartida.querySelector("span").textContent=n>=2?"Empezar partida":n?"Añade 1 jugador":"Añade 2 jugadores";
     if (botonOrden) botonOrden.disabled=n<2;
     mensaje();
-    if (cambio==="añadir") animar(lista.lastElementChild,[{opacity:0,scale:.94},{opacity:1,scale:1}],160);
+    if (cambio==="añadir") animar(ultimo,[{opacity:0,scale:.94},{opacity:1,scale:1}],160);
   }
 
   function anadir(evento) {
