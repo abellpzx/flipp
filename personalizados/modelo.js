@@ -2,11 +2,11 @@ import { normalizarPicante } from "../js/humor.js";
 import { maxJugadores } from "../js/jugadores.js";
 
 export const id = () => "local_"+crypto.getRandomValues(new Uint32Array(4)).join("_");
-export const frecuencias = ["Muy baja","Baja","Normal","Alta","Muy alta"];
+export const frecuencias = ["Baja","Normal","Alta"];
 export const patron = /(<[^<>\n]+>)/g;
 export const nuevaCarta = () => ({id:id(),texto:"",detalle:"",humor:0,hot:0,min:2,max:maxJugadores});
 export const nuevoMazo = () => ({
-  id:id(),nombre:"",logo:"🪩",color:"#C6A7FF",simbolos:["diamante","corona"],
+  id:id(),nombre:"",autor:"",descripcion:"",logo:"🪩",color:"#C6A7FF",simbolos:["diamante","corona"],
   frecuencia:2,cartas:[],listas:[]
 });
 
@@ -35,9 +35,17 @@ export function diccionario(mazo,oficiales) {
 }
 
 // Compilar al formato del motor sin interpretar llaves escritas por el usuario.
-export function compilar(mazo,carta,oficiales) {
+export function prepararCompilador(mazo,oficiales) {
   const listas = diccionario(mazo,oficiales);
   const local = new Set(mazo.listas.map(l=>l.clave));
+  return carta=>convertirCarta(mazo,carta,listas,local);
+}
+
+export function compilar(mazo,carta,oficiales) {
+  return prepararCompilador(mazo,oficiales)(carta);
+}
+
+function convertirCarta(mazo,carta,listas,local) {
   const salida = {id:carta.id,categorias:[mazo.id],minJugadores:carta.min,maxJugadores:carta.max,
     humor:carta.humor,hot:normalizarPicante(carta.hot),importes:{}};
   let tiempos = 0;
@@ -93,7 +101,8 @@ export function catalogo(datos) {
       categorias[m.id] = {nombre:m.logo+" "+m.nombre,color:m.color,peso:2**(m.frecuencia-2),
         personalizada:{simbolos:m.simbolos,oscuro:oscuro(m.color)}};
       for (const l of m.listas) variables[m.id+"_"+l.clave] = {0:l.valores};
-      for (const c of m.cartas) cartas.push(compilar(m,c,base.variables));
+      const convertir=prepararCompilador(m,base.variables);
+      for (const c of m.cartas) cartas.push(convertir(c));
     }
     Object.assign(datos,{cartas,categorias,variables});
   }

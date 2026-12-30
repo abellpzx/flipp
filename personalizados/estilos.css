@@ -140,3 +140,18 @@ dialog.mp.mp-grande {width:min(590px,100vw);height:min(880px,var(--h));--h:min(8
   .mp-editor .mp-vista:not(.ampliada) {height:84px}
 }
 
+
+.mp-importar {width:100%;background:transparent;color:var(--secundario);min-height:44px;font-weight:650}
+.mp-importar:hover {color:var(--texto)}
+.mp-seccion {border-top:1px solid var(--borde);padding-top:6px}
+.mp-seccion summary {cursor:pointer;font-size:15px;font-weight:700;padding:10px 0}
+.mp-seccion[open]>*+* {margin-top:10px}
+.mp-seccion>button {width:100%}
+.mp-seccion textarea {resize:vertical}
+.mp-portada .mp-texto {font-weight:600;font-size:14px;letter-spacing:0;opacity:.82}
+.mp-portada .mp-marca,.mp-descripcion,.mp-cuerpo h3,.mp-cuerpo small,.mp-fila small {overflow-wrap:anywhere}
+.mp-descripcion {white-space:pre-line;margin:0}
+.mp-jugadores {grid-template-columns:repeat(2,minmax(0,1fr))}
+.mp-jugadores button {font-size:14px}
+.mp-lista>button {min-width:0}
+.mp-lista>button span {min-width:0}

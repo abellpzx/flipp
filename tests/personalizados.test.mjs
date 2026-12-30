@@ -70,3 +70,43 @@ test("el editor rechaza marcadores rotos, rangos imposibles y dos relojes",()=>{
   assert.throws(()=>convertir("<t>","<t:5>"));
   assert.equal(convertir("<J2> <t>").texto,"{J2} {timer:15}");
 });
+
+import { exportar, importar } from "../personalizados/archivo.js";
+
+test("un archivo .flipp conserva el mazo sin compartir identificadores ni listas locales",async ()=>{
+  const original={...nuevoMazo(),nombre:"Peña",autor:"@ana",descripcion:"Una previa",fecha:123,modificado:456,
+    frecuencia:4,simbolos:["emoji:🎲","#spark"],listas:[{clave:"sitio",nombre:"Sitio",valores:["aquí","allí"]}],
+    cartas:[{...nuevaCarta(),texto:"<j1> <sitio> <j5> <objeto>",detalle:"<t:15> <c>",hot:1,humor:3}]};
+  const base=datos();
+  const archivo=await exportar(original).text();
+  assert.ok(!archivo.includes(original.id));
+  const copia=importar(archivo,base.variables);
+  assert.notEqual(copia.id,original.id);
+  assert.notEqual(copia.cartas[0].id,original.cartas[0].id);
+  assert.deepEqual(JSON.parse(await exportar(copia).text()),JSON.parse(archivo));
+  catalogo(base).aplicar([original,copia]);
+  assert.equal(base.cartas[1].minJugadores,5);
+  assert.ok(base.cartas[1].texto.includes(copia.id+"_sitio"));
+  assert.equal(base.cartas.length,2);
+});
+
+test("los mazos antiguos sin autor y con frecuencias extremas se pueden importar",async ()=>{
+  const m=nuevoMazo();
+  delete m.autor;
+  delete m.descripcion;
+  m.nombre="Antiguo";
+  m.frecuencia=0;
+  m.cartas.push({...nuevaCarta(),texto:"<todos> <j20>",hot:2});
+  const copia=importar(await exportar(m).text(),{});
+  assert.equal(copia.autor,"");
+  assert.equal(copia.frecuencia,0);
+  assert.equal(copia.cartas[0].hot,1);
+});
+
+test("rechaza archivos dañados, versiones incompatibles y contenido inválido",async ()=>{
+  const s=await exportar({...nuevoMazo(),nombre:"Test",cartas:[{...nuevaCarta(),texto:"<j1>"}]}).text();
+  for (const texto of ["{","null","{}",s.replace('"version":1','"version":2'),s.replace("<j1>","<j21>"),
+    s.replace("diamante","https://example.org"),s.replace("#C6A7FF","red"),s.replace('"max":20','"max":1'),
+    s.replace("<j1>","<sin_lista>"),s.replace('"listas":[]','"listas":[{"nombre":"Test","clave":"j1","valores":["a"]}]')])
+    assert.throws(()=>importar(texto,{}));
+});

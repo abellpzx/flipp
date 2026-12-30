@@ -5,7 +5,7 @@ import { crearDestacador } from "../js/destacados.js";
 import { crearReloj } from "../js/reloj.js";
 import { claveLocal } from "../js/entorno.js";
 import { maxJugadores } from "../js/jugadores.js";
-import { compilar, diccionario, frecuencias, id, nombreLista, nuevaCarta, oscuro, patron, tipo } from "./modelo.js";
+import { compilar, diccionario, frecuencias, nombreLista, nuevaCarta, oscuro, patron, tipo } from "./modelo.js";
 
 export function boton(texto,accion,clase="") {
   const b = crear("button",clase,texto);
@@ -128,11 +128,25 @@ function muestra(m) {
   return {caja,actualizar,texto,detalle};
 }
 
-function apariencia(m,p,ctx,cambio) {
+function desplegable(titulo,...contenido) {
+  const panel=crear("details","mp-seccion");
+  panel.append(crear("summary","",titulo),...contenido);
+  return panel;
+}
+
+function apariencia(m,p,cambio) {
   const vista = muestra(m);
   vista.caja.classList.add("mp-portada");
   const nombre = entrada(m.nombre,"Nombre del mazo");
   nombre.oninput = ()=>{m.nombre=nombre.value;refrescar();};
+  const autor=entrada(m.autor??"","Nombre o @usuario");
+  autor.oninput=()=>{m.autor=autor.value;refrescar();};
+  const descripcion=crear("textarea");
+  descripcion.rows=2;
+  descripcion.maxLength=150;
+  descripcion.placeholder="¿De qué va este mazo?";
+  descripcion.value=m.descripcion??"";
+  descripcion.oninput=()=>{m.descripcion=descripcion.value;cambio();};
   const logo = boton(m.logo,()=>{
     const menu = modal("Emoticono del mazo");
     const opciones = crear("div","mp-rejilla");
@@ -191,20 +205,24 @@ function apariencia(m,p,ctx,cambio) {
     b.setAttribute("aria-label","Cambiar símbolo "+(i+1));
     return b;
   });
-  const frecuencia = selector(frecuencias,m.frecuencia,i=>{m.frecuencia=i;refrescar();});
-  const ayuda = crear("small");
-  function refrescar() {
+  // Conservar los pesos extremos antiguos hasta que se cambie la selección.
+  const frecuencia=selector(frecuencias,Math.max(0,Math.min(2,m.frecuencia-1)),i=>{m.frecuencia=i+1;cambio();});
+  function portada() {
     vista.actualizar();
+    const n=m.cartas.length;
+    vista.texto.textContent=[m.autor?.trim(),n+(n===1?" carta":" cartas")].filter(Boolean).join(" · ");
+  }
+  function refrescar() {
     signos.forEach((b,i)=>b.replaceChildren(simbolo(m.simbolos[i])));
     colores.forEach((c,i)=>paleta.children[i].setAttribute("aria-pressed",c===m.color.toUpperCase()));
-    const peso = 2**(m.frecuencia-2);
-    const total = [...ctx.seleccion].reduce((s,k)=>s+(k===m.id?0:ctx.datos.categorias[k]?.peso??1),peso);
-    ayuda.textContent = "Peso ×"+peso.toLocaleString("es")+" · "+Math.round(100*peso/total)+" % aprox. si lo activas con la selección actual.";
+    portada();
     cambio();
   }
-  p.cuerpo.append(vista.caja,bloque(logo,nombre),crear("h3","","Color de fondo"),paleta,
-    bloque(campo("Símbolos",bloque(...signos)),campo("Frecuencia",frecuencia)),ayuda);
+  p.cuerpo.append(vista.caja,bloque(logo,nombre),
+    desplegable("Autor y descripción",campo("Autor",autor),campo("Descripción",descripcion)),
+    desplegable("Apariencia",crear("h3","","Color de fondo"),paleta,campo("Símbolos",bloque(...signos))));
   refrescar();
+  return {portada,ajustes:desplegable("Ajustes avanzados",campo("Frecuencia",frecuencia))};
 }
 
 function editarLista(m,ctx,lista,hecho) {
@@ -271,14 +289,14 @@ export async function abrirEditor(m,ctx) {
     if (!m.nombre.trim()) return p.error("Ponle un nombre al mazo.");
     guardar.disabled=true;
     try {
-      await ctx.cambiar({...m,nombre:m.nombre.trim()});
+      await ctx.cambiar({...m,nombre:m.nombre.trim(),autor:m.autor?.trim()??"",descripcion:m.descripcion?.trim()??""});
       try { localStorage.removeItem(clave); } catch {}
       p.cerrar();
     } catch { p.error("No se pudo guardar. Comprueba el espacio disponible."); }
     finally { guardar.disabled=false; }
   },"principal");
   p.cabecera.append(guardar);
-  apariencia(m,p,ctx,()=>cambio(pendiente));
+  const {portada,ajustes}=apariencia(m,p,()=>cambio(pendiente));
   const cartas = crear("div","mp-lista");
   const listas = crear("div","mp-lista");
   const buscar = entrada("","Buscar cartas…",100);
@@ -286,8 +304,8 @@ export async function abrirEditor(m,ctx) {
   buscar.oninput = pintar;
   const total = crear("h3");
   const alta = boton("＋ Añadir carta",()=>editar(nuevaCarta()),"principal");
-  p.cuerpo.append(bloque(total,alta),buscar,cartas,bloque(crear("h3","","Mis listas"),
-    boton("＋ Nueva lista",()=>editarLista(m,ctx,null,actualizar))),listas);
+  p.cuerpo.append(bloque(total,alta),buscar,cartas,
+    desplegable("Listas dinámicas",boton("＋ Nueva lista",()=>editarLista(m,ctx,null,actualizar)),listas),ajustes);
   function editar(carta) {
     editarCarta(m,structuredClone(carta),ctx,cambio,actualizar);
   }
@@ -296,27 +314,18 @@ export async function abrirEditor(m,ctx) {
     pintar();
   }
   function pintar() {
+    portada();
     total.textContent = "Cartas · "+m.cartas.length;
     buscar.hidden = m.cartas.length<5 && !buscar.value;
     cartas.replaceChildren();
     listas.replaceChildren();
     const palabras=diccionario(m,ctx.oficiales);
-    for (const [i,c] of m.cartas.entries()) {
+    for (const c of m.cartas) {
       if (!(c.texto+" "+c.detalle).toLowerCase().includes(buscar.value.toLowerCase())) continue;
       const b = boton("",()=>editar(c));
       const resumen=c.texto.replace(patron,s=>nombreEtiqueta(s,palabras));
-      b.append(crear("small","",String(i+1).padStart(2,"0")),crear("span","",resumen));
-      const mas = boton("•••",()=>{
-        const menu = modal("Carta "+(i+1));
-        menu.cuerpo.append(boton("Duplicar",()=>{menu.cerrar();editar({...c,id:id()});}),
-          boton("Eliminar carta",async ()=>{
-            if (!await confirmar("¿Eliminar esta carta?","Eliminar")) return;
-            m.cartas.splice(i,1);
-            menu.cerrar();
-            actualizar();
-          },"peligro"));
-      });
-      cartas.append(bloque(b,mas));
+      b.append(crear("span","",resumen));
+      cartas.append(b);
     }
     for (const lista of m.listas) listas.append(boton(lista.nombre+" · "+lista.valores.length,
       ()=>editarLista(m,ctx,lista,actualizar)));
@@ -325,7 +334,10 @@ export async function abrirEditor(m,ctx) {
   if (pendiente) editar(pendiente);
 }
 
-function elegirVariable(clase,actual,m,ctx,insertar) {
+function elegirVariable(clase,actual,m,ctx,carta,insertar) {
+  if (clase==="Jugador" && !actual && !/<j[1-9]\d?>/i.test(carta.texto+" "+carta.detalle)) {
+    return insertar("<j1>");
+  }
   const p = modal(clase);
   function elegir(k) {
     p.cerrar();
@@ -334,8 +346,16 @@ function elegirVariable(clase,actual,m,ctx,insertar) {
   const opciones = crear("div","mp-rejilla");
   p.cuerpo.append(opciones);
   if (clase==="Jugador") {
-    for (let i=1;i<=maxJugadores;i++) opciones.append(boton("J"+i,()=>elegir("j"+i),actual==="j"+i?"principal":""));
-    p.cuerpo.append(boton("Todos",()=>elegir("todos")),crear("small","","Cada número representa a una persona distinta. Repite el número para repetir el nombre."));
+    const usados=new Set(Array.from((carta.texto+" "+carta.detalle).matchAll(/<j(\d+)>/gi),x=>Number(x[1]))
+      .filter(n=>n>0 && n<=maxJugadores));
+    opciones.classList.add("mp-jugadores");
+    for (const n of [...usados].sort((a,b)=>a-b)) {
+      opciones.append(boton("Jugador "+n,()=>elegir("j"+n),actual==="j"+n?"principal":""));
+    }
+    let libre=1;
+    while (usados.has(libre)) libre++;
+    if (libre<=maxJugadores) p.cuerpo.append(boton("＋ Añadir otro jugador",()=>elegir("j"+libre)));
+    if (usados.size) p.cuerpo.append(crear("small","","Elige el mismo número para repetir el nombre."));
   } else if (clase==="Tiempo") {
     for (const s of [5,10,15,20,30,60]) opciones.append(boton(s+" s",()=>elegir("t:"+s),actual==="t:"+s?"principal":""));
     const segundos = numero(actual?.slice(2)||15,999);
@@ -355,12 +375,14 @@ function elegirVariable(clase,actual,m,ctx,insertar) {
   } else if (clase==="Castigo") {
     const [a,b] = actual?.slice(2).split("-")??[];
     const fijo = numero(a||3), min = numero(a||2), max = numero(b||5);
-    p.cuerpo.append(boton("Automático según partida",()=>elegir("c"),"principal"),
+    const cantidades=desplegable("Cantidad fija o al azar",
       bloque(campo("Fijo",fijo),boton("Aplicar",()=>valido(fijo)?elegir("c:"+Number(fijo.value)):p.error("Elige entre 1 y 99."))),
       bloque(campo("Mínimo",min),campo("Máximo",max),boton("Al azar",()=>{
         if (!valido(min)||!valido(max)||+min.value>+max.value) return p.error("Revisa el intervalo de 1 a 99.");
         elegir("c:"+Number(min.value)+"-"+Number(max.value));
       })));
+    cantidades.open=!!a;
+    p.cuerpo.append(boton("Automático según partida",()=>elegir("c"),"principal"),cantidades);
   } else {
     const buscar = entrada("","Buscar palabra…",64);
     const lista = crear("div","mp-lista");
@@ -599,7 +621,7 @@ function editarCarta(m,c,ctx,cambio,actualizar) {
   }
   function elegir(clase,token) {
     const destino=activo, seleccion=[...rango];
-    elegirVariable(clase,token?.slice(1,-1).toLowerCase(),m,ctx,(s,debajo)=>{
+    elegirVariable(clase,token?.slice(1,-1).toLowerCase(),m,ctx,c,(s,debajo)=>{
       activo=destino;
       rango=seleccion;
       if (debajo) {
@@ -677,8 +699,8 @@ function editarCarta(m,c,ctx,cambio,actualizar) {
     barra.append(b);
   }
   const opciones=crear("details");
-  const min=numero(c.min,maxJugadores,2),max=numero(c.max,maxJugadores,2);
-  min.oninput=()=>{c.min=+min.value;refrescar();};
+  const max=numero(c.max,maxJugadores,2);
+
   max.oninput=()=>{c.max=+max.value;refrescar();};
   const picante = crear("input");
   picante.type = "checkbox";
@@ -689,9 +711,15 @@ function editarCarta(m,c,ctx,cambio,actualizar) {
   opciones.append(crear("summary","","Opciones avanzadas"),
     bloque(campo("Humor",selector(["Neutro",...nivelesHumor.map(n=>n.nombre)],c.humor,i=>{c.humor=i;refrescar();})),
       requisito),
-    bloque(campo("Mínimo",min),campo("Máximo",max)));
+    campo("Máximo de jugadores",max));
+  // Solo las cartas antiguas pueden tener un mínimo manual.
+  if (c.min>2) {
+    const min=numero(c.min,maxJugadores,2);
+    min.oninput=()=>{c.min=+min.value;refrescar();};
+    opciones.append(campo("Mínimo personalizado",min));
+  }
   function guardar(otra) {
-    if (!valido(min)||!valido(max)) return p.error("Elige entre 2 y "+maxJugadores+" jugadores.");
+    if (!valido(max) || !Number.isInteger(c.min) || c.min<2 || c.min>maxJugadores) return p.error("Elige entre 2 y "+maxJugadores+" jugadores.");
     try { compilar(m,c,ctx.oficiales); } catch (e) { return p.error(e.message); }
     if (indice<0) m.cartas.push(c);
     else m.cartas[indice]=c;
@@ -702,6 +730,12 @@ function editarCarta(m,c,ctx,cambio,actualizar) {
   p.cabecera.append(boton("Listo",()=>guardar(false),"principal"));
   p.cuerpo.append(bloque(crear("h3","","Texto principal"),deshacer,rehacer),texto,detalle,secundario,info,opciones,
     boton(indice<0?"Añadir y crear otra":"Guardar y crear otra",()=>guardar(true)));
+  if (indice>=0) p.cuerpo.append(boton("Eliminar carta",async ()=>{
+    if (!await confirmar("¿Eliminar esta carta?","Eliminar")) return;
+    m.cartas.splice(indice,1);
+    actualizar();
+    p.cerrar();
+  },"peligro"));
   p.d.append(barra);
   barra.onpointerdown=()=>{
     const pos=indices(campos[activo]);
