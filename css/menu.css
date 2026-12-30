@@ -55,7 +55,7 @@
 h2 {font-size:clamp(24px,6.6vmin,30px);letter-spacing:-.045em;font-weight:800}
 .contador {background:#ffffff12;color:#c3bbdc;padding:5px 12px;border-radius:30px;font-size:14px;letter-spacing:0;font-weight:800}
 .valido {color:var(--acento);background:#d0fa541a}
-#formJugador {gap:10px;flex:1 0 min(100%,235px);--lado:clamp(48px,14cqw,60px);min-width:0}
+#formJugador {gap:10px;--lado:clamp(48px,14cqw,60px);min-width:0}
 #nombreJugador,#nombrePausa {flex:1;min-width:0;height:var(--lado);padding:0 16px;border:1px solid #49425f;border-radius:16px;background:#242035;font-size:17px}
 #nombreJugador::placeholder {color:#ada6c5}
 #btnAnadir,.principal,#confirmarFinalizacion,#actualizar {background:var(--acento);color:var(--tinta);font-weight:850}
@@ -65,12 +65,10 @@ h2 {font-size:clamp(24px,6.6vmin,30px);letter-spacing:-.045em;font-weight:800}
 #mensajeJugadores.error,#avisoCategorias {color:#ff9daf}
 #mensajeJugadores:empty {display:none}
 #listaPausa {display:flex;flex-wrap:wrap;align-content:flex-start;align-items:center;gap:8px;min-height:0;margin:14px -3px 0;padding:3px}
-.zonaJugadores {display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin-top:12px;min-height:clamp(48px,14cqw,60px)}
-#listaJugadores {display:contents;list-style:none}
+.zonaJugadores {display:grid;gap:12px;margin-top:12px}
+#listaJugadores {display:flex;flex-wrap:wrap;gap:9px;min-width:0;list-style:none}
+#listaJugadores:empty {display:none}
 #listaJugadores .jugador {min-height:40px}
-#abrirJugador {padding:0 14px;min-height:40px;border-radius:22px;border:1px dashed #7e7596;background:#221e31;color:#dfd9f0;font-weight:650;font-size:15px}
-#listaJugadores:not(:empty) ~ #formJugador {--lado:46px;gap:7px}
-#listaJugadores:not(:empty) ~ #formJugador input {font-size:16px;padding-inline:12px}
 #btnAnadir:disabled,#anadirPausa:disabled {opacity:.45}
 .jugador {
   max-width:100%;padding-left:14px;gap:0;border-radius:100px;

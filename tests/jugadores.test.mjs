@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { limpiarNombre } from "../js/comun/jugadores.js";
 import { crearPreferencias } from "../js/almacenamiento/storage.js";
 import { crearMotor } from "../js/motor/motor.js";
-import { ajustarVentanaJugadores, mostrarEnMenu } from "../js/menu/menu.js";
+import { ajustarVentanaJugadores, evitarSaltoIOS, mostrarEnMenu } from "../js/menu/menu.js";
 
 test("el menú sigue el viewport visual de iOS, incluido el desplazamiento del documento",()=>{
   const propiedades=new Map();
@@ -56,4 +56,16 @@ test("el menú recupera hasta 20 nombres distintos y el motor rechaza al jugador
   assert.equal(jugadores.length,20);
   assert.equal(jugadores.at(-1),"Jugador 19");
   assert.throws(()=>crearMotor(datos).iniciar({jugadores:grupo}),/20 jugadores/);
+});
+
+test("al tocar el nombre en iPhone el campo se aparta un fotograma para que Safari no mueva la página",t=>{
+  let pendiente;
+  const anterior=globalThis.requestAnimationFrame;
+  t.after(()=>{ globalThis.requestAnimationFrame=anterior; });
+  globalThis.requestAnimationFrame=fn=>{ pendiente=fn; };
+  const campo={style:{transform:""}};
+  evitarSaltoIOS(campo);
+  assert.match(campo.style.transform,/translateY\(-/);
+  pendiente();
+  assert.equal(campo.style.transform,"");
 });

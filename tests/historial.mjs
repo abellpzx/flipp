@@ -59,8 +59,8 @@ async function prueba(){
   elegir("flipp");
   check(!$("modoPicante").checked,"salir de Picante");
   const campo=$("nombreJugador"),lista=$("listaJugadores");
-  check($("formJugador").hidden && !$("abrirJugador").hidden,"grupo recuperado");
-  $("abrirJugador").click();
+  check(lista.children.length===2 && lista.getBoundingClientRect().bottom<=campo.getBoundingClientRect().top,"nombres encima del campo");
+  campo.focus();
   for (const nombre of ["Lola","lola","Eva"]) {
     campo.value=nombre;
     campo.dispatchEvent(new Event("input"));
@@ -68,7 +68,7 @@ async function prueba(){
   }
   check(lista.children.length===4 && document.activeElement===campo,"alta consecutiva sin duplicados");
   $("formJugador").requestSubmit();
-  check($("formJugador").hidden,"plegar campo");
+  check(document.activeElement!==campo && campo.getBoundingClientRect().height>0,"campo siempre visible");
   lista.lastElementChild.querySelector("button").click();
   lista.lastElementChild.querySelector("button").click();
   $("btnEmpezar").click();

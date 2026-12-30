@@ -71,13 +71,25 @@ export function ajustarVentanaJugadores(lobby,ventana) {
   }
 }
 
+// Safari centra el campo al tocarlo y desplaza toda la página. Durante un
+// fotograma se le hace creer que ya está arriba; después lo coloca el lobby.
+export function evitarSaltoIOS(campo) {
+  campo.style.transform="translateY(-2000px)";
+  requestAnimationFrame(()=>{ campo.style.transform=""; });
+}
+
+// El documento no se desplaza nunca: si el teclado lo mueve, vuelve a su sitio.
+function recolocarDocumento(ventana) {
+  if (ventana && Math.abs(ventana.scale-1)>=.01) return;
+  if (window.scrollX || window.scrollY) window.scrollTo(0,0);
+}
+
 export function prepararMenu({jugadores,limpiar,existe,guardar},empezar,botonOrden) {
   const campo = $("nombreJugador");
-  const lista=$("listaJugadores"), formulario=$("formJugador"), abrir=$("abrirJugador");
+  const lista=$("listaJugadores"), formulario=$("formJugador");
   const boton=$("btnAnadir"), empezarPartida=$("btnEmpezar");
   const lobby=$("lobby");
   const avisoJugadores=$("mensajeJugadores");
-  let editando=false;
   let scrollAnterior=null;
   const panel=$("opciones");
   const actualizar = ()=>panel.classList.toggle("pendiente",panel.scrollHeight-panel.clientHeight-panel.scrollTop>1);
@@ -88,14 +100,16 @@ export function prepararMenu({jugadores,limpiar,existe,guardar},empezar,botonOrd
 
   // Ajustar tanto el tamaño como el origen de la zona visible del teclado.
   function ajustarTeclado() {
-    if (document.activeElement!==campo || lobby.hidden || formulario.hidden) return;
+    if (document.activeElement!==campo || lobby.hidden) return;
     const ventana=window.visualViewport;
+    recolocarDocumento(ventana);
     ajustarVentanaJugadores(lobby,ventana);
     if (!ventana || Math.abs(ventana.scale-1)<.01) {
       mostrarEnMenu(lobby,formulario,avisoJugadores.textContent ? avisoJugadores : null);
     }
   }
   function cerrarTeclado() {
+    recolocarDocumento(window.visualViewport);
     ajustarVentanaJugadores(lobby);
     if (scrollAnterior!==null) lobby.scrollTop=scrollAnterior;
     scrollAnterior=null;
@@ -106,27 +120,13 @@ export function prepararMenu({jugadores,limpiar,existe,guardar},empezar,botonOrd
   }
   campo.onfocus=()=>{
     scrollAnterior ??= lobby.scrollTop;
+    if (esIOS(navigator)) evitarSaltoIOS(campo);
     ajustarTeclado();
   };
   formulario.addEventListener("focusout",()=> {
-    // Dejar que termine el clic en los controles contiguos antes de plegar.
-    setTimeout(()=>{
-      if (document.activeElement!==campo) cerrarTeclado();
-      if (!campo.value && !formulario.contains(document.activeElement)) entrada(false);
-    },0);
+    // Dejar que termine el clic en los controles contiguos antes de recolocar.
+    setTimeout(()=>{ if (document.activeElement!==campo) cerrarTeclado(); },0);
   });
-  function entrada(abierta) {
-    editando=abierta && jugadores.length<maxJugadores;
-    formulario.hidden=jugadores.length>=2 && !editando;
-    abrir.hidden=!formulario.hidden || jugadores.length>=maxJugadores;
-    const listo=jugadores.length>=2 && !campo.value.trim();
-    boton.setAttribute("aria-label",listo?"Terminar de añadir":"Añadir jugador");
-    boton.querySelector("path").setAttribute("d",listo?"M4 12l5 5L20 6":"M12 4v16M4 12h16");
-  }
-  abrir.onclick=()=>{
-    entrada(true);
-    campo.focus({preventScroll:true});
-  };
   // Mantener el teclado abierto al añadir con el botón.
   boton.onpointerdown=e=>{ if (e.button===0) e.preventDefault(); };
   function mensaje(error="") {
@@ -140,13 +140,12 @@ export function prepararMenu({jugadores,limpiar,existe,guardar},empezar,botonOrd
   function mostrarJugadores(cambio) {
     const n=jugadores.length;
     actualizarEntrada(campo,jugadores);
-    campo.placeholder="Escribe un nombre";
+    if (!campo.disabled) campo.placeholder="Escribe un nombre";
     pintarJugadores(lista,jugadores,i=>{
       jugadores.splice(i,1);
       mostrarJugadores("quitar");
       guardar();
     });
-    entrada(cambio==="añadir" || (cambio==="quitar" && editando));
     const contador=$("contadorJugadores");
     contador.hidden=!n;
     contador.textContent=n;
@@ -163,12 +162,12 @@ export function prepararMenu({jugadores,limpiar,existe,guardar},empezar,botonOrd
     if (jugadores.length >= maxJugadores) return;
     const nombre = limpiar(campo.value);
     if (!nombre && jugadores.length>=2) {
+      // Con el grupo listo, enviar vacío solo abre o cierra el teclado.
+      const escribiendo=document.activeElement===campo;
       campo.value="";
-      campo.blur();
-      entrada(false);
       mensaje();
-      abrir.focus({preventScroll:true});
-      cerrarTeclado();
+      if (escribiendo) campo.blur();
+      else campo.focus({preventScroll:true});
       return;
     }
     if (!nombre || existe(nombre)) {
@@ -185,10 +184,13 @@ export function prepararMenu({jugadores,limpiar,existe,guardar},empezar,botonOrd
     if (!campo.disabled) {
       campo.focus({preventScroll:true});
       ajustarTeclado();
-    } else cerrarTeclado();
+    } else {
+      campo.blur();
+      cerrarTeclado();
+    }
   }
 
-  campo.oninput = () => {entrada(true);mensaje();};
+  campo.oninput = () => mensaje();
   $("formJugador").onsubmit = anadir;
   $("btnEmpezar").onclick = prepararAvisoIOS(empezar);
   if (botonOrden) botonOrden.onclick = $("btnEmpezar").onclick;
