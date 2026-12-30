@@ -101,7 +101,26 @@ export function prepararMenu({jugadores,limpiar,existe,guardar},empezar,botonOrd
   // La caja de nombres avisa de que hay más debajo.
   const revisarLista=()=>lista.classList.toggle("pendiente",lista.scrollHeight-lista.clientHeight-lista.scrollTop>2);
   lista.addEventListener("scroll",revisarLista,{passive:true});
-  new ResizeObserver(revisarLista).observe(lista);
+  // Encoge la letra de los nombres que van justos y ajusta la caja a filas enteras.
+  function encajarLista() {
+    const altura=lista.scrollTop;
+    for (const nombre of lista.querySelectorAll("span")) {
+      nombre.style.fontSize="";
+      for (const letra of [13,12]) if (nombre.scrollWidth>nombre.clientWidth) nombre.style.fontSize=letra+"px";
+    }
+    lista.style.maxHeight="";
+    if (lista.scrollHeight>lista.clientHeight+1) {
+      const {rowGap,paddingTop,gridAutoRows}=getComputedStyle(lista);
+      const hueco=parseFloat(rowGap), margen=2*parseFloat(paddingTop), fila=parseFloat(gridAutoRows)+hueco;
+      const filas=Math.max(1,Math.floor((lista.clientHeight-margen+hueco+1)/fila));
+      lista.style.maxHeight=filas*fila-hueco+margen+lista.offsetHeight-lista.clientHeight+"px";
+    }
+    lista.scrollTop=altura;
+    revisarLista();
+  }
+  const medidas=new ResizeObserver(encajarLista);
+  medidas.observe(lista);
+  medidas.observe(lobby);
 
   // Ajustar tanto el tamaño como el origen de la zona visible del teclado.
   function ajustarTeclado() {
@@ -136,6 +155,7 @@ export function prepararMenu({jugadores,limpiar,existe,guardar},empezar,botonOrd
   boton.onpointerdown=e=>{ if (e.button===0) e.preventDefault(); };
   function mensaje(error="") {
     notificar(avisoJugadores,error,Boolean(error));
+    encajarLista();
     if (error && !lobby.hidden) {
       if (document.activeElement===campo) ajustarTeclado();
       else mostrarEnMenu(lobby,avisoJugadores);
@@ -152,6 +172,7 @@ export function prepararMenu({jugadores,limpiar,existe,guardar},empezar,botonOrd
       mostrarJugadores("quitar");
       guardar();
     });
+    encajarLista();
     lista.scrollTop=cambio==="añadir" ? lista.scrollHeight : altura;
     revisarLista();
     const contador=$("contadorJugadores");

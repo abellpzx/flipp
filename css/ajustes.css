@@ -201,6 +201,7 @@ h3 {display:flex;gap:9px;align-items:center;margin:0}
   #modos {margin-block:12px 4px}
   #portadasModo {margin-top:8px}
   #portadasModo .portadaModo {min-height:clamp(150px,min(62cqw,28dvh),209px)}
+  #lobby:has(.jugador:nth-child(3)) #portadasModo .portadaModo {min-height:150px;padding-block:12px}
   .portadaModo svg {max-height:77%;width:45%}
   .portadaModo .fraseModo {margin-block:5px 12px}
   .zonaJugadores {margin-top:8px}
@@ -213,9 +214,13 @@ h3 {display:flex;gap:9px;align-items:center;margin:0}
   #portadasModo {margin-top:4px;padding-bottom:6px}
   #portadasModo .portadaModo {min-height:138px;padding-block:10px}
   .portadaModo .fraseModo {margin-block:3px 8px}
+  /* Con poca altura, la frase de la portada cede su sitio a los nombres. */
+  #lobby:has(.jugador:nth-child(3)) #portadasModo .portadaModo {min-height:112px;padding-block:10px}
+  #lobby:has(.jugador:nth-child(3)) .portadaModo .fraseModo {display:none}
+  #lobby:has(.jugador:nth-child(3)) .portadaModo strong {margin-bottom:9px}
   #btnPersonalizar {min-height:50px;padding-block:6px}
   #lobby .principal {min-height:50px;font-size:19px}
-  #lobby .participantes {--lado:46px;--fila:60px;margin-bottom:8px}
+  #lobby .participantes {--lado:46px;margin-bottom:8px}
   #lobby footer {gap:8px}
   #puntosModo button {min-height:24px}
   #lobby h2 {font-size:20px}

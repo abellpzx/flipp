@@ -52,11 +52,13 @@
 #actualizacion button:disabled {opacity:.55}
 /* Los nombres se desplazan dentro de su caja: si falta sitio encoge ella, no el menú. */
 .participantes {
-  --lado:clamp(48px,14cqw,60px);--fila:68px;
+  --lado:clamp(48px,14cqw,60px);--nombre:33px;
   flex:0 1 auto;display:flex;flex-direction:column;margin:0 0 clamp(16px,3dvh,30px);
   min-height:calc(41px + var(--lado) + var(--caja,0px) + var(--aviso,0px))
 }
-.participantes:has(.jugador) {--caja:calc(var(--fila) + 10px)}
+/* Sitio para una fila de nombres, o para dos si hay más de una. */
+.participantes:has(.jugador) {--caja:calc(var(--nombre) + 26px)}
+.participantes:has(.jugador:nth-child(3)) {--caja:calc(2 * var(--nombre) + 31px)}
 .participantes:has(#mensajeJugadores:not(:empty)) {--aviso:27px}
 .participantes>:not(.zonaJugadores) {flex:none}
 .participantes>.fila {min-height:29px}
@@ -74,13 +76,17 @@ h2 {font-size:clamp(24px,6.6vmin,30px);letter-spacing:-.045em;font-weight:800}
 #mensajeJugadores:empty {display:none}
 #listaPausa {display:flex;flex-wrap:wrap;align-content:flex-start;align-items:center;gap:8px;min-height:0;margin:14px -3px 0;padding:3px}
 .zonaJugadores {display:flex;flex-direction:column;gap:10px;min-height:0;margin-top:12px}
+/* Siempre dos nombres por fila. El menú encaja la altura para no cortar ninguna fila. */
 #listaJugadores {
-  display:flex;flex-wrap:wrap;align-content:flex-start;gap:8px;list-style:none;
-  min-height:0;max-height:206px;padding:10px;overflow-y:auto;overscroll-behavior:contain;
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:var(--nombre);align-content:start;gap:5px;list-style:none;
+  min-height:0;max-height:calc(5 * var(--nombre) + 36px);padding:7px;overflow-y:auto;overscroll-behavior:contain;
+  scroll-snap-type:y proximity;scroll-padding:7px;
   border:1px solid #49425f;border-radius:16px;background:#1c1929b3;scrollbar-width:thin;scrollbar-color:#5b5375 transparent
 }
 #listaJugadores:empty {display:none}
-#listaJugadores .jugador {min-height:40px}
+#listaJugadores .jugador {justify-content:space-between;min-width:0;padding-left:12px;border-radius:10px;font-size:14px;scroll-snap-align:start}
+#listaJugadores .jugador span {flex:1;padding:0;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#listaJugadores .jugador button {width:30px;height:100%;border-radius:10px}
 #btnAnadir:disabled,#anadirPausa:disabled {opacity:.45}
 .jugador {
   max-width:100%;padding-left:14px;gap:0;border-radius:100px;
