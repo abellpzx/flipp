@@ -1,7 +1,8 @@
 import { crear } from "../comun/interfaz.js";
 import { partidaBomba } from "./bomba.js";
 import { ruleta } from "./ruleta.js";
-import { moneda, juegoDados, naipes } from "./casino.js";
+import { dadoGrupo, dadosDuelo } from "./dado.js";
+import { moneda, naipes } from "./casino.js";
 import { egoista, confianza, sacrificio, traidor } from "./traicion.js";
 import { maldita } from "./maldita.js";
 import { mision } from "./mision.js";
@@ -81,8 +82,8 @@ export function montarJuego(datos,estado,ajustar,actualizar,escribirDestacados,a
     try { navigator.vibrate?.(patron); } catch { /* No disponible. */ }
   }
   const modos = {reflejos:arcade,precision:arcade,cronometro:arcade,penaltis:partidaPenaltis,
-    bomba:partidaBomba,ruleta,dados:juegoDados,moneda,naipes,maldita,mision,
-    dadoGrupo:juegoDados,sacrificio,egoista,confianza,traidor};
+    bomba:partidaBomba,ruleta,dados:dadosDuelo,moneda,naipes,maldita,mision,
+    dadoGrupo,sacrificio,egoista,confianza,traidor};
   modos[juego]({
     datos,estado,juego,uno,dos,penalizacion,vida,ahora,reducido,
     panel,texto,escena,ayuda,botones,escribirDestacados,ajustarPanel,
@@ -97,7 +98,7 @@ export function montarJuego(datos,estado,ajustar,actualizar,escribirDestacados,a
     for (const b of botones.children) b.disabled=true;
     for (const a of panel.getAnimations({subtree:true})) a.pause();
     clearInterval(vida.pulso);
-    if (["bomba","ruleta","penaltis"].includes(juego)) vibrar(0);
+    if (["bomba","ruleta","penaltis","dados","dadoGrupo"].includes(juego)) vibrar(0);
     liberarAudio();
   }
   return {
@@ -116,6 +117,7 @@ export function montarJuego(datos,estado,ajustar,actualizar,escribirDestacados,a
       detener();
       for (const a of panel.getAnimations({subtree:true})) a.cancel();
       if (juego==="ruleta") panel.classList.remove("casinoRuleta","saleRuleta","aciertoRuleta","falloRuleta");
+      if (juego==="dadoGrupo") panel.classList.remove("casinoDado");
       panel.replaceChildren();
       panel.hidden = true;
     }

@@ -50,12 +50,20 @@
 #borrarDatos,#borrarHistorial {background:transparent;padding:0;min-height:48px;font-size:14px;font-weight:700}
 #borrarDatos,#borrarHistorial,#aceptarHistorial,#confirmarDatos,#errorBorrado {color:#ffafbb}
 #actualizacion button:disabled {opacity:.55}
-.participantes {flex:none;margin:0 0 clamp(16px,3dvh,30px)}
+/* Los nombres se desplazan dentro de su caja: si falta sitio encoge ella, no el menú. */
+.participantes {
+  --lado:clamp(48px,14cqw,60px);--fila:68px;
+  flex:0 1 auto;display:flex;flex-direction:column;margin:0 0 clamp(16px,3dvh,30px);
+  min-height:calc(41px + var(--lado) + var(--caja,0px) + var(--aviso,0px))
+}
+.participantes:has(.jugador) {--caja:calc(var(--fila) + 10px)}
+.participantes:has(#mensajeJugadores:not(:empty)) {--aviso:27px}
+.participantes>:not(.zonaJugadores) {flex:none}
 .participantes>.fila {min-height:29px}
 h2 {font-size:clamp(24px,6.6vmin,30px);letter-spacing:-.045em;font-weight:800}
 .contador {background:#ffffff12;color:#c3bbdc;padding:5px 12px;border-radius:30px;font-size:14px;letter-spacing:0;font-weight:800}
 .valido {color:var(--acento);background:#d0fa541a}
-#formJugador {gap:10px;--lado:clamp(48px,14cqw,60px);min-width:0}
+#formJugador {flex:none;gap:10px;min-width:0}
 #nombreJugador,#nombrePausa {flex:1;min-width:0;height:var(--lado);padding:0 16px;border:1px solid #49425f;border-radius:16px;background:#242035;font-size:17px}
 #nombreJugador::placeholder {color:#ada6c5}
 #btnAnadir,.principal,#confirmarFinalizacion,#actualizar {background:var(--acento);color:var(--tinta);font-weight:850}
@@ -65,8 +73,12 @@ h2 {font-size:clamp(24px,6.6vmin,30px);letter-spacing:-.045em;font-weight:800}
 #mensajeJugadores.error,#avisoCategorias {color:#ff9daf}
 #mensajeJugadores:empty {display:none}
 #listaPausa {display:flex;flex-wrap:wrap;align-content:flex-start;align-items:center;gap:8px;min-height:0;margin:14px -3px 0;padding:3px}
-.zonaJugadores {display:grid;gap:12px;margin-top:12px}
-#listaJugadores {display:flex;flex-wrap:wrap;gap:9px;min-width:0;list-style:none}
+.zonaJugadores {display:flex;flex-direction:column;gap:10px;min-height:0;margin-top:12px}
+#listaJugadores {
+  display:flex;flex-wrap:wrap;align-content:flex-start;gap:8px;list-style:none;
+  min-height:0;max-height:206px;padding:10px;overflow-y:auto;overscroll-behavior:contain;
+  border:1px solid #49425f;border-radius:16px;background:#1c1929b3;scrollbar-width:thin;scrollbar-color:#5b5375 transparent
+}
 #listaJugadores:empty {display:none}
 #listaJugadores .jugador {min-height:40px}
 #btnAnadir:disabled,#anadirPausa:disabled {opacity:.45}

@@ -98,6 +98,11 @@ export function prepararMenu({jugadores,limpiar,existe,guardar},empezar,botonOrd
   observador.observe(panel);
   for (const hijo of panel.children) observador.observe(hijo);
 
+  // La caja de nombres avisa de que hay más debajo.
+  const revisarLista=()=>lista.classList.toggle("pendiente",lista.scrollHeight-lista.clientHeight-lista.scrollTop>2);
+  lista.addEventListener("scroll",revisarLista,{passive:true});
+  new ResizeObserver(revisarLista).observe(lista);
+
   // Ajustar tanto el tamaño como el origen de la zona visible del teclado.
   function ajustarTeclado() {
     if (document.activeElement!==campo || lobby.hidden) return;
@@ -141,11 +146,14 @@ export function prepararMenu({jugadores,limpiar,existe,guardar},empezar,botonOrd
     const n=jugadores.length;
     actualizarEntrada(campo,jugadores);
     if (!campo.disabled) campo.placeholder="Escribe un nombre";
+    const altura=lista.scrollTop;
     pintarJugadores(lista,jugadores,i=>{
       jugadores.splice(i,1);
       mostrarJugadores("quitar");
       guardar();
     });
+    lista.scrollTop=cambio==="añadir" ? lista.scrollHeight : altura;
+    revisarLista();
     const contador=$("contadorJugadores");
     contador.hidden=!n;
     contador.textContent=n;

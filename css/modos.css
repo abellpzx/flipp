@@ -10,7 +10,7 @@
   --desplazar:calc(var(--lado) * (100% + 10px) + var(--arrastre,0px));
   grid-area:1/1;display:grid;grid-template-columns:54% 46%;grid-template-rows:1fr auto auto;
   align-items:end;justify-items:start;gap:0;position:relative;overflow:hidden;
-  min-width:0;width:100%;min-height:clamp(188px,68cqw,303px);
+  min-width:0;width:100%;min-height:clamp(188px,min(68cqw,100dvh - 440px - 25cqw),303px);
   padding:clamp(15px,5.5cqw,26px) 0 clamp(15px,5cqw,24px) clamp(16px,5.6cqw,26px);
   border-radius:clamp(23px,7.6cqw,34px);text-align:left;color:#1b1729;
   background:radial-gradient(ellipse at 87% 35%,#ffffff39,transparent 58%),
