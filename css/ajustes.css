@@ -202,6 +202,10 @@ h3 {display:flex;gap:9px;align-items:center;margin:0}
   #portadasModo {margin-top:8px}
   #portadasModo .portadaModo {min-height:clamp(150px,min(62cqw,28dvh),209px)}
   #lobby:has(.jugador:nth-child(3)) #portadasModo .portadaModo {min-height:150px;padding-block:12px}
+  /* Con poca altura, la frase de la portada cede su sitio a los nombres. */
+  #lobby:has(.jugador:nth-child(5)) #portadasModo .portadaModo {min-height:112px;padding-block:10px}
+  #lobby:has(.jugador:nth-child(5)) .portadaModo .fraseModo {display:none}
+  #lobby:has(.jugador:nth-child(5)) .portadaModo strong {margin-bottom:9px}
   .portadaModo svg {max-height:77%;width:45%}
   .portadaModo .fraseModo {margin-block:5px 12px}
   .zonaJugadores {margin-top:8px}
@@ -214,7 +218,6 @@ h3 {display:flex;gap:9px;align-items:center;margin:0}
   #portadasModo {margin-top:4px;padding-bottom:6px}
   #portadasModo .portadaModo {min-height:138px;padding-block:10px}
   .portadaModo .fraseModo {margin-block:3px 8px}
-  /* Con poca altura, la frase de la portada cede su sitio a los nombres. */
   #lobby:has(.jugador:nth-child(3)) #portadasModo .portadaModo {min-height:112px;padding-block:10px}
   #lobby:has(.jugador:nth-child(3)) .portadaModo .fraseModo {display:none}
   #lobby:has(.jugador:nth-child(3)) .portadaModo strong {margin-bottom:9px}
@@ -224,6 +227,12 @@ h3 {display:flex;gap:9px;align-items:center;margin:0}
   #lobby footer {gap:8px}
   #puntosModo button {min-height:24px}
   #lobby h2 {font-size:20px}
+}
+@media (max-height:600px) {
+  #lobby:has(.jugador:nth-child(5)) .participantes {--nombre:30px}
+  #lobby:has(.jugador:nth-child(5)) #portadasModo .portadaModo {min-height:78px;padding-block:7px}
+  #lobby:has(.jugador:nth-child(5)) .portadaModo strong {font-size:min(7.05cqw,26px)!important;margin-bottom:6px}
+  #lobby:has(.jugador:nth-child(5)) .portadaModo svg {height:66%}
 }
 @container (max-width:320px) {
   .categoria {padding:6px;gap:5px}

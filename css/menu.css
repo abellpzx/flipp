@@ -56,9 +56,10 @@
   flex:0 1 auto;display:flex;flex-direction:column;margin:0 0 clamp(16px,3dvh,30px);
   min-height:calc(41px + var(--lado) + var(--caja,0px) + var(--aviso,0px))
 }
-/* Sitio para una fila de nombres, o para dos si hay más de una. */
+/* Los seis primeros nombres se ven siempre: si falta sitio, encoge la portada. */
 .participantes:has(.jugador) {--caja:calc(var(--nombre) + 26px)}
 .participantes:has(.jugador:nth-child(3)) {--caja:calc(2 * var(--nombre) + 31px)}
+.participantes:has(.jugador:nth-child(5)) {--caja:calc(3 * var(--nombre) + 36px)}
 .participantes:has(#mensajeJugadores:not(:empty)) {--aviso:27px}
 .participantes>:not(.zonaJugadores) {flex:none}
 .participantes>.fila {min-height:29px}
