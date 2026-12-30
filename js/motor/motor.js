@@ -19,12 +19,13 @@ export function crearMotor(DATA, selector, archivo, capturar) {
   const recienCurados = new Set();
   const tokens = new WeakMap();
   let listas;
-  let orden, posicion, ultimaRedes;
+  let orden, posicion, ultimaRedes, primera;
   let jugadores, mazos, turno, decidir;
   function finalizar() {
     decidir = null;
     jugadores = [];
     orden = null;
+    primera = null;
     ultimaRedes = null;
     posicion = 0;
     mazos = [];
@@ -103,6 +104,15 @@ export function crearMotor(DATA, selector, archivo, capturar) {
       const mazo = {id,peso:DATA.categorias[id].peso ?? 1,variantes:[...variantes.values()]};
       for (const variante of mazo.variantes) variante.niveles = [...variante.niveles.values()];
       mazos.push(mazo);
+    }
+    // Admin puede elegir la primera carta. El resto sigue el selector habitual.
+    if (configuracion.cartaInicial) {
+      for (const [,variante] of variantes()) {
+        const opcion=variante.niveles.flatMap(n=>n.cartas).find(o=>o.carta.id===configuracion.cartaInicial);
+        if (opcion) { primera={opcion,variante}; break; }
+      }
+      if (!primera || !disponibilidad().libre(primera.opcion))
+        throw Error("Esta carta no está disponible con este grupo o requiere rondas anteriores.");
     }
     // Solo comparten el peso si ambas categorías tienen cartas jugables.
     const separadas = mazos.filter(m => m.id==="caos" || m.id==="roast");
@@ -410,7 +420,13 @@ export function crearMotor(DATA, selector, archivo, capturar) {
     const estado = disponibilidad(memoria);
     const proximo = nivelEnTurno(objetivo,progresivo,turno + 1);
     let opcion;
-    if (orden) {
+    if (primera) {
+      const {variante}=primera;
+      opcion=primera.opcion;
+      variante.ultima=opcion.carta;
+      if (!historial.usos(opcion.carta.id)) variante.ineditas--;
+      primera=null;
+    } else if (orden) {
       // Guardar el índice original para conservar el avance al cambiar jugadores.
       while (posicion < DATA.cartas.length) {
         opcion = orden.get(posicion++);

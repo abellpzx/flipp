@@ -144,3 +144,18 @@ test("la biblioteca busca por ID y texto y combina filtros sin modificar el catÃ
   assert.equal(buscarCartas(ejemplo,{mazo:"casino",hot:"0"}).length,0);
   assert.equal(buscarCartas(ejemplo).length,2);
 });
+
+test("Admin empieza por la carta elegida y luego vuelve al selector",()=>{
+  const simple={id:"basica_001",categorias:["basica"],texto:"{J1}",humor:1,hot:0};
+  const segunda={...simple,id:"basica_002"};
+  const base={...datos,cartas:[simple,segunda]};
+  let sorteos=0;
+  const motor=crearMotor(base,elegir=>(...args)=>{sorteos++;return elegir(...args)});
+  motor.iniciar({...config,cartaInicial:segunda.id});
+  const primera=motor.siguienteCarta();
+  assert.equal(primera.id,segunda.id);
+  assert.equal(primera.turno,1);
+  assert.equal(sorteos,0);
+  motor.siguienteCarta();
+  assert.equal(sorteos,1);
+});

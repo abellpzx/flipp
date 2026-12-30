@@ -17,8 +17,8 @@
 </head>
 <body>
 <p id="cargaAdmin" role="status">Abriendo Flipp Admin…</p>
-<button id="abrirAdmin" aria-haspopup="dialog" aria-label="Administración de cartas">
-  <svg class="icono" aria-hidden="true"><use href="#banderaAdmin"/></svg> Admin <span id="cuentaAdmin"></span>
+<button id="abrirAdmin" aria-haspopup="dialog" aria-label="Cartas marcadas">
+  <svg class="icono" aria-hidden="true"><use href="#banderaAdmin"/></svg> Marcadas <span id="cuentaAdmin"></span>
 </button>
 <div id="herramientasAdmin">
   <button id="reiniciarCartaAdmin" type="button" aria-label="Reiniciar carta actual" title="Reiniciar carta actual"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg></button>
@@ -32,7 +32,7 @@
 </div>
 <dialog id="panelAdmin" class="admin" aria-labelledby="tituloAdmin">
   <header class="fila">
-    <div><small id="versionAdmin">FLIPP ADMIN</small><h2 id="tituloAdmin">Revisiones</h2></div>
+    <div><small id="versionAdmin">FLIPP ADMIN</small><h2 id="tituloAdmin">Cartas marcadas</h2></div>
     <button class="cerrar" id="cerrarAdmin" aria-label="Cerrar revisiones" autofocus>×</button>
   </header>
   <button id="abrirBibliotecaAdmin">Biblioteca de cartas</button>
@@ -59,6 +59,8 @@
     <div><small>FLIPP ADMIN</small><h2 id="tituloBibliotecaAdmin">Biblioteca</h2></div>
     <button class="cerrar" id="cerrarBibliotecaAdmin" aria-label="Cerrar biblioteca">×</button>
   </header>
+  <button id="verMarcadasAdmin">Cartas marcadas</button>
+  <p id="avisoBibliotecaAdmin" role="status" hidden></p>
   <input id="buscarBibliotecaAdmin" type="search" placeholder="Buscar carta, texto o ID" aria-label="Buscar carta">
   <div class="filtros">
     <select id="mazoBibliotecaAdmin" aria-label="Filtrar por mazo"></select>

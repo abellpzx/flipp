@@ -57,6 +57,7 @@ export function iniciarInterfaz(DATA, motor, revision) {
   let juego = null, misionPendiente = false;
   const bloqueo = crearBloqueo();
   const pantallaEncendida = activo => bloqueo(activo && preferenciasGenerales.pantalla);
+  let configPartida=ajustes;
   let stats, statsAntesJuego, resultadoFijado=false, estadoJuego, acumulado=0, inicio=null, pausadas=[];
   const ahora = () => acumulado + (inicio===null ? 0 : performance.now()-inicio);
   function actualizarTiempo() {
@@ -77,7 +78,7 @@ export function iniciarInterfaz(DATA, motor, revision) {
 
   function guardarPartida() {
     if (!enPartida || !pantallaActual) return;
-    const ok=guardarSesion({config:{jugadores,...ajustes},motor:motor.exportar(),stats,
+    const ok=guardarSesion({config:{jugadores,...configPartida},motor:motor.exportar(),stats,
       pantalla:pantallaActual,resultados,eleccion,estadoJuego,misionPendiente,...(revision?{statsAntesJuego,resultadoFijado}:{}),reloj:cuenta?.estado,tiempo:ahora()});
     if (!ok) borrarSesion();
   }
@@ -151,7 +152,7 @@ export function iniciarInterfaz(DATA, motor, revision) {
   let distancia = 0, viva = null, entrada = null;
 
   function decorar(datos) {
-    revision?.mostrar(datos,ajustes,jugadores.length);
+    revision?.mostrar(datos,configPartida,jugadores.length);
     const cierre = datos.tipo === "cierre";
     const maximo = datos.categoriaPrincipal === "castigo_maximo";
     const especial = esMinijuego(datos.categoriaPrincipal);
@@ -419,16 +420,25 @@ export function iniciarInterfaz(DATA, motor, revision) {
     $("progreso").hidden = true;
   }
 
-  function empezar(sesion,enOrden=false) {
-    if (enPartida || jugadores.length < 2) return;
+  function empezar(sesion,enOrden=false,carta) {
+    if (enPartida || jugadores.length < 2) {
+      if (carta) throw Error("Añade al menos dos jugadores antes de empezar.");
+      return;
+    }
+    configPartida=ajustes;
+    if (carta) {
+      // Ampliar solo la configuración de esta partida, sin modificar los ajustes del menú.
+      configPartida={...ajustes,categorias:[...new Set([...ajustes.categorias,...carta.categorias])],
+        humor:"sin_filtro",hot:Math.max(Number(ajustes.hot)||0,Number(!!carta.hot))};
+    }
     $("nombreJugador").blur();
     guardar();
     try {
       if (sesion) motor.restaurar(sesion.config,sesion.motor,[sesion.pantalla,...sesion.resultados].filter(Boolean));
-      else motor.iniciar({jugadores,...ajustes,enOrden});
+      else motor.iniciar({jugadores,...configPartida,enOrden,cartaInicial:carta?.id});
     }
     catch (error) {
-      if (sesion) throw error;
+      if (sesion || carta) throw error;
       mensaje(error.message);
       return;
     }
@@ -497,7 +507,7 @@ export function iniciarInterfaz(DATA, motor, revision) {
     const elegido=actual.opciones?.[eleccion];
     const vigente=p=>!p.fragmentos?.some(f=>f.tipo==="jugador" && !borrador.includes(f.valor));
     resultados=resultados.filter(vigente);
-    const conservar=motor.cambiarJugadores({jugadores:borrador,...ajustes},actual,resultados);
+    const conservar=motor.cambiarJugadores({jugadores:borrador,...configPartida},actual,resultados);
     jugadores.splice(0,jugadores.length,...borrador);
     mostrarJugadores();
     guardar();
@@ -530,7 +540,7 @@ export function iniciarInterfaz(DATA, motor, revision) {
   function finalizarConResumen() {
     const ms=ahora();
     volverAlLobby();
-    mostrarResumen(DATA,stats,ajustes.humor,ms,ajustes.categorias);
+    mostrarResumen(DATA,stats,configPartida.humor,ms,configPartida.categorias);
   }
 
   function recuperar() {
@@ -569,6 +579,7 @@ export function iniciarInterfaz(DATA, motor, revision) {
   }
 
   function iniciar() {
+    revision?.alElegirCarta?.(carta=>empezar(undefined,false,carta));
     revision?.alReiniciar?.(reiniciarCarta);
     revision?.alEditar(actualizarTiempo);
     actualizarControles();

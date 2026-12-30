@@ -18,7 +18,8 @@ export function prepararBiblioteca(datos) {
   const mazo=$("mazoBibliotecaAdmin"), humor=$("humorBibliotecaAdmin"), hot=$("hotBibliotecaAdmin");
   const anterior=$("anteriorBibliotecaAdmin"), siguiente=$("siguienteBibliotecaAdmin");
   const pagina=40;
-  let inicio=0;
+  let inicio=0, elegirCarta;
+  const aviso=$("avisoBibliotecaAdmin");
   dialogoVertical(panel);
   function pintar() {
     const cartas=buscarCartas(datos,{texto:buscar.value,mazo:mazo.value,humor:humor.value,hot:hot.value});
@@ -35,11 +36,20 @@ export function prepararBiblioteca(datos) {
       for (const [nombre,valor] of [["Detalle",c.detalle],["Pista",c.pista],["Cierre",c.textoFin],["Giros",c.giros?.join("\n")]]) {
         if (valor) ficha.append(crear("small","",nombre),crear("p","",valor));
       }
+      const jugar=crear("button","destacado","Empezar con esta carta");
+      jugar.type="button";
+      jugar.onclick=()=>{
+        try { elegirCarta(c); panel.close(); }
+        catch(e) { aviso.textContent=e.message; aviso.hidden=false; }
+      };
+      ficha.append(jugar);
       return ficha;
     }));
     lista.scrollTop=0;
   }
   function abrir() {
+    $("panelAdmin").close();
+    aviso.hidden=true;
     const previa=mazo.value;
     mazo.replaceChildren(new Option("Todos los mazos",""),...Object.entries(datos.categorias).map(([id,c])=>new Option(c.nombre,id)));
     mazo.value=previa;
@@ -51,4 +61,5 @@ export function prepararBiblioteca(datos) {
   buscar.oninput=mazo.onchange=humor.onchange=hot.onchange=()=>{inicio=0;pintar()};
   anterior.onclick=()=>{inicio-=pagina;pintar()};
   siguiente.onclick=()=>{inicio+=pagina;pintar()};
+  return {alElegir:fn=>{elegirCarta=fn}};
 }

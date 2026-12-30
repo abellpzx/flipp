@@ -22,7 +22,7 @@ export async function montarInterfaz() {
   biblioteca.id="btnBibliotecaAdmin";
   biblioteca.type="button";
   const herramientas=crear("div","admin-lobby");
-  herramientas.append(orden,biblioteca);
+  herramientas.append(orden,biblioteca,$("abrirAdmin"));
   $("btnEmpezar").after(herramientas);
   $("versionAdmin").textContent="FLIPP ADMIN · "+globalThis.FLIPP_VERSION;
   // Atajo exclusivo de la interfaz Admin.
@@ -52,7 +52,7 @@ const fallo = "No se pudo guardar. Comprueba el espacio y los permisos del naveg
 const comparar = (a,b)=>a.localeCompare(b,"es");
 
 export function prepararRevision(datos) {
-  prepararBiblioteca(datos);
+  const biblioteca=prepararBiblioteca(datos);
   const panel=$("panelAdmin"), editor=$("editarAdmin"), bandera=$("marcarAdmin");
   const categoria=$("categoriaAdmin"), filtro=$("filtroAdmin"), orden=$("ordenAdmin");
   let lista=[], errorLectura=false, actual, ficha, motivo, marcadas, cambiarTiempo, aviso, pulsacion;
@@ -218,7 +218,8 @@ export function prepararRevision(datos) {
     listar();
     $("listaAdmin").scrollTop=0;
   };
-  $("abrirAdmin").onclick=()=>{
+  $("abrirAdmin").onclick=$("verMarcadasAdmin").onclick=()=>{
+    $("bibliotecaAdmin").close();
     abrirDialogo(panel);
     refrescar();
     $("listaAdmin").scrollTop=0;
@@ -259,6 +260,7 @@ export function prepararRevision(datos) {
   refrescar();
   return {botonOrden:document.querySelector('#btnOrden'),capturar:crearCaptura(datos),mostrar,bloquear:valor=>{ bandera.disabled=valor; },
     bloquearReinicio:valor=>{$("reiniciarCartaAdmin").disabled=valor},
+    alElegirCarta:fn=>biblioteca.alElegir(fn),
     alReiniciar:fn=>{$("reiniciarCartaAdmin").onclick=fn},
     editando:()=>editor.open,alEditar:fn=>{ cambiarTiempo=fn; }};
 }
