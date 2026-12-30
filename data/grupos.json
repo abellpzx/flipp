@@ -1,0 +1,14 @@
+{
+  "clasica": {},
+  "retos": {},
+  "juegos": {},
+  "efectos": {},
+  "trivial": {},
+  "especial": {},
+  "packs": {
+    "avances": {
+      "fiestas_pueblo": 2,
+      "tentacion": 3
+    }
+  }
+}

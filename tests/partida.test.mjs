@@ -1,11 +1,12 @@
+import {fuenteRegional} from "../scripts/datos.mjs";
+const fuente=await fuenteRegional();
 import test from "node:test";
 import assert from "node:assert/strict";
-import {readFileSync} from "node:fs";
-import "../js/mazo.js";
+import "../js/motor/mazo.js";
 import {crearEscenario} from "./escenarios.mjs";
-import {castigoPersonalizado, formatoCastigo, sugerirPlural} from "../js/castigos.js";
+import {castigoPersonalizado, formatoCastigo, sugerirPlural} from "../js/motor/castigos.js";
 
-const datos = leerCartas(readFileSync(new URL("../data/cartas.jsonc",import.meta.url),"utf8"));
+const datos = leerCartas(fuente);
 const jugadores = ["Ana","Pablo","Leo","Eva"];
 
 test("el castigo personalizado acepta letras y limita ambas formas",() => {
@@ -33,7 +34,7 @@ test("las cartas, los efectos y Casino comparten el castigo personalizado",() =>
     {...buscar("castigo_maximo_001"),turnoFijo:4},
     buscar("mas_probable_001")
   ]});
-  const opciones = {jugadores,categorias:["mas_probable"],tipo_castigo:"personalizado",humor:"cancelable",hot:1};
+  const opciones = {jugadores,categorias:["mas_probable"],tipo_castigo:"personalizado",humor:"sin_filtro",hot:1};
   assert.throws(()=>motor.iniciar(opciones),/personalizado/);
   motor.iniciar({...opciones,personalizado:{singular:"flexión",plural:"flexiones"}});
   const regla = motor.siguienteCarta();
@@ -52,7 +53,7 @@ test("las cartas, los efectos y Casino comparten el castigo personalizado",() =>
 function partida(cartas) {
   const orden = cartas.map((c,i) => ({...c,turnoFijo:i+1}));
   const motor = crearEscenario({...datos,cartas:[...orden,datos.cartas.find(c => c.id === "mas_probable_001")]});
-  motor.iniciar({jugadores,categorias:["mas_probable"],humor:"cancelable",hot:1,tipo_castigo:"trago"});
+  motor.iniciar({jugadores,categorias:["mas_probable"],humor:"sin_filtro",hot:1,tipo_castigo:"trago"});
   return motor;
 }
 

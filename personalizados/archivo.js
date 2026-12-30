@@ -1,6 +1,6 @@
-import { fondos } from "../js/interfaz.js";
-import { maxJugadores } from "../js/jugadores.js";
-import { normalizarPicante } from "../js/humor.js";
+import { fondos } from "../js/comun/interfaz.js";
+import { maxJugadores } from "../js/comun/jugadores.js";
+import { normalizarHumor, normalizarPicante } from "../js/motor/humor.js";
 import { prepararCompilador, id } from "./modelo.js";
 
 export const limite = 5 * 1024 * 1024;
@@ -13,7 +13,7 @@ const nombre = s => typeof s==="string" && s.trim() && s.length<=32;
 export function exportar(m) {
   const {nombre,autor="",descripcion="",logo,color,simbolos,frecuencia,listas,fecha,modificado}=m;
   const cartas=m.cartas.map(({texto,detalle,min,max,hot,humor})=>
-    ({texto,detalle,min,max,hot:normalizarPicante(hot),humor}));
+    ({texto,detalle,min,max,hot:normalizarPicante(hot),humor:normalizarHumor(humor)}));
   const contenido=JSON.stringify({formato:"flipp",version:1,mazo:{
     nombre,autor,descripcion,logo,color,simbolos,frecuencia,listas,cartas,fecha,modificado
   }});
@@ -53,7 +53,7 @@ export function importar(texto,oficiales) {
     if (typeof c?.texto!=="string" || typeof c.detalle!=="string" || !entero(c.min,2,maxJugadores) ||
         !entero(c.max,c.min,maxJugadores) || !entero(c.humor,0,4) || !entero(c.hot,0,1))
       throw Error("Revisa los datos de la carta "+(i+1)+".");
-    const carta={id:id(),texto:c.texto,detalle:c.detalle,min:c.min,max:c.max,humor:c.humor,hot:c.hot};
+    const carta={id:id(),texto:c.texto,detalle:c.detalle,min:c.min,max:c.max,humor:normalizarHumor(c.humor),hot:c.hot};
     try { convertir(carta); } catch(e) { throw Error("Carta "+(i+1)+". "+e.message); }
     return carta;
   });

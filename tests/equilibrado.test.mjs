@@ -1,16 +1,17 @@
+import {fuenteRegional} from "../scripts/datos.mjs";
+const fuente=await fuenteRegional();
 import test from "node:test";
 import assert from "node:assert/strict";
-import {readFileSync} from "node:fs";
-import "../js/mazo.js";
+import "../js/motor/mazo.js";
 import {crearEscenario} from "./escenarios.mjs";
-import {crearPreferencias,separarRoast} from "../js/storage.js";
-import {elegirJugador, esperaPantalla, importesTraidor} from "../js/equilibrado.js";
-import {reglasTraidor, resultadoTraidor} from "../js/juegos.js";
+import {crearPreferencias,separarRoast} from "../js/almacenamiento/storage.js";
+import {elegirJugador, esperaPantalla, importesTraidor} from "../js/motor/equilibrado.js";
+import {reglasTraidor, resultadoTraidor} from "../js/minijuegos/index.js";
 
-const datos = leerCartas(readFileSync(new URL("../data/cartas.jsonc",import.meta.url),"utf8"));
+const datos = leerCartas(fuente);
 const buscar = id => datos.cartas.find(c => c.id === id);
 const jugadores = ["Ana","Leo","Eva","Pablo","Rita","Mario"];
-const config = {jugadores,categorias:["mas_probable"],humor:"cancelable",hot:1};
+const config = {jugadores,categorias:["mas_probable"],humor:"sin_filtro",hot:1};
 const base = {id:"base",categorias:["mas_probable"],texto:"{J1}",humor:0,hot:0};
 const fija = (id,turnoFijo,duracion) => ({...buscar(id),turnoFijo,...(duracion ? {duracion} : {})});
 function partida(cartas,ajustes={}) {
@@ -235,7 +236,7 @@ test("las reglas son neutras y conservan sus siete familias en todos los niveles
     assert.doesNotMatch(regla.texto,/\{cantidad_castigo\}/);
     if(regla.perfilCastigo==="acumulativo") assert.match(regla.texto,/\{castigo_bajo\}/);
   }
-  for(const humor of ["basica","gamberra","sin_filtro","cancelable"]){
+  for(const humor of ["basica","gamberra","sin_filtro"]){
     const m=partida(reglas,{categorias:["regla_global"],humor});
     const ciclo=Array.from({length:reglas.length},()=>m.siguienteCarta());
     assert.equal(new Set(ciclo.map(c=>c.id)).size,reglas.length);

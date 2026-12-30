@@ -1,31 +1,44 @@
 const admin = self.flippAdmin === true;
 const raiz = new URL(admin ? "../" : "./",self.registration.scope);
 const ruta = nombre => new URL(nombre,raiz).href;
-importScripts(ruta("js/version.js"),ruta("js/mazo.js"));
+importScripts(ruta("data/revision.js"),ruta("js/version.js"),ruta("js/motor/mazo.js"),ruta("recursos.js"));
 // La versión y la revisión de caché se publican desde js/version.js.
 // En local se recarga el código desde disco sin esperar al cierre de otras pestañas.
 const local = ["localhost","127.0.0.1","[::1]"].includes(self.location.hostname);
 const PREFIJO = admin ? "flipp-admin-estatico-" : "flipp-estatico-";
-const CACHE = PREFIJO + "v" + globalThis.FLIPP_VERSION + "-r" + globalThis.FLIPP_REVISION;
+const CACHE = PREFIJO + "v" + globalThis.FLIPP_VERSION + "-r" + globalThis.FLIPP_REVISION + "-" + self.revisionDatos + "-" + self.recursos.firma;
 const inicio = ruta(admin ? "admin/index.html" : "index.html");
-const mazo = ruta("data/cartas.jsonc");
-const archivos = [
-  "personalizados/archivo.js","personalizados/index.js","personalizados/modelo.js","personalizados/editor.js","personalizados/estilos.css",
-  ...(admin ? ["admin/index.html","admin/manifest.json","admin/inicio.js","admin/admin.js","admin/revisiones.js",
-    "admin/admin.css","admin/icon-192.png","admin/icon-512.png","admin/apple-touch-icon.png"] : []),
-  "js/entorno.js","js/reloj.js","js/modos.js","js/carrusel.js","css/modos.css","icons/modos.svg",
-  "js/historias.js","js/imagen.js",
-  "js/jugadores.js",
-  "index.html","manifest.json","css/styles.css","js/app.js","js/version.js","js/sesion.js","js/resumen.js","js/compartir.js","js/partida.js","js/destacados.js",
-  "js/interfaz.js","js/menu.js","js/ajustes.js","js/pausa.js","js/finPartida.js","js/bienvenida.js","js/actualizaciones.js",
-  "js/mazo.js","js/storage.js","js/motor.js","js/memoria.js","js/selector.js","js/variables.js","js/equilibrado.js","js/juegos.js","js/castigos.js","js/humor.js","data/cartas.jsonc","icons/icon-192.png",
-  "icons/icon-512.png","icons/apple-touch-icon.png","icons/fondos.svg"
-].map(ruta);
+const contenido = ruta("data/");
+const archivos = [...self.recursos.publicos,...(admin ? self.recursos.admin : [])].map(ruta);
+
+// Reutiliza únicamente archivos idénticos de la instalación anterior de esta app.
+async function instalarDatos(cache) {
+  const claves=await caches.keys();
+  const anterior=claves.find(k=>k.startsWith(PREFIJO) && k!==CACHE);
+  const previa=anterior && await caches.open(anterior);
+  async function coincide(respuesta,hash) {
+    if (!respuesta || !hash) return false;
+    const texto=(await respuesta.clone().text()).replaceAll("\r\n","\n");
+    const bytes=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(texto));
+    return Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,"0")).join("")===hash;
+  }
+  await cargarRegion(async (archivo,hash)=>{
+    const url=contenido+archivo;
+    let respuesta=hash && previa && await previa.match(url);
+    if (!await coincide(respuesta,hash)) {
+      respuesta=await fetch(url,{cache:"reload"});
+      if (!respuesta.ok || (hash && !await coincide(respuesta,hash)))
+        throw new Error("No se pudo instalar "+archivo);
+    }
+    await cache.put(url,respuesta.clone());
+    return leerJSONC(await respuesta.text());
+  });
+}
 
 self.addEventListener("install", evento => {
   evento.waitUntil(caches.open(CACHE).then(cache =>
     cache.addAll(archivos.map(url => new Request(url,{cache:"reload"})))
-      .then(async () => globalThis.leerCartas(await (await cache.match(mazo)).text()))
+      .then(()=>instalarDatos(cache))
   ));
 });
 
@@ -41,23 +54,6 @@ self.addEventListener("activate", evento => {
   })());
 });
 
-// Refrescar el mazo al abrir la app. Sin red, mantener la última copia válida.
-async function leerMazo() {
-  const cache = await caches.open(CACHE);
-  const controlador = new AbortController();
-  const limite = setTimeout(() => controlador.abort(), 3500);
-  try {
-    const respuesta = await fetch(mazo,{cache:"no-cache",signal:controlador.signal});
-    if (respuesta.ok) {
-      globalThis.leerCartas(await respuesta.clone().text());
-      await cache.put(mazo,respuesta.clone());
-      return respuesta;
-    }
-  } catch { /* Se usa la copia local. */ }
-  finally { clearTimeout(limite); }
-  return (await cache.match(mazo)) || Response.error();
-}
-
 self.addEventListener("fetch", evento => {
   if (evento.request.method !== "GET") return;
   const url = new URL(evento.request.url);
@@ -65,8 +61,8 @@ self.addEventListener("fetch", evento => {
   // Todas las referencias de símbolos (#rayo, #corona…) usan el mismo archivo.
   url.hash = "";
   const clave = url.href === self.registration.scope ? inicio : url.href;
-  if (!archivos.includes(clave)) return;
-  if (local && clave !== mazo) {
+  if (!archivos.includes(clave) && !clave.startsWith(contenido)) return;
+  if (local) {
     evento.respondWith(fetch(evento.request,{cache:"no-store"}).catch(async error => {
       const copia = await (await caches.open(CACHE)).match(clave);
       if (!copia) throw error;
@@ -74,6 +70,6 @@ self.addEventListener("fetch", evento => {
     }));
     return;
   }
-  evento.respondWith(clave === mazo ? leerMazo() :
+  evento.respondWith(
     caches.open(CACHE).then(cache => cache.match(clave)).then(r => r || fetch(evento.request)));
 });

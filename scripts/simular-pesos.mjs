@@ -1,12 +1,12 @@
+import {fuenteRegional} from "./datos.mjs";
 // node scripts/simular-pesos.mjs [--comparar HEAD]
 import assert from "node:assert/strict";
 import {execFileSync} from "node:child_process";
-import {readFileSync} from "node:fs";
-import "../js/mazo.js";
-import {nivelesHot,nivelesHumor} from "../js/humor.js";
-import {crearMotor} from "../js/motor.js";
+import "../js/motor/mazo.js";
+import {nivelesHot,nivelesHumor} from "../js/motor/humor.js";
+import {crearMotor} from "../js/motor/motor.js";
 
-const datos = leerCartas(readFileSync(new URL("../data/cartas.jsonc",import.meta.url),"utf8"));
+const datos = leerCartas(await fuenteRegional());
 const jugadores = ["Ana","Pablo","Leo","Eva","Alba","Mario"];
 const total = 100_000;
 const control = {
@@ -73,8 +73,14 @@ try {
   let anterior;
   if (process.argv[2] === "--comparar") {
     const revision = process.argv[3] ?? "HEAD";
-    const fuente = execFileSync("git",["show","--end-of-options",revision+":js/motor.js"],{encoding:"utf8"})
-      .replace(/from "(\.\/[^"]+)"/g,(_,ruta) => 'from "'+new URL("../js/"+ruta,import.meta.url)+'"');
+    const archivos=execFileSync("git",["ls-tree","-r","--name-only","--end-of-options",revision,"js"],{encoding:"utf8"}).split("\n");
+    const motor=archivos.includes("js/motor/motor.js")?"js/motor/motor.js":"js/motor.js";
+    const fuente = execFileSync("git",["show","--end-of-options",revision+":"+motor],{encoding:"utf8"})
+      .replace(/from "([.]+\/[^"]+)"/g,(_,ruta) => {
+        const nombre=ruta.split("/").at(-1);
+        const dir={ "memoria.js":"almacenamiento","jugadores.js":"comun" }[nombre]??"motor";
+        return 'from "'+new URL("../js/"+dir+"/"+nombre,import.meta.url)+'"';
+      });
     anterior = (await import("data:text/javascript;base64,"+Buffer.from(fuente).toString("base64"))).crearMotor;
   }
   for (const h of nivelesHumor) for (const z of nivelesHot) {

@@ -1,9 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
-import { vigilarActualizaciones } from "../js/actualizaciones.js";
-import { esIOS, prepararAvisoIOS } from "../js/menu.js";
-import { CLAVE_AVISO_IOS } from "../js/storage.js";
+import { vigilarActualizaciones } from "../js/almacenamiento/actualizaciones.js";
+import { esIOS, prepararAvisoIOS } from "../js/menu/menu.js";
+import { CLAVE_AVISO_IOS } from "../js/almacenamiento/storage.js";
 
 const leer = ruta => readFileSync(new URL("../"+ruta,import.meta.url),"utf8");
 
@@ -55,9 +55,12 @@ test("el aviso reaparece hasta elegir no volver a mostrar y no bloquea otros dis
   assert.equal(partidas,4);
 });
 
+const modulos=()=>readdirSync(new URL("../js/",import.meta.url),{recursive:true})
+  .filter(p=>p.endsWith(".js")).map(p=>p.replaceAll("\\","/"));
+
 test("la caché sin conexión incluye todos los módulos de la interfaz",()=>{
-  const sw = leer("sw.js");
-  for (const archivo of readdirSync(new URL("../js/",import.meta.url))) {
+  const sw = leer("recursos.js");
+  for (const archivo of modulos()) {
     if (archivo.endsWith(".js")) assert.ok(sw.includes('"js/'+archivo+'"'),archivo);
   }
 });
@@ -65,7 +68,7 @@ test("la caché sin conexión incluye todos los módulos de la interfaz",()=>{
 test("los controles de cada pantalla existen y no tienen identificadores repetidos",()=>{
   const ids = [...leer("index.html").matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
   assert.equal(new Set(ids).size,ids.length);
-  for (const archivo of readdirSync(new URL("../js/",import.meta.url))) {
+  for (const archivo of modulos()) {
     for (const [,id] of leer("js/"+archivo).matchAll(/(?:\$|document\.getElementById)\("([^"]+)"\)/g)) {
       assert.ok(ids.includes(id),archivo+" · "+id);
     }

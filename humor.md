@@ -44,7 +44,7 @@ La broma ya tiene mala leche. Puede señalar una hipocresía, tocar una creencia
 - **Estereotipos y conflictos sociales.** Pijos de barrio obrero, revolucionarios con piso en propiedad, machitos de podcast, rivalidades regionales, clasismo y guerras generacionales.
 - **Personajes polémicos.** Parodias de declaraciones públicas, tertulianos, políticos, gurús y famosos que convierten cualquier escándalo en una exclusiva.
 
-### 😈 4 · Cancelable
+#### Sin filtro · Temas tabú
 
 El remate cruza un tabú o pone al jugador en el papel de alguien moralmente indefendible. Tiene que haber una idea detrás de la burrada. Si la única sorpresa es leer el nombre de una tragedia, falta el chiste.
 
@@ -56,7 +56,7 @@ El remate cruza un tabú o pone al jugador en el papel de alguien moralmente ind
 - **Prejuicios y reputación.** El «yo no soy racista, pero…», el amigo que mira alrededor antes de hablar, chats filtrados y la distancia entre el discurso público y el grupo privado.
 - **Sexo, poder y escándalo entre adultos.** Moralistas con una doble vida, filtraciones ficticias y coartadas imposibles. Si la única subida de tono es sexual, ajustar Modo Picante.
 
-## Un mismo tema en los cuatro niveles
+## Un mismo tema en los tres niveles
 
 Estas son premisas para comparar el tono. Aún no son cartas aprobadas.
 
@@ -65,7 +65,7 @@ Estas son premisas para comparar el tono. Aún no son cartas aprobadas.
 | 😇 | {J1}, explica a tus padres por qué el kebab es una inversión a largo plazo. | {J1}, invéntate el santo patrón de los que empiezan a estudiar la noche antes. |
 | 😏 | {J1}, graba la intro de tu curso de libertad financiera. Tu madre acaba de entrar a hacerte la cama. | {J1}, has prometido dejar de salir si apruebas. Negocia con Dios qué cuenta como salir. |
 | 🤬 | {J1}, tu familia ha perdido los ahorros por seguir tus consejos. Brinda en Nochebuena sin usar la palabra «perdón». | {J1}, eres cura. Convence a tu parroquia de que el BMW a tu nombre es de todos. |
-| 😈 | {J1}, estás en el funeral de tu último inversor. Convence a la viuda de reinvertir el seguro de vida. | {J1}, lideras una secta. El fin del mundo era ayer y ya te has gastado los ahorros de todos. Da los buenos días. |
+| Sin filtro | {J1}, estás en el funeral de tu último inversor. Convence a la viuda de reinvertir el seguro de vida. | {J1}, lideras una secta. El fin del mundo era ayer y ya te has gastado los ahorros de todos. Da los buenos días. |
 
 ## Cómo usar memes y referencias delicadas
 
@@ -183,11 +183,11 @@ En un reto de rapidez, una regla o una pregunta de cultura general, la gracia pu
 
 ## Cómo clasificar el contenido
 
-Elige el nivel mínimo al que encaja la carta completa, incluidas las pistas y el giro final. El nivel que el grupo selecciona es el máximo permitido. Una partida en Cancelable también puede sacar cartas de niveles inferiores.
+Elige el nivel mínimo al que encaja la carta completa, incluidas las pistas y el giro final. El nivel que el grupo selecciona es el máximo permitido. Una partida en Sin filtro también puede sacar cartas de niveles inferiores.
 
-Reserva el valor 0 para contenido neutro. Para los niveles 1 a 4 usa los criterios anteriores. Los tacos por sí solos no convierten una carta Gamberra en Cancelable.
+Reserva el valor 0 para contenido neutro. Para los niveles 1 a 3 usa los criterios anteriores. Los tacos por sí solos no convierten una carta Gamberra en Sin filtro.
 
-**Modo Picante se decide por separado.** Usa `hot: 0` para contenido normal y `hot: 1` para contenido picante, desde insinuaciones hasta contenido sexual explícito. Un funeral puede ser humor 4 y hot 0. Una insinuación ligera puede ser humor 1 y hot 1. Comprueba los dos ejes aunque solo estés revisando uno.
+**Modo Picante se decide por separado.** Usa `hot: 0` para contenido normal y `hot: 1` para contenido picante, desde insinuaciones hasta contenido sexual explícito. Un funeral puede ser humor 3 y hot 0. Una insinuación ligera puede ser humor 1 y hot 1. Comprueba los dos ejes aunque solo estés revisando uno.
 
 ## Antes de dar por buena una tanda
 

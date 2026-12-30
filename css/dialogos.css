@@ -1,0 +1,71 @@
+/* 04. Diálogo y orientación */
+dialog {
+  position:fixed;margin:auto;inset:0;
+  --ancho:100dvw;--alto:100dvh;
+  --disponible-x:calc(var(--ancho) - 2 * var(--espacio));
+  --disponible-y:calc(var(--alto) - 20px);
+  max-width:var(--disponible-x);max-height:min(calc(var(--alto) * .9),var(--disponible-y));
+  width:min(390px,90dvmax);padding:clamp(18px,5dvmin,30px);border:1px solid var(--borde);border-radius:24px;background:var(--panel);color:var(--texto);text-align:center}
+/* Con el sistema en vertical solo giran las cartas y sus diálogos. */
+@media (orientation:portrait) {
+  #partida {width:100cqh;height:100cqw;transform:rotate(90deg)}
+  dialog.dePartida {
+    --ancho:100dvh;--alto:100dvw;
+    inset:50% auto auto 50%;margin:0;
+    transform:translate(-50%,-50%) rotate(90deg)
+  }
+}
+#dialogoEfectos[open] {
+  --tema:#83f59b;display:flex;flex-direction:column;text-align:left;
+  width:min(600px,90dvmax);padding:12px 20px 16px;overflow:hidden
+}
+#tituloEfectos {font-size:21px;color:var(--tema)}
+#dialogoEfectos button {background:transparent;width:44px;height:44px;border-radius:50%;font-size:26px}
+#listaEfectos {padding-right:6px}
+#listaEfectos ul {list-style:none}
+#listaEfectos .cabeceraRegla {display:block;margin-bottom:5px;color:var(--tema)}
+#listaEfectos h3 {margin-top:12px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--tema)}
+#listaEfectos li {padding:10px 0;overflow-wrap:anywhere;font-size:clamp(16px,4.6dvmin,21px);line-height:1.35;font-weight:650}
+#listaEfectos li+li {border-top:1px solid var(--borde)}
+#listaEfectos small {display:block;margin-top:5px;font-size:13px;color:var(--secundario)}
+#dialogoInfo {width:min(540px,86dvmax);padding:clamp(14px,4.5dvmin,24px) 22px}
+#dialogoInfo h2 {font-size:clamp(20px,5.6dvmin,26px)}
+#reglasInfo {text-align:left;padding-left:18px;margin:12px 0 16px;line-height:1.35;font-size:clamp(15px,4.2dvmin,18px)}
+#reglasInfo li+li {margin-top:7px}
+#reglasInfo li::marker {color:var(--acento)}
+#dialogoInfo button {background:var(--acento);color:var(--tinta)}
+#dialogoDecision {width:min(560px,90dvmax)}
+#tituloDecision {font-size:clamp(18px,5dvmin,24px)}
+#candidatos {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:16px 0 6px}
+#dialogoDecision button {width:100%;min-height:44px;background:var(--superficie);border-radius:12px;font-weight:700;overflow-wrap:anywhere}
+#candidatos button:only-child {grid-column:1/-1}
+#candidatos.fin-efecto {grid-template-columns:1fr}
+#dialogoDecision #cancelarDecision {background:transparent;color:var(--secundario)}
+dialog::backdrop {background:#0c0a18a8;backdrop-filter:blur(5px)}
+@media (prefers-reduced-motion:no-preference) {
+  dialog[open] {animation:abrirDialogo .18s ease-out}
+}
+@keyframes abrirDialogo {from {opacity:0;scale:.97}}
+dialog p {margin:10px 0 22px;color:var(--secundario);line-height:1.45}
+.acciones button {flex:1;min-height:46px;border-radius:12px;font-weight:750;background:var(--superficie);font-size:15px}
+
+.opcionesPausa {display:grid;gap:8px}
+.opcionesPausa button,#finPartida button,#btnBienvenida {min-height:46px;font-size:16px;border-radius:14px;font-weight:750}
+.opcionesPausa button:not(.principal) {background:var(--superficie)}
+#finalizarPartida,#descartar {background:transparent;color:#ffafbb}
+#dialogoPausa {width:min(440px,90dvmax);padding:clamp(14px,4dvmin,25px)}
+#dialogoPausa:has(#gestion:not([hidden])) {width:min(560px,90dvmax)}
+#dialogoPausa h2,.menuModal h2 {font-size:clamp(21px,6dvmin,27px)}
+#formPausa {--lado:44px;margin-top:12px}
+#anadirPausa {height:44px;width:44px;border-radius:14px;font-size:26px}
+#anadirPausa,#guardarGestion {color:var(--tinta);background:var(--acento);font-weight:800}
+#errorPausa {margin:5px 0;color:#ffafbb;font-size:13px}
+#listaPausa {max-height:clamp(54px,calc(var(--alto) * .9 - 210px),160px);margin:8px 0 14px}
+#guardarGestion:disabled {opacity:.45}
+dialog.menuModal {width:430px;max-height:var(--disponible-y)}
+#avisoIOS > .icono {width:36px;height:36px;color:var(--acento);margin-bottom:12px}
+#avisoIOS p {text-wrap:balance;margin-bottom:20px}
+.aviso-ios-acciones {flex-direction:column;gap:6px}
+.aviso-ios-acciones button {flex:none;width:100%}
+#entendidoIOS {background:var(--acento);color:var(--tinta)}
+#ocultarIOS {background:transparent;color:var(--secundario);font-size:13px;font-weight:650}

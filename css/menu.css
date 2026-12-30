@@ -1,0 +1,90 @@
+/* 02. Menús. viewport-fit=contain deja las áreas seguras al navegador. */
+#app {
+  height:100dvh;overflow:clip;
+  display:grid;grid-template:100% / 100%;place-items:center;container-type:size
+}
+.instalada #app {height:100%}
+.menu {
+  --margen:clamp(16px,5.4vmin,30px);--vertical:20px;
+  display:flex;flex-direction:column;width:min(100%,520px);height:100%;container-type:size;
+  padding:var(--vertical) var(--margen);
+  overflow-y:auto;overscroll-behavior:contain
+}
+.menu header,.menu footer {flex:none}
+#lobby {
+  position:relative;top:var(--inicio-visible,0px);isolation:isolate;align-self:start;max-height:var(--alto-visible,100%);
+  padding-top:max(var(--vertical),env(safe-area-inset-top));
+  padding-bottom:max(var(--vertical),calc(env(safe-area-inset-bottom) + 10px));
+  overflow-x:hidden;scroll-padding-block:12px;overflow-anchor:none
+}
+#lobby footer {margin-top:auto;display:grid;gap:clamp(10px,1.8dvh,16px)}
+#lobby h2 {font-size:clamp(21px,6cqw,27px);line-height:1.16;letter-spacing:-.05em}
+#btnEmpezar:disabled svg {display:none}
+.fondoMenu {position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:-1}
+.fondoMenu svg {
+  position:absolute;fill:#c5a5ff;opacity:.035;width:var(--tam);height:auto;aspect-ratio:1;
+  rotate:var(--giro);animation:flotar var(--tiempo) ease-in-out infinite alternate
+}
+.fondoMenu svg:nth-child(1) {--tam:28%;--giro:14deg;--tiempo:13s;left:-9%;top:10%}
+.fondoMenu svg:nth-child(2) {--tam:33%;--giro:19deg;--tiempo:17s;right:-8%;top:22%}
+.fondoMenu svg:nth-child(3) {--tam:35%;--giro:-18deg;--tiempo:21s;left:-12%;top:51%}
+.fondoMenu svg:nth-child(4) {--tam:20%;--giro:16deg;--tiempo:15s;right:9%;top:60%}
+.fondoMenu svg:nth-child(5) {--tam:21%;--giro:-22deg;--tiempo:19s;left:15%;bottom:8%}
+@keyframes flotar {to {translate:8px -16px;rotate:calc(var(--giro) + 10deg)}}
+#btnFlipp .beta {animation:brilloBeta 14s ease-in-out infinite}
+@keyframes brilloBeta {
+  0%,78%,100% {box-shadow:0 0 0 transparent}
+  89% {box-shadow:0 0 14px #b79bff45}
+}
+.participantes {position:relative}
+.marca,.mini {font-size:clamp(39px,11vmin,52px);font-weight:1000;font-style:italic;line-height:1;letter-spacing:-.085em}
+.marca svg {width:1.04em;transform:rotate(-8deg)}
+.marca b {color:var(--acento)}
+#btnFlipp {width:100%;padding:0;background:transparent;border-radius:12px}
+#btnFlipp .marca {margin-right:auto}
+#versionAcerca {font-size:12px;color:#c3b9da;font-weight:600;white-space:nowrap}
+#acerca {margin-top:14px;padding:0 12px;border:1px solid var(--borde);border-radius:14px;background:var(--superficie)}
+#acerca summary {cursor:pointer;padding:13px 0;font-weight:750;font-size:15px}
+#versionAcerca {float:right}
+#acerca h3:first-of-type {margin-top:0}
+#borrarDatos,#borrarHistorial {background:transparent;padding:0;min-height:48px;font-size:14px;font-weight:700}
+#borrarDatos,#borrarHistorial,#aceptarHistorial,#confirmarDatos,#errorBorrado {color:#ffafbb}
+#actualizacion button:disabled {opacity:.55}
+.participantes {flex:none;margin:0 0 clamp(16px,3dvh,30px)}
+.participantes>.fila {min-height:29px}
+h2 {font-size:clamp(24px,6.6vmin,30px);letter-spacing:-.045em;font-weight:800}
+.contador {background:#ffffff12;color:#c3bbdc;padding:5px 12px;border-radius:30px;font-size:14px;letter-spacing:0;font-weight:800}
+.valido {color:var(--acento);background:#d0fa541a}
+#formJugador {gap:10px;flex:1 0 min(100%,235px);--lado:clamp(48px,14cqw,60px);min-width:0}
+#nombreJugador,#nombrePausa {flex:1;min-width:0;height:var(--lado);padding:0 16px;border:1px solid #49425f;border-radius:16px;background:#242035;font-size:17px}
+#nombreJugador::placeholder {color:#ada6c5}
+#btnAnadir,.principal,#confirmarFinalizacion,#actualizar {background:var(--acento);color:var(--tinta);font-weight:850}
+#btnAnadir {width:var(--lado);height:var(--lado);border-radius:16px}
+#btnAnadir svg,.principal svg {width:26px;height:26px;stroke-width:2.6}
+#mensajeJugadores,#avisoCategorias {color:#b7afcd;font-size:13px;line-height:1.35;margin:8px 2px 0}
+#mensajeJugadores.error,#avisoCategorias {color:#ff9daf}
+#mensajeJugadores:empty {display:none}
+#listaPausa {display:flex;flex-wrap:wrap;align-content:flex-start;align-items:center;gap:8px;min-height:0;margin:14px -3px 0;padding:3px}
+.zonaJugadores {display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin-top:12px;min-height:clamp(48px,14cqw,60px)}
+#listaJugadores {display:contents;list-style:none}
+#listaJugadores .jugador {min-height:40px}
+#abrirJugador {padding:0 14px;min-height:40px;border-radius:22px;border:1px dashed #7e7596;background:#221e31;color:#dfd9f0;font-weight:650;font-size:15px}
+#listaJugadores:not(:empty) ~ #formJugador {--lado:46px;gap:7px}
+#listaJugadores:not(:empty) ~ #formJugador input {font-size:16px;padding-inline:12px}
+#btnAnadir:disabled,#anadirPausa:disabled {opacity:.45}
+.jugador {
+  max-width:100%;padding-left:14px;gap:0;border-radius:100px;
+  background:var(--panel);background:color-mix(in srgb,var(--color) 15%,var(--fondo));
+  color:var(--color);font-size:15px;font-weight:700;letter-spacing:-.015em
+}
+.jugador span {min-width:0;overflow-wrap:anywhere;padding-block:6px}
+.jugador button {flex:none;width:34px;height:36px;border-radius:50%;color:inherit;background:transparent;font-size:17px;font-weight:500;line-height:1;opacity:.72}
+.jugador button:is(:hover,:focus-visible,:active) {opacity:1}
+.jugador button:focus-visible {outline-color:var(--color);outline-offset:-4px}
+#btnPersonalizar,.principal {width:100%;border-radius:18px;letter-spacing:-.025em}
+#btnPersonalizar {min-height:62px;background:#272338;border:1px solid #504865;font-size:17px;font-weight:700;gap:12px;padding:11px 15px;text-align:left;justify-content:flex-start}
+#btnPersonalizar svg:first-child {color:#c3a9ff}
+#btnPersonalizar svg:last-child {margin-left:auto;color:var(--secundario)}
+#resumen {display:block;color:#bfb8d5;margin-top:4px;font-size:clamp(12px,3.55cqw,14px);line-height:1.3;font-weight:500;letter-spacing:-.012em}
+.principal {min-height:clamp(58px,8.5dvh,74px);font-size:clamp(20px,5.8vmin,25px);gap:14px;box-shadow:0 4px 0 #91b42b;margin-bottom:4px}
+.principal:disabled {background:#393449;color:#aca5bd;box-shadow:none}

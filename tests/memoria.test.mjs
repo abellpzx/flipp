@@ -1,13 +1,14 @@
+import {fuenteRegional} from "../scripts/datos.mjs";
+const fuente=await fuenteRegional();
 import test from "node:test";
 import assert from "node:assert/strict";
-import {readFileSync} from "node:fs";
-import "../js/mazo.js";
-import {crearMotor} from "../js/motor.js";
-import {historialLocal, CLAVE_HISTORIAL} from "../js/memoria.js";
-import {nivelesHumor,nivelesHot} from "../js/humor.js";
+import "../js/motor/mazo.js";
+import {crearMotor} from "../js/motor/motor.js";
+import {historialLocal, CLAVE_HISTORIAL} from "../js/almacenamiento/memoria.js";
+import {nivelesHumor,nivelesHot} from "../js/motor/humor.js";
 
-const datos = leerCartas(readFileSync(new URL("../data/cartas.jsonc",import.meta.url),"utf8"));
-const config = {jugadores:["Ana","Leo","Sara","Eva","Luis","Mario"],categorias:["mas_probable"],humor:"cancelable",hot:0};
+const datos = leerCartas(fuente);
+const config = {jugadores:["Ana","Leo","Sara","Eva","Luis","Mario"],categorias:["mas_probable"],humor:"sin_filtro",hot:0};
 const carta = (id,texto="Prueba")=>({id,texto,categorias:["mas_probable"],humor:1,hot:0});
 const abrir = d=>crearMotor(d,undefined,historialLocal);
 
@@ -75,9 +76,9 @@ test("las palabras se comparten entre listas, sin registrar nombres ni duplicar 
   assert.equal(historialLocal.leer().reloj,1);
 });
 
-test("una plantilla que alcanza cuatro niveles se consume una sola vez, incluso sin Hot",t=>{
+test("una plantilla que alcanza tres niveles se consume una sola vez, incluso sin Hot",t=>{
   dispositivo(t);
-  const d = {...datos,variables:{animal:{1:["a"],2:["b"],3:["c"],4:["d"]}},
+  const d = {...datos,variables:{animal:{1:["a"],2:["b"],3:["c","d"]}},
     cartas:[carta("multi","{animal}"),...Array.from({length:12},(_,i)=>carta("base"+i))]};
   const m = abrir(d);
   m.iniciar(config);
@@ -86,12 +87,12 @@ test("una plantilla que alcanza cuatro niveles se consume una sola vez, incluso 
   assert.equal(ids.size,d.cartas.length);
 });
 
-test("si se agota una lista de nivel cuatro, otra puede elevar la carta",t=>{
+test("si se agota una lista de nivel tres, otra puede elevar la carta",t=>{
   dispositivo(t);
-  const d = {...datos,variables:{animal:{1:["a"],4:["raro"]},lugar:{1:["b"],4:["nuevo"]}},
+  const d = {...datos,variables:{animal:{1:["a"],3:["raro"]},lugar:{1:["b"],3:["nuevo"]}},
     cartas:[carta("uno","{animal}"),carta("dos","{animal}|{lugar}")]};
   const m = crearMotor(d,()=> (_nivel,_libre,turno)=>({
-    carta:d.cartas[turno-1],humor:4,elevan:turno===1 ? ["{animal}"] : ["{animal}","{lugar}"]
+    carta:d.cartas[turno-1],humor:3,elevan:turno===1 ? ["{animal}"] : ["{animal}","{lugar}"]
   }),historialLocal);
   m.iniciar(config);
   assert.equal(m.siguienteCarta().texto,"raro");

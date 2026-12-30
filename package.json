@@ -1,0 +1,16 @@
+{
+  "name": "flipp",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "validar": "node scripts/validar.mjs",
+    "manifest": "node scripts/manifest.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "build": "node scripts/build.mjs",
+    "release": "node scripts/build.mjs --release"
+  }
+}

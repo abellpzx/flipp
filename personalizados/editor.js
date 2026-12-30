@@ -1,10 +1,10 @@
-import { crear, fondos, rutaSimbolo } from "../js/interfaz.js";
-import { nivelEnTurno, formatoCastigo } from "../js/castigos.js";
-import { normalizarPicante, nivelesHumor } from "../js/humor.js";
-import { crearDestacador } from "../js/destacados.js";
-import { crearReloj } from "../js/reloj.js";
+import { crear, fondos, rutaSimbolo } from "../js/comun/interfaz.js";
+import { nivelEnTurno, formatoCastigo } from "../js/motor/castigos.js";
+import { normalizarHumor, normalizarPicante, nivelesHumor } from "../js/motor/humor.js";
+import { crearDestacador } from "../js/partida/destacados.js";
+import { crearReloj } from "../js/partida/reloj.js";
 import { claveLocal } from "../js/entorno.js";
-import { maxJugadores } from "../js/jugadores.js";
+import { maxJugadores } from "../js/comun/jugadores.js";
 import { compilar, diccionario, frecuencias, nombreLista, nuevaCarta, oscuro, patron, tipo } from "./modelo.js";
 
 export function boton(texto,accion,clase="") {
@@ -258,7 +258,7 @@ function editarLista(m,ctx,lista,hecho) {
 // El mazo y sus cartas se confirman juntos. El borrador nunca entra en el sorteo.
 export async function abrirEditor(m,ctx) {
   const clave = claveLocal("borrador_"+(ctx.existe?m.id:"nuevo"));
-  for (const carta of m.cartas) carta.hot = normalizarPicante(carta.hot);
+  for (const carta of m.cartas) { carta.hot = normalizarPicante(carta.hot); carta.humor=normalizarHumor(carta.humor); }
   const inicial = JSON.stringify(m);
   let pendiente, borrador;
   try { borrador = JSON.parse(localStorage.getItem(clave)); } catch {}
@@ -266,8 +266,8 @@ export async function abrirEditor(m,ctx) {
     if (await confirmar("Hay un borrador de «"+(borrador.m.nombre||"Mi mazo")+"»","Continuar","Descartar")) {
       m=borrador.m;
       pendiente=borrador.carta;
-      for (const carta of m.cartas) carta.hot = normalizarPicante(carta.hot);
-      if (pendiente) pendiente.hot = normalizarPicante(pendiente.hot);
+      for (const carta of m.cartas) { carta.hot = normalizarPicante(carta.hot); carta.humor=normalizarHumor(carta.humor); }
+      if (pendiente) { pendiente.hot = normalizarPicante(pendiente.hot); pendiente.humor=normalizarHumor(pendiente.humor); }
     } else localStorage.removeItem(clave);
   }
   const p = modal(ctx.existe?"Editar mazo":"Nuevo mazo",true);
@@ -499,7 +499,7 @@ function previsualizar(m,c,ctx,p) {
         }
         case "Palabra": {
           const grupos=listas[k];
-          const opciones=[0,1,2,3,4].filter(h=>h<=cfg.humor).flatMap(h=>grupos[h]??[]);
+          const opciones=[0,1,2,3].filter(h=>h<=cfg.humor).flatMap(h=>grupos[h]??[]);
           if (!opciones.length) opciones.push(...Object.values(grupos).filter(Array.isArray).flat());
           return {tipo:"palabra",clave:k,total:opciones.length,valor:opciones[sorteo(k,opciones.length)]??s};
         }

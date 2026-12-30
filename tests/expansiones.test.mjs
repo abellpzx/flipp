@@ -1,11 +1,12 @@
+import {fuenteRegional} from "../scripts/datos.mjs";
+const fuente=await fuenteRegional();
 import test from "node:test";
 import assert from "node:assert/strict";
-import {readFileSync} from "node:fs";
-import "../js/mazo.js";
-import {migrarCategorias} from "../js/storage.js";
-import {evaluarArcade,agujaArcade} from "../js/juegos.js";
+import "../js/motor/mazo.js";
+import {migrarCategorias} from "../js/almacenamiento/storage.js";
+import {evaluarArcade,agujaArcade} from "../js/minijuegos/index.js";
 
-const datos=leerCartas(readFileSync(new URL("../data/cartas.jsonc",import.meta.url),"utf8"));
+const datos=leerCartas(fuente);
 
 test("cada modalidad se selecciona por separado sin duplicar la antigua Especial",()=>{
   assert.equal(datos.categorias.especial,undefined);

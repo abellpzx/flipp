@@ -1,0 +1,28 @@
+/* Carta maldita: el tablero se juega en horizontal, también con el móvil girado por CSS. */
+#zonaCarta:has(.mazoMaldito) {inset-inline:var(--espacio);scrollbar-gutter:auto}
+#carta:has(#minijuego .mazoMaldito) #textoCarta {font-size:max(16px,calc(clamp(17px,5.4dvmin,36px) * var(--escala)));margin-top:1dvmin}
+#minijuego:has(.mazoMaldito) {grid-template-columns:100%;margin-top:calc(4dvmin * var(--escala));gap:calc(3dvmin * var(--escala))}
+#minijuego .mazoMaldito {
+  display:grid;grid-template-columns:repeat(6,minmax(44px,1fr));gap:min(1.45dvmax,calc((100% - 264px) / 5));
+  width:min(100%,max(330px,196dvmin * var(--escala)));align-items:stretch
+}
+#minijuego .mazoMaldito button {
+  width:100%;min-width:0;aspect-ratio:5/7;padding:0;position:relative;
+  border:clamp(2px,.7dvmin,4px) solid #fff1c8;border-radius:10% / 7%;
+  color:#ffdd85;background-color:#033d32;
+  background-image:repeating-linear-gradient(45deg,#eac87522 0 1px,transparent 1px 9px),
+    repeating-linear-gradient(-45deg,#eac87522 0 1px,transparent 1px 9px);
+  box-shadow:0 3px 0 #b59850,0 5px 0 #002e24;
+  opacity:1;transition:none
+}
+.mazoMaldito svg {display:block;position:absolute;inset:0;width:100%;height:100%;fill:currentColor;pointer-events:none}
+.mazoMaldito text {font-size:38px;font-style:italic;font-weight:900;letter-spacing:-.08em}
+.mazoMaldito .filete,.mazoMaldito .sello {stroke:currentColor;stroke-width:1.75;fill:none}
+.mazoMaldito .sello {fill:#063529}
+#minijuego .mazoMaldito .segura {background:#fffaf0;color:#046048;border-color:#f6e5b7}
+#minijuego .mazoMaldito .maldita {background:#a60c2b;color:#fff4d6;border-color:#ffce6b}
+#minijuego .escena.mazoMaldito button:not(.maldita) {opacity:.5}
+#minijuego:has(.mazoMaldito) .ayuda {order:1}
+@media (max-height:350px),(max-width:350px) {
+  #minijuego .mazoMaldito {width:min(100%,max(320px,180dvmin * var(--escala)))}
+}

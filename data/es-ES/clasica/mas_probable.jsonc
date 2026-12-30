@@ -1,0 +1,18 @@
+{
+  "id": "mas_probable",
+  "nombre": "Más probable",
+  "variables": {
+
+  },
+  "cartas": [
+
+    // ══ CLÁSICAS ══
+
+    // ── 01 · MÁS PROBABLE [mas_probable] ──
+    {"id":"mas_probable_001","humor":1,"hot":0,"texto":"¿Quién es más probable que diga «ya llego» y siga en la ducha?","detalle":"Señalad a la de tres. Los más votados reciben {cantidad_castigo} {tipo_castigo} cada uno."},
+    {"id":"mas_probable_002","humor":1,"hot":0,"texto":"¿Quién es más probable que se haga colega del taxista y lo invite a la fiesta?","detalle":"Señalad a la de tres. Los más votados reciben {cantidad_castigo} {tipo_castigo} cada uno."},
+    {"id":"mas_probable_003","humor":1,"hot":0,"texto":"¿Quién es más probable que mande una captura al mismo chat del que la sacó?","detalle":"Señalad a la de tres. Los más votados reciben {cantidad_castigo} {tipo_castigo} cada uno."},
+    {"id":"mas_probable_004","humor":1,"hot":0,"texto":"¿Quién es más probable que se duerma en la discoteca al lado del altavoz?","detalle":"Señalad a la de tres. Los más votados reciben {cantidad_castigo} {tipo_castigo} cada uno."},
+    {"id":"mas_probable_005","humor":1,"hot":0,"texto":"¿Quién es más probable que organice el viaje en un Excel y se olvide el DNI?","detalle":"Señalad a la de tres. Los más votados reciben {cantidad_castigo} {tipo_castigo} cada uno."}
+  ]
+}

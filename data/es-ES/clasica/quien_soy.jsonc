@@ -1,0 +1,17 @@
+{
+  "id": "quien_soy",
+  "nombre": "¿Quién soy?",
+  "variables": {
+    "personaje_historico": {
+      "0": ["Napoleón Bonaparte","Julio César","Cleopatra","Cristóbal Colón","Albert Einstein","Leonardo da Vinci","Isabel la Católica","Isaac Newton","Marie Curie","Mahatma Gandhi","Charles Darwin","Alejandro Magno","Miguel de Cervantes","Pablo Picasso","Salvador Dalí","Winston Churchill","Martin Luther King","Juana de Arco"],
+      "3": ["Hitler","Franco"]
+    }
+  },
+  "cartas": [
+
+    // ¿Quién soy?
+    {"id":"quien_soy_001","humor":0,"hot":0,"texto":"{J1}, cierra los ojos mientras el grupo mira tu identidad. Luego pregunta hasta adivinar quién eres. Solo vale responder sí o no.","pista":"{personaje}"},
+    {"id":"quien_soy_002","humor":0,"hot":0,"texto":"{J1}, cierra los ojos mientras el grupo mira tu identidad. Luego pregunta hasta adivinar quién eres. Solo vale responder sí o no.","pista":"{famoso}"},
+    {"id":"quien_soy_003","humor":0,"hot":0,"texto":"{J1}, cierra los ojos mientras el grupo mira tu identidad. Luego pregunta hasta adivinar quién eres. Solo vale responder sí o no.","pista":"{personaje_historico}"}
+  ]
+}

@@ -1,8 +1,9 @@
+import {fuenteRegional} from "../scripts/datos.mjs";
+const fuente=await fuenteRegional();
 import test from "node:test";
 import assert from "node:assert/strict";
-import {readFileSync} from "node:fs";
-import "../js/mazo.js";
-import {nivelesHumor,prepararListas,opcionesHumor} from "../js/humor.js";
+import "../js/motor/mazo.js";
+import {nivelesHumor,prepararListas,opcionesHumor} from "../js/motor/humor.js";
 
 const basica = {nombre:"Básica",color:"#D0FA54"};
 const carta = {id:"basica_001",categorias:["basica"],texto:"{J1}, elige.",humor:1,hot:0};
@@ -72,7 +73,7 @@ test("los marcadores reservados, indexados y de jugadores se validan en todos lo
 
 test("el mazo publicado solo contiene listas reales y cada carta tiene un nivel viable",()=>{
   const variantes=[];
-  const datos=leerCartas(readFileSync(new URL("../data/cartas.jsonc",import.meta.url),"utf8"),
+  const datos=leerCartas(fuente,
     (carta,variables)=>variantes.push({carta,variables}));
   for (const id of ["color_ruleta","dado","cantidad_castigo","tipo_castigo","tipo_castigo_plural"]) {
     assert.ok(!(id in datos.variables),id);

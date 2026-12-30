@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {premios,mensajeFinal} from "../js/resumen.js";
-import {crearEstadisticas,registrarCarta,registrarResultado,registrarEleccion} from "../js/sesion.js";
+import {premios,mensajeFinal} from "../js/resultados/resumen.js";
+import {crearEstadisticas,registrarCarta,registrarResultado,registrarEleccion} from "../js/almacenamiento/sesion.js";
 
 function grupo(rondas=30) {
   const s=crearEstadisticas();
@@ -67,7 +67,7 @@ test("catálogo completo, mínimos y frases disponibles en todos los niveles",t=
     else if(id==="tension" || id==="rivales") caso.parejas={"0-1":{indices:[0,1],[id==="tension"?"romance":id]:3}};
     else caso.personas[0][id]=3;
     if(id==="derrotas") caso.personas[0].casino=4;
-    for(const nivel of ["basica","gamberra","sin_filtro","cancelable"]){
+    for(const nivel of ["basica","gamberra","sin_filtro"]){
       for(valor of [0,.999]) assert(premios(caso,nivel).find(x=>x.id===id)?.frase);
     }
   }

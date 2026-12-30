@@ -1,13 +1,14 @@
+import {fuenteRegional} from "../scripts/datos.mjs";
+const fuente=await fuenteRegional();
 // Ejecutar desde la raíz con node --test tests/humor.test.mjs
 import test from "node:test";
 import assert from "node:assert/strict";
-import {readFileSync} from "node:fs";
-import "../js/mazo.js";
-import {crearPreferencias} from "../js/storage.js";
-import {crearMotor} from "../js/motor.js";
-import {nivelHumor, nivelesHumor, nivelesHot, pesosCombinados} from "../js/humor.js";
+import "../js/motor/mazo.js";
+import {crearPreferencias} from "../js/almacenamiento/storage.js";
+import {crearMotor} from "../js/motor/motor.js";
+import {nivelHumor, nivelesHumor, nivelesHot, pesosCombinados} from "../js/motor/humor.js";
 
-const datos = leerCartas(readFileSync(new URL("../data/cartas.jsonc",import.meta.url),"utf8"));
+const datos = leerCartas(fuente);
 const categorias = Object.keys(datos.categorias);
 const jugadores = ["Ana","Pablo","Leo","Eva","Alba","Mario"];
 const porId = new Map(datos.cartas.map(c => [c.id,c]));
@@ -21,8 +22,9 @@ function semilla(t) {
 }
 
 test("Gamberra por defecto y continuidad de la antigua opción Humor negro",() => {
+  assert.equal(nivelHumor("cancelable").id,"sin_filtro");
   assert.equal(nivelHumor().id,"gamberra");
-  assert.equal(nivelHumor("negro").id,"cancelable");
+  assert.equal(nivelHumor("negro").id,"sin_filtro");
 });
 
 test("el Modo Picante conserva la preferencia anterior y guarda solo 0 o 1", t => {
@@ -76,7 +78,7 @@ test("las celdas ausentes conservan los marginales compatibles y proyectan los i
 test("las colas picantes conservan su celda al restaurar la partida",t => {
   semilla(t);
   const motor = crearMotor(datos);
-  const config = {jugadores,categorias:["yo_nunca"],humor:"cancelable",hot:1};
+  const config = {jugadores,categorias:["yo_nunca"],humor:"sin_filtro",hot:1};
   motor.iniciar(config);
   for (let i=0; i<80; i++) motor.siguienteCarta();
   const guardado = motor.exportar();
@@ -97,7 +99,7 @@ test("el Modo Picante no pondera las categorías ni las variantes disponibles",t
   ];
   const motor = crearMotor({...datos,cartas});
   for (const {id:hot} of nivelesHot) {
-    motor.iniciar({jugadores,categorias:["mas_probable","cultura_cine","traicion","casino","bomba"],humor:"cancelable",hot});
+    motor.iniciar({jugadores,categorias:["mas_probable","cultura_cine","traicion","casino","bomba"],humor:"sin_filtro",hot});
     const total = 12000, conteo = {};
     for (let i=0; i<total; i++) {
       const id = motor.siguienteCarta().id.replace(/_hot$/,"");
@@ -151,8 +153,8 @@ test("las listas dinámicas respetan el nivel, también en las pistas y los giro
   const carta = {id:"prueba",categorias:["mas_probable"],humor:1,hot:0,
     texto:"{objeto1}",pista:"{objeto2}",duracion:1,textoFin:"{objeto1}|{objeto2}|{lugar}"};
   const variables = {
-    objeto:{1:["1A","1B"],2:["2C"],3:["3D"],4:["4E"]},
-    lugar:{1:["1F"],4:["4G"]}
+    objeto:{1:["1A","1B"],2:["2C"],3:["3D","3E"]},
+    lugar:{1:["1F"],3:["3G"]}
   };
   const motor = crearMotor({...datos,variables,cartas:[carta]});
   for (const [i,h] of nivelesHumor.entries()) {
@@ -175,11 +177,11 @@ test("las listas dinámicas respetan el nivel, también en las pistas y los giro
 
 test("las cartas neutras conservan su proporción y el resto sigue los pesos de humor",t => {
   semilla(t);
-  const cartas = [0,1,2,3,4].flatMap(humor => [1,2,3].map(n => ({
+  const cartas = [0,1,2,3].flatMap(humor => [1,2,3].map(n => ({
     id:humor+"_"+n,categorias:["mas_probable"],humor,hot:0,texto:"Prueba"
   })));
   const motor = crearMotor({...datos,cartas});
-  for (const [i,pesos] of [[100],[30,70],[10,30,60],[10,20,30,40]].entries()) {
+  for (const [i,pesos] of [[100],[30,70],[10,20,70]].entries()) {
     motor.iniciar({jugadores,categorias:["mas_probable"],humor:nivelesHumor[i].id});
     const total = 10000, conteo = [0,0,0,0,0];
     let anterior;

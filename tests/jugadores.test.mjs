@@ -1,8 +1,38 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { limpiarNombre } from "../js/jugadores.js";
-import { crearPreferencias } from "../js/storage.js";
-import { crearMotor } from "../js/motor.js";
+import { limpiarNombre } from "../js/comun/jugadores.js";
+import { crearPreferencias } from "../js/almacenamiento/storage.js";
+import { crearMotor } from "../js/motor/motor.js";
+import { ajustarVentanaJugadores, mostrarEnMenu } from "../js/menu/menu.js";
+
+test("el menú sigue el viewport visual de iOS, incluido el desplazamiento del documento",()=>{
+  const propiedades=new Map();
+  const lobby={
+    parentElement:{getBoundingClientRect:()=>({top:-20})},
+    style:{setProperty:(k,v)=>propiedades.set(k,v),removeProperty:k=>propiedades.delete(k)}
+  };
+  ajustarVentanaJugadores(lobby,{height:390,offsetTop:84,scale:1});
+  assert.equal(propiedades.get("--alto-visible"),"390px");
+  assert.equal(propiedades.get("--inicio-visible"),"104px");
+  ajustarVentanaJugadores(lobby,{height:810,offsetTop:0,scale:1.5});
+  assert.equal(propiedades.size,0);
+  ajustarVentanaJugadores(lobby,{height:390,offsetTop:84,scale:1});
+  ajustarVentanaJugadores(lobby);
+  assert.equal(propiedades.size,0);
+});
+
+test("al añadir nombres se desplaza solo el menú lo necesario para mantener visible el formulario",()=>{
+  const lobby={scrollTop:100,getBoundingClientRect:()=>({top:84,bottom:474})};
+  const control=(top,bottom)=>({getBoundingClientRect:()=>({top,bottom})});
+  mostrarEnMenu(lobby,control(420,466));
+  assert.equal(lobby.scrollTop,104);
+  mostrarEnMenu(lobby,control(180,226));
+  assert.equal(lobby.scrollTop,104);
+  mostrarEnMenu(lobby,control(70,116));
+  assert.equal(lobby.scrollTop,78);
+  mostrarEnMenu(lobby,control(400,446),control(454,484));
+  assert.equal(lobby.scrollTop,100);
+});
 
 test("solo se pone en mayúscula la inicial y se limita el nombre a 16 caracteres",()=>{
   assert.equal(limpiarNombre("  álex   de la Vega "), "Álex de la Vega");

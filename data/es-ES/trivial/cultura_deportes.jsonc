@@ -1,0 +1,41 @@
+{
+  "id": "cultura_deportes",
+  "nombre": "Deportes",
+  "variables": {
+
+  },
+  "cartas": [
+
+    // ── 14 · DEPORTES [cultura_deportes] ──
+    // En círculo
+    {"id":"cultura_deportes_001","humor":0,"hot":0,"texto":"Deportes con pelota. En círculo desde {J1}. Si fallas, repites o tardas más de 3 s, recibes {cantidad_castigo} {tipo_castigo}."},
+    {"id":"cultura_deportes_002","humor":0,"hot":0,"texto":"Clubes españoles de fútbol. En círculo desde {J1}. Si fallas, repites o tardas más de 3 s, recibes {cantidad_castigo} {tipo_castigo}."},
+    {"id":"cultura_deportes_003","humor":0,"hot":0,"texto":"Deportistas españoles sin futbolistas. En círculo desde {J1}. Si fallas, repites o tardas más de 3 s, recibes {cantidad_castigo} {tipo_castigo}."},
+    {"id":"cultura_deportes_004","humor":0,"hot":0,"texto":"Deportes de invierno. En círculo desde {J1}. Si fallas, repites o tardas más de 3 s, recibes {cantidad_castigo} {tipo_castigo}."},
+    {"id":"cultura_deportes_005","humor":0,"hot":0,"texto":"Deportes acuáticos. En círculo desde {J1}. Si fallas, repites o tardas más de 3 s, recibes {cantidad_castigo} {tipo_castigo}."},
+    {"id":"cultura_deportes_006","humor":0,"hot":0,"texto":"Equipos de fútbol extranjeros. En círculo desde {J1}. Si fallas, repites o tardas más de 3 s, recibes {cantidad_castigo} {tipo_castigo}."},
+    {"id":"cultura_deportes_007","humor":0,"hot":0,"texto":"Deportes de combate. En círculo desde {J1}. Si fallas, repites o tardas más de 3 s, recibes {cantidad_castigo} {tipo_castigo}."},
+    {"id":"cultura_deportes_008","humor":0,"hot":0,"texto":"Países que hayan jugado un Mundial de fútbol masculino. En círculo desde {J1}. Si fallas, repites o tardas más de 3 s, recibes {cantidad_castigo} {tipo_castigo}."},
+    {"id":"cultura_deportes_009","humor":1,"hot":0,"texto":"Deportes en los que acabarías en urgencias sin casco. En círculo desde {J1}. Si fallas, repites o tardas más de 3 s, recibes {cantidad_castigo} {tipo_castigo}."},
+    {"id":"cultura_deportes_010","humor":0,"hot":0,"texto":"Tenistas. En círculo desde {J1}. Si fallas, repites o tardas más de 3 s, recibes {cantidad_castigo} {tipo_castigo}."},
+    {"id":"cultura_deportes_011","humor":0,"hot":0,"texto":"Pilotos de Fórmula 1 de cualquier época. En círculo desde {J1}. Si fallas, repites o tardas más de 3 s, recibes {cantidad_castigo} {tipo_castigo}."},
+    {"id":"cultura_deportes_012","humor":0,"hot":0,"texto":"Deportes en los que el árbitro lleva silbato. En círculo desde {J1}. Si fallas, repites o tardas más de 3 s, recibes {cantidad_castigo} {tipo_castigo}."},
+    {"id":"cultura_deportes_013","humor":0,"hot":0,"texto":"Porteros de fútbol. En círculo desde {J1}. Si fallas, repites o tardas más de 3 s, recibes {cantidad_castigo} {tipo_castigo}."},
+    {"id":"cultura_deportes_014","humor":0,"hot":0,"texto":"Deportes olímpicos. En círculo desde {J1}. Si fallas, repites o tardas más de 3 s, recibes {cantidad_castigo} {tipo_castigo}."},
+    {"id":"cultura_deportes_015","humor":0,"hot":0,"texto":"Deportes que se practican sobre ruedas. En círculo desde {J1}. Si fallas, repites o tardas más de 3 s, recibes {cantidad_castigo} {tipo_castigo}."},
+
+    // Trivial
+    {"id":"cultura_deportes_016","humor":0,"hot":0,"texto":"{J1}, ¿cuántos puntos vale un ensayo en rugby sin contar la transformación? Tienes {timer:5}.","duracion":1,"etiquetaFin":"RESPUESTA","textoFin":"Cinco.\n{J1}, si no acertaste a tiempo, recibes {cantidad_castigo} {tipo_castigo}."},
+    {"id":"cultura_deportes_017","humor":0,"hot":0,"texto":"{J1}, ¿qué país perdió contra España la final del Mundial de fútbol de 2010? Tienes {timer:5}.","duracion":1,"etiquetaFin":"RESPUESTA","textoFin":"Países Bajos (vale Holanda).\n{J1}, si no acertaste a tiempo, recibes {cantidad_castigo} {tipo_castigo}."},
+    {"id":"cultura_deportes_018","humor":0,"hot":0,"texto":"{J1}, ¿qué tenista español ganó 14 veces Roland Garros en individuales? Tienes {timer:5}.","duracion":1,"etiquetaFin":"RESPUESTA","textoFin":"Rafa Nadal.\n{J1}, si no acertaste a tiempo, recibes {cantidad_castigo} {tipo_castigo}."},
+    {"id":"cultura_deportes_019","humor":0,"hot":0,"texto":"{J1}, ¿de qué color es el maillot del líder del Giro de Italia? Tienes {timer:5}.","duracion":1,"etiquetaFin":"RESPUESTA","textoFin":"Rosa.\n{J1}, si no acertaste a tiempo, recibes {cantidad_castigo} {tipo_castigo}."},
+    {"id":"cultura_deportes_020","humor":0,"hot":0,"texto":"{J1}, ¿cuántos jugadores de un equipo de balonmano hay en pista contando al portero? Tienes {timer:5}.","duracion":1,"etiquetaFin":"RESPUESTA","textoFin":"Siete.\n{J1}, si no acertaste a tiempo, recibes {cantidad_castigo} {tipo_castigo}."},
+
+    // Pruebas y contrarreloj
+    {"id":"cultura_deportes_021","humor":0,"hot":0,"texto":"{J1}, explica 2 reglas de {deporte} en {timer:15}. Si te inventas una, recibes {cantidad_castigo} {tipo_castigo}."},
+    {"id":"cultura_deportes_022","humor":1,"hot":0,"texto":"{J1} contra {J2}. Alternad excusas de futbolista para fallar un penalti. Quien repita o tarde más de 3 s recibe {cantidad_castigo} {tipo_castigo}."},
+    {"id":"cultura_deportes_023","humor":1,"hot":0,"texto":"{J1}, imita a {animal} practicando un deporte. Si nadie adivina el deporte en {timer:15}, recibes {cantidad_castigo} {tipo_castigo}."},
+    {"id":"cultura_deportes_024","humor":0,"hot":0,"texto":"{J1}, describe a la persona de la pista. No digas su nombre, deporte ni país. Si nadie acierta en {timer:15}, recibes {cantidad_castigo} {tipo_castigo}.","pista":"{deportista}"},
+    {"id":"cultura_deportes_025","humor":0,"hot":0,"texto":"Futbolistas de cualquier época. ¿Cuántos en {timer:15}?\nJuega quien prometa más. Si llega sin fallar ni repetir, reparte {cantidad_castigo} {tipo_castigo}. Si no, recibe {cantidad_castigo} {tipo_castigo}."}
+  ]
+}

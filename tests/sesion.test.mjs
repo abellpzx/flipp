@@ -1,15 +1,16 @@
+import {fuenteRegional} from "../scripts/datos.mjs";
+const fuente=await fuenteRegional();
 import test from "node:test";
 import assert from "node:assert/strict";
-import {readFileSync} from "node:fs";
-import "../js/mazo.js";
-import {crearMotor} from "../js/motor.js";
+import "../js/motor/mazo.js";
+import {crearMotor} from "../js/motor/motor.js";
 import {crearEscenario} from "./escenarios.mjs";
-import {premios} from "../js/resumen.js";
+import {premios} from "../js/resultados/resumen.js";
 import {memoriaCaos,crearEstadisticas,registrarCarta,registrarEleccion,registrarResultado,registrarSalto,crearBloqueo,
-  leerSesion,guardarSesion,borrarSesion} from "../js/sesion.js";
+  leerSesion,guardarSesion,borrarSesion} from "../js/almacenamiento/sesion.js";
 
-const datos=leerCartas(readFileSync(new URL("../data/cartas.jsonc",import.meta.url),"utf8"));
-const config={jugadores:["Ana","Leo","Cris","Sara"],categorias:["mas_probable"],humor:"cancelable",hot:1};
+const datos=leerCartas(fuente);
+const config={jugadores:["Ana","Leo","Cris","Sara"],categorias:["mas_probable"],humor:"sin_filtro",hot:1};
 const copia=x=>JSON.parse(JSON.stringify(x));
 const buscar=id=>datos.cartas.find(c=>c.id===id);
 function partida(...ids) {

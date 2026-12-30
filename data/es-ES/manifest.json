@@ -1,0 +1,213 @@
+{
+  "region": "es-ES",
+  "variables": "aef043de512c18fada24b28dbd2f95bdd964d30f127933f323a50a0ad2462360",
+  "mazos": {
+    "mas_probable": {
+      "nombre": "Más probable",
+      "archivo": "clasica/mas_probable.jsonc",
+      "revision": 1,
+      "sha256": "b4fa2a10558c8f7348fa08633379714fc8bebe3b776ea60c62d9bbaa186c55b6",
+      "cartas": 5,
+      "humorAcido": false,
+      "picante": false
+    },
+    "accion": {
+      "nombre": "Acción",
+      "archivo": "retos/accion.jsonc",
+      "revision": 1,
+      "sha256": "e4a086c606849184656aa476f7c6eb2ba7604ff93ea5d1e29c6322e62c0494cf",
+      "cartas": 70,
+      "humorAcido": true,
+      "picante": true
+    },
+    "mimica": {
+      "nombre": "Mímica",
+      "archivo": "juegos/mimica.jsonc",
+      "revision": 1,
+      "sha256": "d14ea15a9bb267088fec210a337a2bf219510e59042737066e90585886108139",
+      "cartas": 26,
+      "humorAcido": true,
+      "picante": false
+    },
+    "tabu": {
+      "nombre": "Tabú",
+      "archivo": "juegos/tabu.jsonc",
+      "revision": 1,
+      "sha256": "736ba81fd31422ad518c4d46e4ec20e8e29820f204effeebe8f1a82b59fc04f3",
+      "cartas": 104,
+      "humorAcido": true,
+      "picante": true
+    },
+    "lectura_labios": {
+      "nombre": "Lectura de labios",
+      "archivo": "juegos/lectura_labios.jsonc",
+      "revision": 1,
+      "sha256": "68b8a8086a8fed3e3df61b79bec282cc9a7e011626348a7dece74d80d8b9f56d",
+      "cartas": 3,
+      "humorAcido": true,
+      "picante": false
+    },
+    "quien_soy": {
+      "nombre": "¿Quién soy?",
+      "archivo": "clasica/quien_soy.jsonc",
+      "revision": 1,
+      "sha256": "fbe48993158f740dcb941169efbdf85b47feca5e8cfb9594abd50437954c6214",
+      "cartas": 3,
+      "humorAcido": true,
+      "picante": false
+    },
+    "redes": {
+      "nombre": "Redes sociales",
+      "archivo": "retos/redes.jsonc",
+      "revision": 1,
+      "sha256": "0b8e79b078ab46abd122cc33c475d5459107fb02bef668d4a35d62271d8f1407",
+      "cartas": 258,
+      "humorAcido": true,
+      "picante": true
+    },
+    "dilema": {
+      "nombre": "Dilemas",
+      "archivo": "clasica/dilema.jsonc",
+      "revision": 1,
+      "sha256": "ed58fc820ffbb0414bc2f99243a640aff097fcb0fc835278c4c6bc2ec13a0108",
+      "cartas": 20,
+      "humorAcido": false,
+      "picante": false
+    },
+    "yo_nunca": {
+      "nombre": "Yo nunca",
+      "archivo": "clasica/yo_nunca.jsonc",
+      "revision": 1,
+      "sha256": "3533f0bcc661545754753c3d0b83fa1cf18a28e5d2ac98efdbde8d4f5bf9188c",
+      "cartas": 266,
+      "humorAcido": true,
+      "picante": true
+    },
+    "duelo": {
+      "nombre": "Duelos",
+      "archivo": "juegos/duelo.jsonc",
+      "revision": 1,
+      "sha256": "b6a4eda7966e4ced27669d0e2d301319f5aa8b1b2a0d8c902d89c63430c8639c",
+      "cartas": 32,
+      "humorAcido": true,
+      "picante": true
+    },
+    "virus": {
+      "nombre": "Virus",
+      "archivo": "efectos/virus.jsonc",
+      "revision": 1,
+      "sha256": "f96f50e121eafc63e1224754290833c988d8c479ab161e4113b4a8fe55e055c5",
+      "cartas": 76,
+      "humorAcido": true,
+      "picante": true
+    },
+    "regla_global": {
+      "nombre": "Regla global",
+      "archivo": "efectos/regla_global.jsonc",
+      "revision": 1,
+      "sha256": "70e4c310923037dafd5519bcc47f57d0bbca93e22bc1b2740efa845e98690519",
+      "cartas": 38,
+      "humorAcido": false,
+      "picante": false
+    },
+    "cultura_general": {
+      "nombre": "Cultura general",
+      "archivo": "trivial/cultura_general.jsonc",
+      "revision": 1,
+      "sha256": "882b71dd8758caa78e7ccd17ad8ec1b9ef396687401b9588db9957617f2dbf6d",
+      "cartas": 25,
+      "humorAcido": false,
+      "picante": false
+    },
+    "cultura_musica": {
+      "nombre": "Música",
+      "archivo": "trivial/cultura_musica.jsonc",
+      "revision": 1,
+      "sha256": "58be6c6d0bffb8e6dff1cd068894dbfd4a202b7152d86784c4b840debc0f0c2f",
+      "cartas": 25,
+      "humorAcido": false,
+      "picante": false
+    },
+    "cultura_cine": {
+      "nombre": "Cine y series",
+      "archivo": "trivial/cultura_cine.jsonc",
+      "revision": 1,
+      "sha256": "4c4f9624671b6ce942a756c413355bfc363209ca203dea41ee515f903477b226",
+      "cartas": 25,
+      "humorAcido": true,
+      "picante": false
+    },
+    "cultura_deportes": {
+      "nombre": "Deportes",
+      "archivo": "trivial/cultura_deportes.jsonc",
+      "revision": 1,
+      "sha256": "132cb96caadaabc9bb80d77b572ea2d5206cbb403a1209402f3cb0a55d1ff4dd",
+      "cartas": 25,
+      "humorAcido": true,
+      "picante": false
+    },
+    "caos": {
+      "nombre": "Caos",
+      "archivo": "retos/caos.jsonc",
+      "revision": 1,
+      "sha256": "4f43d5ef89096f1be5195fc6922164cbb26d9b12b1bb7bdeaf075b3acde252e5",
+      "cartas": 37,
+      "humorAcido": true,
+      "picante": false
+    },
+    "roast": {
+      "nombre": "Roast",
+      "archivo": "retos/roast.jsonc",
+      "revision": 1,
+      "sha256": "995af70c6e2882cb7d256265c4ae1e92ea8ba1230f6ada03aedd9c703e08ea64",
+      "cartas": 50,
+      "humorAcido": true,
+      "picante": true
+    },
+    "bomba": {
+      "nombre": "Bomba",
+      "archivo": "especial/bomba.jsonc",
+      "revision": 1,
+      "sha256": "038618bf01604faedc925e6ed53904b7e7412494a4c3018bddc91da69d810124",
+      "cartas": 40,
+      "humorAcido": true,
+      "picante": true
+    },
+    "casino": {
+      "nombre": "Casino",
+      "archivo": "packs/casino.jsonc",
+      "revision": 1,
+      "sha256": "c7899352852e32cb041353729fdcbe520c8d42db24062e73133c5c786c70f0ee",
+      "cartas": 6,
+      "humorAcido": false,
+      "picante": false
+    },
+    "traicion": {
+      "nombre": "Traición",
+      "archivo": "packs/traicion.jsonc",
+      "revision": 1,
+      "sha256": "75d5439d2bba3768992b0da82956f95e919903222a0b41d35958ff18f49eb97b",
+      "cartas": 16,
+      "humorAcido": true,
+      "picante": false
+    },
+    "arcade": {
+      "nombre": "Arcade",
+      "archivo": "packs/arcade.jsonc",
+      "revision": 1,
+      "sha256": "d8321df82b0a140cfe49fe1db8e07abdfde3ea61e8065bb6d3cb5c11f7ec1738",
+      "cartas": 3,
+      "humorAcido": false,
+      "picante": false
+    },
+    "castigo_maximo": {
+      "nombre": "Hardcore",
+      "archivo": "especial/castigo_maximo.jsonc",
+      "revision": 1,
+      "sha256": "cb38e2e454c0a06d6b0f61d4753aa435671e7e4c3fbb97ae7880d6b99e27fe21",
+      "cartas": 9,
+      "humorAcido": false,
+      "picante": false
+    }
+  }
+}

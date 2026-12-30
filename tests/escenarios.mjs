@@ -1,4 +1,4 @@
-import {crearMotor} from "../js/motor.js";
+import {crearMotor} from "../js/motor/motor.js";
 
 // Las cartas programadas pertenecen al escenario, nunca al mazo de la aplicación.
 // En las rondas libres se usa el reparto real, con los mismos efectos activos.

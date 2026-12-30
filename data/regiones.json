@@ -1,0 +1,9 @@
+{
+  "predeterminada": "es-ES",
+  "regiones": {
+    "es-ES": {
+      "nombre": "España",
+      "idioma": "es"
+    }
+  }
+}

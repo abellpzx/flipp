@@ -1,4 +1,4 @@
-import { $, crear } from "../js/interfaz.js";
+import { $, crear } from "../js/comun/interfaz.js";
 import { claveLocal } from "../js/entorno.js";
 import { catalogo, nuevoMazo } from "./modelo.js";
 import { abrirEditor, boton, confirmar, modal, ponerSimbolo, simbolo } from "./editor.js";

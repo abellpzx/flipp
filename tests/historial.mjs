@@ -1,13 +1,15 @@
+import {fuenteRegional} from "../scripts/datos.mjs";
+const fuente=await fuenteRegional();
 // Prueba local en PowerShell desde la raíz. El título debe ser OK.
 // $dir = node tests/historial.mjs
 // & 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe' --headless --disable-gpu "--user-data-dir=$dir/profile" --dump-dom --virtual-time-budget=25000 --mute-audio "$dir/test.html" | Select-Object -First 1
 import {readdirSync,writeFileSync,readFileSync,mkdtempSync} from "node:fs";
 import {tmpdir} from "node:os";
-import {join} from "node:path";
+import {join,posix} from "node:path";
 
 async function prueba(){
-  const {iniciarInterfaz}=await import("partida.js");
-  await import("mazo.js");
+  const {iniciarInterfaz}=await import("flipp/js/partida/partida.js");
+  await import("flipp/js/motor/mazo.js");
   const data=leerCartas(window.mazo);
   const $=id=>document.getElementById(id);
   const check=(v,msg)=>{if(!v) throw Error(msg)};
@@ -231,22 +233,44 @@ async function prueba(){
   check($("alternativasDilema").hidden,"salir de Dilemas");
   await mover(back,12);
   check(!$("alternativasDilema").hidden && opciones()[1].textContent==="Kebab","historial de Dilemas");
+
+  // Reconstruir las decisiones ya guardadas sin volver a sortear ni puntuar.
+  const {montarJuego}=await import("flipp/js/minijuegos/index.js");
+  const recorridos={
+    reflejos:[0,0],precision:[0,0],cronometro:[0,0],bomba:[0],mision:[0],
+    ruleta:[0],moneda:[0],dados:[0],dadoGrupo:[0],naipes:[1],maldita:[0],
+    egoista:[0,0,0],confianza:[0,0,0],sacrificio:[0],traidor:[0,0,0,0,0]
+  };
+  for (const [juego,pasos] of Object.entries(recorridos)) {
+    const datos={juego,texto:"Prueba",protagonistas:["Ana","Leo"],fragmentos:[{tipo:"jugador",valor:"Ana"}],
+      tipo_castigo:"castigo",limiteBote:5,penalizacion:"2",pacto:"1",doble:"4",solidario:"1",costeLealtad:"1"};
+    const estado={pasos,azar:[0,1],resuelto:true,fin:1000,inicioBomba:0,inicioArcade:0,marca:500};
+    const fallo=()=>{throw Error("Resultado duplicado "+juego);};
+    const controlador=montarJuego(datos,estado,()=>{},()=>{},(el,t)=>el.textContent=t,()=>500,()=>{},fallo);
+    check(!controlador.activo,"Reanudación de "+juego);
+    controlador.pausar(true);
+    controlador.pausar(false);
+    controlador.cerrar();
+    check($("minijuego").hidden,"Cierre de "+juego);
+  }
 }
 
 
 // Empaquetar en memoria para probar sin servidor ni dependencias externas.
 const imports={};
-for(const name of readdirSync("js")){
-  // Los módulos data: necesitan la ruta original para resolver los iconos relativos.
-  const source=readFileSync("js/"+name,"utf8").replace(/(from |import )"\.\//g,'$1"')
-    .replaceAll("import.meta.url",JSON.stringify(new URL("../js/"+name,import.meta.url).href));
-  imports[name]="data:text/javascript;base64,"+Buffer.from(source).toString("base64");
+for(const dir of ["js","locales"]) for(const ruta of readdirSync(dir,{recursive:true})){
+  if (!ruta.endsWith(".js")) continue;
+  const name=dir+"/"+ruta.replaceAll("\\","/");
+  const source=readFileSync(name,"utf8")
+    .replace(/(from |import )"([.]+\/[^"]+)"/g,(_,prefijo,rel)=>prefijo+'"flipp/'+posix.join(posix.dirname(name),rel)+'"')
+    .replaceAll("import.meta.url",JSON.stringify(new URL("../"+name,import.meta.url).href));
+  imports["flipp/"+name]="data:text/javascript;base64,"+Buffer.from(source).toString("base64");
 }
 const html=readFileSync("index.html","utf8").replace(/<link[^>]*>/g,"")
-  .replace("</head>",`<style>${readFileSync("css/styles.css","utf8").replace('@import url("./modos.css");',readFileSync("css/modos.css","utf8"))}</style></head>`)
+  .replace("</head>",`<style>${readFileSync("css/styles.css","utf8").replace(/@import url\("\.\/([^"]+)"\);/g,(_,p)=>readFileSync("css/"+p,"utf8"))}</style></head>`)
   .replace('<script type="module" src="./js/app.js"></script>',
     `<script type="importmap">${JSON.stringify({imports})}</script>
-    <script>window.mazo=${JSON.stringify(readFileSync("data/cartas.jsonc","utf8"))};
+    <script>window.mazo=${JSON.stringify(fuente)};
     (${prueba})().then(()=>"OK",e=>e.message+" "+e.stack.slice(0,150)).then(r=>parent.document.title=r)</script>`);
 const dir=mkdtempSync(join(tmpdir(),"flipp-test-"));
 

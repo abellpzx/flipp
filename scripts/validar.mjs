@@ -1,7 +1,8 @@
+import {fuenteRegional,leer} from "./datos.mjs";
 // node scripts/validar.mjs [ruta al mazo]
 import {readFileSync} from "node:fs";
-import "../js/mazo.js";
-import {nivelesHumor, nivelesHot, prepararListas, opcionesHumor} from "../js/humor.js";
+import "../js/motor/mazo.js";
+import {nivelesHumor, nivelesHot, prepararListas, opcionesHumor} from "../js/motor/humor.js";
 
 function distribucion(cartas,valor) {
   const totales = new Map();
@@ -37,7 +38,11 @@ function informar(fuente) {
 }
 
 try {
-  informar(readFileSync(process.argv[2] ?? new URL("../data/cartas.jsonc",import.meta.url),"utf8"));
+  if (process.argv[2]) informar(readFileSync(process.argv[2],"utf8"));
+  else for (const region of Object.keys(leer("regiones.json").regiones)) {
+    console.log(region);
+    informar(await fuenteRegional(region));
+  }
 } catch (error) {
   console.error("Error en el mazo — "+error.message);
   process.exitCode = 1;

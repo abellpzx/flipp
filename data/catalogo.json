@@ -1,0 +1,248 @@
+{
+  "mas_probable": {
+    "orden": 0,
+    "grupo": "clasica",
+    "color": "#FFE14E",
+    "posicion": 1,
+    "iconos": [
+      "senalar",
+      "diana"
+    ]
+  },
+  "accion": {
+    "orden": 4,
+    "grupo": "retos",
+    "color": "#FF996E",
+    "posicion": 1,
+    "iconos": [
+      "rayo",
+      "explosion"
+    ]
+  },
+  "mimica": {
+    "orden": 5,
+    "grupo": "juegos",
+    "color": "#FFCB69",
+    "posicion": 1,
+    "iconos": [
+      "mascara",
+      "mano"
+    ]
+  },
+  "tabu": {
+    "orden": 6,
+    "grupo": "juegos",
+    "color": "#63E5CB",
+    "posicion": 2,
+    "iconos": [
+      "cremallera",
+      "prohibido"
+    ]
+  },
+  "lectura_labios": {
+    "orden": 7,
+    "grupo": "juegos",
+    "color": "#FF86AD",
+    "posicion": 3,
+    "iconos": [
+      "labios",
+      "sinSonido"
+    ]
+  },
+  "quien_soy": {
+    "orden": 8,
+    "grupo": "clasica",
+    "color": "#91AEFF",
+    "posicion": 4,
+    "iconos": [
+      "incognita",
+      "identidad"
+    ]
+  },
+  "redes": {
+    "orden": 3,
+    "grupo": "retos",
+    "peso": 0.75,
+    "color": "#74D6FF",
+    "posicion": 3,
+    "iconos": [
+      "corazon",
+      "mensaje"
+    ]
+  },
+  "dilema": {
+    "orden": 2,
+    "grupo": "clasica",
+    "color": "#BEA4FF",
+    "posicion": 3,
+    "iconos": [
+      "favor",
+      "contra"
+    ]
+  },
+  "yo_nunca": {
+    "orden": 1,
+    "grupo": "clasica",
+    "color": "#FF94CA",
+    "posicion": 2,
+    "iconos": [
+      "silencio",
+      "ojos"
+    ]
+  },
+  "duelo": {
+    "orden": 9,
+    "grupo": "juegos",
+    "color": "#FF817B",
+    "posicion": 4,
+    "iconos": [
+      "espadas",
+      "guante"
+    ]
+  },
+  "virus": {
+    "orden": 10,
+    "grupo": "efectos",
+    "perfilCastigo": "bajo",
+    "color": "#83F59B",
+    "posicion": 1,
+    "iconos": [
+      "virus",
+      "biologico"
+    ]
+  },
+  "regla_global": {
+    "orden": 11,
+    "grupo": "efectos",
+    "perfilCastigo": "bajo",
+    "color": "#E2B3FF",
+    "posicion": 2,
+    "iconos": [
+      "balanza",
+      "mazo"
+    ]
+  },
+  "cultura_general": {
+    "orden": 12,
+    "grupo": "trivial",
+    "peso": 0.5,
+    "color": "#87C7FF",
+    "posicion": 1,
+    "iconos": [
+      "cerebro",
+      "pregunta"
+    ]
+  },
+  "cultura_musica": {
+    "orden": 13,
+    "grupo": "trivial",
+    "peso": 0.5,
+    "color": "#F9A9F0",
+    "posicion": 2,
+    "iconos": [
+      "notas",
+      "auriculares"
+    ]
+  },
+  "cultura_cine": {
+    "orden": 14,
+    "grupo": "trivial",
+    "peso": 0.5,
+    "color": "#FADF83",
+    "posicion": 3,
+    "iconos": [
+      "claqueta",
+      "palomitas"
+    ]
+  },
+  "cultura_deportes": {
+    "orden": 15,
+    "grupo": "trivial",
+    "peso": 0.5,
+    "color": "#7DE8BD",
+    "posicion": 4,
+    "iconos": [
+      "balon",
+      "trofeo"
+    ]
+  },
+  "caos": {
+    "orden": 16,
+    "grupo": "retos",
+    "color": "#FFAF60",
+    "posicion": 2,
+    "iconos": [
+      "espiral",
+      "bomba"
+    ]
+  },
+  "roast": {
+    "orden": 17,
+    "grupo": "retos",
+    "color": "#FF5266",
+    "posicion": 4,
+    "iconos": [
+      "diablo",
+      "microfono"
+    ]
+  },
+  "bomba": {
+    "orden": 20,
+    "grupo": "especial",
+    "color": "#E95A16",
+    "colorMenu": "#FF9B53",
+    "peso": 0.3333333333333333,
+    "posicion": 1,
+    "iconos": [
+      "bomba",
+      "explosion"
+    ]
+  },
+  "casino": {
+    "orden": 19,
+    "grupo": "packs",
+    "color": "#087F5B",
+    "colorMenu": "#52D6A0",
+    "peso": 0.3333333333333333,
+    "posicion": 1,
+    "iconos": [
+      "dados",
+      "ases"
+    ]
+  },
+  "traicion": {
+    "orden": 18,
+    "grupo": "packs",
+    "color": "#19191E",
+    "colorMenu": "#EDC86B",
+    "peso": 0.3333333333333333,
+    "posicion": 5,
+    "iconos": [
+      "daga",
+      "serpiente"
+    ]
+  },
+  "arcade": {
+    "orden": 21,
+    "grupo": "packs",
+    "color": "#470681",
+    "colorMenu": "#ED78FF",
+    "peso": 0.3333333333333333,
+    "posicion": 4,
+    "iconos": [
+      "joystick",
+      "recreativa"
+    ]
+  },
+  "castigo_maximo": {
+    "orden": 22,
+    "grupo": "especial",
+    "color": "#BE1025",
+    "colorMenu": "#FF697E",
+    "posicion": 2,
+    "iconos": [
+      "calavera",
+      "alerta"
+    ]
+  }
+}

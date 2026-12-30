@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {montarJuego,ritmoBomba} from "../js/juegos.js";
+import {montarJuego,ritmoBomba} from "../js/minijuegos/index.js";
 
 test("el ritmo se acelera con una pequeña variación sin cambiar la duración de la bomba",()=>{
   assert.ok(ritmoBomba(0,.5)>ritmoBomba(.5,.5));

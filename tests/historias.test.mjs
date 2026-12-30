@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {crearEstadisticas,registrarResultado} from "../js/sesion.js";
-import {crearHistorias,logrosGrupo,colores,identidad} from "../js/historias.js";
+import {crearEstadisticas,registrarResultado} from "../js/almacenamiento/sesion.js";
+import {crearHistorias,logrosGrupo,colores,identidad} from "../js/resultados/historias.js";
 
 function partida(extra={}) {
   const personas=["Abel","Iván","Alejo"].map(nombre=>({nombre,apariciones:1,rondas:30}));
@@ -20,7 +20,7 @@ test("la portada conserva los tres primeros premios y cada tarjeta su frase y em
   const lista=Object.keys(identidad).map(id=>({
     id,titulo:id,nombres:["Iván","Alejo"],frase:"Frase de "+id,detalle:"Detalle"
   }));
-  const historias=crearHistorias(partida(),lista,900000,"cancelable");
+  const historias=crearHistorias(partida(),lista,900000,"sin_filtro");
   assert.deepEqual(historias[1].premios,lista.slice(0,3));
   assert.equal(historias.length,lista.length+4);
   for (const [i,h] of historias.slice(4).entries()) {
@@ -56,7 +56,7 @@ test("el momento identifica al protagonista y adapta el remate al humor",()=>{
   const s=partida({traiciones:4});
   s.personas[2].traiciones=4;
   const suave=crearHistorias(s,[],54000,"basica")[2];
-  const fuerte=crearHistorias(s,[],54000,"cancelable")[2];
+  const fuerte=crearHistorias(s,[],54000,"sin_filtro")[2];
   assert.deepEqual(fuerte.nombres,["Alejo"]);
   assert.match(fuerte.titulo,/4 veces/);
   assert.notEqual(suave.frase,fuerte.frase);

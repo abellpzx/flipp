@@ -1,12 +1,12 @@
+import {fuenteRegional} from "./datos.mjs";
 // node scripts/simular.mjs [partidas] [rondas] [jugadores] [semilla] [categorías separadas por comas]
 // Ejemplo: node scripts/simular.mjs 100 60 6 172 virus,regla_global
-import {readFileSync} from "node:fs";
 import assert from "node:assert/strict";
-import "../js/mazo.js";
-import {crearMotor} from "../js/motor.js";
-import {crearPreferencias} from "../js/storage.js";
+import "../js/motor/mazo.js";
+import {crearMotor} from "../js/motor/motor.js";
+import {crearPreferencias} from "../js/almacenamiento/storage.js";
 
-const datos = leerCartas(readFileSync(new URL("../data/cartas.jsonc",import.meta.url),"utf8"));
+const datos = leerCartas(await fuenteRegional());
 const {disponibles} = crearPreferencias(datos);
 const [partidas=100,rondas=40,n=6,semilla=180] = process.argv.slice(2,6).map(Number);
 const categorias = process.argv[6]?.split(",") ?? disponibles;
@@ -29,7 +29,7 @@ let estado = semilla;
 try {
   Math.random = () => ((estado = (Math.imul(1664525,estado)+1013904223)>>>0)/4294967296);
   for (let partida=0; partida<partidas; partida++) {
-    motor.iniciar({jugadores,categorias,cantidad_castigo:"fuerte",progresivo:true,humor:"cancelable",hot:1});
+    motor.iniciar({jugadores,categorias,cantidad_castigo:"fuerte",progresivo:true,humor:"sin_filtro",hot:1});
     let turno=0, decision;
     for (let paso=1; turno<rondas; paso++) {
       assert(paso<=rondas*5,"La partida no avanza");

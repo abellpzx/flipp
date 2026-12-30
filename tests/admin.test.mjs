@@ -1,8 +1,10 @@
+import {fuenteRegional} from "../scripts/datos.mjs";
+const fuente=await fuenteRegional();
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
-import "../js/mazo.js";
-import { crearMotor } from "../js/motor.js";
+import "../js/motor/mazo.js";
+import { crearMotor } from "../js/motor/motor.js";
 import { CLAVE, crearCaptura, leer, guardar, agrupar, informe } from "../admin/revisiones.js";
 
 const carta = {id:"basica_001",categorias:["basica"],humor:1,hot:0,
@@ -19,13 +21,13 @@ function partida() {
 }
 
 test("ninguna plantilla del catálogo exporta los nombres de los participantes",()=>{
-  const catalogo=leerCartas(readFileSync(new URL("../data/cartas.jsonc",import.meta.url),"utf8"));
+  const catalogo=leerCartas(fuente);
   const capturar=crearCaptura(catalogo);
   const jugadores=Array.from({length:9},(_,i)=>"PRIVADO"+i);
   for (const carta of catalogo.cartas) {
     const mazo={...catalogo,cartas:[carta,catalogo.cartas.find(c=>c.id!==carta.id && c.categorias[0]==="mas_probable")]};
     const motor=crearMotor(mazo,()=>()=>({carta,humor:carta.humor,elevan:[]}),undefined,capturar);
-    motor.iniciar({jugadores,humor:"cancelable",hot:1,categorias:Object.keys(catalogo.categorias)});
+    motor.iniciar({jugadores,humor:"sin_filtro",hot:1,categorias:Object.keys(catalogo.categorias)});
     const {revision}=motor.siguienteCarta(0,{[carta.memoria]:jugadores.slice(0,2)});
     assert.equal(revision.id,carta.id);
     assert.ok(revision.texto,carta.id);
@@ -87,7 +89,7 @@ test("cada aparición admite una marca editable y el informe agrupa varias parti
 test("los dos manifiestos se resuelven a instalaciones distintas y Admin tiene sus recursos sin conexión",()=>{
   const archivo=nombre=>new URL("../"+nombre,import.meta.url);
   const texto=nombre=>readFileSync(archivo(nombre),"utf8");
-  const sw=texto("sw.js");
+  const sw=texto("recursos.js");
   const ids=new Set();
   for (const dir of ["","admin/"]) {
     const url=new URL(dir+"manifest.json","https://example.org/flipp/");
@@ -112,10 +114,10 @@ test("los dos manifiestos se resuelven a instalaciones distintas y Admin tiene s
 });
 
 test("Admin recorre las categorías en orden de archivo una sola vez y reanuda en el mismo punto",()=>{
-  const data=leerCartas(readFileSync(new URL("../data/cartas.jsonc",import.meta.url),"utf8"));
+  const data=leerCartas(fuente);
   const categorias=Object.keys(data.categorias).filter(id=>id!=="castigo_maximo" && id!=="redes");
   const jugadores=Array.from({length:7},(_,i)=>"Jugador"+i);
-  const ajustes={jugadores,categorias,humor:"cancelable",hot:1};
+  const ajustes={jugadores,categorias,humor:"sin_filtro",hot:1};
   const esperadas=data.cartas.filter(c=>c.categorias.every(id=>categorias.includes(id)) &&
     (c.minJugadores??2)<=jugadores.length && jugadores.length<=(c.maxJugadores??Infinity) && !c.memoria).map(c=>c.id);
   const motor=crearMotor(data,()=>()=>assert.fail("Se llamó al selector aleatorio"));

@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { catalogo, compilar, nuevaCarta, nuevoMazo } from "../personalizados/modelo.js";
-import { crearMotor } from "../js/motor.js";
+import { crearMotor } from "../js/motor/motor.js";
 
 const datos=()=>({cartas:[],categorias:{},variables:{objeto:{1:["un sofá"],4:["un ataúd"]},picante:{hot:1,2:["ejemplo"]}}});
 const config=m=>({categorias:[m.id],jugadores:["Lola","Ana","Paco","Leo","Sofía"],humor:"basica",tipo_castigo:"trago"});

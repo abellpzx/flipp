@@ -1,9 +1,9 @@
-import { historialLocal } from "./memoria.js";
-import "./mazo.js";
-import { crearMotor } from "./motor.js";
-import { iniciarInterfaz } from "./partida.js";
-import { prepararBienvenida } from "./bienvenida.js";
-import { vigilarActualizaciones } from "./actualizaciones.js";
+import { historialLocal } from "./almacenamiento/memoria.js";
+import "./motor/mazo.js";
+import { crearMotor } from "./motor/motor.js";
+import { iniciarInterfaz } from "./partida/partida.js";
+import { prepararBienvenida } from "./menu/bienvenida.js";
+import { vigilarActualizaciones } from "./almacenamiento/actualizaciones.js";
 import { esAdmin } from "./entorno.js";
 
 function prepararVentana() {
@@ -30,9 +30,11 @@ async function iniciar() {
     );
   }
   const bienvenida = prepararBienvenida();
-  const respuesta = await fetch(new URL("../data/cartas.jsonc",import.meta.url));
-  if (!respuesta.ok) throw new Error("No se pudo leer el mazo.");
-  const datos = globalThis.leerCartas(await respuesta.text());
+  const datos = await cargarRegion(async archivo=>{
+    const respuesta=await fetch(new URL("../data/"+archivo,import.meta.url),{cache:"no-cache"});
+    if (!respuesta.ok) throw new Error("No se pudo leer "+archivo);
+    return leerJSONC(await respuesta.text());
+  });
   // Desactivar el editor aquí recupera el catálogo y el menú originales.
   const mazosPersonalizados = true;
   if (mazosPersonalizados) {
@@ -52,5 +54,5 @@ async function iniciar() {
 iniciar().catch(error => {
   console.error(error);
   (document.getElementById("mensajeJugadores") ?? document.querySelector("body > [role=status]")).textContent =
-    "No se pudo abrir el mazo. Revisa data/cartas.jsonc y la conexión.";
+    "No se pudo abrir el mazo. Revisa la conexión y vuelve a intentarlo.";
 });

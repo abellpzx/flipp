@@ -1,4 +1,4 @@
-import { $, abrirDialogo, animar, crear, pulso } from "../js/interfaz.js";
+import { $, abrirDialogo, animar, crear, pulso } from "../js/comun/interfaz.js";
 import { CLAVE, agrupar, crearCaptura, guardar, informe, leer, motivos } from "./revisiones.js";
 
 // Reutilizar la interfaz de la misma versión, sin ejecutar de nuevo sus scripts.

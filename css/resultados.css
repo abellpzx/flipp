@@ -1,0 +1,65 @@
+#finPartida[open] {
+  display:flex;flex-direction:column;text-align:left;width:460px;
+  max-height:min(860px,var(--disponible-y));
+  --margen:clamp(14px,4.6vmin,22px);padding:0;overflow:hidden;box-shadow:0 20px 60px #09071380
+}
+#detalleFin {min-height:0;padding:var(--margen);background:radial-gradient(ellipse 90% 230px at 50% 0,#452d65,transparent)}
+#detalleFin header {text-align:center}
+#detalleFin .marca {justify-content:center;gap:4px;font-size:30px;margin-bottom:12px}
+#detalleFin h2 {font-size:clamp(23px,7vmin,30px)}
+#mensajeFin {font-size:14px;color:#d4cce9;margin:5px 0 16px}
+#cifrasFin {display:grid;grid-template-columns:repeat(3,1fr);margin:0;padding:14px 0;background:#ffffff09;border:1px solid #ffffff12;border-radius:16px}
+#cifrasFin div {display:flex;flex-direction:column-reverse;align-items:center;gap:4px;min-width:0}
+#cifrasFin div+div {border-left:1px solid #ffffff1f}
+#cifrasFin dt {font-size:11px;color:#c6c1d9;font-weight:600}
+#cifrasFin dd {font-size:clamp(17px,5vmin,23px);font-weight:850;margin:0;letter-spacing:-.04em}
+#detalleFin h3 {display:flex;gap:8px;align-items:center;margin:22px 0 12px;font-size:19px;letter-spacing:-.035em;color:var(--acento)}
+#ganadoresFin, #colectivosFin {display:grid;gap:10px}
+.premio {
+  display:grid;grid-template-columns:42px minmax(0,1fr) 32px;gap:3px 11px;text-align:left;
+  padding:15px;min-width:0;border:1px solid #ffffff12;background:var(--superficie);
+  background:linear-gradient(115deg,color-mix(in srgb,var(--tono) 10%,var(--panel)),var(--panel))
+}
+.premio svg:first-child {grid-row:1/3;width:42px;height:42px;border-radius:13px;padding:8px;
+  background:var(--tono);fill:none;stroke:var(--tinta);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.premio .icono {grid-row:1/3;grid-column:3;color:var(--tono);justify-self:center}
+.tituloPremio {color:var(--tono);font-size:13px;font-weight:750}
+.premio strong {font-size:21px;letter-spacing:-.035em;overflow-wrap:anywhere}
+.premio small {grid-column:2/-1;font-size:13px;font-weight:550;color:#c5bfd8}
+.frasePremio {grid-column:1/-1;font-size:14px;font-weight:500;line-height:1.35;color:#eeeafc;margin-top:8px}
+#estadisticasFin {margin-top:14px}
+#estadisticasFin summary {cursor:pointer;font-size:15px;font-weight:700;padding:12px 0;color:#d4cce9}
+#filasFin .fila {font-size:14px;padding:10px 0;border-top:1px solid var(--borde);color:#c6c1d9}
+#filasFin strong {color:var(--texto);text-align:right}
+#filasFin h4 {margin:18px 0 10px;color:var(--acento);font-size:15px}
+#filasFin .repartoCategoria span {display:flex;align-items:center;gap:9px}
+#filasFin .repartoCategoria span::before {content:"";width:9px;height:9px;border-radius:50%;background:var(--color)}
+#accionesFin {display:grid;grid-template-columns:1fr 2.4fr;align-items:start;gap:10px;flex:none;padding:12px var(--margen) var(--margen);border-top:1px solid var(--borde)}
+#cerrarFin {background:var(--superficie)}
+#finPartida #compartirFin {gap:7px;padding:0 6px;font-size:clamp(14px,4vw,16px)}
+#compartirFin svg {width:19px;height:19px;stroke-width:2}
+#galeria {padding:10px 0 18px;min-height:0;background:linear-gradient(#302546,var(--panel) 46%)}
+#galeria header {padding:0 10px 10px}
+#galeria h2 {text-align:center;font-size:clamp(16px,4.7vmin,20px);line-height:1.1}
+#posicionGaleria {font-weight:700;color:#d4cce9;white-space:nowrap;min-width:44px;text-align:center}
+#atrasGaleria,#anteriorHistoria,#siguienteHistoria {width:44px;background:transparent;color:var(--texto)}
+#atrasGaleria svg,#anteriorHistoria svg {transform:rotate(180deg)}
+#carrusel {display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;padding:0 2px}
+#vistaHistoria {
+  position:relative;justify-self:center;width:min(100%,max(140px,calc((min(860px,100dvh) - 285px) * .5625)));
+  aspect-ratio:9/16;border-radius:16px;background:var(--superficie);overflow:hidden;box-shadow:0 9px 28px #08041273
+}
+#imagenHistoria {display:block;width:100%;height:100%;object-fit:contain}
+#imagenHistoria:not([src]) {visibility:hidden}
+html.instalada #carrusel,html.instalada #carrusel *,#carrusel {touch-action:pan-y}
+#reintentarHistoria {position:absolute;inset:0;margin:auto;width:80%;height:46px;background:var(--panel)}
+#paleta {display:flex;justify-content:center;max-width:356px;margin:12px auto 0;padding-inline:8px}
+#paleta button {flex:1;min-width:0;padding:0;background:none}
+#paleta button::before {content:"";width:clamp(20px,6.6vmin,25px);aspect-ratio:1;border-radius:50%;background:var(--color);border:1px solid #ffffff38}
+#paleta button[aria-pressed=true]::before {outline:2px solid white;outline-offset:3px}
+.privacidad {margin:0 auto 8px;min-height:38px}
+.accionesHistoria {display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 var(--margen)}
+#galeria .accionesHistoria button {font-size:clamp(13px,3.8vmin,16px);line-height:1.1}
+#guardarHistoria:not(.principal) {background:var(--superficie);border:1px solid #ffffff20}
+#guardarHistoria.principal {grid-column:1/-1}
+#avisoCompartir {display:block;margin:0 14px 10px;color:#d4cce9;text-align:center}

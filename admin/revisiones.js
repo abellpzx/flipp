@@ -1,4 +1,4 @@
-import { normalizarPicante } from "../js/humor.js";
+import { normalizarPicante } from "../js/motor/humor.js";
 export const CLAVE = "flipp_admin_revisiones_v1";
 export const motivos = ["Pendiente de revisar","Modificar","Eliminar","No tiene gracia","Mal explicada",
   "Demasiado repetitiva","Humor incorrecto","Clasificación picante incorrecta","Palabra dinámica"];

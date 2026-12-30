@@ -1,5 +1,5 @@
-import { normalizarPicante } from "../js/humor.js";
-import { maxJugadores } from "../js/jugadores.js";
+import { normalizarHumor, normalizarPicante } from "../js/motor/humor.js";
+import { maxJugadores } from "../js/comun/jugadores.js";
 
 export const id = () => "local_"+crypto.getRandomValues(new Uint32Array(4)).join("_");
 export const frecuencias = ["Baja","Normal","Alta"];
@@ -47,7 +47,7 @@ export function compilar(mazo,carta,oficiales) {
 
 function convertirCarta(mazo,carta,listas,local) {
   const salida = {id:carta.id,categorias:[mazo.id],minJugadores:carta.min,maxJugadores:carta.max,
-    humor:carta.humor,hot:normalizarPicante(carta.hot),importes:{}};
+    humor:normalizarHumor(carta.humor),hot:normalizarPicante(carta.hot),importes:{}};
   let tiempos = 0;
   function convertir(texto) {
     if (/[{}]/.test(texto)) throw Error("Usa <j1> o la barra de herramientas en lugar de llaves.");
@@ -75,7 +75,7 @@ function convertirCarta(mazo,carta,listas,local) {
         }
         case "Palabra": {
           const grupos = listas[k];
-          const minimo = [0,1,2,3,4].find(n=>grupos[n]?.length);
+          const minimo = [0,1,2,3].find(n=>grupos[n]?.length);
           if (minimo===undefined) throw Error("La lista "+k+" está vacía.");
           salida.hot = Math.max(salida.hot,normalizarPicante(grupos.hot));
           salida.humor = Math.max(salida.humor,minimo,local.has(k)?0:1);

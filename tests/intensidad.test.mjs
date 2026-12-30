@@ -1,15 +1,16 @@
+import {fuenteRegional} from "../scripts/datos.mjs";
+const fuente=await fuenteRegional();
 import test from "node:test";
 import assert from "node:assert/strict";
-import {readFileSync} from "node:fs";
-import "../js/mazo.js";
-import {crearMotor} from "../js/motor.js";
+import "../js/motor/mazo.js";
+import {crearMotor} from "../js/motor/motor.js";
 import {crearEscenario} from "./escenarios.mjs";
-import {nivelCastigo, rangoCastigo} from "../js/castigos.js";
-import {crearPreferencias} from "../js/storage.js";
+import {nivelCastigo, rangoCastigo} from "../js/motor/castigos.js";
+import {crearPreferencias} from "../js/almacenamiento/storage.js";
 
-const datos = leerCartas(readFileSync(new URL("../data/cartas.jsonc",import.meta.url),"utf8"));
+const datos = leerCartas(fuente);
 const buscar = id => datos.cartas.find(c => c.id === id);
-const config = {jugadores:["Ana","Pablo","Leo","Eva"],categorias:["mas_probable"],humor:"cancelable",hot:1};
+const config = {jugadores:["Ana","Pablo","Leo","Eva"],categorias:["mas_probable"],humor:"sin_filtro",hot:1};
 const basica = {id:"prueba",categorias:["mas_probable"],humor:0,hot:0,texto:"{cantidad_castigo} {tipo_castigo}"};
 const extra = buscar("castigo_maximo_001");
 const niveles = ["suave","normal","fuerte"];

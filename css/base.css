@@ -1,0 +1,46 @@
+/* 01. Estilos generales */
+:root {
+  color-scheme:dark;-webkit-text-size-adjust:100%;text-size-adjust:100%;
+  --fondo:#14121f; --inicio-menu:#2d2347; --panel:#1e1b2d; --superficie:#2a263c; --borde:#39344c;
+  --texto:#f7f5ff; --secundario:#aaa5bf; --acento:#d0fa54; --tinta:#171525;
+  --espacio:clamp(12px,2.5dvmax,36px);
+}
+* {box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body {width:100%;height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
+/* El documento nunca se desplaza. Cada lista conserva su propio scroll. */
+html.instalada,html.instalada body {overflow:clip}
+body {
+  background:radial-gradient(ellipse at 42% 0%,var(--inicio-menu),transparent 58%),var(--fondo);
+  color:var(--texto);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none
+}
+/* Con viewport-fit=contain, iOS puede usar el fondo de la página en los laterales. */
+:root {--fondo-carta:var(--tema,var(--acento))}
+:root:has(#partida.cierre) {--fondo-carta:var(--tinta)}
+:root:has(#partida[data-tema="casino"]) {--fondo-carta:#003c2d}
+:root:has(#partida[data-tema="traicion"]) {--fondo-carta:#0b0b0f}
+:root:has(#partida[data-tema="arcade"]) {--fondo-carta:#22043e}
+:root:has(#partida[data-tema="bomba"]) {--fondo-carta:#421325}
+:root:has(#partida.maximo) {--fondo-carta:#760415}
+:root:has(#partida .mecha.explosion) {--fondo-carta:#870e21}
+:is(html,body):has(#partida:not([hidden])) {
+  background:var(--fondo-carta);transition:background-color .22s
+}
+/* Un dedo puede desplazar las listas, incluso en los paneles girados. */
+html.instalada,html.instalada * {touch-action:manipulation;touch-action:pan-x pan-y}
+#nombreJugador,#nombrePausa,#personalizado input {-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+h1,h2,h3,p,ul {margin:0;padding:0}
+button,input {font:inherit;color:inherit}
+button {border:0;cursor:pointer;touch-action:manipulation;user-select:none;transition:transform .12s,background-color .16s,opacity .16s}
+button:disabled {cursor:default}
+button:not(:disabled):active {transform:scale(.96)}
+button:focus-visible,input:focus-visible {outline:3px solid var(--acento);outline-offset:2px}
+[hidden] {display:none!important}
+.pantalla {position:relative;width:100%;height:100%;overflow:hidden}
+.scroll {overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#49435e transparent}
+.scroll::-webkit-scrollbar {width:4px}
+.scroll::-webkit-scrollbar-thumb {background:#49435e;border-radius:20px}
+.icono {width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.fila,.marca,.categoria,.jugador,.acciones,button {display:flex;align-items:center;gap:8px}
+.fila {justify-content:space-between;flex:none}
+button {justify-content:center}

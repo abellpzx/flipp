@@ -1,11 +1,12 @@
+import {fuenteRegional} from "../scripts/datos.mjs";
+const fuente=await fuenteRegional();
 import test from "node:test";
 import assert from "node:assert/strict";
-import {readFileSync} from "node:fs";
-import "../js/mazo.js";
-import {crearMotor} from "../js/motor.js";
+import "../js/motor/mazo.js";
+import {crearMotor} from "../js/motor/motor.js";
 import {crearCaptura} from "../admin/revisiones.js";
 
-const datos = leerCartas(readFileSync(new URL("../data/cartas.jsonc",import.meta.url),"utf8"));
+const datos = leerCartas(fuente);
 const pesos = {prefieres:35,conoces:30,precio:20,mente_colectiva:15};
 const config = n=>({
   jugadores:Array.from({length:n},(_,i)=>"Persona"+i), categorias:["dilema"],
