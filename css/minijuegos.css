@@ -111,19 +111,22 @@
 #minijuego:has(.moneda,.cartaCasino):has(.mandos:empty) .ayuda {grid-row:1/3;align-self:center}
 .moneda,.cartaCasino {position:relative;transform-style:preserve-3d;flex:none}
 .moneda {width:var(--pieza);aspect-ratio:1}
+/* En WebGL la moneda deja sitio debajo para el resultado; el lienzo sobresale para el vuelo. */
+.moneda:has(.lienzoPieza,.fichaMoneda) {aspect-ratio:1/1.2}
+.fichaMoneda {position:absolute;inset:0 4% auto;aspect-ratio:1;transform-style:preserve-3d}
+.moneda .lienzoPieza {left:-115%;bottom:-15.9%;width:330%;height:auto;aspect-ratio:1}
+.salidaMoneda {position:absolute;inset:auto -20% 0;text-align:center;white-space:nowrap;font-weight:800;font-size:max(13px,calc(var(--pieza)*.13));line-height:1.1;letter-spacing:-.04em}
+.salidaMoneda b {color:#ffcb45;font-size:1.3em;font-weight:900}
 .ladoMoneda,.anversoCasino,.cartaCasino .dorsoCasino {
   position:absolute;inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden
 }
 .ladoMoneda {
-  display:grid;place-content:center;border-radius:50%;color:#783907;
-  background:linear-gradient(135deg,#bd6916,#ffda70 28%,#fff3b1 42%,#eda52c 68%,#ffdb71);
-  border:3px solid #ffdc80;outline:2px dashed #a85e19;outline-offset:-8px;
-  box-shadow:inset 0 0 0 6px #b6691a44,0 3px 0 #9c5115;
-  text-shadow:0 1px 0 #ffedaa;transform:translateZ(1px)
+  display:grid;place-content:center;border-radius:50%;color:#fff;background:#9a7aff;
+  box-shadow:inset 0 0 0 4px #1b1629,inset 0 0 0 13px #b79bff,inset 0 0 0 16px #1b1629,0 5px 0 #1b1629;transform:translateZ(1px)
 }
 .ladoMoneda b {font-size:calc(var(--pieza)*.44);font-style:italic;line-height:1;letter-spacing:-.08em}
 .ladoMoneda small {font-size:calc(var(--pieza)*.096);letter-spacing:.16em;text-transform:uppercase;margin-top:4px}
-.ladoMoneda:last-child {transform:rotateX(180deg) translateZ(1px)}
+.ladoMoneda:last-child {background:#a3d52b;box-shadow:inset 0 0 0 4px #1b1629,inset 0 0 0 13px #dcff6e,inset 0 0 0 16px #1b1629,0 -5px 0 #1b1629;transform:rotateX(180deg) translateZ(1px)}
 .ladoMoneda:last-child b {font-style:normal;letter-spacing:0}
 /* Ruleta · La rueda queda a un lado y la apuesta, en fichas, al otro. */
 #carta:has(:is(.casinoRuleta,.casinoDado)) {
@@ -140,11 +143,11 @@
 #partida #carta:has(.saleRuleta) #textoCarta {font-size:max(28px,calc(min(17dvmin,9dvmax) * var(--escala)));font-weight:900;line-height:1}
 /* Dado del grupo · Misma mesa que la ruleta: el dado a un lado y las reglas al otro. */
 .mesaDado {position:relative;width:var(--diametro);aspect-ratio:1}
-.lienzoDado {position:absolute;left:-25%;bottom:0;width:150%;height:150%;pointer-events:none}
+.lienzoPieza {position:absolute;left:-25%;bottom:0;width:150%;height:150%;pointer-events:none}
 #carta:has(.casinoDado) .ayuda:empty {display:none}
 .salidaDado {position:absolute;inset:auto 0 0;text-align:center;white-space:nowrap;font-weight:800;font-size:calc(var(--diametro)*.085);line-height:1.1;letter-spacing:-.04em}
 .salidaDado b {margin-left:.08em;color:#ffcb45;font-size:1.5em;font-weight:900}
-#zonaCarta:has(.casinoDado) {overflow:visible}
+#zonaCarta:has(.casinoDado,.moneda) {overflow:visible}
 .rueda {position:relative;width:var(--diametro);aspect-ratio:1;border-radius:50%;filter:drop-shadow(0 6px 0 #00241a80)}
 .huecoRuleta {position:absolute;inset:0;overflow:hidden;border-radius:50%}
 #zonaCarta:has(.saleRuleta) {overflow:visible}
@@ -206,8 +209,8 @@
 .tirador.perdedor {color:#ffb5bd}
 /* El dado en WebGL ocupa el hueco del cubo; el lienzo sobresale para los botes. */
 .dadoDuelo {position:relative;width:var(--lado-dado);height:var(--lado-dado)}
-.dadoDuelo .lienzoDado {left:-115%;bottom:-39%;width:330%;height:330%}
-.tirador.ganador .lienzoDado {filter:drop-shadow(0 0 14px #d0fa5480)}
+.dadoDuelo .lienzoPieza {left:-115%;bottom:-39%;width:330%;height:330%}
+.tirador.ganador .lienzoPieza {filter:drop-shadow(0 0 14px #d0fa5480)}
 .tirador.ganador .cubo {box-shadow:0 0 22px #d0fa5466;border-radius:8%}
 .cartaCasino,.escena>.dorsoCasino {height:var(--pieza);aspect-ratio:5/7}
 .anversoCasino,.dorsoCasino {display:grid;border-radius:9%;box-shadow:0 4px 0 #25113077,0 6px 12px #16082f55}

@@ -2,7 +2,8 @@ import { crear } from "../comun/interfaz.js";
 import { partidaBomba } from "./bomba.js";
 import { ruleta } from "./ruleta.js";
 import { dadoGrupo, dadosDuelo } from "./dado.js";
-import { moneda, naipes } from "./casino.js";
+import { moneda } from "./moneda.js";
+import { naipes } from "./casino.js";
 import { egoista, confianza, sacrificio, traidor } from "./traicion.js";
 import { maldita } from "./maldita.js";
 import { mision } from "./mision.js";
@@ -98,7 +99,7 @@ export function montarJuego(datos,estado,ajustar,actualizar,escribirDestacados,a
     for (const b of botones.children) b.disabled=true;
     for (const a of panel.getAnimations({subtree:true})) a.pause();
     clearInterval(vida.pulso);
-    if (["bomba","ruleta","penaltis","dados","dadoGrupo"].includes(juego)) vibrar(0);
+    if (["bomba","ruleta","penaltis","dados","dadoGrupo","moneda"].includes(juego)) vibrar(0);
     liberarAudio();
   }
   return {

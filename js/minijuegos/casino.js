@@ -29,16 +29,30 @@ export function efectoCasino({vida,vibrar,juego,liberarAudio},final=false) {
   } catch { liberarAudio(); }
 }
 
-export function moneda(ctx) {
-  const {escena,azar,ayuda,uno,ajustarPanel,animar,reducido,terminar,penalizacion,opciones} = ctx;
-  const ficha = crear("div","moneda");
+// El enunciado no cambia en toda la carta: el resultado sale debajo de la moneda.
+export function resolverMoneda({texto,uno,ajustarPanel,terminar,penalizacion},hueco,sale,apuesta) {
+  const enunciado=[...texto.childNodes];
+  terminar("",uno+(apuesta===sale ? " decide quién recibe " : " recibe ")+penalizacion+".",
+    {perdedor:apuesta===sale ? null : uno});
+  texto.replaceChildren(...enunciado);
+  const salida=crear("p","salidaMoneda","Ha salido ");
+  salida.append(crear("b","",sale.toLowerCase()));
+  hueco.append(salida);
+  ajustarPanel();
+}
+
+// Moneda y dados sencillos, para los navegadores sin WebGL.
+export function monedaSencilla(ctx) {
+  const {escena,azar,ayuda,uno,ajustarPanel,animar,reducido,opciones} = ctx;
+  const hueco = crear("div","moneda"), ficha = crear("div","fichaMoneda");
   ficha.setAttribute("aria-hidden","true");
   for (const [simbolo,lado] of [["f.","Cara"],["✕","Cruz"]]) {
     const cara=crear("span","ladoMoneda");
     cara.append(crear("b","",simbolo),crear("small","",lado));
     ficha.append(cara);
   }
-  escena.append(ficha);
+  hueco.append(ficha);
+  escena.append(hueco);
   function lanzar(apuesta) {
     const sale = azar(2) ? "Cara" : "Cruz";
     const vuelta=sale==="Cara"?1440:1620;
@@ -55,8 +69,7 @@ export function moneda(ctx) {
     ],1550,() => {
       ficha.style.transform=pose(0,vuelta,1);
       efectoCasino(ctx,true);
-      terminar("¡"+sale+"!",uno+(apuesta === sale ? " decide quién recibe " : " recibe ")+penalizacion+".",
-        {perdedor:apuesta===sale ? null : uno});
+      resolverMoneda(ctx,hueco,sale,apuesta);
     });
   }
   opciones(["Cara",()=>lanzar("Cara")],["Cruz",()=>lanzar("Cruz")]);
