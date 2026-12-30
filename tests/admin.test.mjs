@@ -132,3 +132,15 @@ test("Admin recorre las categorías en orden de archivo una sola vez y reanuda e
   assert.equal(n,esperadas.length);
   assert.equal(motor.siguienteCarta(),null);
 });
+
+test("la biblioteca busca por ID y texto y combina filtros sin modificar el catálogo",async ()=>{
+  const {buscarCartas}=await import("../admin/biblioteca.js");
+  const ejemplo={categorias:{basica:{nombre:"Básica"},casino:{nombre:"Casino"}},cartas:[
+    {id:"basica_001",categorias:["basica"],texto:"Prueba",detalle:"Canción",humor:1,hot:0},
+    {id:"casino_001",categorias:["casino"],texto:"Prueba",humor:4,hot:1}
+  ]};
+  assert.deepEqual(buscarCartas(ejemplo,{texto:"cancion"}).map(c=>c.id),["basica_001"]);
+  assert.deepEqual(buscarCartas(ejemplo,{texto:"casino",humor:"3",hot:"1"}).map(c=>c.id),["casino_001"]);
+  assert.equal(buscarCartas(ejemplo,{mazo:"casino",hot:"0"}).length,0);
+  assert.equal(buscarCartas(ejemplo).length,2);
+});

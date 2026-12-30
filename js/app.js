@@ -5,11 +5,12 @@ import { crearMotor } from "./motor/motor.js";
 import { iniciarInterfaz } from "./partida/partida.js";
 import { prepararBienvenida } from "./menu/bienvenida.js";
 import { vigilarActualizaciones } from "./almacenamiento/actualizaciones.js";
-import { esAdmin } from "./entorno.js";
+import { protegerBordes } from "./comun/navegacion.js";
+import { esAdmin, instalada } from "./entorno.js";
 
 function prepararVentana() {
-  const instalada = navigator.standalone || matchMedia("(display-mode: standalone)").matches;
-  if (!instalada) return;
+  if (!instalada()) return;
+  protegerBordes();
   document.documentElement.classList.add("instalada");
   document.querySelector('meta[name="viewport"]').content += ", maximum-scale=1, user-scalable=no";
 

@@ -9,9 +9,11 @@ self.recursos = {
     "js/almacenamiento/sesion.js",
     "js/almacenamiento/storage.js",
     "js/app.js",
+    "js/comun/archivos.js",
     "js/comun/catalogo.js",
     "js/comun/interfaz.js",
     "js/comun/jugadores.js",
+    "js/comun/navegacion.js",
     "js/comun/orientacion.js",
     "js/entorno.js",
     "js/menu/ajustes.js",
@@ -84,6 +86,7 @@ self.recursos = {
     "admin/admin.css",
     "admin/admin.js",
     "admin/apple-touch-icon.png",
+    "admin/biblioteca.js",
     "admin/icon-192.png",
     "admin/icon-512.png",
     "admin/index.html",
@@ -91,5 +94,5 @@ self.recursos = {
     "admin/manifest.json",
     "admin/revisiones.js"
   ],
-  "firma": "a1a8fca11d4628c949406abaeaf15db48e145d792bac5ae6aebbbff297ebc13c"
+  "firma": "ba54ea955a041c37e04cc43e203012b45218d7ab7bcfd88caf98365b39ee19c9"
 };

@@ -21,6 +21,7 @@
   <svg class="icono" aria-hidden="true"><use href="#banderaAdmin"/></svg> Admin <span id="cuentaAdmin"></span>
 </button>
 <div id="herramientasAdmin">
+  <button id="reiniciarCartaAdmin" type="button" aria-label="Reiniciar carta actual" title="Reiniciar carta actual"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg></button>
   <button id="marcarAdmin" title="Marcar carta · Mantén pulsado para añadir un motivo" aria-pressed="false">
     <svg class="icono" viewBox="0 0 24 24" aria-hidden="true">
       <symbol id="banderaAdmin" viewBox="0 0 24 24"><path d="M5 21V4m0 1q3-3 7-1t7-1v11q-3 3-7 1t-7 1Z"/></symbol>
@@ -34,6 +35,7 @@
     <div><small id="versionAdmin">FLIPP ADMIN</small><h2 id="tituloAdmin">Revisiones</h2></div>
     <button class="cerrar" id="cerrarAdmin" aria-label="Cerrar revisiones" autofocus>×</button>
   </header>
+  <button id="abrirBibliotecaAdmin">Biblioteca de cartas</button>
   <p id="totalAdmin"></p>
   <div class="filtros">
     <select id="categoriaAdmin" aria-label="Filtrar por categoría"></select>
@@ -51,6 +53,21 @@
     </div>
     <button class="peligro" id="vaciarAdmin">Vaciar lista</button>
   </footer>
+</dialog>
+<dialog id="bibliotecaAdmin" class="admin" aria-labelledby="tituloBibliotecaAdmin">
+  <header class="fila">
+    <div><small>FLIPP ADMIN</small><h2 id="tituloBibliotecaAdmin">Biblioteca</h2></div>
+    <button class="cerrar" id="cerrarBibliotecaAdmin" aria-label="Cerrar biblioteca">×</button>
+  </header>
+  <input id="buscarBibliotecaAdmin" type="search" placeholder="Buscar carta, texto o ID" aria-label="Buscar carta">
+  <div class="filtros">
+    <select id="mazoBibliotecaAdmin" aria-label="Filtrar por mazo"></select>
+    <select id="humorBibliotecaAdmin" aria-label="Filtrar por humor"><option value="">Humor</option><option value="0">0 · Neutro</option><option value="1">1 · Básica</option><option value="2">2 · Gamberra</option><option value="3">3 · Sin filtro</option></select>
+    <select id="hotBibliotecaAdmin" aria-label="Filtrar por picante"><option value="">Picante</option><option value="0">Normal</option><option value="1">Picante</option></select>
+  </div>
+  <p id="totalBibliotecaAdmin" role="status"></p>
+  <div id="listaBibliotecaAdmin" class="scroll"></div>
+  <div class="fila"><button id="anteriorBibliotecaAdmin">Anterior</button><button id="siguienteBibliotecaAdmin">Siguiente</button></div>
 </dialog>
 <dialog id="editarAdmin" class="admin" aria-labelledby="tituloMarca">
   <header class="fila">

@@ -83,3 +83,16 @@ dialog#editarAdmin.dePartida {width:min(660px,var(--disponible-x));max-height:va
 #btnOrden:disabled {color:#aca5bd}
 
 #versionGenerales {background:transparent;font-size:12px;min-height:44px}
+
+#reiniciarCartaAdmin {width:44px;background:#17152515;border:1px solid currentColor}
+#reiniciarCartaAdmin:disabled {opacity:.4}
+.admin-lobby {display:grid;grid-template-columns:1fr auto;gap:8px}
+.admin-lobby #btnOrden {margin:0}
+#btnBibliotecaAdmin {min-height:44px;padding:0 12px;border-radius:16px;background:var(--superficie);color:var(--oro);font-weight:750}
+#bibliotecaAdmin {height:min(740px,94dvh)}
+#buscarBibliotecaAdmin {width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--borde);border-radius:12px;background:var(--superficie);user-select:text;-webkit-user-select:text}
+#listaBibliotecaAdmin {flex:1}
+.fichaBiblioteca {background:var(--superficie);border-radius:12px;margin-bottom:8px;padding:12px;white-space:pre-wrap}
+.fichaBiblioteca summary {cursor:pointer;font-weight:650;line-height:1.35}
+.fichaBiblioteca summary span {display:block}
+.fichaBiblioteca[open] > small {margin-top:12px}

@@ -1,4 +1,6 @@
 import { $, abrirDialogo, animar, crear, pulso } from "../js/comun/interfaz.js";
+import { guardarArchivo } from "../js/comun/archivos.js";
+import { prepararBiblioteca } from "./biblioteca.js";
 import { CLAVE, agrupar, crearCaptura, guardar, informe, leer, motivos } from "./revisiones.js";
 
 // Reutilizar la interfaz de la misma versión, sin ejecutar de nuevo sus scripts.
@@ -16,7 +18,12 @@ export async function montarInterfaz() {
   const orden = crear("button","","Empezar partida en orden");
   orden.id = "btnOrden";
   orden.disabled = true;
-  $("btnEmpezar").after(orden);
+  const biblioteca=crear("button","","Biblioteca");
+  biblioteca.id="btnBibliotecaAdmin";
+  biblioteca.type="button";
+  const herramientas=crear("div","admin-lobby");
+  herramientas.append(orden,biblioteca);
+  $("btnEmpezar").after(herramientas);
   $("versionAdmin").textContent="FLIPP ADMIN · "+globalThis.FLIPP_VERSION;
   // Atajo exclusivo de la interfaz Admin.
   const version=crear("button");
@@ -45,6 +52,7 @@ const fallo = "No se pudo guardar. Comprueba el espacio y los permisos del naveg
 const comparar = (a,b)=>a.localeCompare(b,"es");
 
 export function prepararRevision(datos) {
+  prepararBiblioteca(datos);
   const panel=$("panelAdmin"), editor=$("editarAdmin"), bandera=$("marcarAdmin");
   const categoria=$("categoriaAdmin"), filtro=$("filtroAdmin"), orden=$("ordenAdmin");
   let lista=[], errorLectura=false, actual, ficha, motivo, marcadas, cambiarTiempo, aviso, pulsacion;
@@ -224,17 +232,15 @@ export function prepararRevision(datos) {
     try { localStorage.removeItem(CLAVE); refrescar(); }
     catch { $("estadoAdmin").textContent="No se pudo vaciar la lista."; }
   };
-  $("exportarAdmin").onclick=()=>{
+  $("exportarAdmin").onclick=async()=>{
     const fecha=new Date().toISOString();
     const datos={app:"Flipp Admin",formato:1,fecha,marcas:lista};
-    const url=URL.createObjectURL(new Blob([JSON.stringify(datos,null,2)],{type:"application/json"}));
-    const a=crear("a");
-    a.href=url;
-    a.download="flipp-revisiones-"+fecha.slice(0,10)+".json";
-    panel.append(a);
-    a.click();
-    a.remove();
-    setTimeout(()=>URL.revokeObjectURL(url),30000);
+    try {
+      await guardarArchivo(new Blob([JSON.stringify(datos,null,2)],{type:"application/json"}),
+        "flipp-revisiones-"+fecha.slice(0,10)+".json",panel);
+    } catch(e) {
+      if (e.name!=="AbortError") $("estadoAdmin").textContent=e.message;
+    }
   };
   $("copiarAdmin").onclick=async()=>{
     const texto=informe(lista);
@@ -252,5 +258,7 @@ export function prepararRevision(datos) {
   window.addEventListener("storage",e=>{ if (!e.key || e.key===CLAVE) refrescar(); });
   refrescar();
   return {botonOrden:document.querySelector('#btnOrden'),capturar:crearCaptura(datos),mostrar,bloquear:valor=>{ bandera.disabled=valor; },
+    bloquearReinicio:valor=>{$("reiniciarCartaAdmin").disabled=valor},
+    alReiniciar:fn=>{$("reiniciarCartaAdmin").onclick=fn},
     editando:()=>editor.open,alEditar:fn=>{ cambiarTiempo=fn; }};
 }

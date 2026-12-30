@@ -1,4 +1,5 @@
 import { $, crear } from "../js/comun/interfaz.js";
+import { guardarArchivo, guardarNativo, puedeCompartir } from "../js/comun/archivos.js";
 import { claveLocal } from "../js/entorno.js";
 import { catalogo, nuevoMazo } from "./modelo.js";
 import { abrirEditor, boton, confirmar, modal, ponerSimbolo, simbolo } from "./editor.js";
@@ -113,18 +114,12 @@ export async function instalar(datos) {
       const archivo=()=>new File([exportar(m)],nombre,{type:"application/octet-stream"});
       panel.cuerpo.append(
         boton("Editar mazo",()=>{panel.cerrar();editar(m);},"principal"),
-        boton("Exportar .flipp",()=>{
-          try {
-            const url=URL.createObjectURL(archivo());
-            const enlace=crear("a");
-            enlace.href=url;
-            enlace.download=nombre;
-            enlace.click();
-            setTimeout(()=>URL.revokeObjectURL(url),60000);
-          } catch(e) { panel.error(e.message); }
+        boton("Exportar .flipp",async ()=>{
+          try { await guardarArchivo(archivo(),nombre,panel.cuerpo); }
+          catch(e) { if (e.name!=="AbortError") panel.error(e.message); }
         }),
       );
-      if (navigator.share && navigator.canShare?.({files:[new File([],nombre,{type:"application/octet-stream"})]})) {
+      if (!guardarNativo() && puedeCompartir(new File([],nombre,{type:"application/octet-stream"}))) {
         panel.cuerpo.append(boton("Compartir mazo",async ()=>{
           try { await navigator.share({files:[archivo()],title:m.nombre}); }
           catch(e) { if (e.name!=="AbortError") panel.error("No se pudo compartir. Usa Exportar .flipp."); }

@@ -57,7 +57,7 @@ export function iniciarInterfaz(DATA, motor, revision) {
   let juego = null, misionPendiente = false;
   const bloqueo = crearBloqueo();
   const pantallaEncendida = activo => bloqueo(activo && preferenciasGenerales.pantalla);
-  let stats, estadoJuego, acumulado=0, inicio=null, pausadas=[];
+  let stats, statsAntesJuego, resultadoFijado=false, estadoJuego, acumulado=0, inicio=null, pausadas=[];
   const ahora = () => acumulado + (inicio===null ? 0 : performance.now()-inicio);
   function actualizarTiempo() {
     const pausa = document.hidden || dialogo.open || revision?.editando() || !enPartida;
@@ -78,7 +78,7 @@ export function iniciarInterfaz(DATA, motor, revision) {
   function guardarPartida() {
     if (!enPartida || !pantallaActual) return;
     const ok=guardarSesion({config:{jugadores,...ajustes},motor:motor.exportar(),stats,
-      pantalla:pantallaActual,resultados,eleccion,estadoJuego,misionPendiente,reloj:cuenta?.estado,tiempo:ahora()});
+      pantalla:pantallaActual,resultados,eleccion,estadoJuego,misionPendiente,...(revision?{statsAntesJuego,resultadoFijado}:{}),reloj:cuenta?.estado,tiempo:ahora()});
     if (!ok) borrarSesion();
   }
 
@@ -248,10 +248,15 @@ export function iniciarInterfaz(DATA, motor, revision) {
 
   // El historial y Admin conservan la carta completa. Solo se separa al dibujarla.
 
-  function mostrarCarta(datos,sesion) {
+  function mostrarCarta(datos,sesion,reinicio=false) {
     estadoJuego=sesion?.estadoJuego ?? {pasos:[],azar:[]};
     if (datos.categoriaPrincipal==="virus") estadoJuego.grupo ??= [...jugadores];
     registrarCarta(stats,datos,jugadores);
+    if (revision && !reinicio) {
+      // La estadística de la ronda ya cuenta; solo se deshacen resultados del juego.
+      statsAntesJuego=sesion?.statsAntesJuego ?? structuredClone(stats);
+      resultadoFijado=sesion?.resultadoFijado ?? Boolean(sesion?.estadoJuego?.resuelto && !sesion.statsAntesJuego);
+    }
     pantallaActual = datos;
     juego?.cerrar();
     juego = null;
@@ -313,7 +318,7 @@ export function iniciarInterfaz(DATA, motor, revision) {
     if (datos.juego && !misionPendiente) {
       // Los mandos del minijuego ya ajustan el texto y el desplazamiento.
       juego = montarJuego(datos,estadoJuego,ajustarCarta,actualizarControles,escribirDestacados,
-        ahora,guardarPartida,evento=>registrarResultado(stats,datos,evento));
+        ahora,guardarPartida,evento=>{if (!resultadoFijado) registrarResultado(stats,datos,evento)});
     } else {
       ajustarCarta();
       $("zonaCarta").scrollTop = 0;
@@ -340,6 +345,7 @@ export function iniciarInterfaz(DATA, motor, revision) {
       pantallaActual?.soloReglas ? "Siguiente regla" : "Siguiente";
     decision.disabled = bloqueado;
     const ocupado = bloqueado || !!entrada;
+    revision?.bloquearReinicio?.(ocupado || !!distancia || !pantallaActual);
     anterior.disabled = ocupado || distancia>=historial.length || cuenta?.activo ||
       !!(juego?.activo && estadoJuego.pasos.length);
     siguiente.disabled = ocupado || (!distancia && pantallaActual?.tipo==="limite" && !eleccion);
@@ -554,7 +560,16 @@ export function iniciarInterfaz(DATA, motor, revision) {
     abrirDialogo(aviso);
   }
 
+  function reiniciarCarta() {
+    if (!enPartida || !pantallaActual || espera || entrada || distancia || document.querySelector("dialog[open]")) return;
+    if (statsAntesJuego) stats=structuredClone(statsAntesJuego);
+    mostrarCarta(pantallaActual,undefined,true);
+    actualizarControles();
+    guardarPartida();
+  }
+
   function iniciar() {
+    revision?.alReiniciar?.(reiniciarCarta);
     revision?.alEditar(actualizarTiempo);
     actualizarControles();
     siguiente.onclick = () => iniciarEspera();

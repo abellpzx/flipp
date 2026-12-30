@@ -1,13 +1,11 @@
 import { $, crear, notificar, animar, pulso, abrirDialogo } from "../comun/interfaz.js";
 import { actualizarEntrada, maxJugadores, maxNombre } from "../comun/jugadores.js";
+import { esIOS } from "../entorno.js";
 import { CLAVE_AVISO_IOS } from "../almacenamiento/storage.js";
 
 const colores = ["#D0FA54","#FF94CA","#74D6FF","#FFCB69","#BEA4FF","#85F0D3","#FF817B","#F9A9F0"];
 
-export function esIOS(nav) {
-  return /iPhone|iPad|iPod/i.test(nav.userAgent) ||
-    (nav.platform === "MacIntel" && nav.maxTouchPoints > 1);
-}
+export { esIOS } from "../entorno.js";
 
 export function prepararAvisoIOS(empezar) {
   const aviso = $("avisoIOS");

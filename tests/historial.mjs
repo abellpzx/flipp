@@ -42,8 +42,9 @@ async function prueba(){
       efectosVisibles:["virus","regla_global"].map(categoria=>({categoria,texto:"Efecto",rondas:3})),
       resultados:[],...(n>=3 && n<=5?{pista:"Secreto "+n+"\nProhibidas",segundos:1}:n===6?{juego:"bomba",penalizacion:"2"}:{})};
   }
+  let reiniciar;
   iniciarInterfaz(data,{iniciar(){},exportar:()=>({turno:n}),siguienteCarta:generar,
-    saltarCarta:generar,finalizar(){}});
+    saltarCarta:generar,finalizar(){}},{mostrar(){},bloquear(){},editando:()=>false,alEditar(){},alReiniciar:fn=>{reiniciar=fn}});
   $("app").inert=false;
   window.frameElement.style.cssText="width:390px;height:844px";
   await espera(60);
@@ -240,6 +241,12 @@ async function prueba(){
   }
   await listo();
   check(back.disabled && n===1,"primera");
+  document.querySelector("#detalleCarta button").click();
+  const antesReinicio=JSON.parse(sesion());
+  reiniciar();
+  await listo();
+  const reiniciada=JSON.parse(sesion());
+  check(n===1 && !reiniciada.reloj.fin && JSON.stringify(reiniciada.pantalla)===JSON.stringify(antesReinicio.pantalla) && reiniciada.stats.rondas===1,"reinicio Admin sin avanzar");
   const timer=document.querySelector("#detalleCarta button");
   check(timer.textContent==="10 s" && document.querySelectorAll("#detalleCarta button").length===1,"plazo único");
   const ancho=timer.offsetWidth;

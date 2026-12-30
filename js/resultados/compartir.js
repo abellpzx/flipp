@@ -1,17 +1,7 @@
 import { $, crear, animar } from "../comun/interfaz.js";
+import { guardarArchivo, guardarNativo, puedeCompartir } from "../comun/archivos.js";
 import { colores } from "./historias.js";
 import { imagenHistoria } from "./imagen.js";
-
-function descargar(blob,nombre) {
-  const enlace=crear("a");
-  const url=URL.createObjectURL(blob);
-  enlace.href=url;
-  enlace.download=nombre;
-  $("galeria").append(enlace);
-  enlace.click();
-  enlace.remove();
-  setTimeout(()=>URL.revokeObjectURL(url),30000);
-}
 
 export function prepararCompartir(historias) {
   const dialogo=$("finPartida"), galeria=$("galeria"), vista=$("imagenHistoria");
@@ -56,14 +46,21 @@ export function prepararCompartir(historias) {
       if (revision!==actual) return;
       animar(vista,[{opacity:.3,scale:.98},{opacity:1,scale:1}],160);
       guardar.disabled=false;
-      guardar.onclick=()=>descargar(blob,nombre);
+      guardar.onclick=async()=>{
+        guardar.disabled=true;
+        try { await guardarArchivo(blob,nombre,galeria); }
+        catch(e) {
+          if (revision===actual && e.name!=="AbortError") informar(e.message);
+        } finally { if (revision===actual) guardar.disabled=false; }
+      };
       let archivo;
       try {
         const png=new File([blob],nombre,{type:"image/png"});
-        if (navigator.share && navigator.canShare?.({files:[png]})) archivo=png;
+        if (puedeCompartir(png)) archivo=png;
       } catch { /* En algunos navegadores solo se pueden compartir enlaces. */ }
       const copiar=!archivo && navigator.clipboard?.write && window.ClipboardItem;
-      enviar.hidden=!archivo && !copiar;
+      guardar.textContent=guardarNativo() && archivo ? "Guardar o compartir" : "Guardar imagen";
+      enviar.hidden=(guardarNativo() && !!archivo) || (!archivo && !copiar);
       guardar.classList.toggle("principal",enviar.hidden);
       enviar.textContent=archivo?"Compartir":"Copiar imagen";
       enviar.disabled=false;
