@@ -1,18 +1,19 @@
 /* 02. Menús. viewport-fit=contain deja las áreas seguras al navegador. */
 #app {
-  height:100dvh;overflow:clip;
+  --ancho-menu:520px;
+  position:relative;height:100dvh;overflow:clip;
   display:grid;grid-template:100% / 100%;place-items:center;container-type:size
 }
 .instalada #app {height:100%}
 .menu {
   --margen:clamp(16px,5.4vmin,30px);--vertical:20px;
-  display:flex;flex-direction:column;width:min(100%,520px);height:100%;container-type:size;
+  display:flex;flex-direction:column;width:min(100%,var(--ancho-menu));height:100%;container-type:size;
   padding:var(--vertical) var(--margen);
   overflow-y:auto;overscroll-behavior:contain
 }
 .menu header,.menu footer {flex:none}
 #lobby {
-  position:relative;top:var(--inicio-visible,0px);isolation:isolate;align-self:start;max-height:var(--alto-visible,100%);
+  position:relative;top:var(--inicio-visible,0px);isolation:isolate;z-index:1;align-self:start;max-height:var(--alto-visible,100%);
   padding-top:max(var(--vertical),env(safe-area-inset-top));
   padding-bottom:calc(5px + max(var(--vertical),env(safe-area-inset-bottom) + 10px));
   overflow-x:hidden;scroll-padding-block:12px;overflow-anchor:none
@@ -20,20 +21,47 @@
 #lobby footer {margin-top:auto;display:grid;gap:clamp(10px,1.8dvh,16px)}
 #lobby h2 {font-size:clamp(21px,6cqw,27px);line-height:1.16;letter-spacing:-.05em}
 #btnEmpezar:disabled svg {display:none}
-.fondoMenu {position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:-1}
-.fondoMenu svg {
-  position:absolute;fill:#c5a5ff;opacity:.035;width:var(--tam);height:auto;aspect-ratio:1;
-  rotate:var(--giro);animation:flotar var(--tiempo) ease-in-out infinite alternate
+/* El fondo ocupa la pantalla y no se desplaza con el lobby ni con su lista de jugadores. */
+.fondoMenu {
+  --lateral:max(0px,calc((100cqw - var(--ancho-menu)) / 2));
+  display:none;position:absolute;inset:0;width:100%;height:100%;overflow:hidden;pointer-events:none;z-index:0;
+  background:radial-gradient(ellipse at 50% 0%,var(--inicio-menu),transparent 65%),var(--fondo)
 }
-.fondoMenu svg:nth-child(1) {--tam:28%;--giro:14deg;--tiempo:13s;left:-9%;top:10%}
-.fondoMenu svg:nth-child(2) {--tam:33%;--giro:19deg;--tiempo:17s;right:-8%;top:22%}
-.fondoMenu svg:nth-child(3) {--tam:35%;--giro:-18deg;--tiempo:21s;left:-12%;top:51%}
-.fondoMenu svg:nth-child(4) {--tam:20%;--giro:16deg;--tiempo:15s;right:9%;top:60%}
-.fondoMenu svg:nth-child(5) {--tam:21%;--giro:-22deg;--tiempo:19s;left:15%;bottom:8%}
-@keyframes flotar {to {translate:8px -16px;rotate:calc(var(--giro) + 10deg)}}
+html:not(.giroPreparacion) #app:has(> #lobby:not([hidden])) > .fondoMenu {display:block}
+.fondoMenu svg {
+  position:absolute;color:#c5a5ff;fill:currentColor;opacity:var(--opacidad,.045);
+  width:var(--tam);height:auto;aspect-ratio:1;rotate:var(--giro)
+}
+/* Se acercan a los bordes en móvil y se distribuyen por los laterales al ensancharse. */
+.fondoMenu svg:nth-child(1) {
+  --tam:clamp(72px,min(22cqw,26cqh),240px);--giro:-15deg;
+  left:calc(var(--lateral) * .44 - var(--tam) * .25);top:8%
+}
+.fondoMenu svg:nth-child(2) {
+  --tam:clamp(70px,min(20cqw,24cqh),220px);--giro:17deg;
+  right:calc(var(--lateral) * .36 - var(--tam) * .2);top:6%
+}
+.fondoMenu svg:nth-child(3) {
+  --tam:clamp(86px,min(24cqw,30cqh),280px);--giro:-18deg;--opacidad:.035;
+  left:calc(var(--lateral) * .6 - var(--tam) * .26);bottom:25%
+}
+.fondoMenu svg:nth-child(4) {
+  --tam:clamp(64px,min(17cqw,22cqh),190px);--giro:14deg;
+  right:calc(var(--lateral) * .56 - var(--tam) * .2);top:49%
+}
+.fondoMenu svg:nth-child(5) {
+  --tam:clamp(60px,min(16cqw,20cqh),180px);--giro:-16deg;
+  right:calc(var(--lateral) * .34 - var(--tam) * .24);bottom:20%
+}
+@container (min-width:620px) {
+  .fondoMenu svg {--opacidad:.06}
+  .fondoMenu svg:nth-child(1) {top:12%}
+  .fondoMenu svg:nth-child(3) {--opacidad:.05;bottom:17%}
+  .fondoMenu svg:nth-child(5) {bottom:9%}
+}
 .participantes {position:relative}
 .marca,.mini {font-size:clamp(39px,11vmin,52px);font-weight:1000;font-style:italic;line-height:1;letter-spacing:-.085em}
-.marca svg {width:1.04em;transform:rotate(-8deg)}
+.marca svg {width:1.08em;height:1.08em;flex:none}
 .marca b {color:var(--acento)}
 #btnFlipp {width:100%;padding:0;background:transparent;border-radius:12px}
 #btnFlipp .marca {margin-right:auto}

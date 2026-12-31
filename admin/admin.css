@@ -1,4 +1,5 @@
 :root {--oro:#ffbc53}
+.marca {--carta-trasera:#d0fa54;--carta-frontal:#a88aff}
 #cargaAdmin {margin:20vh auto;text-align:center;color:var(--oro)}
 body > :is(#abrirAdmin,#herramientasAdmin) {display:none!important}
 #lobby header {display:flex;align-items:center;gap:12px}

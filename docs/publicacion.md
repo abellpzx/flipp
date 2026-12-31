@@ -30,6 +30,8 @@ En PowerShell, con Edge instalado, ejecuta ambas líneas en la misma sesión. El
 
 Para verificar específicamente el editor, repite el comando de Edge con `$dir = node tests/editor-navegador.mjs`. El título debe ser OK. Prueba la edición continua, el guardado, el autor protegido, la recuperación, la selección múltiple, el historial y distintas dimensiones de pantalla. El teclado real y el arrastre táctil requieren además una comprobación en dispositivo.
 
+Para verificar el fondo del menú, repite el comando con `$dir = node tests/fondo-navegador.mjs`. Comprueba seis tamaños de ventana, la independencia del tamaño del lobby y la visibilidad al cambiar de pantalla.
+
 ## Caché
 
 El worker combina versión, revisión, firma regional y firma de recursos. Durante la instalación reutiliza mazos cuya huella coincide y valida el catálogo completo antes de activar la versión. En localhost se prioriza la red para facilitar el desarrollo. Flipp y Admin tienen prefijos de caché separados. Los archivos de recursos se enumeran desde scripts/recursos.mjs, que también determina qué se copia y sirve.

@@ -41,22 +41,39 @@
   <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
   <symbol id="spark" viewBox="0 0 100 100"><path d="M50 0C53 34 66 47 100 50 66 53 53 66 50 100 47 66 34 53 0 50 34 47 47 34 50 0Z"/></symbol>
   <symbol id="logoFlipp" viewBox="0 0 52 52">
-    <rect x="5" y="9" width="32" height="39" rx="8" fill="#a88aff" transform="rotate(-12 21 28)"/>
-    <g transform="rotate(10 30 24)" stroke="#171525" stroke-width="3" stroke-linecap="round" fill="none">
-      <rect x="14" y="4" width="33" height="40" rx="8" fill="#d0fa54"/>
-      <path fill="#171525" stroke="none" transform="translate(19 11.5) scale(.25)" d="M8 100 17 51H4L8 30H21C25 8 38 0 59 0Q70 0 79 3L74 23Q68 21 62 21Q52 21 50 30H70L66 51H46L37 100Z M88 85A15 15 0 1 1 58 85A15 15 0 1 1 88 85Z"/>
+    <g transform="translate(-5 -3.7) scale(.05)" fill="#161323">
+      <g stroke="#161323" stroke-width="23" stroke-linejoin="round" stroke-linecap="round">
+        <g transform="rotate(-15 536 720)">
+          <rect x="280" y="393" width="510" height="640" rx="100" fill="var(--carta-trasera,#a88aff)"/>
+          <path d="M325 548V493Q325 441 379 439M325 589v5" stroke="white" opacity=".66" fill="none"/>
+        </g>
+        <g transform="rotate(8 680 650)">
+          <path d="M460 352H390V851Q390 990 528 990H798L863 960Z" stroke="none" opacity=".14"/>
+          <path d="M505 344V289L457 163L597 229L680 102L763 229L903 163L855 289V344Z" fill="#ffcc42"/>
+          <path d="M505 289H855V344H505Z" fill="#ff9e26"/>
+          <path d="M648 216L680 168" stroke="#fffbd8"/>
+          <rect x="425" y="340" width="510" height="615" rx="100" fill="var(--carta-frontal,#d0fa54)"/>
+          <path d="M472 466V441Q472 387 526 387M472 505v6" stroke="white" opacity=".48" fill="none"/>
+          <g stroke="none">
+            <path d="M529 840L565 586H515L529 505H578Q598 398 715 398Q758 398 804 411L782 491Q750 482 727 482Q700 482 692 505H770L756 586H679L643 840Z" transform="translate(0 45) scale(1 .95)"/>
+            <circle cx="783" cy="788" r="59"/>
+          </g>
+        </g>
+      </g>
+      <path fill="#f7f5ff" d="M340 222Q354 273 405 287Q354 301 340 352Q326 301 275 287Q326 273 340 222Z"/>
+      <path fill="#ffcc42" d="M1030 786Q1044 837 1095 851Q1044 865 1030 916Q1016 865 965 851Q1016 837 1030 786Z"/>
     </g>
   </symbol>
 </svg>
 <main id="app" inert>
+  <div class="fondoMenu" aria-hidden="true">
+    <svg viewBox="0 0 100 100"><use href="./icons/fondos.svg#rayo"/></svg>
+    <svg viewBox="0 0 100 100"><use href="./icons/fondos.svg#corona"/></svg>
+    <svg viewBox="0 0 100 100"><use href="./icons/fondos.svg#espiral"/></svg>
+    <svg viewBox="0 0 100 100"><use href="./icons/fondos.svg#notas"/></svg>
+    <svg viewBox="0 0 100 100"><use href="./icons/fondos.svg#diamante"/></svg>
+  </div>
   <section id="lobby" class="menu" aria-label="Menú principal">
-    <div class="fondoMenu" aria-hidden="true">
-      <svg><use href="./icons/fondos.svg#rayo"/></svg>
-      <svg><use href="./icons/fondos.svg#corona"/></svg>
-      <svg><use href="./icons/fondos.svg#espiral"/></svg>
-      <svg><use href="./icons/fondos.svg#notas"/></svg>
-      <svg><use href="./icons/fondos.svg#diamante"/></svg>
-    </div>
     <header>
       <h1>
         <button type="button" id="btnFlipp" aria-haspopup="dialog" aria-controls="dialogoBienvenida" aria-label="flipp · Aviso de bienvenida y acerca de flipp">
