@@ -60,7 +60,7 @@
 #partida[data-tema="bomba"]:has(.explosion) .simbolo-fondo {z-index:0;color:#3a0d16;opacity:.2}
 #partida[data-tema="bomba"]:has(.explosion) .simbolo-fondo+.simbolo-fondo {bottom:24dvmin}
 /* El logo va grabado en el tapón; tras la explosión vuelve a la cabecera. */
-.marcaBomba {font-size:40px;font-weight:1000;font-style:italic;letter-spacing:-.085em;fill:#2a0810}
+.marcaBomba {font-size:36px;font-weight:1000;font-style:italic;letter-spacing:-.085em;fill:#2a0810}
 #partida[data-tema="bomba"] .mini {opacity:1;color:#3a0d16}
 #partida[data-tema="bomba"]:not(:has(.explosion)) .mini {visibility:hidden}
 #partida[data-tema="casino"]:has(.casinoRuleta) .mini {opacity:1}

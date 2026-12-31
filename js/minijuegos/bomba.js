@@ -79,7 +79,7 @@ const ilustracionBomba = `
     </g>
     <g transform="rotate(5 428 48)">
       <rect x="370" y="9" width="110" height="61" rx="10" fill="url(#bombaLaton)" stroke="#0d0913" stroke-width="5"/>
-      <text class="marcaBomba" x="425" y="52" text-anchor="middle">f.</text>
+      <text class="marcaBomba" x="423" y="43" text-anchor="middle">flipp.</text>
     </g>
     <circle cx="422" cy="338" r="281" fill="url(#bombaHierro)" stroke="#0d0913" stroke-width="7"/>
     <circle class="calor" cx="422" cy="338" r="278" fill="url(#bombaCalor)"/>
