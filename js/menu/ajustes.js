@@ -274,7 +274,7 @@ export function prepararAjustes(DATA,{ajustes,disponibles,guardar,jugadores},men
         const inferior = crear("div","fila");
         inferior.append(crear("b","","←"),crear("b","","Siguiente →"));
         const adorno = codigo==="F3" ? iconoCategoria("cultura_musica") : iconoCategoria(id,1);
-        carta.append(iconoCategoria(id),adorno,crear("i"),crear("b","","flipp."),texto,inferior);
+        carta.append(iconoCategoria(id),adorno,crear("i"),crear("b","","f."),texto,inferior);
         const figura = crear("figure");
         figura.append(crear("figcaption","",codigo+" · "+estilo),carta);
         lista.append(figura);

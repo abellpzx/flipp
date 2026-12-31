@@ -7,9 +7,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="mobile-web-app-capable" content="yes">
-<title>Flipp — Juego de fiesta</title>
+<title>flipp — Juego de fiesta</title>
 <meta name="author" content="@playflipp">
-<meta name="apple-mobile-web-app-title" content="Flipp">
+<meta name="apple-mobile-web-app-title" content="flipp">
 <link rel="manifest" href="./manifest.json">
 <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
@@ -44,7 +44,7 @@
     <rect x="5" y="9" width="32" height="39" rx="8" fill="#a88aff" transform="rotate(-12 21 28)"/>
     <g transform="rotate(10 30 24)" stroke="#171525" stroke-width="3" stroke-linecap="round" fill="none">
       <rect x="14" y="4" width="33" height="40" rx="8" fill="#d0fa54"/>
-      <path fill="#171525" stroke="none" transform="translate(-1.5 0)" d="M22 36 25 12H43L42 18H31L30.5 21.5H40L39 27H30L29 36Z"/>
+      <path fill="#171525" stroke="none" transform="translate(19 11.5) scale(.25)" d="M8 100 17 51H4L8 30H21C25 8 38 0 59 0Q70 0 79 3L74 23Q68 21 62 21Q52 21 50 30H70L66 51H46L37 100Z M88 85A15 15 0 1 1 58 85A15 15 0 1 1 88 85Z"/>
     </g>
   </symbol>
 </svg>
@@ -59,7 +59,7 @@
     </div>
     <header>
       <h1>
-        <button type="button" id="btnFlipp" aria-haspopup="dialog" aria-controls="dialogoBienvenida" aria-label="Flipp · Aviso de bienvenida y acerca de Flipp">
+        <button type="button" id="btnFlipp" aria-haspopup="dialog" aria-controls="dialogoBienvenida" aria-label="flipp · Aviso de bienvenida y acerca de flipp">
           <span class="marca">
             <svg viewBox="0 0 52 52" aria-hidden="true"><use href="#logoFlipp"/></svg>
             <span>flipp<b>.</b></span>
@@ -119,18 +119,18 @@
       </div>
       <h3>Suscripción</h3>
       <div class="grupoGeneral">
-        <button type="button" class="filaGeneral" disabled><i class="simboloPlus" aria-hidden="true">+</i><span>Flipp+</span><small>Próximamente</small></button>
+        <button type="button" class="filaGeneral" disabled><i class="simboloPlus" aria-hidden="true">+</i><span>flipp+</span><small>Próximamente</small></button>
         <button type="button" class="filaGeneral" disabled><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg><span>Restaurar compras</span><small>Próximamente</small></button>
       </div>
       <h3>Comunidad y soporte</h3>
       <div class="grupoGeneral">
-        <button id="compartirFlipp" class="filaGeneral" type="button"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m9 10 6-3m-6 7 6 3"/></svg><span>Compartir Flipp</span><svg class="icono flechaGeneral" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
-        <button type="button" class="filaGeneral" disabled><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/></svg><span>Valorar Flipp</span><small>Próximamente</small></button>
+        <button id="compartirFlipp" class="filaGeneral" type="button"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m9 10 6-3m-6 7 6 3"/></svg><span>Compartir flipp</span><svg class="icono flechaGeneral" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+        <button type="button" class="filaGeneral" disabled><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/></svg><span>Valorar flipp</span><small>Próximamente</small></button>
         <button type="button" class="filaGeneral" id="sugerencias" aria-haspopup="dialog"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v13H9l-6 4zM7 9h10M7 13h6"/></svg><span>Enviar sugerencias</span><svg class="icono flechaGeneral" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
         <button type="button" class="filaGeneral" id="problema" aria-haspopup="dialog"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 22V3q4-2 8 0t8 0v11q-4 2-8 0t-8 0"/></svg><span>Reportar un problema</span><svg class="icono flechaGeneral" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
       </div>
       <p id="estadoCompartirFlipp" role="status"></p>
-      <input id="enlaceFlipp" aria-label="Enlace de Flipp para copiar" readonly hidden>
+      <input id="enlaceFlipp" aria-label="Enlace de flipp para copiar" readonly hidden>
       <h3>Datos y privacidad</h3>
       <div class="grupoGeneral">
         <button id="borrarHistorial" class="filaGeneral" type="button" aria-haspopup="dialog"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 1 3 7M3 5v7h7m2-5v5l4 2"/></svg><span>Borrar historial de cartas</span><svg class="icono flechaGeneral" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
@@ -141,7 +141,7 @@
       <p id="estadoHistorial" role="status"></p>
       <h3>Información</h3>
       <div class="grupoGeneral">
-        <button id="btnAcerca" class="filaGeneral" type="button" aria-haspopup="dialog" aria-controls="dialogoBienvenida"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8v.2"/></svg><span>Acerca de Flipp</span><svg class="icono flechaGeneral" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+        <button id="btnAcerca" class="filaGeneral" type="button" aria-haspopup="dialog" aria-controls="dialogoBienvenida"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8v.2"/></svg><span>Acerca de flipp</span><svg class="icono flechaGeneral" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
         <button type="button" class="filaGeneral" id="novedades" aria-haspopup="dialog"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4l2.5 6.5L19 13l-6.5 2.5L10 22l-2.5-6.5L1 13l6.5-2.5zM19 2v6m-3-3h6"/></svg><span>Novedades</span><svg class="icono flechaGeneral" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
       </div>
       <footer class="pieGeneral"><span class="marca">flipp<b>.</b></span><small id="versionGenerales"></small></footer>
@@ -199,7 +199,7 @@
           <button type="button" id="btnTodas">Todas</button>
         </div>
         <div class="pestanasMazos" role="tablist" aria-label="Tipo de mazo">
-          <button type="button" role="tab" id="tabFlipp" aria-selected="true" aria-controls="mazosFlipp">Flipp <span>0</span></button>
+          <button type="button" role="tab" id="tabFlipp" aria-selected="true" aria-controls="mazosFlipp">flipp <span>0</span></button>
           <button type="button" role="tab" id="tabPropios" aria-selected="false" aria-controls="mazosPropios" tabindex="-1">Mis mazos <span>0</span></button>
         </div>
         <div id="listaCategorias">
@@ -220,7 +220,7 @@
     <svg class="simbolo-fondo" viewBox="0 0 100 100" aria-hidden="true"><use href="#spark"/></svg>
     <header>
       <button id="btnPausa" aria-haspopup="dialog"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke-width="4"/></svg>Pausa</button>
-      <span class="mini" aria-hidden="true">flipp.</span>
+      <span class="mini" aria-hidden="true">f.</span>
       <button id="btnEfectos" aria-haspopup="dialog" title="Ver efectos activos" hidden>
         <svg viewBox="0 0 100 100" aria-hidden="true"><use href="./icons/fondos.svg#virus"/></svg>
         <span id="cuentaEfectos"></span>
@@ -285,20 +285,20 @@
         <span>flipp<b>.</b></span>
       </span>
     </div>
-    <h2 id="tituloBienvenida">Bienvenido a Flipp</h2>
-    <p>Flipp es un proyecto independiente creado y desarrollado por <strong>@playflipp</strong>, con fines recreativos y de entretenimiento.</p>
+    <h2 id="tituloBienvenida">Bienvenido a flipp</h2>
+    <p>flipp es un proyecto independiente creado y desarrollado por <strong>@playflipp</strong>, con fines recreativos y de entretenimiento.</p>
     <details id="acerca" hidden>
-      <summary>Acerca de Flipp <span id="versionAcerca"></span></summary>
+      <summary>Acerca de flipp <span id="versionAcerca"></span></summary>
       <h3>Novedades de la versión</h3>
-      <p>Flipp recuerda las cartas y palabras de partidas anteriores en este dispositivo. Puedes borrar el historial en Ajustes.</p>
+      <p>flipp recuerda las cartas y palabras de partidas anteriores en este dispositivo. Puedes borrar el historial en Ajustes.</p>
       <h3>Instalación</h3>
-      <p id="instalacion">En iPhone, abre Flipp en Safari y elige Compartir y Añadir a pantalla de inicio. En Android, abre el menú del navegador y elige Instalar aplicación o Añadir a pantalla de inicio.</p>
+      <p id="instalacion">En iPhone, abre flipp en Safari y elige Compartir y Añadir a pantalla de inicio. En Android, abre el menú del navegador y elige Instalar aplicación o Añadir a pantalla de inicio.</p>
     </details>
     <h3>Aviso sobre el contenido</h3>
-    <p>El contenido de Flipp tiene una finalidad estrictamente humorística y de entretenimiento. Puede incluir humor negro, lenguaje explícito, referencias sexuales y otros temas potencialmente sensibles. Dicho contenido no representa necesariamente las opiniones de su autor ni pretende ofender, discriminar o perjudicar a ninguna persona o colectivo.</p>
+    <p>El contenido de flipp tiene una finalidad estrictamente humorística y de entretenimiento. Puede incluir humor negro, lenguaje explícito, referencias sexuales y otros temas potencialmente sensibles. Dicho contenido no representa necesariamente las opiniones de su autor ni pretende ofender, discriminar o perjudicar a ninguna persona o colectivo.</p>
     <h3>Uso responsable</h3>
     <p>La participación es voluntaria. Cada usuario es responsable de sus actos y decisiones durante el juego. El autor no se responsabiliza del uso indebido de la aplicación ni de las consecuencias derivadas de las acciones realizadas por los participantes.</p>
-    <p>Flipp no fomenta el consumo de alcohol ni la realización de actividades que puedan poner en riesgo la integridad de las personas.</p>
+    <p>flipp no fomenta el consumo de alcohol ni la realización de actividades que puedan poner en riesgo la integridad de las personas.</p>
     <p>Al continuar, declaras haber leído y comprendido este aviso.</p>
   </div>
   <footer>
@@ -335,7 +335,7 @@
   </div>
 </dialog>
 <dialog id="confirmarBorrado" class="menuModal" aria-labelledby="tituloBorrado">
-  <h2 id="tituloBorrado">¿Borrar los datos de Flipp?</h2>
+  <h2 id="tituloBorrado">¿Borrar los datos de flipp?</h2>
   <p>Se eliminarán los jugadores, los ajustes, el historial de cartas, la partida guardada y la aceptación del aviso en este dispositivo. Esta acción es irreversible.</p>
   <p id="errorBorrado" role="alert" hidden></p>
   <div class="acciones">
@@ -354,7 +354,7 @@
 </dialog>
 <dialog id="actualizacion" class="menuModal" aria-labelledby="tituloActualizacion">
   <h2 id="tituloActualizacion">Nueva versión disponible</h2>
-  <p id="estadoActualizacion" role="status">Hay una nueva versión de Flipp lista para instalar.</p>
+  <p id="estadoActualizacion" role="status">Hay una nueva versión de flipp lista para instalar.</p>
   <div class="acciones">
     <button id="masTarde" autofocus>Más tarde</button>
     <button id="actualizar">Actualizar</button>

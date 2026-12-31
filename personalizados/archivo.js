@@ -37,9 +37,9 @@ export function exportar(m) {
 
 export function importar(texto,oficiales) {
   let datos;
-  try { datos=JSON.parse(texto); } catch { throw Error("El archivo está dañado o no es un mazo de Flipp."); }
-  if (datos?.formato!=="flipp" || !datos.mazo || typeof datos.mazo!=="object") throw Error("El archivo no es un mazo de Flipp.");
-  if (datos.version!==1) throw Error("Versión de archivo incompatible. Prueba a actualizar Flipp.");
+  try { datos=JSON.parse(texto); } catch { throw Error("El archivo está dañado o no es un mazo de flipp."); }
+  if (datos?.formato!=="flipp" || !datos.mazo || typeof datos.mazo!=="object") throw Error("El archivo no es un mazo de flipp.");
+  if (datos.version!==1) throw Error("Versión de archivo incompatible. Prueba a actualizar flipp.");
   const m=datos.mazo;
   if (m.autor===undefined) m.autor="";
   if (m.descripcion===undefined) m.descripcion="";

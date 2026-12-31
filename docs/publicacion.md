@@ -28,6 +28,8 @@ En PowerShell, con Edge instalado, ejecuta ambas líneas en la misma sesión. El
     $dir = node tests/historial.mjs
     & 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe' --headless=new --disable-gpu --no-first-run "--user-data-dir=$dir/profile" --dump-dom --virtual-time-budget=30000 --mute-audio "$dir/test.html" | Select-Object -First 1
 
+Para verificar específicamente el editor, repite el comando de Edge con `$dir = node tests/editor-navegador.mjs`. El título debe ser OK. Prueba la edición continua, el guardado, el autor protegido, la recuperación, la selección múltiple, el historial y distintas dimensiones de pantalla. El teclado real y el arrastre táctil requieren además una comprobación en dispositivo.
+
 ## Caché
 
 El worker combina versión, revisión, firma regional y firma de recursos. Durante la instalación reutiliza mazos cuya huella coincide y valida el catálogo completo antes de activar la versión. En localhost se prioriza la red para facilitar el desarrollo. Flipp y Admin tienen prefijos de caché separados. Los archivos de recursos se enumeran desde scripts/recursos.mjs, que también determina qué se copia y sirve.

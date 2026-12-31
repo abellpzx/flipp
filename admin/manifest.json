@@ -1,7 +1,7 @@
 {
-  "name": "Flipp Admin",
-  "short_name": "Flipp Admin",
-  "description": "Prueba el mazo de Flipp y marca cartas para revisar.",
+  "name": "flipp Admin",
+  "short_name": "flipp Admin",
+  "description": "Prueba el mazo de flipp y marca cartas para revisar.",
   "lang": "es",
   "id": "./",
   "start_url": "./",

@@ -19,7 +19,7 @@ export const frases = {
   derrotas:["Hoy la suerte se ha quedado en casa.","La próxima vez elige lo contrario.","Hasta la moneda te tiene manía.","El casino te debe una cesta de Navidad.","Apuesta por el lunes, a ver si desaparece."],
   inmune:["Ni un estornudo en toda la partida.","Has esquivado todos los virus.","Tu sistema inmune pide un aumento.","El gel de manos era para compartir.","Ni los virus han conseguido acercarse a ti."],
   elecciones:["El grupo te tiene en marcación rápida.","Siempre saben a quién señalar.","Para bien o para mal, se acuerdan de ti.","Lo tuyo ya parece nepotismo.","En la próxima votación exige abogado."],
-  hardcore:["Las cartas rojas saben tu nombre.","La dificultad máxima te ha elegido.","Te ha tocado la zona de turbulencias.","Has desbloqueado la letra pequeña del juego.","¿A quién has cabreado en Flipp?"]
+  hardcore:["Las cartas rojas saben tu nombre.","La dificultad máxima te ha elegido.","Te ha tocado la zona de turbulencias.","Has desbloqueado la letra pequeña del juego.","¿A quién has cabreado en flipp?"]
 };
 
 export const finales=[

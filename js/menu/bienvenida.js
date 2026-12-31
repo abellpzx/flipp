@@ -11,7 +11,7 @@ function prepararAcerca() {
   const version = "v"+globalThis.FLIPP_VERSION;
   $("versionAcerca").textContent = version + " · r" + globalThis.FLIPP_REVISION;
   if (document.documentElement.classList.contains("instalada")) {
-    $("instalacion").textContent = "Estás usando Flipp desde la pantalla de inicio.";
+    $("instalacion").textContent = "Estás usando flipp desde la pantalla de inicio.";
   }
   const borrar = $("confirmarBorrado");
   $("btnBorrarDatosGeneral").onclick = () => abrirDialogo(borrar);

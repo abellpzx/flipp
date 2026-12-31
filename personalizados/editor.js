@@ -1,13 +1,13 @@
 import { dialogoVertical } from "../js/comun/orientacion.js";
 import { crear, fondos, rutaSimbolo } from "../js/comun/interfaz.js";
 import { nivelEnTurno, formatoCastigo } from "../js/motor/castigos.js";
-import { normalizarHumor, normalizarPicante, nivelesHumor } from "../js/motor/humor.js";
+import { nivelesHumor } from "../js/motor/humor.js";
 import { crearDestacador } from "../js/partida/destacados.js";
 import { ajustarCarta } from "../js/partida/carta.js";
 import { crearReloj } from "../js/partida/reloj.js";
-import { claveLocal } from "../js/entorno.js";
 import { maxJugadores } from "../js/comun/jugadores.js";
-import { compilar, diccionario, frecuencias, nombreLista, nuevaCarta, oscuro, patron, tipo } from "./modelo.js";
+import { compilar, diccionario, frecuencias, nombreLista, oscuro, patron, tipo } from "./modelo.js";
+import { abrirEspacio } from "./espacio.js";
 
 export function boton(texto,accion,clase="") {
   const b = crear("button",clase,texto);
@@ -141,17 +141,17 @@ function apariencia(m,p,cambio) {
   const vista = muestra(m);
   vista.caja.classList.add("mp-portada");
   const nombre = entrada(m.nombre,"Nombre del mazo");
-  nombre.oninput = ()=>{m.nombre=nombre.value;refrescar();};
+  nombre.oninput = ()=>{m.nombre=nombre.value;refrescar("nombre");};
   const autor=entrada(m.autor??"","Nombre o @usuario");
   autor.readOnly=!!m.importado;
   if (autor.readOnly) autor.placeholder="Sin autor";
-  else autor.oninput=()=>{m.autor=autor.value;refrescar();};
+  else autor.oninput=()=>{m.autor=autor.value;refrescar("autor");};
   const descripcion=crear("textarea");
   descripcion.rows=2;
   descripcion.maxLength=150;
   descripcion.placeholder="¿De qué va este mazo?";
   descripcion.value=m.descripcion??"";
-  descripcion.oninput=()=>{m.descripcion=descripcion.value;cambio();};
+  descripcion.oninput=()=>{m.descripcion=descripcion.value;cambio("descripcion");};
   const logo = boton(m.logo,()=>{
     const menu = modal("Emoticono del mazo");
     const opciones = crear("div","mp-rejilla");
@@ -177,7 +177,7 @@ function apariencia(m,p,cambio) {
   libre.type="color";
   libre.setAttribute("aria-label","Color personalizado");
   libre.oninput=libre.onchange=()=>{
-    if (m.color!==libre.value) {m.color=libre.value;refrescar();}
+    if (m.color!==libre.value) {m.color=libre.value;refrescar("color");}
   };
   for (const c of colores) {
     const b = boton("",()=>{libre.value=m.color=c;refrescar();});
@@ -221,19 +221,19 @@ function apariencia(m,p,cambio) {
     const n=m.cartas.length;
     vista.texto.textContent=[m.autor?.trim(),m.editado?"Modificado":"",n+(n===1?" carta":" cartas")].filter(Boolean).join(" · ");
   }
-  function refrescar() {
+  function refrescar(grupo,guardar=true) {
     signos.forEach((b,i)=>b.replaceChildren(simbolo(m.simbolos[i])));
     const personalizadoActivo=!colores.includes(m.color.toUpperCase());
     personalizado.classList.toggle("elegido",personalizadoActivo);
     personalizado.style.setProperty("--elegido",m.color);
     colores.forEach((c,i)=>paleta.children[i].setAttribute("aria-pressed",c===m.color.toUpperCase()));
     portada();
-    cambio();
+    if (guardar) cambio(grupo);
   }
   p.cuerpo.append(vista.caja,bloque(logo,nombre),
     desplegable("Autor y descripción",campo(m.importado?"Autor original":"Autor",autor),campo("Descripción",descripcion)),
     desplegable("Apariencia",crear("h3","","Color de fondo"),paleta,campo("Símbolos",bloque(...signos))));
-  refrescar();
+  refrescar(null,false);
   return {portada,ajustes:desplegable("Ajustes avanzados",campo("Frecuencia",frecuencia))};
 }
 
@@ -267,84 +267,8 @@ function editarLista(m,ctx,lista,hecho) {
   },"peligro"));
 }
 
-// El mazo y sus cartas se confirman juntos. El borrador nunca entra en el sorteo.
-export async function abrirEditor(m,ctx) {
-  const clave = claveLocal("borrador_"+(ctx.existe?m.id:"nuevo"));
-  for (const carta of m.cartas) { carta.hot = normalizarPicante(carta.hot); carta.humor=normalizarHumor(carta.humor); }
-  const inicial = JSON.stringify(m);
-  let pendiente, borrador;
-  try { borrador = JSON.parse(localStorage.getItem(clave)); } catch {}
-  if (borrador) {
-    if (await confirmar("Hay un borrador de «"+(borrador.m.nombre||"Mi mazo")+"»","Continuar","Descartar")) {
-      if (m.importado) Object.assign(borrador.m,{importado:true,autor:m.autor,editado:m.editado});
-      m=borrador.m;
-      pendiente=borrador.carta;
-      for (const carta of m.cartas) { carta.hot = normalizarPicante(carta.hot); carta.humor=normalizarHumor(carta.humor); }
-      if (pendiente) { pendiente.hot = normalizarPicante(pendiente.hot); pendiente.humor=normalizarHumor(pendiente.humor); }
-    } else localStorage.removeItem(clave);
-  }
-  const p = modal(ctx.existe?"Editar mazo":"Nuevo mazo",true);
-  function cambio(carta) {
-    pendiente=carta;
-    if (JSON.stringify(m)===inicial && !carta) {
-      try { localStorage.removeItem(clave); } catch {}
-      return;
-    }
-    try { localStorage.setItem(clave,JSON.stringify({m,carta})); }
-    catch { p.error("No se pudo guardar el borrador. Guarda el mazo antes de salir."); }
-  }
-  p.salir = async ()=>{
-    if (JSON.stringify(m)!==inicial && !await confirmar("¿Descartar los cambios del mazo?","Descartar")) return;
-    try { localStorage.removeItem(clave); } catch {}
-    p.cerrar();
-  };
-  const guardar = boton("Guardar",async ()=>{
-    if (!m.nombre.trim()) return p.error("Ponle un nombre al mazo.");
-    guardar.disabled=true;
-    try {
-      await ctx.cambiar({...m,nombre:m.nombre.trim(),autor:m.autor?.trim()??"",descripcion:m.descripcion?.trim()??""});
-      try { localStorage.removeItem(clave); } catch {}
-      p.cerrar();
-    } catch { p.error("No se pudo guardar. Comprueba el espacio disponible."); }
-    finally { guardar.disabled=false; }
-  },"principal");
-  p.cabecera.append(guardar);
-  const {portada,ajustes}=apariencia(m,p,()=>cambio(pendiente));
-  const cartas = crear("div","mp-lista");
-  const listas = crear("div","mp-lista");
-  const buscar = entrada("","Buscar cartas…",100);
-  buscar.type="search";
-  buscar.oninput = pintar;
-  const total = crear("h3");
-  const alta = boton("＋ Añadir carta",()=>editar(nuevaCarta()),"principal");
-  p.cuerpo.append(bloque(total,alta),buscar,cartas,
-    desplegable("Listas dinámicas",boton("＋ Nueva lista",()=>editarLista(m,ctx,null,actualizar)),listas),ajustes);
-  function editar(carta) {
-    editarCarta(m,structuredClone(carta),ctx,cambio,actualizar);
-  }
-  function actualizar() {
-    cambio();
-    pintar();
-  }
-  function pintar() {
-    portada();
-    total.textContent = "Cartas · "+m.cartas.length;
-    buscar.hidden = m.cartas.length<5 && !buscar.value;
-    cartas.replaceChildren();
-    listas.replaceChildren();
-    const palabras=diccionario(m,ctx.oficiales);
-    for (const c of m.cartas) {
-      if (!(c.texto+" "+c.detalle).toLowerCase().includes(buscar.value.toLowerCase())) continue;
-      const b = boton("",()=>editar(c));
-      const resumen=c.texto.replace(patron,s=>nombreEtiqueta(s,palabras));
-      b.append(crear("span","",resumen));
-      cartas.append(b);
-    }
-    for (const lista of m.listas) listas.append(boton(lista.nombre+" · "+lista.valores.length,
-      ()=>editarLista(m,ctx,lista,actualizar)));
-  }
-  pintar();
-  if (pendiente) editar(pendiente);
+export function abrirEditor(m,ctx) {
+  return abrirEspacio(m,ctx,{boton,bloque,entrada,modal,confirmar,apariencia,desplegable,editarLista,nombreEtiqueta,editarCarta,probarMazo});
 }
 
 function elegirVariable(clase,actual,m,ctx,carta,insertar) {
@@ -407,7 +331,7 @@ function elegirVariable(clase,actual,m,ctx,carta,insertar) {
         clave,nombre:nombreLista(clave),valores:Object.values(v).filter(Array.isArray).flat(),hot:v.hot
       }))]) {
         if (!grupo.length) continue;
-        lista.append(crear("h3","",grupo===m.listas?"Mis listas":"Flipp"));
+        lista.append(crear("h3","",grupo===m.listas?"Mis listas":"flipp"));
         for (const l of grupo) {
           if (!limpio(l.nombre).includes(limpio(buscar.value))) continue;
           const b = boton("",()=>elegir(l.clave),"mp-opcion");
@@ -476,7 +400,7 @@ function indices(nodo) {
 }
 
 // El azar de la muestra es independiente de la memoria de partida.
-function previsualizar(m,c,ctx,p) {
+function previsualizar(m,c,ctx,contenedor,ampliable=true) {
   const vista=muestra(m);
   const azar=new Map();
   const cfg=ctx.configuracion();
@@ -491,6 +415,7 @@ function previsualizar(m,c,ctx,p) {
       [nombres[i],nombres[j]]=[nombres[j],nombres[i]];
     }
     for (const n of ["Abel","Marta","Pablo","Lucía","Dani","Ana"]) if (!nombres.includes(n)) nombres.push(n);
+    while (nombres.length<maxJugadores) nombres.push("Jugador "+(nombres.length+1));
     azar.clear();
   }
   repartir();
@@ -587,26 +512,35 @@ function previsualizar(m,c,ctx,p) {
   }
   const ampliar=boton("⛶",abrir);
   ampliar.setAttribute("aria-label","Ampliar vista");
-  vista.caja.append(bloque(renovar,ampliar));
-  p.d.addEventListener("close",()=>reloj?.cerrar());
-  p.cabecera.after(vista.caja);
+  vista.caja.append(bloque(renovar,...(ampliable?[ampliar]:[])));
+  contenedor.append(vista.caja);
   pintar();
-  return pintar;
+  return {pintar,cambiar:carta=>{c=carta;repartir();pintar();},caja:vista.caja,cerrar:()=>reloj?.cerrar()};
 }
 
-function editarCarta(m,c,ctx,cambio,actualizar) {
-  const indice=m.cartas.findIndex(x=>x.id===c.id);
-  const inicial=JSON.stringify(indice<0?{...nuevaCarta(),id:c.id}:m.cartas[indice]);
-  const p=modal(indice<0?"Nueva carta":"Editar carta",true);
-  p.d.classList.add("mp-editor");
-  const vista=previsualizar(m,c,ctx,p);
+function probarMazo(m,ctx,seleccion) {
+  const cartas=m.cartas.filter(c=>{try {compilar(m,c,ctx.oficiales);return true;} catch {return false;}});
+  if (!cartas.length) {modal("No hay cartas válidas para probar");return;}
+  let i=Math.max(0,cartas.findIndex(c=>c.id===seleccion));
+  const d=crear("dialog","dePartida mp-ampliada mp-prueba");
+  d.setAttribute("aria-label","Prueba del mazo");d.onkeydown=e=>e.stopPropagation();
+  const vista=previsualizar(m,cartas[i],ctx,d,false);
+  const anterior=boton("‹",()=>mover(-1)),siguiente=boton("›",()=>mover(1)),cerrar=boton("×",()=>d.close());
+  anterior.setAttribute("aria-label","Carta de prueba anterior");siguiente.setAttribute("aria-label","Carta de prueba siguiente");cerrar.setAttribute("aria-label","Cerrar prueba");
+  const cuenta=crear("span");const controles=bloque(anterior,cuenta,siguiente,cerrar);controles.classList.add("mp-prueba-controles");d.append(controles);
+  const interior=vista.caja.querySelector(".mp-interior");
+  const ajustar=()=>ajustarCarta(vista.caja,interior);
+  const medidas=new ResizeObserver(ajustar);
+  function pintar() {cuenta.textContent=(i+1)+" / "+cartas.length;anterior.disabled=i===0;siguiente.disabled=i===cartas.length-1;ajustar();}
+  function mover(paso) {i+=paso;vista.cambiar(cartas[i]);interior.scrollTop=0;pintar();}
+  d.onclose=()=>{medidas.disconnect();vista.cerrar();d.remove();};
+  document.activeElement?.blur();document.body.append(d);d.showModal();pintar();medidas.observe(vista.caja);
+}
+
+function editarCarta(m,c,ctx,p,cambio) {
+  const vista=previsualizar(m,c,ctx,p.escena);
   let activo="texto",rango=[c.texto.length,c.texto.length];
-  const campos={},pasados=[],futuros=[];
-  const estado=()=>({texto:c.texto,detalle:c.detalle,activo,rango});
-  const deshacer=boton("↶",()=>volver(pasados,futuros),"mp-icon");
-  const rehacer=boton("↷",()=>volver(futuros,pasados),"mp-icon");
-  deshacer.setAttribute("aria-label","Deshacer");
-  rehacer.setAttribute("aria-label","Rehacer");
+  const campos={};
   const info=crear("small");
   const detalle=boton("＋ Añadir detalle",()=>mostrarDetalle(true),"mp-enlace");
   function mostrarDetalle(foco=false) {
@@ -614,22 +548,9 @@ function editarCarta(m,c,ctx,cambio,actualizar) {
     campos.detalle.hidden=false;
     if (foco) campos.detalle.focus();
   }
-  function volver(origen,destino) {
-    if (!origen.length) return;
-    destino.push(estado());
-    const anterior=origen.pop();
-    ({activo,rango}=anterior);
-    c.texto=anterior.texto;
-    c.detalle=anterior.detalle;
-    if (c.detalle || activo==="detalle") mostrarDetalle();
-    for (const k of Object.keys(campos)) escribirCampo(campos[k],c[k],diccionario(m,ctx.oficiales),k===activo?rango[1]:undefined);
-    refrescar();
-  }
-  function refrescar() {
-    vista();
-    cambio(c);
-    deshacer.disabled=!pasados.length;
-    rehacer.disabled=!futuros.length;
+  function refrescar(grupo,guardar=true) {
+    vista.pintar();
+    if (guardar) cambio(grupo);
     p.error("");
     picante.disabled=false;
     picante.checked=!!c.hot;
@@ -646,16 +567,13 @@ function editarCarta(m,c,ctx,cambio,actualizar) {
       info.textContent=notas.join(" · ");
     } catch (e) { info.textContent=c.texto?e.message:""; }
   }
-  function modificar(valor,pos,redibujar=true) {
-    pasados.push(estado());
-    if (pasados.length>100) pasados.shift();
-    futuros.length=0;
+  function modificar(valor,pos,redibujar=true,agrupar=false) {
     c[activo]=valor;
     rango=[pos,pos];
     const nodo=campos[activo];
     if (redibujar) escribirCampo(nodo,valor,diccionario(m,ctx.oficiales),pos);
     nodo.classList.toggle("vacio",!valor);
-    refrescar();
+    refrescar(agrupar?c.id+"/"+activo:undefined);
   }
   function insertar(s) {
     const [a,b]=rango;
@@ -723,7 +641,7 @@ function editarCarta(m,c,ctx,cambio,actualizar) {
       activo=k;
       const s=nodo.textContent.replaceAll("\u00a0"," ");
       const pos=indices(nodo)?.[1]??s.length;
-      modificar(s,pos,!e.isComposing && (!s || s.includes(">") && e.data?.includes(">")));
+      modificar(s,pos,!e.isComposing && (!s || s.includes(">") && e.data?.includes(">")),true);
     };
     return nodo;
   }
@@ -731,7 +649,7 @@ function editarCarta(m,c,ctx,cambio,actualizar) {
   const secundario=preparar("detalle","Detalle o castigo…");
   secundario.hidden=!c.detalle;
   detalle.hidden=!!c.detalle;
-  const barra=crear("div","mp-barra");
+  const barra=p.herramientas;
   for (const [clase,signo] of [["Jugador","👤"],["Castigo","🍺"],["Tiempo","⏱"],["Palabra","🎲"]]) {
     const b=boton(clase,()=>{
       const pos=indices(campos[activo]);
@@ -744,7 +662,7 @@ function editarCarta(m,c,ctx,cambio,actualizar) {
   const opciones=crear("details");
   const max=numero(c.max,maxJugadores,2);
 
-  max.oninput=()=>{c.max=+max.value;refrescar();};
+  max.oninput=()=>{c.max=+max.value;refrescar(c.id+"/max");};
   const picante = crear("input");
   picante.type = "checkbox";
   picante.setAttribute("role","switch");
@@ -758,28 +676,12 @@ function editarCarta(m,c,ctx,cambio,actualizar) {
   // Solo las cartas antiguas pueden tener un mínimo manual.
   if (c.min>2) {
     const min=numero(c.min,maxJugadores,2);
-    min.oninput=()=>{c.min=+min.value;refrescar();};
+    min.oninput=()=>{c.min=+min.value;refrescar(c.id+"/min");};
     opciones.append(campo("Mínimo personalizado",min));
   }
-  function guardar(otra) {
-    if (!valido(max) || !Number.isInteger(c.min) || c.min<2 || c.min>maxJugadores) return p.error("Elige entre 2 y "+maxJugadores+" jugadores.");
-    try { compilar(m,c,ctx.oficiales); } catch (e) { return p.error(e.message); }
-    if (indice<0) m.cartas.push(c);
-    else m.cartas[indice]=c;
-    actualizar();
-    p.cerrar();
-    if (otra) editarCarta(m,nuevaCarta(),ctx,cambio,actualizar);
-  }
-  p.cabecera.append(boton("Listo",()=>guardar(false),"principal"));
-  p.cuerpo.append(bloque(crear("h3","","Texto principal"),deshacer,rehacer),texto,detalle,secundario,info,opciones,
-    boton(indice<0?"Añadir y crear otra":"Guardar y crear otra",()=>guardar(true)));
-  if (indice>=0) p.cuerpo.append(boton("Eliminar carta",async ()=>{
-    if (!await confirmar("¿Eliminar esta carta?","Eliminar")) return;
-    m.cartas.splice(indice,1);
-    actualizar();
-    p.cerrar();
-  },"peligro"));
-  p.d.append(barra);
+  const ajustes=boton("Ajustes",()=>{opciones.hidden=!opciones.hidden;opciones.open=!opciones.hidden;if (opciones.open) opciones.scrollIntoView({block:"nearest"});},"mp-ajustes");
+  ajustes.prepend(crear("span","","⚙"));barra.append(ajustes);opciones.hidden=true;
+  p.cuerpo.append(crear("h3","","Texto principal"),texto,detalle,secundario,info,opciones);
   barra.onpointerdown=()=>{
     const pos=indices(campos[activo]);
     if (pos) rango=pos;
@@ -788,17 +690,13 @@ function editarCarta(m,c,ctx,cambio,actualizar) {
     const nodo=campos[activo];
     if (document.activeElement===nodo) nodo.scrollIntoView({block:"nearest"});
   };
-  const medidas=new ResizeObserver(mantenerVisible);
-  medidas.observe(p.cuerpo);
-  p.d.addEventListener("close",()=>medidas.disconnect());
-  p.salir=async ()=>{
-    if (JSON.stringify(c)!==inicial && !await confirmar("¿Descartar los cambios de esta carta?","Descartar")) return;
-    actualizar();
-    p.cerrar();
-  };
-  p.d.onkeydown=e=>{
-    e.stopPropagation();
-    if ((e.ctrlKey||e.metaKey) && e.key.toLowerCase()==="z") {e.preventDefault();(e.shiftKey?rehacer:deshacer).click();}
-  };
-  refrescar();
+  const medidas=new ResizeObserver(mantenerVisible);medidas.observe(p.cuerpo);
+  refrescar(null,false);
+  return {cerrar:()=>{medidas.disconnect();vista.cerrar();barra.onpointerdown=null;},
+    capturarFoco:()=>Object.values(campos).includes(document.activeElement)?{activo,rango}:null,
+    enfocar:foco=>{
+      activo=foco.activo;rango=foco.rango.map(i=>Math.min(i,c[activo].length));
+      if (activo==="detalle") mostrarDetalle();
+      escribirCampo(campos[activo],c[activo],diccionario(m,ctx.oficiales),rango[1]);
+    }};
 }

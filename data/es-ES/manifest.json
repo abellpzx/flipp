@@ -77,8 +77,8 @@
     "yo_nunca": {
       "nombre": "Yo nunca",
       "archivo": "clasica/yo_nunca.jsonc",
-      "revision": 1,
-      "sha256": "3533f0bcc661545754753c3d0b83fa1cf18a28e5d2ac98efdbde8d4f5bf9188c",
+      "revision": 2,
+      "sha256": "c4d3d77be337041b436836ecd442e0c61fc47e157c1420288bc634bdf1983bd8",
       "cartas": 266,
       "humorAcido": true,
       "picante": true
@@ -149,8 +149,8 @@
     "caos": {
       "nombre": "Caos",
       "archivo": "retos/caos.jsonc",
-      "revision": 1,
-      "sha256": "4f43d5ef89096f1be5195fc6922164cbb26d9b12b1bb7bdeaf075b3acde252e5",
+      "revision": 2,
+      "sha256": "17eb1b805880ea43b1b302cb9c8f6438e6461a689559cc9ff3b7fc9b22a6a300",
       "cartas": 37,
       "humorAcido": true,
       "picante": false

@@ -1,6 +1,6 @@
 export const textosModo = {
   "flipp": {
-    "nombre": "Flipp",
+    "nombre": "flipp",
     "texto": "Un poco de todo para toda la mesa."
   },
   "rompehielos": {

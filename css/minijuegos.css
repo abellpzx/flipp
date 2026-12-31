@@ -60,7 +60,7 @@
 #partida[data-tema="bomba"]:has(.explosion) .simbolo-fondo {z-index:0;color:#3a0d16;opacity:.2}
 #partida[data-tema="bomba"]:has(.explosion) .simbolo-fondo+.simbolo-fondo {bottom:24dvmin}
 /* El logo va grabado en el tapón; tras la explosión vuelve a la cabecera. */
-.marcaBomba {font-size:36px;font-weight:1000;font-style:italic;letter-spacing:-.085em;fill:#2a0810}
+.marcaBomba {font-size:40px;font-weight:1000;font-style:italic;letter-spacing:-.085em;fill:#2a0810}
 #partida[data-tema="bomba"] .mini {opacity:1;color:#3a0d16}
 #partida[data-tema="bomba"]:not(:has(.explosion)) .mini {visibility:hidden}
 #partida[data-tema="casino"]:has(.casinoRuleta) .mini {opacity:1}
@@ -234,7 +234,7 @@
 .dorsoCasino {
   place-items:center;background:repeating-linear-gradient(45deg,#03513f 0 5px,#08634b 5px 9px);
   border:3px solid #fff3cc;outline:1px solid #ffe394;outline-offset:-8px;
-  color:#ffe394;font-size:calc(var(--pieza)*.34);font-style:italic;letter-spacing:-.07em
+  color:#ffe394;font-weight:1000;font-size:calc(var(--pieza)*.34);font-style:italic;letter-spacing:-.07em
 }
 .cartaCasino .dorsoCasino {transform:rotateY(180deg)}
 .cartaCasino.previa {transform:scale(.88) rotate(-5deg)}

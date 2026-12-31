@@ -49,7 +49,7 @@ export function prepararGenerales(borrarHistorial) {
     enlace.hidden=true;
     compartir.textContent="";
     if (navigator.share) {
-      try { await navigator.share({title:"Flipp",text:"Flipp · Juego de fiesta",url}); return; }
+      try { await navigator.share({title:"flipp",text:"flipp · Juego de fiesta",url}); return; }
       catch (e) { if (e.name==="AbortError") return; }
     }
     try { await navigator.clipboard.writeText(url); compartir.textContent="Enlace copiado."; }
@@ -73,10 +73,10 @@ function prepararSoporte() {
       tipo=id;
       titulo.textContent=$(id).textContent.trim();
       mensaje.value=borradores[id] || "";
-      mensaje.placeholder=id==="problema" ? "¿Qué estabas haciendo y qué ocurrió?" : "¿Qué mejorarías en Flipp?";
+      mensaje.placeholder=id==="problema" ? "¿Qué estabas haciendo y qué ocurrió?" : "¿Qué mejorarías en flipp?";
       const dispositivo=/iPad|Tablet/i.test(navigator.userAgent) || (navigator.platform==="MacIntel" && navigator.maxTouchPoints>1)
         ? "Tableta" : /Mobi/i.test(navigator.userAgent) ? "Móvil" : /Android/i.test(navigator.userAgent) ? "Tableta" : "Ordenador";
-      datos.textContent=id==="problema" ? "Flipp "+globalThis.FLIPP_VERSION+" · r"+globalThis.FLIPP_REVISION+" · "+dispositivo : "";
+      datos.textContent=id==="problema" ? "flipp "+globalThis.FLIPP_VERSION+" · r"+globalThis.FLIPP_REVISION+" · "+dispositivo : "";
       estado.textContent="";
       compartir.textContent=navigator.share ? "Compartir" : "Copiar";
       abrirDialogo(panel);
@@ -93,7 +93,7 @@ function prepararSoporte() {
       mensaje.focus();
       return;
     }
-    const text=[tipo==="problema" ? "Problema en Flipp" : "Sugerencia para Flipp",mensaje.value.trim(),datos.textContent].filter(Boolean).join("\n");
+    const text=[tipo==="problema" ? "Problema en flipp" : "Sugerencia para flipp",mensaje.value.trim(),datos.textContent].filter(Boolean).join("\n");
     if (navigator.share) {
       try { await navigator.share({text}); return; }
       catch (e) { if (e.name==="AbortError") return; }

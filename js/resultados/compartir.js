@@ -35,7 +35,7 @@ export function prepararCompartir(historias) {
     $("tituloGaleria").textContent=historia.nombre;
     $("posicionGaleria").textContent=(indice+1)+" / "+historias.length;
     for (const boton of paleta.children) boton.setAttribute("aria-pressed",String(boton.title===color));
-    const nombre="Flipp-"+(historia.id ?? historia.tipo)+".png";
+    const nombre="flipp-"+(historia.id ?? historia.tipo)+".png";
     try {
       const blob=await imagenHistoria(historia,color,privacidad.checked);
       if (revision!==actual) return;

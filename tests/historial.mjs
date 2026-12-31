@@ -104,7 +104,7 @@ async function prueba(){
   check(!$("modoPicante").checked,"salir de Picante");
   function comprobarCantidad(total) {
     const [gratis,flippPlus]=document.querySelectorAll(".portadaModo.central .cantidadCartas span");
-    check(gratis.textContent===total+" cartas" && flippPlus.textContent===gratis.textContent+" con Flipp+",
+    check(gratis.textContent===total+" cartas" && flippPlus.textContent===gratis.textContent+" con flipp+",
       "recuento de "+modo());
   }
   comprobarCantidad(data.cartas.length);

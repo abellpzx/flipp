@@ -6,7 +6,7 @@ async function iniciar() {
   if (sw?.controller && sw.controller.scriptURL!==url.href) {
     const registro=await sw.register(url,{updateViaCache:"none"});
     const nuevo=registro.active ?? registro.installing ?? registro.waiting;
-    if (!nuevo) throw Error("No se pudo instalar Flipp Admin.");
+    if (!nuevo) throw Error("No se pudo instalar flipp Admin.");
     if (nuevo.state!=="activated") await new Promise((resolve,reject)=>{
       function comprobar() {
         if (nuevo.state==="activated") resolve();
@@ -23,5 +23,5 @@ async function iniciar() {
 
 iniciar().catch(error=>{
   console.error(error);
-  document.getElementById("cargaAdmin").textContent="No se pudo iniciar Flipp Admin. Comprueba la conexión y vuelve a abrir la app.";
+  document.getElementById("cargaAdmin").textContent="No se pudo iniciar flipp Admin. Comprueba la conexión y vuelve a abrir la app.";
 });

@@ -2,6 +2,47 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { catalogo, compilar, nuevaCarta, nuevoMazo } from "../personalizados/modelo.js";
 import { crearMotor } from "../js/motor/motor.js";
+import { recuperarBorrador, historialEdicion, moverCarta, duplicarCartas, problemasCartas } from "../personalizados/edicion.js";
+
+test("el borrador antiguo recupera la carta pendiente y conserva al autor importado",()=>{
+  const c={...nuevaCarta(),texto:"<j1>"};
+  const original={...nuevoMazo(),autor:"Ana",importado:true,cartas:[c]};
+  const pendiente={...c,texto:"<j2>"};
+  const {m,seleccion}=recuperarBorrador(original,{m:{...original,autor:"Otro"},carta:pendiente});
+  assert.equal(m.autor,"Ana");assert.equal(m.cartas.length,1);assert.equal(m.cartas[0].texto,"<j2>");
+  assert.equal(seleccion,c.id);assert.equal(original.cartas[0].texto,"<j1>");
+  const nueva=nuevaCarta();
+  assert.equal(recuperarBorrador(original,{m:original,carta:nueva}).m.cartas.length,2);
+});
+
+test("el historial permite deshacer y rehacer texto, apariencia, duplicación y orden",()=>{
+  const m=nuevoMazo(),a={...nuevaCarta(),texto:"A"},b={...nuevaCarta(),texto:"B"};m.cartas=[a,b];
+  let reloj=0;const h=historialEdicion(m,a.id,()=>reloj);
+  a.texto="AA";h.registrar(m,a.id,"texto");reloj+=100;
+  a.texto="AAA";h.registrar(m,a.id,"texto");
+  m.color="#123456";h.registrar(m,a.id);
+  const [copia]=duplicarCartas(m,[a.id]);assert.notEqual(copia,a.id);h.registrar(m,copia);
+  assert(moverCarta(m,copia,0));h.registrar(m,copia);
+  assert.deepEqual(h.deshacer().m.cartas.map(c=>c.id),[a.id,copia,b.id]);
+  assert.equal(h.deshacer().m.cartas.length,2);
+  assert.equal(h.deshacer().m.color,"#C6A7FF");
+  assert.equal(h.deshacer().m.cartas[0].texto,"A");
+  assert.equal(h.rehacer().m.cartas[0].texto,"AAA");
+  assert.equal(h.rehacer().m.color,"#123456");
+  assert.equal(h.rehacer().m.cartas.length,3);
+  assert.equal(h.rehacer().m.cartas[0].id,copia);
+  assert(!h.puedeRehacer());
+});
+
+test("la validación distingue advertencias de duplicados y errores que impiden guardar",()=>{
+  const m=nuevoMazo();
+  const [a,b,c,d,e]=["Texto"," texto ","<inexistente>","", "<j3>"].map(texto=>({...nuevaCarta(),texto}));
+  e.max=2;m.cartas=[a,b,c,d,e];
+  const problemas=problemasCartas(m,{});
+  assert(problemas.get(a.id).aviso);assert(problemas.get(b.id).aviso);
+  for (const carta of [c,d,e]) assert(problemas.get(carta.id).error);
+  d.texto="Otro";assert(!problemasCartas(m,{}).has(d.id));
+});
 
 const datos=()=>({cartas:[],categorias:{},variables:{objeto:{1:["un sofá"],4:["un ataúd"]},picante:{hot:1,2:["ejemplo"]}}});
 const config=m=>({categorias:[m.id],jugadores:["Lola","Ana","Paco","Leo","Sofía"],humor:"basica",tipo_castigo:"trago"});

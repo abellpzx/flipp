@@ -6,7 +6,7 @@ import { CLAVE, agrupar, crearCaptura, guardar, informe, leer, motivos } from ".
 // Reutilizar la interfaz de la misma versión, sin ejecutar de nuevo sus scripts.
 export async function montarInterfaz() {
   const respuesta = await fetch("../index.html");
-  if (!respuesta.ok) throw Error("Falta la interfaz de Flipp.");
+  if (!respuesta.ok) throw Error("Falta la interfaz de flipp.");
   const base = new DOMParser().parseFromString(await respuesta.text(),"text/html");
   base.body.querySelectorAll("script").forEach(s=>s.remove());
   for (const uso of base.body.querySelectorAll('use[href^="./"]')) {
@@ -24,7 +24,7 @@ export async function montarInterfaz() {
   const herramientas=crear("div","admin-lobby");
   herramientas.append(orden,biblioteca,$("abrirAdmin"));
   $("btnEmpezar").after(herramientas);
-  $("versionAdmin").textContent="FLIPP ADMIN · "+globalThis.FLIPP_VERSION;
+  $("versionAdmin").textContent="flipp Admin · "+globalThis.FLIPP_VERSION;
   // Atajo exclusivo de la interfaz Admin.
   const version=crear("button");
   version.id="versionGenerales";
@@ -45,7 +45,7 @@ export async function montarInterfaz() {
   barra.prepend($("btnEfectos"));
   $("tituloBorrado").textContent = "¿Borrar los datos de juego de Admin?";
   $("tituloBorrado").nextElementSibling.append(" Las revisiones se conservan.");
-  $("tituloBienvenida").textContent = "Bienvenido a Flipp Admin";
+  $("tituloBienvenida").textContent = "Bienvenido a flipp Admin";
 }
 
 const fallo = "No se pudo guardar. Comprueba el espacio y los permisos del navegador.";

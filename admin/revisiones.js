@@ -78,7 +78,7 @@ export function agrupar(lista,orden) {
 
 export function informe(lista) {
   const grupos = agrupar(lista,"cantidad");
-  const cabecera = "Flipp Admin · "+grupos.length+" cartas · "+lista.length+" marcas";
+  const cabecera = "flipp Admin · "+grupos.length+" cartas · "+lista.length+" marcas";
   return [cabecera,...grupos.map(grupo=>{
     const {id,categoria} = grupo[0];
     return [id+" · "+categoria+" × "+grupo.length,...grupo.map(r=>[

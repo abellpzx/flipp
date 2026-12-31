@@ -43,7 +43,7 @@ export function vigilarActualizaciones(registro) {
     clearTimeout(limite);
     instalando = null;
     bloquear(false);
-    notificar(estado,"No se pudo actualizar Flipp. Puedes volver a intentarlo o continuar jugando.",true);
+    notificar(estado,"No se pudo actualizar flipp. Puedes volver a intentarlo o continuar jugando.",true);
   }
   function activar() {
     if (!instalando) return mostrar();
@@ -63,7 +63,7 @@ export function vigilarActualizaciones(registro) {
     instalando = registro.waiting;
     if (!instalando) return aviso.close();
     bloquear(true);
-    notificar(estado,"Actualizando Flipp…");
+    notificar(estado,"Actualizando flipp…");
     limite = setTimeout(fallo,15000);
     try { instalando.postMessage({tipo:"ACTUALIZAR"}); }
     catch { fallo(); }

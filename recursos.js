@@ -72,7 +72,9 @@ self.recursos = {
     "icons/icon-512.png",
     "icons/modos.svg",
     "personalizados/archivo.js",
+    "personalizados/edicion.js",
     "personalizados/editor.js",
+    "personalizados/espacio.js",
     "personalizados/estilos.css",
     "personalizados/index.js",
     "personalizados/modelo.js",
@@ -94,5 +96,5 @@ self.recursos = {
     "admin/manifest.json",
     "admin/revisiones.js"
   ],
-  "firma": "a8bf9a1498c5634dfae3560a052af83880cc7b20ee96d20e7da7693f543c7f7e"
+  "firma": "f1f77ce201440094c2cdb7d6e8282566bf5577db5b206a386772530ff4b4e0ad"
 };

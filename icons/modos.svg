@@ -19,8 +19,8 @@
         <rect x="54" y="41" width="75" height="94" rx="13" fill="#a788ff"/>
         <path d="M57 119Q69 127 89 109L127 69V122Q127 133 116 133H68Q57 133 57 119Z" fill="#8261ee" stroke="none"/>
         <path d="M60 66V55Q60 47 69 47H82" fill="none" stroke="#e7d6ff" stroke-width="3"/>
-        <path d="M72 115V65H114V79H89V85H109V98H89V115Z" fill="#1b1629" stroke-width="3"/>
-        <path d="M69 111V61H111V75H86V81H106V94H86V111Z" fill="#fafff0" stroke-width="3.5"/>
+        <path transform="translate(70 65) scale(.51)" d="M8 100 17 51H4L8 30H21C25 8 38 0 59 0Q70 0 79 3L74 23Q68 21 62 21Q52 21 50 30H70L66 51H46L37 100Z M88 85A15 15 0 1 1 58 85A15 15 0 1 1 88 85Z" fill="#1b1629" stroke-width="6"/>
+        <path transform="translate(67 61) scale(.51)" d="M8 100 17 51H4L8 30H21C25 8 38 0 59 0Q70 0 79 3L74 23Q68 21 62 21Q52 21 50 30H70L66 51H46L37 100Z M88 85A15 15 0 1 1 58 85A15 15 0 1 1 88 85Z" fill="#fafff0" stroke-width="6.5"/>
       </g>
       <g transform="rotate(10 96 34)">
         <path d="M75 41L66 16L84 26L94 7L104 26L122 16L115 41Z" fill="#ffcb36"/>
