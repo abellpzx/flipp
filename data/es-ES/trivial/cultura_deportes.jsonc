@@ -10,14 +10,14 @@
     // En círculo
 
     // Trivial
-    {"id":"cultura_deportes_016","humor":0,"hot":0,"texto":"{J1}, ¿cuántos puntos vale un ensayo en rugby sin contar la transformación?","duracion":1,"etiquetaFin":"RESPUESTA","textoFin":"Cinco.\n{J1}, si no acertaste, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"cultura_deportes_017","humor":0,"hot":0,"texto":"{J1}, ¿qué país perdió contra España la final del Mundial de fútbol de 2010?","duracion":1,"etiquetaFin":"RESPUESTA","textoFin":"Países Bajos (vale Holanda).\n{J1}, si no acertaste, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"cultura_deportes_018","humor":0,"hot":0,"texto":"{J1}, ¿qué tenista español ganó 14 veces Roland Garros en individuales?","duracion":1,"etiquetaFin":"RESPUESTA","textoFin":"Rafa Nadal.\n{J1}, si no acertaste, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"cultura_deportes_019","humor":0,"hot":0,"texto":"{J1}, ¿de qué color es el maillot del líder del Giro de Italia?","duracion":1,"etiquetaFin":"RESPUESTA","textoFin":"Rosa.\n{J1}, si no acertaste, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"cultura_deportes_020","humor":0,"hot":0,"texto":"{J1}, ¿cuántos jugadores de un equipo de balonmano hay en pista contando al portero?","duracion":1,"etiquetaFin":"RESPUESTA","textoFin":"Siete.\n{J1}, si no acertaste, recibes {cantidad_castigo} {tipo_castigo}."},
+    {"id":"cultura_deportes_016","humor":0,"hot":0,"texto":"{J1}, ¿cuántos puntos vale un ensayo en rugby sin contar la transformación?","duracion":1,"etiquetaFin":"RESPUESTA","textoFin":"Cinco.\n{J1}, si no acertaste, recibes {castigo}."},
+    {"id":"cultura_deportes_017","humor":0,"hot":0,"texto":"{J1}, ¿qué país perdió contra España la final del Mundial de fútbol de 2010?","duracion":1,"etiquetaFin":"RESPUESTA","textoFin":"Países Bajos (vale Holanda).\n{J1}, si no acertaste, recibes {castigo}."},
+    {"id":"cultura_deportes_018","humor":0,"hot":0,"texto":"{J1}, ¿qué tenista español ganó 14 veces Roland Garros en individuales?","duracion":1,"etiquetaFin":"RESPUESTA","textoFin":"Rafa Nadal.\n{J1}, si no acertaste, recibes {castigo}."},
+    {"id":"cultura_deportes_019","humor":0,"hot":0,"texto":"{J1}, ¿de qué color es el maillot del líder del Giro de Italia?","duracion":1,"etiquetaFin":"RESPUESTA","textoFin":"Rosa.\n{J1}, si no acertaste, recibes {castigo}."},
+    {"id":"cultura_deportes_020","humor":0,"hot":0,"texto":"{J1}, ¿cuántos jugadores de un equipo de balonmano hay en pista contando al portero?","duracion":1,"etiquetaFin":"RESPUESTA","textoFin":"Siete.\n{J1}, si no acertaste, recibes {castigo}."},
 
     // Pruebas y contrarreloj
-    {"id":"cultura_deportes_021","humor":0,"hot":0,"texto":"{J1}, explica 2 reglas de {deporte}. Si te inventas una, recibes {cantidad_castigo} {tipo_castigo}."},
+    {"id":"cultura_deportes_021","humor":0,"hot":0,"texto":"{J1}, explica 2 reglas de {deporte}. Si te inventas una, recibes {castigo}."},
     {"id":"cultura_deportes_026","humor":0,"hot":0,"texto":"{J1}, ¿quién marcó el gol de España en la final del Mundial de 2010?","duracion":1,"etiquetaFin":"RESPUESTA","textoFin":"Andrés Iniesta.\n{J1}, era fácil. Si no acertaste, recibes {castigo_medio}."},
     {"id":"cultura_deportes_027","humor":0,"hot":0,"texto":"{J1}, ¿en qué país ganó España el Mundial de fútbol de 2010?","duracion":1,"etiquetaFin":"RESPUESTA","textoFin":"Sudáfrica.\n{J1}, era fácil. Si no acertaste, recibes {castigo_medio}."},
     {"id":"cultura_deportes_028","humor":0,"hot":0,"texto":"{J1}, ¿quién era el seleccionador de España en el Mundial de 2010?","duracion":1,"etiquetaFin":"RESPUESTA","textoFin":"Vicente del Bosque.\n{J1}, era fácil. Si no acertaste, recibes {castigo_medio}."},

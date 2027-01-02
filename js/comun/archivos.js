@@ -1,3 +1,4 @@
+import { msg } from "../../locales/index.js";
 import { esIOS, instalada } from "../entorno.js";
 
 export const guardarNativo = (nav=navigator,ventana=window) => esIOS(nav) && instalada(nav,ventana);
@@ -12,7 +13,7 @@ export async function guardarArchivo(blob,nombre,contenedor,nav=navigator,ventan
   // Abrir la hoja de compartir permite guardar en Archivos o Fotos sin navegar.
   if (guardarNativo(nav,ventana)) {
     const archivo=new File([blob],nombre,{type:blob.type});
-    if (!puedeCompartir(archivo,nav)) throw Error("No se puede guardar este archivo con la versión de iOS actual.");
+    if (!puedeCompartir(archivo,nav)) throw Error(msg.noSePuedeGuardarEsteArchivoCon);
     await nav.share({files:[archivo]});
     return;
   }

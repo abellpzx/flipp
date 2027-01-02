@@ -1,30 +1,31 @@
-import { $, crear, fondos, rutaSimbolo, abrirDialogo, animar, pulso } from "../comun/interfaz.js";
+import { msg } from "../../locales/index.js";
+import { $, crear, fondos, rutaSimbolo, iconoUI, abrirDialogo, animar, pulso } from "../comun/interfaz.js";
 import { tiposCastigo } from "../almacenamiento/storage.js";
 import { nivelesHumor } from "../motor/humor.js";
 import { prepararModos } from "./carrusel.js";
-import { nivelesCastigo, turnosPorNivel, limitesCastigo, palabraCastigo, sugerirPlural, castigoPersonalizado } from "../motor/castigos.js";
+import { nivelesCastigo, turnosPorNivel, limiteCastigo, castigoPersonalizado, formatoCastigo } from "../motor/castigos.js";
 
-import { descripcion, ejemplos, humor, titulosGrupo } from "../../locales/index.js";
+import { avances, descripcion, ejemplos, humor, titulosGrupo } from "../../locales/index.js";
+import { mercado } from "../region.js";
 import { gruposMenu } from "../comun/catalogo.js";
 
 export function prepararAjustes(DATA,{ajustes,disponibles,guardar,jugadores},mensaje) {
   const personalizado = $("personalizado");
   const progresivo = $("progresivo");
   const picante = $("modoPicante");
-  const singular = $("singular"), plural = $("plural");
+  const plural = $("plural");
   function validarAjustes() {
     const activo = formulario.elements.tipo_castigo.value === "personalizado";
     personalizado.hidden = !activo;
-    const valor = castigoPersonalizado({singular:singular.value,plural:plural.value});
+    const valor = castigoPersonalizado({plural:plural.value});
     const ayuda = $("ayudaCastigo");
-    const error = activo && !valor && (singular.value || plural.value);
-    for (const campo of [singular,plural]) {
-      campo.disabled = !activo;
-      campo.setAttribute("aria-invalid",String(!!error && !palabraCastigo(campo.value,campo.id)));
-    }
-    ayuda.classList.toggle("error",!!error);
-    ayuda.textContent = valor ? (jugadores[0] || "Abel") + " recibe 3 " + valor.plural + ". Puedes editar el plural."
-      : "Solo letras. De 2 a " + limitesCastigo.singular + " en singular y hasta " + limitesCastigo.plural + " en plural.";
+    const error = activo && !valor && !!plural.value;
+    plural.disabled=!activo;
+    plural.setAttribute("aria-invalid",String(error));
+    ayuda.classList.toggle("error",error);
+    $("contadorCastigo").textContent=Array.from(plural.value).length+"/"+limiteCastigo;
+    ayuda.textContent=error ? msg.escribeDe2A+limiteCastigo+msg.caracteresEnPluralSoloLetrasYEspacios : msg.escribeloEnPlural;
+    $("valorCastigo").textContent=formatoCastigo(valor ?? {plural:msg.ejemploCastigoPersonalizado},3)+".";
     $("btnGuardar").disabled = !seleccion.size || (activo && !valor);
     return activo ? valor : ajustes.personalizado;
   }
@@ -37,18 +38,25 @@ export function prepararAjustes(DATA,{ajustes,disponibles,guardar,jugadores},men
       opcion.type = "radio";
       opcion.name = "tipo_castigo";
       opcion.value = id;
-      etiqueta.append(opcion,crear("span","",nombre));
+      const contenido=crear("span");
+      const icono=iconoUI(id==="personalizado" ? "editar" : "rayo");
+      if (id==="castigo") {
+        icono.querySelector("use").setAttribute("href",rutaSimbolo("rayo"));
+        icono.classList.add("iconoRayoCastigo");
+      }
+      contenido.append(icono,document.createTextNode(nombre));
+      etiqueta.append(opcion,contenido);
       contenedor.append(etiqueta);
     }
     contenedor.onchange = () => { validarAjustes(); pulso(); };
     progresivo.onchange = pulso;
-    singular.maxLength = limitesCastigo.singular;
-    plural.maxLength = limitesCastigo.plural;
-    singular.oninput = () => {
-      plural.value = sugerirPlural(singular.value);
+    plural.oninput=()=>{
+      if (Array.from(plural.value).length>limiteCastigo) {
+        plural.value=Array.from(plural.value.normalize("NFC").replace(/ +/g," ")).slice(0,limiteCastigo).join("");
+      }
       validarAjustes();
     };
-    plural.oninput = validarAjustes;
+    plural.onblur=()=>{ const valor=castigoPersonalizado({plural:plural.value}); if (valor) plural.value=valor.plural; validarAjustes(); };
   }
 
   // El rango utiliza índices, pero las preferencias conservan sus identificadores.
@@ -78,7 +86,8 @@ export function prepararAjustes(DATA,{ajustes,disponibles,guardar,jugadores},men
       if (!cargando && anterior !== indice) pulso();
       anterior = indice;
       rango.value = indice;
-      rango.setAttribute("aria-valuetext",opciones[indice].nombre);
+      const nivel=opciones[indice];
+      rango.setAttribute("aria-valuetext",nivel.nombre);
       contenedor.style.setProperty("--posicion",100 * indice / (opciones.length - 1) + "%");
       botones.forEach((b,i) => b.setAttribute("aria-pressed",String(i === indice)));
       ayuda.textContent = describir(opciones[indice]);
@@ -99,17 +108,17 @@ export function prepararAjustes(DATA,{ajustes,disponibles,guardar,jugadores},men
   function actualizarProgresivo(nivel) {
     progresivo.disabled = nivel.id === "suave";
     if (progresivo.disabled) progresivo.checked = false;
-    return progresivo.disabled ? "Disponible desde Normal." :
-      "Sube un nivel cada " + turnosPorNivel + " rondas hasta " + nivel.nombre + ".";
+    return progresivo.disabled ? msg.disponibleDesdeNormal :
+      msg.subeUnNivelCada + turnosPorNivel + msg.rondasHasta + nivel.nombre + ".";
   }
   function resumen() {
     const buscar = (lista,valor) => lista.find(o => o.id === valor);
     const intensidad = buscar(intensidades,ajustes.cantidad_castigo);
     const humor = buscar(nivelesHumor,ajustes.humor);
     const linea = $("resumen");
-    const nivel=ajustes.progresivo ? "Progresiva hasta " : "Intensidad ";
-    const tono={basica:"básico",gamberra:"gamberro"}[humor.id] ?? humor.nombre.toLowerCase();
-    linea.textContent=nivel+intensidad.nombre.toLowerCase()+" · Humor "+tono+(ajustes.hot && ajustes.modo!=="picante"?" · Picante":"");
+    const nivel=ajustes.progresivo ? msg.progresivaHasta : msg.intensidad;
+    const tono={basica:msg.basico,gamberra:msg.gamberro}[humor.id] ?? humor.nombre.toLowerCase();
+    linea.textContent=nivel+intensidad.nombre.toLowerCase()+msg.humor+tono+(ajustes.hot && ajustes.modo!=="picante"?msg.picante:"");
   }
 
   const formulario = $("personalizar");
@@ -158,7 +167,7 @@ export function prepararAjustes(DATA,{ajustes,disponibles,guardar,jugadores},men
     pestanas[1].querySelector("span").textContent = propios;
     const ids = visibles();
     $("btnTodas").hidden = !ids.length;
-    $("btnTodas").textContent = ids.every(id=>seleccion.has(id)) ? "Quitar todos" : "Marcar todos";
+    $("btnTodas").textContent = ids.every(id=>seleccion.has(id)) ? msg.quitarTodos : msg.marcarTodos;
     validarAjustes();
     $("avisoCategorias").hidden = !!seleccion.size;
   }
@@ -187,26 +196,28 @@ export function prepararAjustes(DATA,{ajustes,disponibles,guardar,jugadores},men
       const grupo = crear("section","grupo");
       const lista = crear("div","categorias-grupo");
       const activos = ids.filter(id=>disponibles.includes(id));
-      if (!activos.length) continue;
+      const anticipos=ids.filter(id=>avances[id] && mercado.avances?.includes(id));
+      if (!activos.length && !anticipos.length) continue;
       const encabezado = crear("h4");
       const boton = crear("button","seleccionarGrupo",titulo);
       boton.type = "button";
-      boton.setAttribute("aria-label","Seleccionar grupo "+titulo);
+      boton.setAttribute("aria-label",msg.seleccionarGrupo+titulo);
+      boton.disabled=!activos.length;
       boton.onclick = () => alternar(activos);
-      gruposVisibles.push({boton,ids:activos});
+      if (activos.length) gruposVisibles.push({boton,ids:activos});
       encabezado.append(boton);
       grupo.append(encabezado,lista);
       for (const id of ids) {
         if (activos.includes(id)) lista.append(botonCategoria(id,clave==="packs"));
-        else if (avances[id]) lista.append(botonAvance(id));
+        else if (anticipos.includes(id)) lista.append(botonAvance(id));
       }
       $("mazosFlipp").append(grupo);
     }
-    if (!DATA.editor) $("mazosPropios").append(crear("p","explicacion","El editor de mazos no está disponible en este dispositivo."));
+    if (!DATA.editor) $("mazosPropios").append(crear("p","explicacion",msg.elEditorDeMazosNoEstaDisponible));
     DATA.editor?.montar({panel:$("mazosPropios"),marcaSeleccion,seleccion,disponibles,actualizarCategorias,ajustes,guardar,jugadores,
       configuracion:()=>({
         tipo:formulario.elements.tipo_castigo.value,
-        personalizado:castigoPersonalizado({singular:singular.value,plural:plural.value}),
+        personalizado:castigoPersonalizado({plural:plural.value}),
         intensidad:intensidades[$("cantidadCastigo").querySelector("input").value],
         progresivo:progresivo.checked,
         humor:1 + Number($("humor").querySelector("input").value),
@@ -216,38 +227,23 @@ export function prepararAjustes(DATA,{ajustes,disponibles,guardar,jugadores},men
     const ayuda = crear("li");
     ayuda.dataset.mazo = "propios";
     const texto = crear("div");
-    texto.append(crear("strong","","Tus cartas, tus reglas"),
-      crear("p","","Pulsa «Crear mazo» para elegir el nombre, el diseño y la frecuencia. Añade al menos una carta para poder seleccionarlo."),
-      crear("p","","Toca un mazo para incluirlo en la partida. Usa los tres puntos para editarlo, compartirlo o eliminarlo."),
-      crear("p","","Los cambios se guardan en este dispositivo. Al editar un mazo importado se conserva su autor original."));
+    texto.append(crear("strong","",msg.tusCartasTusReglas),
+      crear("p","",msg.pulsaCrearMazoParaElegirElNombre),
+      crear("p","",msg.tocaUnMazoParaIncluirloEnLa),
+      crear("p","",msg.losCambiosSeGuardanEnEsteDispositivo));
     ayuda.append(texto);
     $("descripciones").append(ayuda);
     $("infoCategorias").onclick = () => abrirGuia($("mazosFlipp").hidden ? "propios" : null);
   }
 
   function abrirGuia(id) {
-    $("tituloGuia").textContent = id==="propios" ? "Mis mazos" : id ? "Vista del mazo" : "Guía de mazos";
+    $("tituloGuia").textContent = id==="propios" ? msg.misMazos : id ? msg.vistaDelMazo : msg.guiaDeMazos;
     for (const fila of $("descripciones").children) {
       fila.hidden = id ? fila.dataset.mazo!==id : fila.dataset.mazo==="propios";
     }
     abrirDialogo($("guiaCategorias"));
     $("descripciones").scrollTop = 0;
   }
-
-  const avances = {
-    fiestas_pueblo:{
-      nombre:"Fiestas de Pueblo",color:"#FFCF59",iconos:["trompeta","coheteFiesta"],
-      descripcion:"Pregones, charangas y piques entre peñas.",
-      estilos:["Verbena","La plaza","Charanga"],prefijo:"F",
-      jugador:"Ana",texto:"da el pregón sin decir «viva»."
-    },
-    tentacion:{
-      nombre:"Tentación",color:"#FF77AC",iconos:["cerezas","labios"],
-      descripcion:"Confesiones, citas y secretos del grupo.",
-      estilos:["Cereza","Neón","Terciopelo"],prefijo:"T",
-      jugador:"Álex",texto:"¿qué mensaje borrarías antes de una cita?"
-    }
-  };
 
   function botonAvance(id) {
     const avance = avances[id];
@@ -260,7 +256,7 @@ export function prepararAjustes(DATA,{ajustes,disponibles,guardar,jugadores},men
     nombre.append(crear("small","",avance.descripcion));
     const fondo = iconoCategoria(id,1);
     fondo.classList.add("fondoMazo");
-    boton.append(iconoCategoria(id),nombre,fondo,crear("strong","","Vista previa ›"));
+    boton.append(iconoCategoria(id),nombre,fondo,crear("strong","",msg.vistaPrevia));
     boton.onclick = () => {
       $("tituloAvance").textContent = avance.nombre;
       const lista = $("disenosMazo");
@@ -272,7 +268,7 @@ export function prepararAjustes(DATA,{ajustes,disponibles,guardar,jugadores},men
         const texto = crear("p");
         texto.append(crear("mark","",avance.jugador),", "+avance.texto);
         const inferior = crear("div","fila");
-        inferior.append(crear("b","","←"),crear("b","","Siguiente →"));
+        inferior.append(crear("b","","←"),crear("b","",msg.siguiente));
         const adorno = codigo==="F3" ? iconoCategoria("cultura_musica") : iconoCategoria(id,1);
         carta.append(iconoCategoria(id),adorno,crear("i"),crear("b","","flipp."),texto,inferior);
         const figura = crear("figure");
@@ -301,8 +297,9 @@ export function prepararAjustes(DATA,{ajustes,disponibles,guardar,jugadores},men
     fila.dataset.mazo = id;
     fila.style.setProperty("--color",cat.colorMenu ?? cat.color);
     const texto = crear("div");
-    texto.append(crear("strong","",cat.nombre),crear("p","",descripcion[id]));
-    texto.append(crear("p","ejemploMazo","«"+ejemplos[id]+"»"));
+    texto.append(crear("strong","",cat.nombre),crear("p","",cat.descripcion??descripcion[id]??""));
+    const ejemplo=cat.ejemplo??ejemplos[id];
+    if (ejemplo) texto.append(crear("p","ejemploMazo","«"+ejemplo+"»"));
     fila.append(iconoCategoria(id),texto);
     $("descripciones").append(fila);
   }
@@ -323,13 +320,13 @@ export function prepararAjustes(DATA,{ajustes,disponibles,guardar,jugadores},men
     const boton = crear("button","categoria");
     boton.type = "button";
     boton.dataset.categoria = id;
-    boton.title = "Mantén pulsado para ver un ejemplo";
+    boton.title = msg.mantenPulsadoParaVerUnEjemplo;
     boton.style.setProperty("--color",cat.colorMenu ?? cat.color);
     const nombre = crear("span","",cat.nombre);
     boton.append(iconoCategoria(id),nombre);
     if (extension) {
       boton.classList.add("extension");
-      nombre.append(crear("small","",descripcion[id]));
+      nombre.append(crear("small","",cat.descripcion??descripcion[id]??""));
       const fondo = iconoCategoria(id,1);
       fondo.classList.add("fondoMazo");
       boton.append(fondo);
@@ -365,7 +362,6 @@ export function prepararAjustes(DATA,{ajustes,disponibles,guardar,jugadores},men
     for (const opcion of formulario.querySelectorAll("input[type=radio]")) {
       opcion.checked = ajustes[opcion.name] === opcion.value;
     }
-    singular.value = ajustes.personalizado?.singular ?? "";
     plural.value = ajustes.personalizado?.plural ?? "";
     cambiarPestana(pestanas[0]);
     $("lobby").hidden = true;

@@ -1,0 +1,44 @@
+{
+  "id": "mimica",
+  "nombre": "Mímica",
+  "variables": {
+
+    // Deportes
+    "futbolista": {"0": ["Cristiano Ronaldo","Leo Messi","Kylian Mbappé","Lamine Yamal","Neymar","Ronaldinho","Sergio Ramos","Alexia Putellas","Erling Haaland","Jude Bellingham"]}
+  },
+  "cartas": [
+
+    // ── 06 · MÍMICA [mimica] ──
+    // Mímica individual · El reloj empieza al pulsar «Empezar»
+    {"id":"mimica_001","papeles":{"actor":"1"},"humor":1,"hot":0,"texto":"{J1}, imita al animal.","pista":"Un pingüino intentando ligar en {lugar}.","actuacion":"individual","soloGestos":true},
+    {"id":"mimica_002","papeles":{"actor":"1"},"humor":2,"hot":0,"texto":"{J1}, imita al personaje.","pista":"Eres {personaje}. Despiertas con resaca y descubres que te han afeitado las cejas.","actuacion":"individual"},
+    {"id":"mimica_003","papeles":{"actor":"1"},"humor":1,"hot":0,"minJugadores":3,"texto":"¿A quién del grupo imita {J1}?","pista":"Copia a {J2} entrando de fiesta, saludando y bailando. No le señales.","actuacion":"individual"},
+    {"id":"mimica_004","papeles":{"actor":"1"},"humor":1,"hot":0,"texto":"{J1}, imita al cantante.","pista":"Eres {cantante} en {lugar}. Haz tu paso estrella y pelea con el micro.","actuacion":"individual"},
+    {"id":"mimica_005","papeles":{"actor":"1"},"humor":1,"hot":0,"texto":"{J1}, imita al famoso.","pista":"Imita a {famoso} pidiendo que le dejen entrar gratis en {lugar}.","actuacion":"individual"},
+    {"id":"mimica_006","papeles":{"actor":"1"},"humor":1,"hot":0,"texto":"{J1}, imita al futbolista.","pista":"Imita a {futbolista} en {lugar}. Marca un gol, celébralo y descubre que el VAR lo anula.","actuacion":"individual"},
+    {"id":"mimica_007","papeles":{"actor":"1"},"humor":1,"hot":0,"texto":"{J1}, representa la profesión.","pista":"Trabajas de {profesion}. Es tu primer día y tu única herramienta es {objeto}.","actuacion":"individual"},
+    {"id":"mimica_008","papeles":{"actor":"1"},"humor":1,"hot":0,"texto":"{J1}, recrea la película.","pista":"Resume {pelicula} a cámara rápida. Haz tú todos los papeles.","actuacion":"individual"},
+    {"id":"mimica_009","papeles":{"actor":"1"},"humor":1,"hot":0,"texto":"{J1}, practica el deporte.","pista":"Practica {deporte} a cámara rápida.","actuacion":"individual","soloGestos":true},
+    {"id":"mimica_010","papeles":{"actor":"1"},"humor":1,"hot":0,"texto":"{J1}, representa el lugar.","pista":"Estás en {lugar}. Enseña dónde estás antes de intentar {accion}.","actuacion":"individual"},
+    {"id":"mimica_011","papeles":{"actor":"1"},"humor":1,"hot":0,"texto":"{J1}, imita al personaje.","pista":"Imita a {personaje} intentando {accion}. Remata con su gesto más típico.","actuacion":"individual"},
+    {"id":"mimica_012","papeles":{"actor":"1"},"humor":1,"hot":0,"texto":"{J1}, imita al deportista.","pista":"Eres {deportista}. Explica por qué has perdido contra tu abuela.","actuacion":"individual"},
+    {"id":"mimica_013","papeles":{"actor":"1"},"humor":2,"hot":0,"texto":"{J1}, haz que adivinen el objeto.","pista":"Te casas con {objeto}. Enséñalo con gestos, ponle el anillo y descubre que te engaña.","actuacion":"individual"},
+
+    // Mímica doble con público
+    {"id":"mimica_014","papeles":{"actor":"12"},"humor":1,"hot":0,"minJugadores":3,"texto":"{J1} y {J2}, haced que adivinen al famoso.","pista":"{J1} imita a {famoso}. {J2} es su guardaespaldas en {lugar}. Los fans os rodean.","actuacion":"pareja"},
+    {"id":"mimica_015","papeles":{"actor":"12"},"humor":1,"hot":0,"minJugadores":3,"texto":"{J1} y {J2}, haced que adivinen al personaje.","pista":"{J1} es {personaje}. {J2} es dentista y le arranca el diente equivocado.","actuacion":"pareja"},
+    {"id":"mimica_016","papeles":{"actor":"12"},"humor":1,"hot":0,"minJugadores":3,"texto":"{J1} y {J2}, haced que adivinen al futbolista.","pista":"{J1} imita a {futbolista}. {J2} arbitra, le saca tres rojas y le pide un autógrafo.","actuacion":"pareja"},
+    {"id":"mimica_017","papeles":{"actor":"12"},"humor":1,"hot":0,"minJugadores":3,"texto":"{J1} y {J2}, recread la película.","pista":"Recread {pelicula}. {J1} protagoniza la escena y {J2} hace de todos los demás.","actuacion":"pareja"},
+    {"id":"mimica_018","papeles":{"actor":"12"},"humor":1,"hot":0,"minJugadores":3,"texto":"{J1} y {J2}, practicad el deporte.","pista":"Final de {deporte}. {J1} intenta ganar y {J2} hace trampas cada vez más descaradas.","actuacion":"pareja","soloGestos":true},
+    {"id":"mimica_019","papeles":{"actor":"12"},"humor":2,"hot":0,"minJugadores":4,"texto":"¿A quién del grupo imitan {J1} y {J2}?","pista":"Los dos sois {J3}. {J1} imita cómo llega a la fiesta y {J2} cómo sale a las seis.","actuacion":"pareja"},
+    {"id":"mimica_020","papeles":{"actor":"12"},"humor":2,"hot":0,"minJugadores":3,"texto":"{J1} y {J2}, haced que adivinen el animal.","pista":"{J1} imita a {animal}. {J2} intenta darle una pastilla y acaba tomándosela por error.","actuacion":"pareja"},
+    {"id":"mimica_021","papeles":{"actor":"12"},"humor":2,"hot":0,"minJugadores":3,"texto":"{J1} y {J2}, representad el lugar.","pista":"Estáis en {lugar}. {J1} hace de guía turístico y {J2} intenta robar todo lo que señala.","actuacion":"pareja"},
+
+    // Espejos y duelos
+    {"id":"mimica_022","papeles":{"actor":"1"},"humor":2,"hot":0,"texto":"{J1}, imita a {J2} dejando un audio a su ex. Si le haces reír en {timer:10}, reparte {castigo}. Si no, recibes {castigo}."},
+    {"id":"mimica_023","papeles":{"actor":"12"},"humor":1,"hot":0,"texto":"{J1}, imita a {J2} ganando la lotería. {J2}, imita a {J1} perdiendo el boleto. Quien se ría primero recibe {castigo}."},
+    {"id":"mimica_024","papeles":{"actor":"12"},"humor":1,"hot":0,"texto":"{J1}, imita a {animal}. {J2} copia sus gestos 2 s después. Aguantad {timer:15}. Quien se ría o pierda el ritmo recibe {castigo_maximo}."},
+    {"id":"mimica_025","papeles":{"actor":"12"},"humor":1,"hot":0,"texto":"{J1} y {J2}, imitad cómo baila el otro en {lugar}. A los {timer:10}, cambiad a cámara lenta. Quien se ría primero recibe {castigo}."},
+    {"id":"mimica_026","papeles":{"actor":"12"},"categorias":["mimica","accion"],"humor":1,"hot":0,"texto":"{J1}, huye de {animal} a cámara lenta. {J2} pone los efectos de sonido. Quien se ría en {timer:15} recibe {castigo}."}
+  ]
+}

@@ -17,10 +17,10 @@ const niveles = ["suave","normal","fuerte"];
 
 test("rangos por perfil y nivel",() => {
   for (const [perfil,rangos] of Object.entries({
-    normal:[[1,3],[2,5],[3,7]],
-    bajo:[[1,2],[2,3],[3,4]],
-    alto:[[2,3],[4,5],[6,7]],
-    acumulativo:[[1,1],[1,1],[1,2]]
+    normal:[[2,4],[3,7],[4,10]],
+    bajo:[[2,3],[3,4],[4,5]],
+    alto:[[3,4],[6,7],[9,10]],
+    acumulativo:[[2,2],[3,3],[4,4]]
   })) {
     assert.deepEqual(niveles.map(id => rangoCastigo(nivelCastigo(id),perfil)),rangos);
   }
@@ -35,7 +35,7 @@ test("el modo progresivo respeta el techo y el reinicio",t => {
       const carta = motor.siguienteCarta();
       const tramo = Math.min(tope,Math.floor((turno-1)/10));
       assert.equal(carta.intensidad,niveles[tramo]);
-      assert.equal(carta.texto,[3,5,7][tramo]+" castigos");
+      assert.equal(carta.texto,[4,7,10][tramo]+" castigos");
     }
     motor.iniciar({...config,cantidad_castigo:id});
     assert.equal(motor.siguienteCarta().intensidad,id);
@@ -48,13 +48,13 @@ test("Hardcore solo aparece al seleccionarlo y funciona como único mazo",()=>{
     motor.iniciar({...config,cantidad_castigo:id});
     assert.deepEqual(motor.exportar().colas.map(f=>f[0]),["mas_probable/normal"]);
     motor.iniciar({...config,cantidad_castigo:id,categorias:["castigo_maximo"]});
-    assert.match(motor.siguienteCarta().texto,/el castigo máximo/);
+    assert.ok(motor.siguienteCarta().texto.includes(nivelCastigo(id).max+" castigos"));
     motor.iniciar({...config,cantidad_castigo:id,categorias:["mas_probable","castigo_maximo"]});
     assert.deepEqual(motor.exportar().colas.map(f=>f[0]),["mas_probable/normal","castigo_maximo/normal"]);
   }
 });
 
-test("Hacienda y los fallos repetidos reducen la cantidad y anuncian el tope por persona",t => {
+test("Hacienda y los fallos repetidos usan el mínimo sin tope acumulado",t => {
   t.mock.method(Math,"random",()=>0.999);
   const cartas = ["caos_008","virus_053","regla_global_004","regla_global_003","especial_021","especial_020"]
     .map((id,i)=>({...buscar(id),turnoFijo:i+1}));
@@ -63,24 +63,19 @@ test("Hacienda y los fallos repetidos reducen la cantidad y anuncian el tope por
   const motor = crearEscenario({...datos,cartas:[basica,...cartas]});
   for (const [i,id] of niveles.entries()) {
     motor.iniciar({...config,cantidad_castigo:id,tipo_castigo:"personalizado",personalizado:{singular:"reto",plural:"retos"}});
-    const max = [3,5,7][i];
+    const max = [4,7,10][i];
     for (let n=0;n<3;n++) {
       const c = motor.siguienteCarta();
-      if (n===2) {
-        assert.ok(c.texto.includes(["1 reto","2 retos","3 retos"][i]));
-        assert.equal(c.limiteRegla,max+" retos");
-        assert.doesNotMatch(c.texto,/en total por persona/);
-        assert.equal(c.efectosVisibles.find(e=>e.id===c.id).texto,c.texto);
-      } else {
-        assert.match(c.texto,i<2 ? /\b1 reto\b/ : /\b2 retos\b/);
-        assert.ok(c.texto.endsWith("Hasta "+max+" retos en total por persona."));
-      }
+      assert.ok(c.texto.includes((i+2)+" retos"));
+      assert.equal(c.limiteRegla,undefined);
+      assert.doesNotMatch(c.texto,/en total por persona/);
+      if (n===2) assert.equal(c.efectosVisibles.find(e=>e.id===c.id).texto,c.texto);
       assert.equal(c.fragmentos.map(f=>f.valor).join(""),c.texto);
     }
     const finRegla = motor.siguienteCarta();
     assert.equal(finRegla.etiqueta,"FIN DE REGLA");
     assert.equal(finRegla.turno,3);
-    assert.ok(motor.siguienteCarta().texto.includes(["1 reto","2 retos","3 retos"][i]));
+    assert.ok(motor.siguienteCarta().texto.includes((i+2)+" retos"));
     assert.equal(motor.siguienteCarta().penalizacion,max+" retos");
     assert.equal(motor.siguienteCarta().limiteBote,max);
   }
@@ -97,9 +92,9 @@ test("el cambio de intensidad conserva los importes de efectos y misiones en cur
   for (let n=1;n<=8;n++) motor.siguienteCarta();
   const virus = motor.siguienteCarta();
   const mision = motor.siguienteCarta();
-  assert.equal(mision.penalizacion,"3 castigos");
+  assert.equal(mision.penalizacion,"4 castigos");
   const dado = motor.siguienteCarta();
-  assert.equal(dado.penalizacion,"5 castigos");
+  assert.equal(dado.penalizacion,"7 castigos");
   assert.ok(dado.texto.includes(dado.penalizacion));
   assert.equal(dado.efectosVisibles[0].texto,virus.texto);
   const cierre = motor.siguienteCarta();
@@ -143,7 +138,7 @@ test("la carta maldita pertenece a Casino y usa el máximo de la ronda",()=>{
       motor.iniciar({...config,categorias:["casino"],cantidad_castigo:id,progresivo});
       const c=motor.siguienteCarta();
       assert.equal(c.subcategoria,"casino");
-      assert.equal(c.penalizacion,progresivo?"3 castigos":["3 castigos","5 castigos","7 castigos"][i]);
+      assert.equal(c.penalizacion,progresivo?"4 castigos":["4 castigos","7 castigos","10 castigos"][i]);
       assert.ok(config.jugadores.includes(c.protagonistas[0]));
       assert.ok(c.texto.includes(c.protagonistas[0]));
     }
@@ -181,8 +176,8 @@ test("la confianza usa el mínimo y el máximo del nivel activo",()=>{
     const cierre=motor.siguienteCarta(2);
     assert.equal(cierre.juego,"confianza");
     assert.equal(cierre.protagonistas[1],inicio.opciones[2]);
-    assert.equal(cierre.costeLealtad,["1 castigo","2 castigos","3 castigos"][i]);
-    assert.equal(cierre.penalizacion,["3 castigos","5 castigos","7 castigos"][i]);
+    assert.equal(cierre.costeLealtad,["2 castigos","3 castigos","4 castigos"][i]);
+    assert.equal(cierre.penalizacion,["4 castigos","7 castigos","10 castigos"][i]);
   }
 });
 
@@ -193,7 +188,7 @@ test("reparto y subasta muestran el tope numérico del nivel con la unidad elegi
       tipo_castigo:"personalizado",personalizado:{singular:"punto",plural:"puntos"}});
     for (let ronda=0;ronda<31;ronda++) {
       const c=motor.siguienteCarta();
-      const total=[3,5,7][Math.min(2,Math.floor(ronda/10))]+" puntos";
+      const total=[4,7,10][Math.min(2,Math.floor(ronda/10))]+" puntos";
       assert.equal(c.texto.split(total).length,id==="especial_066"?2:3);
       assert.doesNotMatch(c.texto,/castigo máximo|segundos/);
     }
@@ -205,7 +200,7 @@ test("el egoísta distingue el coste individual de compartir y de salvarse",()=>
   for (const [i,id] of niveles.entries()) {
     motor.iniciar({...config,categorias:["traicion"],cantidad_castigo:id,tipo_castigo:"trago"});
     const c=motor.siguienteCarta();
-    assert.equal(c.solidario,["1 trago","2 tragos","3 tragos"][i]);
-    assert.equal(c.penalizacion,[2,3,5][i]+" tragos");
+    assert.equal(c.solidario,["2 tragos","3 tragos","4 tragos"][i]);
+    assert.equal(c.penalizacion,[3,5,7][i]+" tragos");
   }
 });

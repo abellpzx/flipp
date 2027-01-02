@@ -1,6 +1,9 @@
+import { region } from "../region.js";
+import { msg } from "../../locales/index.js";
 import { nivelHumor, normalizarPicante } from "../motor/humor.js";
 import { claveLocal } from "../entorno.js";
-export const CLAVE_PARTIDA = claveLocal("flipp_partida_v1");
+import { claveRegional } from "../region.js";
+export const CLAVE_PARTIDA = claveRegional(claveLocal("flipp_partida_v1"));
 const caducidad = 12 * 60 * 60 * 1000;
 
 export function guardarSesion(datos) {
@@ -48,7 +51,7 @@ export function leerSesion() {
       if (s.pantalla.juego==="dadoSolo") {
         delete s.pantalla.juego;
         delete s.pantalla.subcategoria;
-        s.pantalla.texto="Esta carta se ha retirado. Podéis continuar sin penalización.";
+        s.pantalla.texto=msg.estaCartaSeHaRetiradoPodeisContinuar;
         s.pantalla.fragmentos=[];
       }
       // Hasta la 1.9.1 había una opción extra tras los candidatos. Reconstruir
@@ -69,7 +72,7 @@ export function crearEstadisticas() {
   return {rondas:0,personas:[],porCategoria:{},virus:0,misiones:0,logros:0,bombas:0,traiciones:0};
 }
 
-const claveNombre = nombre=>nombre.normalize("NFC").toLocaleLowerCase("es");
+const claveNombre = nombre=>nombre.normalize("NFC").toLocaleLowerCase(region);
 function persona(s,nombre) {
   const encontrada = s.personas.find(p=>claveNombre(p.nombre)===claveNombre(nombre));
   if (encontrada) return encontrada;

@@ -1,8 +1,9 @@
+import { msg } from "../locales/index.js";
 import { normalizarHumor, normalizarPicante } from "../js/motor/humor.js";
 import { maxJugadores } from "../js/comun/jugadores.js";
 
 export const id = () => "local_"+crypto.getRandomValues(new Uint32Array(4)).join("_");
-export const frecuencias = ["Baja","Normal","Alta"];
+export const frecuencias = [msg.baja,msg.normal,msg.alta];
 export const patron = /(<[^<>\n]+>)/g;
 export const nuevaCarta = () => ({id:id(),texto:"",detalle:"",humor:0,hot:0,min:2,max:maxJugadores});
 export const nuevoMazo = () => ({
@@ -27,7 +28,7 @@ export function tipo(token, listas) {
 
 export function nombreLista(k) {
   // Conservar los identificadores usados en cartas y borradores antiguos.
-  if (k==="busqueda_chat_muy_hot") return "Búsqueda en chat íntimo";
+  if (k==="busqueda_chat_muy_hot") return msg.busquedaEnChatIntimo;
   return (k[0].toUpperCase()+k.slice(1)).replace(/_hot$/,"").replaceAll("_"," ");
 }
 export function diccionario(mazo,oficiales) {
@@ -50,25 +51,25 @@ function convertirCarta(mazo,carta,listas,local) {
     humor:normalizarHumor(carta.humor),hot:normalizarPicante(carta.hot),importes:{}};
   let tiempos = 0;
   function convertir(texto) {
-    if (/[{}]/.test(texto)) throw Error("Usa <j1> o la barra de herramientas en lugar de llaves.");
+    if (/[{}]/.test(texto)) throw Error(msg.usaJ1OLaBarraDeHerramientas);
     return texto.trim().split(patron).map((parte,i)=>{
       if (!(i%2)) {
-        if (/[<>]/.test(parte)) throw Error("Revisa los signos < y >.");
+        if (/[<>]/.test(parte)) throw Error(msg.revisaLosSignosY);
         return parte;
       }
       const k = parte.slice(1,-1).toLowerCase();
       switch (tipo(parte,listas)) {
         case "Jugador":
-          if (k==="todos") return "Todos";
+          if (k==="todos") return msg.todos;
           salida.minJugadores = Math.max(salida.minJugadores,+k.slice(1));
           return "{"+k.toUpperCase()+"}";
         case "Tiempo":
-          if (++tiempos>1) throw Error("Usa un solo temporizador por carta.");
+          if (++tiempos>1) throw Error(msg.usaUnSoloTemporizadorPorCarta);
           return "{timer:"+(k.slice(2)||15)+"}";
         case "Castigo": {
-          if (k==="c") return "{cantidad_castigo} {tipo_castigo}";
+          if (k==="c") return "{castigo}";
           const [a,b=a] = k.slice(2).split("-").map(Number);
-          if (a>b) throw Error("Revisa el intervalo de castigos.");
+          if (a>b) throw Error(msg.revisaElIntervaloDeCastigos);
           const clave = "{"+k+"}";
           salida.importes[clave] = [a,b];
           return clave;
@@ -76,19 +77,19 @@ function convertirCarta(mazo,carta,listas,local) {
         case "Palabra": {
           const grupos = listas[k];
           const minimo = [0,1,2,3].find(n=>grupos[n]?.length);
-          if (minimo===undefined) throw Error("La lista "+k+" está vacía.");
+          if (minimo===undefined) throw Error(msg.laLista+k+msg.estaVacia);
           salida.hot = Math.max(salida.hot,normalizarPicante(grupos.hot));
           salida.humor = Math.max(salida.humor,minimo,local.has(k)?0:1);
           return "{"+(local.has(k)?mazo.id+"_":"")+k+"}";
         }
-        default: throw Error("Variable desconocida "+parte);
+        default: throw Error(msg.variableDesconocida+parte);
       }
     }).join("");
   }
   salida.texto = convertir(carta.texto);
   salida.detalle = convertir(carta.detalle);
-  if (!salida.texto) throw Error("Escribe el texto principal.");
-  if (salida.maxJugadores<salida.minJugadores) throw Error("Se necesitan al menos "+salida.minJugadores+" jugadores.");
+  if (!salida.texto) throw Error(msg.escribeElTextoPrincipal);
+  if (salida.maxJugadores<salida.minJugadores) throw Error(msg.seNecesitanAlMenos+salida.minJugadores+msg.jugadores2);
   return salida;
 }
 

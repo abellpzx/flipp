@@ -8,34 +8,34 @@
 
     // ── 13 · CINE Y SERIES [cultura_cine] ──
     // En círculo
-    {"id":"cultura_cine_001","humor":0,"hot":0,"texto":"Películas de animación. En círculo desde {J1}. Si fallas, repites o tardas más de 3 s, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"cultura_cine_002","humor":0,"hot":0,"texto":"Series españolas. En círculo desde {J1}. Si fallas, repites o tardas más de 3 s, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"cultura_cine_003","humor":0,"hot":0,"texto":"Villanos de cine con su risa malvada. En círculo desde {J1}. Si fallas, repites o tardas más de 3 s, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"cultura_cine_004","humor":0,"hot":0,"texto":"Películas de terror. En círculo desde {J1}. Si fallas, repites o tardas más de 3 s, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"cultura_cine_005","humor":0,"hot":0,"texto":"Películas con secuela. En círculo desde {J1}. Si fallas, repites o tardas más de 3 s, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"cultura_cine_006","humor":0,"hot":0,"texto":"Superhéroes de cine. En círculo desde {J1}. Si fallas, repites o tardas más de 3 s, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"cultura_cine_007","humor":0,"hot":0,"texto":"Series de comedia. En círculo desde {J1}. Si fallas, repites o tardas más de 3 s, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"cultura_cine_008","humor":0,"hot":0,"texto":"Películas ambientadas en el espacio. En círculo desde {J1}. Si fallas, repites o tardas más de 3 s, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"cultura_cine_009","humor":0,"hot":0,"texto":"Personajes de dibujos animados. En círculo desde {J1}. Si fallas, repites o tardas más de 3 s, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"cultura_cine_010","humor":0,"hot":0,"texto":"Actores o actrices españoles. En círculo desde {J1}. Si fallas, repites o tardas más de 3 s, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"cultura_cine_011","humor":0,"hot":0,"texto":"Películas con animales protagonistas. En círculo desde {J1}. Si fallas, repites o tardas más de 3 s, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"cultura_cine_012","humor":1,"hot":0,"texto":"Personajes de ficción que acabarían en la cárcel. En círculo desde {J1}. Si fallas, repites o tardas más de 3 s, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"cultura_cine_013","humor":0,"hot":0,"texto":"Películas sobre viajes en el tiempo. En círculo desde {J1}. Si fallas, repites o tardas más de 3 s, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"cultura_cine_014","humor":0,"hot":0,"texto":"Personajes de Los Simpson. En círculo desde {J1}. Si fallas, repites o tardas más de 3 s, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"cultura_cine_015","humor":0,"hot":0,"texto":"Películas con un número en el título. En círculo desde {J1}. Si fallas, repites o tardas más de 3 s, recibes {cantidad_castigo} {tipo_castigo}."},
+    {"id":"cultura_cine_001","humor":0,"hot":0,"texto":"Películas de animación. En círculo desde {J1}. Si fallas, repites o tardas más de 3 s, recibes {castigo}."},
+    {"id":"cultura_cine_002","humor":0,"hot":0,"texto":"Series españolas. En círculo desde {J1}. Si fallas, repites o tardas más de 3 s, recibes {castigo}."},
+    {"id":"cultura_cine_003","humor":0,"hot":0,"texto":"Villanos de cine con su risa malvada. En círculo desde {J1}. Si fallas, repites o tardas más de 3 s, recibes {castigo}."},
+    {"id":"cultura_cine_004","humor":0,"hot":0,"texto":"Películas de terror. En círculo desde {J1}. Si fallas, repites o tardas más de 3 s, recibes {castigo}."},
+    {"id":"cultura_cine_005","humor":0,"hot":0,"texto":"Películas con secuela. En círculo desde {J1}. Si fallas, repites o tardas más de 3 s, recibes {castigo}."},
+    {"id":"cultura_cine_006","humor":0,"hot":0,"texto":"Superhéroes de cine. En círculo desde {J1}. Si fallas, repites o tardas más de 3 s, recibes {castigo}."},
+    {"id":"cultura_cine_007","humor":0,"hot":0,"texto":"Series de comedia. En círculo desde {J1}. Si fallas, repites o tardas más de 3 s, recibes {castigo}."},
+    {"id":"cultura_cine_008","humor":0,"hot":0,"texto":"Películas ambientadas en el espacio. En círculo desde {J1}. Si fallas, repites o tardas más de 3 s, recibes {castigo}."},
+    {"id":"cultura_cine_009","humor":0,"hot":0,"texto":"Personajes de dibujos animados. En círculo desde {J1}. Si fallas, repites o tardas más de 3 s, recibes {castigo}."},
+    {"id":"cultura_cine_010","humor":0,"hot":0,"texto":"Actores o actrices españoles. En círculo desde {J1}. Si fallas, repites o tardas más de 3 s, recibes {castigo}."},
+    {"id":"cultura_cine_011","humor":0,"hot":0,"texto":"Películas con animales protagonistas. En círculo desde {J1}. Si fallas, repites o tardas más de 3 s, recibes {castigo}."},
+    {"id":"cultura_cine_012","humor":1,"hot":0,"texto":"Personajes de ficción que acabarían en la cárcel. En círculo desde {J1}. Si fallas, repites o tardas más de 3 s, recibes {castigo}."},
+    {"id":"cultura_cine_013","humor":0,"hot":0,"texto":"Películas sobre viajes en el tiempo. En círculo desde {J1}. Si fallas, repites o tardas más de 3 s, recibes {castigo}."},
+    {"id":"cultura_cine_014","humor":0,"hot":0,"texto":"Personajes de Los Simpson. En círculo desde {J1}. Si fallas, repites o tardas más de 3 s, recibes {castigo}."},
+    {"id":"cultura_cine_015","humor":0,"hot":0,"texto":"Películas con un número en el título. En círculo desde {J1}. Si fallas, repites o tardas más de 3 s, recibes {castigo}."},
 
     // Trivial
-    {"id":"cultura_cine_016","humor":0,"hot":0,"texto":"{J1}, ¿qué actor interpreta a Neo en Matrix?","duracion":1,"etiquetaFin":"RESPUESTA","textoFin":"Keanu Reeves.\n{J1}, si no acertaste, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"cultura_cine_017","humor":0,"hot":0,"texto":"{J1}, ¿qué película tiene un club del que está prohibido hablar?","duracion":1,"etiquetaFin":"RESPUESTA","textoFin":"El club de la lucha (Fight Club).\n{J1}, si no acertaste, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"cultura_cine_018","humor":0,"hot":0,"texto":"{J1}, ¿qué actor interpreta a Jack Sparrow?","duracion":1,"etiquetaFin":"RESPUESTA","textoFin":"Johnny Depp.\n{J1}, si no acertaste, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"cultura_cine_019","humor":0,"hot":0,"texto":"{J1}, ¿qué ciudad da nombre al personaje de Úrsula Corberó en La casa de papel?","duracion":1,"etiquetaFin":"RESPUESTA","textoFin":"Tokio.\n{J1}, si no acertaste, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"cultura_cine_020","humor":0,"hot":0,"texto":"{J1}, ¿cómo se llama el bar que frecuenta Homer Simpson?","duracion":1,"etiquetaFin":"RESPUESTA","textoFin":"La taberna de Moe.\n{J1}, si no acertaste, recibes {cantidad_castigo} {tipo_castigo}."},
+    {"id":"cultura_cine_016","humor":0,"hot":0,"texto":"{J1}, ¿qué actor interpreta a Neo en Matrix?","duracion":1,"etiquetaFin":"RESPUESTA","textoFin":"Keanu Reeves.\n{J1}, si no acertaste, recibes {castigo}."},
+    {"id":"cultura_cine_017","humor":0,"hot":0,"texto":"{J1}, ¿qué película tiene un club del que está prohibido hablar?","duracion":1,"etiquetaFin":"RESPUESTA","textoFin":"El club de la lucha (Fight Club).\n{J1}, si no acertaste, recibes {castigo}."},
+    {"id":"cultura_cine_018","humor":0,"hot":0,"texto":"{J1}, ¿qué actor interpreta a Jack Sparrow?","duracion":1,"etiquetaFin":"RESPUESTA","textoFin":"Johnny Depp.\n{J1}, si no acertaste, recibes {castigo}."},
+    {"id":"cultura_cine_019","humor":0,"hot":0,"texto":"{J1}, ¿qué ciudad da nombre al personaje de Úrsula Corberó en La casa de papel?","duracion":1,"etiquetaFin":"RESPUESTA","textoFin":"Tokio.\n{J1}, si no acertaste, recibes {castigo}."},
+    {"id":"cultura_cine_020","humor":0,"hot":0,"texto":"{J1}, ¿cómo se llama el bar que frecuenta Homer Simpson?","duracion":1,"etiquetaFin":"RESPUESTA","textoFin":"La taberna de Moe.\n{J1}, si no acertaste, recibes {castigo}."},
 
     // Pruebas y contrarreloj
-    {"id":"cultura_cine_021","humor":2,"hot":0,"texto":"{J1} y {J2}, alternad títulos de pelis cambiando una palabra por «culo». Quien repita peli o tarde más de 5 s recibe {cantidad_castigo} {tipo_castigo}."},
-    {"id":"cultura_cine_022","humor":0,"hot":0,"texto":"{J1}, mira la pista. Cuenta la peli como un cotilleo sin decir el título ni los nombres. Si nadie acierta en {timer:15}, recibes {cantidad_castigo} {tipo_castigo}.","pista":"{pelicula}"},
-    {"id":"cultura_cine_023","humor":2,"hot":0,"texto":"{J1}, representa una muerte de cine sin decir la película. Si nadie la adivina en {timer:15}, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"cultura_cine_024","humor":1,"hot":0,"texto":"{J1}, narra el tráiler de «{pelicula}». El villano es {J2} y su arma es {objeto}. Si nadie se ríe en {timer:15}, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"cultura_cine_025","humor":0,"hot":0,"texto":"Series de televisión. ¿Cuántas en {timer:15}?\nJuega quien prometa más. Si llega sin fallar ni repetir, reparte {cantidad_castigo} {tipo_castigo}. Si no, recibe {cantidad_castigo} {tipo_castigo}."}
+    {"id":"cultura_cine_021","humor":2,"hot":0,"texto":"{J1} y {J2}, alternad títulos de pelis cambiando una palabra por «culo». Quien repita peli o tarde más de 5 s recibe {castigo}."},
+    {"id":"cultura_cine_022","humor":0,"hot":0,"texto":"{J1}, mira la pista. Cuenta la peli como un cotilleo sin decir el título ni los nombres. Si nadie acierta en {timer:15}, recibes {castigo}.","pista":"{pelicula}"},
+    {"id":"cultura_cine_023","humor":2,"hot":0,"texto":"{J1}, representa una muerte de cine sin decir la película. Si nadie la adivina en {timer:15}, recibes {castigo}."},
+    {"id":"cultura_cine_024","humor":1,"hot":0,"texto":"{J1}, narra el tráiler de «{pelicula}». El villano es {J2} y su arma es {objeto}. Si nadie se ríe en {timer:15}, recibes {castigo}."},
+    {"id":"cultura_cine_025","humor":0,"hot":0,"texto":"Series de televisión. ¿Cuántas en {timer:15}?\nJuega quien prometa más. Si llega sin fallar ni repetir, reparte {castigo}. Si no, recibe {castigo}."}
   ]
 }

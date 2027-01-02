@@ -1,3 +1,4 @@
+import { msg } from "../../locales/index.js";
 import { colores, identidad } from "./historias.js";
 
 // Los mismos trazos se usan en las tarjetas del resumen y en el PNG.
@@ -121,11 +122,11 @@ function pintar(ctx,h,color,ocultar,logo) {
     filas.forEach((f,i)=>linea(f,88,y+(i-(filas.length-1)/2)*tam*1.04,tam,ancho,tono,peso));
   }
   function nombres(lista,limite) {
-    if (ocultar) return lista.length===1?"Alguien":lista.length+" personas";
+    if (ocultar) return lista.length===1?msg.alguien:lista.length+msg.personas2;
     const partes=lista.slice(0,limite);
     while (partes.length>1 && partes.join(", ").length>23) partes.pop();
     const resto=lista.length-partes.length;
-    return partes.join(", ")+(resto?" y "+resto+" más":"");
+    return partes.join(", ")+(resto?msg.y+resto+msg.mas:"");
   }
   function ajustarNombre(texto,tam,ancho) {
     fuente(tam,900);
@@ -139,7 +140,7 @@ function pintar(ctx,h,color,ocultar,logo) {
     linea(texto,115,y+2,tam,w-56,oscuro?negro:fondo);
   }
   function pie() {
-    linea(h.rondas+" rondas   ·   "+h.jugadores+" jugadores   ·   "+h.duracion,88,1485,43,904,tinta,750);
+    linea(h.rondas+msg.rondas2+h.jugadores+msg.jugadores4+h.duracion,88,1485,43,904,tinta,750);
   }
 
   caja(0,0,1080,1920,0,fondo);
@@ -165,12 +166,12 @@ function pintar(ctx,h,color,ocultar,logo) {
   if (h.tipo==="resumen") {
     bloque(h.titulo,521,116,260);
     linea(String(h.rondas),69,936,500,914);
-    destacado("RONDAS",1222,880,118,acento);
-    linea(h.jugadores+" jugadores   ·   "+h.duracion,88,1410,66);
-    linea("Intensidad "+h.intensidad,88,1500,45,900,tinta,700);
+    destacado(msg.rondas3,1222,880,118,acento);
+    linea(h.jugadores+msg.jugadores4+h.duracion,88,1410,66);
+    linea(msg.intensidad+h.intensidad,88,1500,45,900,tinta,700);
   } else if (h.tipo==="premios") {
-    linea("Premios de",88,450,132);
-    linea("la noche.",88,582,132,900,acento);
+    linea(msg.premiosDe,88,450,132);
+    linea(msg.laNoche,88,582,132,900,acento);
     const tonos=oscuro?[colores.Lima,colores.Rosa,colores.Azul]:[negro,negro,negro];
     h.premios.forEach((p,i)=>{
       const y=1050+(i-(h.premios.length-1)/2)*235;
@@ -187,7 +188,7 @@ function pintar(ctx,h,color,ocultar,logo) {
     const premio=h.tipo==="individual";
     const quien=premio||h.nombres;
     icono(h.icono,193,516,212,tinta,-.13);
-    linea(premio?"PREMIO DE LA NOCHE":h.nombre.toUpperCase(),88,695,39,904,tinta,800);
+    linea(premio?msg.premioDeLaNoche:h.nombre.toUpperCase(),88,695,39,904,tinta,800);
     if (quien) destacado(nombres(h.nombres,3),850,904,146,acento);
     bloque(h.titulo,quien?1097:965,quien?126:153,quien?310:440);
     const dato=premio?h.detalle:h.dato;
@@ -204,7 +205,7 @@ export async function imagenHistoria(historia,color,ocultar) {
     pintar(lienzo.getContext("2d"),historia,color,ocultar,await logo());
     return await new Promise((resolve,reject)=>lienzo.toBlob(blob=>{
       if (blob) resolve(blob);
-      else reject(new Error("No se pudo crear el PNG."));
+      else reject(new Error(msg.noSePudoCrearElPng));
     },"image/png"));
   } finally {
     lienzo.width=lienzo.height=0;

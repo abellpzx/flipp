@@ -3,6 +3,10 @@
   color-scheme:dark;-webkit-text-size-adjust:100%;text-size-adjust:100%;
   --fondo:#14121f; --inicio-menu:#2d2347; --panel:#1e1b2d; --superficie:#2a263c; --borde:#39344c;
   --texto:#f7f5ff; --secundario:#aaa5bf; --acento:#d0fa54; --tinta:#171525;
+  --fuente:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --radio-control:14px;--radio-panel:18px;--radio-dialogo:24px;
+  --alto-control:46px;--separacion:8px;--rapida:.12s;--transicion:.16s;
+  --peligro:#ffafbb;--icono:#b79bff;
   --espacio:clamp(12px,2.5dvmax,36px);
 }
 * {box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -11,7 +15,7 @@ html,body {width:100%;height:100%;margin:0;overflow:hidden;overscroll-behavior:n
 html.instalada,html.instalada body {overflow:clip}
 body {
   background:radial-gradient(ellipse at 42% 0%,var(--inicio-menu),transparent 58%),var(--fondo);
-  color:var(--texto);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  color:var(--texto);font-family:var(--fuente);
   -webkit-user-select:none;user-select:none;-webkit-touch-callout:none
 }
 /* Con viewport-fit=contain, iOS puede usar el fondo de la página en los laterales. */
@@ -32,7 +36,7 @@ html.instalada,html.instalada * {touch-action:manipulation;touch-action:pan-x pa
 #nombreJugador,#nombrePausa,#personalizado input {-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
 h1,h2,h3,p,ul {margin:0;padding:0}
 button,input {font:inherit;color:inherit}
-button {border:0;cursor:pointer;touch-action:manipulation;user-select:none;transition:transform .12s,background-color .16s,opacity .16s}
+button {border:0;cursor:pointer;touch-action:manipulation;user-select:none;transition:transform var(--rapida),background-color var(--transicion),opacity var(--transicion)}
 button:disabled {cursor:default}
 button:not(:disabled):active {transform:scale(.96)}
 button:focus-visible,input:focus-visible {outline:3px solid var(--acento);outline-offset:2px}
@@ -42,6 +46,6 @@ button:focus-visible,input:focus-visible {outline:3px solid var(--acento);outlin
 .scroll::-webkit-scrollbar {width:4px}
 .scroll::-webkit-scrollbar-thumb {background:#49435e;border-radius:20px}
 .icono {width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.fila,.marca,.categoria,.jugador,.acciones,button {display:flex;align-items:center;gap:8px}
+.fila,.marca,.categoria,.jugador,.acciones,button {display:flex;align-items:center;gap:var(--separacion)}
 .fila {justify-content:space-between;flex:none}
 button {justify-content:center}

@@ -15,7 +15,7 @@
   color:var(--secundario);font-size:12px;font-weight:800;text-transform:uppercase;
   letter-spacing:.075em;margin:19px 4px 9px
 }
-.grupoGeneral {border:1px solid var(--borde);border-radius:18px;background:var(--panel);padding:0 13px}
+.grupoGeneral {border:1px solid var(--borde);border-radius:var(--radio-panel);background:var(--panel);padding:0 13px}
 .filaGeneral,#borrarHistorial.filaGeneral {
   width:100%;display:flex;align-items:center;justify-content:flex-start;gap:12px;
   min-height:57px;background:transparent;color:var(--texto);font-size:15px;
@@ -23,15 +23,11 @@
 }
 .filaGeneral+.filaGeneral,#borrarHistorial.filaGeneral+.filaGeneral {border-top:1px solid var(--borde)}
 .filaGeneral > span {flex:1;min-width:0}
-.filaGeneral > .icono {color:#b79bff;width:22px;height:22px}
+.filaGeneral > .icono {color:var(--icono);width:22px;height:22px}
 .filaGeneral > .flechaGeneral {color:var(--secundario);width:16px;height:16px}
 .filaGeneral.interruptor {cursor:pointer}
-.filaGeneral.interruptor input[type=checkbox] {width:42px;height:24px}
-.filaGeneral.interruptor input::before {width:18px;height:18px}
-.filaGeneral.interruptor input:checked::before {transform:translateX(18px)}
 .filaGeneral:disabled,.filaGeneral small {color:var(--secundario)}
 .filaGeneral small {font-size:12px}
-.filaGeneral .simboloPlus {width:22px;height:22px;margin:0;font-size:22px}
 #mensajeSoporte {
   width:100%;margin-top:16px;resize:vertical;font:inherit;color:inherit;padding:12px;
   background:var(--superficie);border:1px solid var(--borde);border-radius:12px;
@@ -88,12 +84,12 @@ h3 {display:flex;gap:9px;align-items:center;margin:0}
   min-height:40px;cursor:pointer;color:#c2bcd4;font-size:clamp(12px,4.2cqw,13px);font-weight:600
 }
 .interruptor input[type=checkbox] {
-  appearance:none;min-height:0;-webkit-appearance:none;flex:none;margin:0;width:32px;height:18px;
+  appearance:none;min-height:0;-webkit-appearance:none;flex:none;margin:0;width:42px;height:24px;
   padding:3px;border:0;border-radius:20px;background:#58516d;cursor:inherit
 }
-.interruptor input::before {content:"";display:block;width:12px;height:12px;border-radius:50%;background:white}
+.interruptor input::before {content:"";display:block;width:18px;height:18px;border-radius:50%;background:white;transition:transform var(--transicion)}
 .interruptor input:checked {background:var(--acento)}
-.interruptor input:checked::before {transform:translateX(14px);background:var(--tinta)}
+.interruptor input:checked::before {transform:translateX(18px);background:var(--tinta)}
 .interruptor:has(input:disabled) {cursor:default;color:var(--secundario)}
 .interruptor input:disabled {opacity:.5}
 .via {grid-column:1/-1;position:relative;margin:0 calc(50% / var(--niveles));height:34px}
@@ -118,18 +114,25 @@ h3 {display:flex;gap:9px;align-items:center;margin:0}
 .via input::-webkit-slider-thumb {-webkit-appearance:none;width:20px;height:32px}
 .via input::-moz-range-thumb {width:20px;height:32px;border:none}
 .via:has(input:focus-visible) .linea::after {outline:2px solid white;outline-offset:4px}
-#tipoCastigo {grid-template-columns:1fr .9fr 1.5fr}
-#tipoCastigo span {min-height:46px;font-size:clamp(11px,3.8cqw,15px)}
-#personalizado {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+#tipoCastigo {grid-template-columns:repeat(2,minmax(0,1fr));margin-top:8px}
+#tipoCastigo span {flex-direction:row;gap:7px;min-height:46px;font-size:clamp(12px,3.8cqw,15px)}
+#tipoCastigo .icono {width:18px;height:18px}
+#tipoCastigo .iconoRayoCastigo {fill:currentColor;stroke:none}
+#personalizado {display:grid;grid-template-columns:minmax(0,1fr);gap:6px;margin-top:14px}
+.cabeceraCastigo {display:flex;align-items:center;justify-content:space-between;gap:8px}
+#contadorCastigo {color:var(--secundario);font-size:12px;font-variant-numeric:tabular-nums}
 #personalizado label {color:#cec9de;font-size:13px;font-weight:650}
 #personalizado input {
-  display:block;margin-top:5px;width:100%;height:44px;padding:0 10px;
+  display:block;width:100%;height:44px;padding:0 12px;
   background:var(--panel);color:var(--texto);border:1px solid var(--borde);border-radius:12px;font-size:16px
 }
 #personalizado input::placeholder {color:var(--secundario)}
 #personalizado input[aria-invalid=true] {border-color:#ff9daf}
 #ayudaCastigo {grid-column:1/-1;color:var(--secundario);font-size:13px;line-height:1.35}
 #ayudaCastigo.error {color:#ff9daf}
+.vistaCastigo {display:grid;gap:6px;margin-top:8px;color:var(--secundario);font-size:13px}
+.ejemploCastigo {margin:0;padding:16px 12px;border-radius:12px;background:var(--superficie);color:var(--texto);font-size:clamp(16px,4.7cqw,20px);font-weight:750;line-height:1.35;text-align:center;overflow-wrap:anywhere;text-wrap:balance}
+.ejemploCastigo strong {color:var(--acento)}
 .selector input:checked+span {background:var(--acento);color:var(--tinta)}
 .selector input:focus-visible+span {outline:2px solid white;outline-offset:1px}
 .cabeceraCategorias {gap:0;flex-wrap:wrap;justify-content:flex-start}
@@ -294,3 +297,13 @@ h3 {display:flex;gap:9px;align-items:center;margin:0}
   .categoria {padding:6px;gap:5px}
   .categoria svg {width:17px}
 }
+
+#nombreRegion {display:block;margin-top:3px;font-weight:500}
+#listaRegiones {margin-top:16px}
+#listaRegiones img {width:28px;height:21px;border-radius:4px;box-shadow:0 0 0 1px #ffffff20}
+#listaRegiones [aria-pressed=true],.filaGeneral > .icono:has([href="#ui-premium"]) {color:var(--acento)}
+#listaRegiones .icono {color:inherit}
+#estadoRegion:empty {display:none}
+#dialogoRegion .acciones {margin-top:16px}
+.jugador button .icono {width:14px;height:14px;pointer-events:none}
+@media (prefers-reduced-motion:reduce) {.interruptor input::before {transition:none}}

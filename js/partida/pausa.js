@@ -1,3 +1,4 @@
+import { msg } from "../../locales/index.js";
 import { $, abrirDialogo, duracion } from "../comun/interfaz.js";
 import { pintarJugadores } from "../menu/menu.js";
 import { actualizarEntrada, maxJugadores } from "../comun/jugadores.js";
@@ -21,7 +22,7 @@ export function prepararPausa({jugadores,limpiar,existe},{alPausar,alContinuar,g
   function abrir(rondas,tiempo) {
     if (dialogo.open) return;
     seccion("pausa");
-    $("datosPausa").textContent="Ronda "+rondas+" · "+jugadores.length+" jugadores · "+duracion(tiempo);
+    $("datosPausa").textContent=msg.ronda+rondas+" · "+jugadores.length+msg.jugadores3+duracion(tiempo);
     abrirDialogo(dialogo);
     alPausar();
   }
@@ -33,14 +34,14 @@ export function prepararPausa({jugadores,limpiar,existe},{alPausar,alContinuar,g
       pintarGestion();
     });
     $("guardarGestion").disabled=borrador.length<2;
-    $("errorPausa").textContent=borrador.length<2 ? "Se necesitan al menos dos jugadores." : "";
+    $("errorPausa").textContent=borrador.length<2 ? msg.seNecesitanAlMenosDosJugadores : "";
   }
 
   function incluirJugador() {
     if (borrador.length >= maxJugadores) return false;
     const campo=$("nombrePausa"), nombre=limpiar(campo.value);
     if (!nombre || existe(nombre,borrador)) {
-      $("errorPausa").textContent=nombre ? "Ese nombre ya está en la lista." : "Escribe un nombre.";
+      $("errorPausa").textContent=nombre ? msg.eseNombreYaEstaEnLaLista : msg.escribeUnNombre2;
       campo.focus();
       return false;
     }

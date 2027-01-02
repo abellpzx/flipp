@@ -1,5 +1,8 @@
+import { msg } from "../../locales/index.js";
 import { $, animar, abrirDialogo } from "../comun/interfaz.js";
 import { preferenciasGenerales, guardarGenerales } from "../almacenamiento/generales.js";
+
+import { prepararRegion } from "./region.js";
 
 export function prepararGenerales(borrarHistorial) {
   const lobby=$("lobby"), panel=$("ajustesGenerales"), boton=$("btnAjustesGenerales");
@@ -9,11 +12,12 @@ export function prepararGenerales(borrarHistorial) {
     control.checked=preferenciasGenerales[clave];
     control.onchange=()=>{
       preferenciasGenerales[clave]=control.checked;
-      estado.textContent=guardarGenerales() ? "" : "El ajuste se aplica durante esta sesión, pero no se pudo guardar.";
+      estado.textContent=guardarGenerales() ? "" : msg.elAjusteSeAplicaDuranteEstaSesion;
     };
   }
-  $("versionGenerales").textContent="Versión "+globalThis.FLIPP_VERSION;
+  $("versionGenerales").textContent=msg.version+globalThis.FLIPP_VERSION;
   $("novedades").onclick=()=>abrirDialogo($("dialogoNovedades"));
+  prepararRegion();
   prepararSoporte();
   boton.onclick=()=>{
     $("nombreJugador").blur();
@@ -41,24 +45,24 @@ export function prepararGenerales(borrarHistorial) {
   $("aceptarHistorial").onclick=()=>{
     confirmar.close();
     estado.textContent=borrarHistorial?.()
-      ? "Historial borrado. Se conservan los jugadores y los ajustes."
-      : "No se pudo borrar el historial.";
+      ? msg.historialBorradoSeConservanLosJugadoresY
+      : msg.noSePudoBorrarElHistorial;
   };
   $("compartirFlipp").onclick=async()=>{
     const url=new URL("../../",import.meta.url).href;
     enlace.hidden=true;
     compartir.textContent="";
     if (navigator.share) {
-      try { await navigator.share({title:"flipp",text:"flipp · Juego de fiesta",url}); return; }
+      try { await navigator.share({title:"flipp",text:msg.flippJuegoDeFiesta,url}); return; }
       catch (e) { if (e.name==="AbortError") return; }
     }
-    try { await navigator.clipboard.writeText(url); compartir.textContent="Enlace copiado."; }
+    try { await navigator.clipboard.writeText(url); compartir.textContent=msg.enlaceCopiado; }
     catch {
       enlace.value=url;
       enlace.hidden=false;
       enlace.focus();
       enlace.select();
-      compartir.textContent="Copia el enlace para compartirlo.";
+      compartir.textContent=msg.copiaElEnlaceParaCompartirlo;
     }
   };
 }
@@ -73,12 +77,12 @@ function prepararSoporte() {
       tipo=id;
       titulo.textContent=$(id).textContent.trim();
       mensaje.value=borradores[id] || "";
-      mensaje.placeholder=id==="problema" ? "¿Qué estabas haciendo y qué ocurrió?" : "¿Qué mejorarías en flipp?";
+      mensaje.placeholder=id==="problema" ? msg.queEstabasHaciendoYQueOcurrio : msg.queMejorariasEnFlipp;
       const dispositivo=/iPad|Tablet/i.test(navigator.userAgent) || (navigator.platform==="MacIntel" && navigator.maxTouchPoints>1)
-        ? "Tableta" : /Mobi/i.test(navigator.userAgent) ? "Móvil" : /Android/i.test(navigator.userAgent) ? "Tableta" : "Ordenador";
+        ? msg.tableta : /Mobi/i.test(navigator.userAgent) ? msg.movil : /Android/i.test(navigator.userAgent) ? msg.tableta : msg.ordenador;
       datos.textContent=id==="problema" ? "flipp "+globalThis.FLIPP_VERSION+" · r"+globalThis.FLIPP_REVISION+" · "+dispositivo : "";
       estado.textContent="";
-      compartir.textContent=navigator.share ? "Compartir" : "Copiar";
+      compartir.textContent=navigator.share ? msg.compartir : msg.copiar;
       abrirDialogo(panel);
     };
   }
@@ -89,22 +93,22 @@ function prepararSoporte() {
   $("cerrarSoporte").onclick=()=>panel.close();
   compartir.onclick=async()=>{
     if (!mensaje.value.trim()) {
-      estado.textContent="Escribe un mensaje primero.";
+      estado.textContent=msg.escribeUnMensajePrimero;
       mensaje.focus();
       return;
     }
-    const text=[tipo==="problema" ? "Problema en flipp" : "Sugerencia para flipp",mensaje.value.trim(),datos.textContent].filter(Boolean).join("\n");
+    const text=[tipo==="problema" ? msg.problemaEnFlipp : msg.sugerenciaParaFlipp,mensaje.value.trim(),datos.textContent].filter(Boolean).join("\n");
     if (navigator.share) {
       try { await navigator.share({text}); return; }
       catch (e) { if (e.name==="AbortError") return; }
     }
     try {
       await navigator.clipboard.writeText(text);
-      estado.textContent="Mensaje copiado.";
+      estado.textContent=msg.mensajeCopiado;
     } catch {
       mensaje.focus();
       mensaje.select();
-      estado.textContent="Copia el mensaje seleccionado para compartirlo.";
+      estado.textContent=msg.copiaElMensajeSeleccionadoParaCompartirlo;
     }
   };
 }

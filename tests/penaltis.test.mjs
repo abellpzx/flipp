@@ -10,7 +10,7 @@ const DATA=leerCartas(await fuenteRegional());
 test("parar un penalti vale el doble que marcarlo en todas las intensidades",()=>{
   const cartas=DATA.cartas.filter(c=>c.juego==="penaltis");
   assert.equal(cartas.length,1);
-  for (const [cantidad_castigo,gol,parada] of [["suave",1,2],["normal",2,4],["fuerte",3,6]]) {
+  for (const [cantidad_castigo,gol,parada] of [["suave",2,4],["normal",3,6],["fuerte",4,8]]) {
     const motor=crearMotor({...DATA,cartas});
     motor.iniciar({jugadores:["Ana","Leo"],categorias:["arcade"],cantidad_castigo,humor:"basica",hot:0,tipo_castigo:"trago"});
     const c=motor.siguienteCarta();

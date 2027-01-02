@@ -11,7 +11,7 @@ let preparado=false;
 export function prepararOrientacion() {
   if (preparado) return;
   preparado=true;
-  for (const id of ["avanceMazo","guiaCategorias","dialogoBienvenida","dialogoNovedades","dialogoSoporte","confirmarHistorial","confirmarBorrado","avisoIOS","actualizacion","recuperacion"]) {
+  for (const id of ["avanceMazo","guiaCategorias","dialogoBienvenida","dialogoRegion","dialogoNovedades","dialogoSoporte","confirmarHistorial","confirmarBorrado","avisoIOS","actualizacion","recuperacion"]) {
     const dialogo=document.getElementById(id);
     if (dialogo) dialogoVertical(dialogo);
   }

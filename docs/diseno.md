@@ -1,5 +1,7 @@
 # Diseño y estilos
 
+Los símbolos ui- de index.html usan Phosphor Bold y las coronas y candados de flipp+ usan Fill. Reutiliza iconoUI para acciones dinámicas. Las banderas SVG se guardan en icons/regiones con el código regional. Mantén las licencias en icons/licencias.txt y los dibujos de mazos y minijuegos separados de los iconos de interfaz.
+
 css/styles.css es el punto de entrada. El orden de los @import mantiene la cascada de la 1.12. modos.css precede a base.css. Los ajustes para pantallas pequeñas y orientación se aplican después de los componentes. maldita.css conserva las reglas finales del tablero.
 
 - Menú, jugadores y carrusel en css/menu.css, css/modos.css y js/menu/. Al escribir, el lobby permanece fijo y solo se puede desplazar la lista de jugadores. Comprueba el teclado de iOS, nombres largos, duplicados, veinte jugadores y el cierre del teclado.

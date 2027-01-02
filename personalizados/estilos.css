@@ -37,16 +37,18 @@ dialog.mp.mp-grande {width:min(590px,100vw);height:min(880px,var(--h));--h:min(8
 .mp h3 {font-size:15px}
 .mp button,.mp input,.mp select,.mp textarea,.mp-escribir {
   font:inherit;font-size:16px;min-width:0;min-height:44px;background:var(--superficie);
-  color:var(--texto);border-radius:13px;border:1px solid transparent;padding:10px 12px
+  color:var(--texto);border-radius:var(--radio-control);border:1px solid transparent;padding:10px 12px
 }
 .mp button {font-size:14px;font-weight:700;overflow-wrap:anywhere}
 .mp button:hover {border-color:#ffffff50}
 .mp button:disabled {opacity:.33}
 .mp .principal {width:auto;box-shadow:none;margin:0;background:var(--acento);color:var(--tinta);font-weight:800;padding-inline:17px}
-.mp .peligro,.mp-error {color:#ffa7b5}
+.mp .peligro,.mp-error {color:var(--peligro)}
 .mp .mp-icon {width:40px;min-height:38px;font-size:24px;padding:0;background:transparent}
 .mp .mp-logo {font-size:26px;padding:5px;width:52px}
 .mp .mp-enlace {background:none;align-self:start;color:#d9c6ff;padding:0}
+.mp.confirmacion .mp-cuerpo {flex-direction:row;flex-wrap:wrap;gap:12px}
+.mp.confirmacion .mp-cuerpo button {flex:1 1 120px;min-height:44px}
 .mp-cuerpo {display:flex;flex-direction:column;gap:14px;padding:16px 18px 22px;overscroll-behavior:contain;min-height:0}
 .mp-cuerpo>* {flex-shrink:0}
 .mp-error:not(:empty) {padding:10px 18px;overflow-wrap:anywhere}
@@ -171,7 +173,7 @@ dialog.mp.mp-estudio[open] {background:var(--fondo);height:var(--h);overflow:hid
 .mp-estudio .mp-estado {font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mp-estudio .mp-cuerpo {flex:1;min-height:0;padding:12px 16px;gap:9px}
 .mp-estudio .mp-cuerpo>h3 {flex:none}
-.mp-estudio .mp-tabs {display:flex;flex:none;gap:4px;padding:4px;background:var(--panel);margin:8px 16px 0;border-radius:13px}
+.mp-estudio .mp-tabs {display:flex;flex:none;gap:4px;padding:4px;background:var(--panel);margin:8px 16px 0;border-radius:var(--radio-control)}
 .mp-estudio .mp-tabs button {flex:1;border:0;background:transparent;min-height:40px;padding:7px}
 .mp-estudio .mp-tabs button[aria-pressed=true] {background:var(--superficie);color:var(--texto)}
 .mp-estudio .mp-tabs button[aria-pressed=false] {color:var(--secundario)}

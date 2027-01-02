@@ -1,5 +1,5 @@
+import { unidades as etiquetas } from "../../locales/index.js";
 // El mazo usa «15 s» para los plazos de juego y escribe las duraciones narrativas con palabras.
-const patron = /\b(?:(\d+ +s)|\d+ +(\p{L}+)|castigo máximo)(?![\p{L}\d_])/giu;
 const cifra = String.raw`[+-]?\d+(?:[.,]\d+)*`;
 const unidad = /(?:\p{Sc}|[%‰]|°[CF]?|(?:euros?|dólares?|céntimos?|segundos?|minutos?|horas?|días?|semanas?|mes(?:es)?|años?|metros?|centímetros?|kilómetros?|kilos?|litros?|km\/h|m\/s|[kcm]?m[²³]?|kg|mg|g|ml|cl|l|ms|s|min|h|kcal|MB|GB)(?![\p{L}\d_]))/iu;
 const medida = String.raw`(?:\p{Sc}[ \t]*${cifra}|${cifra}[ \t]*${unidad.source})`;
@@ -21,8 +21,7 @@ function agregarTexto(destino,texto) {
 
 function destacarTexto(destino,texto,unidades) {
   let inicio = 0;
-  for (const match of texto.matchAll(patron)) {
-    if (match[2] && !unidades.has(match[2].toLowerCase())) continue;
+  for (const match of texto.matchAll(unidades.patron)) {
     const tiempo = Boolean(match[1]);
     const marca = document.createElement("span");
     marca.className = tiempo ? "tiempo-destacado" : "castigo-destacado";
@@ -42,11 +41,9 @@ function destacarTexto(destino,texto,unidades) {
 }
 
 export function crearDestacador(personalizado) {
-  const unidades = new Set(["castigo","castigos","trago","tragos"]);
-  if (personalizado) {
-    unidades.add(personalizado.singular);
-    unidades.add(personalizado.plural);
-  }
+  const nombres=[...Object.values(etiquetas.castigo),...Object.values(etiquetas.trago),personalizado?.plural,personalizado?.singular]
+    .filter(Boolean).map(s=>s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).sort((a,b)=>b.length-a.length);
+  const unidades={patron:new RegExp("\\b(?:(\\d+ +s)|\\d+ +(?:× +)?(?:"+nombres.join("|")+")|castigo máximo)(?![\\p{L}\\p{M}\\d_])","giu")};
   return (nodo,texto,fragmentos,crearTimer) => escribirDestacados(nodo,texto,fragmentos,unidades,crearTimer);
 }
 

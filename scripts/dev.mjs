@@ -4,7 +4,7 @@ import {extname} from "node:path";
 import {archivosWeb,raiz} from "./recursos.mjs";
 
 const tipos={".js":"text/javascript",".json":"application/json",".jsonc":"application/json",
-  ".css":"text/css",".html":"text/html",".svg":"image/svg+xml",".png":"image/png"};
+  ".css":"text/css",".html":"text/html",".txt":"text/plain",".svg":"image/svg+xml",".png":"image/png"};
 const rutas=new Set(archivosWeb());
 const base=process.argv.includes("--build") ? new URL("Flipp-publicar/",raiz) : raiz;
 const puerto=Number(process.env.PORT??8080);

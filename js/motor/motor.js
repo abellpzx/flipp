@@ -1,3 +1,4 @@
+import { msg, numero } from "../../locales/index.js";
 import { crearMemoria } from "../almacenamiento/memoria.js";
 import { crearSelector } from "./selector.js";
 import { crearVariables } from "./variables.js";
@@ -39,14 +40,14 @@ export function crearMotor(DATA, selector, archivo, capturar) {
   function iniciar(configuracion, memoriaGuardada) {
     finalizar();
     jugadores = [...configuracion.jugadores];
-    if (jugadores.length < 2) throw new Error("Se necesitan al menos dos jugadores.");
-    if (jugadores.length > maxJugadores) throw new Error("Máximo de "+maxJugadores+" jugadores.");
+    if (jugadores.length < 2) throw new Error(msg.seNecesitanAlMenosDosJugadores);
+    if (jugadores.length > maxJugadores) throw new Error(msg.maximoDe+maxJugadores+msg.jugadores2);
     objetivo = nivelCastigo(configuracion.cantidad_castigo);
     progresivo = configuracion.progresivo === true;
     tipo_castigo = configuracion.tipo_castigo === "trago" ? "trago" : "castigo";
     if (configuracion.tipo_castigo === "personalizado") {
       tipo_castigo = castigoPersonalizado(configuracion.personalizado);
-      if (!tipo_castigo) throw new Error("Revisa el castigo personalizado en los ajustes.");
+      if (!tipo_castigo) throw new Error(msg.revisaElCastigoPersonalizadoEnLosAjustes);
     }
     const pesosHumor = nivelHumor(configuracion.humor).pesos;
     const limite = pesosHumor.length;
@@ -65,7 +66,7 @@ export function crearMotor(DATA, selector, archivo, capturar) {
       if (soloReglas && original.categorias[0] !== "regla_global") continue;
       let carta = soloReglas && original.textoSoloReglas ? {...original,texto:original.textoSoloReglas} : original;
       if (carta.familia==="roast" && jugadores.length===2) {
-        carta = {...carta,detalle:"Si no haces reír a {J2}, recibes {cantidad_castigo} {tipo_castigo}."};
+        carta = {...carta,detalle:msg.siNoHacesReirAJ2Recibes};
       }
       if (carta.soloImpares && jugadores.length % 2 === 0) continue;
       if (carta.hot > hot || carta.humor > limite || jugadores.length < (carta.minJugadores ?? 2) ||
@@ -112,15 +113,15 @@ export function crearMotor(DATA, selector, archivo, capturar) {
         if (opcion) { primera={opcion,variante}; break; }
       }
       if (!primera || !disponibilidad().libre(primera.opcion))
-        throw Error("Esta carta no está disponible con este grupo o requiere rondas anteriores.");
+        throw Error(msg.estaCartaNoEstaDisponibleConEste);
     }
     // Solo comparten el peso si ambas categorías tienen cartas jugables.
     const separadas = mazos.filter(m => m.id==="caos" || m.id==="roast");
     if (separadas.length===2) for (const m of separadas) m.peso /= 2;
     if (activas.length===1 && activas[0]==="bomba" && jugadores.length<3) {
-      throw new Error("Bomba necesita al menos 3 jugadores. Añade a alguien o elige otra categoría.");
+      throw new Error(msg.bombaNecesitaAlMenos3JugadoresAnade);
     }
-    if (!(orden?.size ?? mazos.length)) throw new Error("Selecciona al menos una categoría con cartas disponibles.");
+    if (!(orden?.size ?? mazos.length)) throw new Error(msg.seleccionaAlMenosUnaCategoriaConCartas);
   }
 
   function entero(min,max) {
@@ -178,7 +179,7 @@ export function crearMotor(DATA, selector, archivo, capturar) {
   const patron = /(\{[^{}\r\n]+\})/g;
   const participante = /^\{J[1-9]\d*\}$/;
   const puestos = Array.from({length:maxJugadores},(_,i)=>"{J"+(i+1)+"}");
-  const castigos = new Set(["{record_partida}","{manos_grupo}","{cantidad_castigo}","{tipo_castigo}","{tipo_castigo_plural}","{castigo_bajo}","{castigo_medio}","{tope_numerico}","{castigo_maximo}"]);
+  const castigos = new Set(["{record_partida}","{manos_grupo}","{castigo}","{cantidad_castigo}","{tipo_castigo}","{tipo_castigo_plural}","{castigo_bajo}","{castigo_medio}","{tope_numerico}","{castigo_maximo}"]);
 
   function marcadores(carta) {
     if (!tokens.has(carta)) {
@@ -228,7 +229,7 @@ export function crearMotor(DATA, selector, archivo, capturar) {
         if (sinEfectos.length) candidatos = sinEfectos;
       }
       const nombre = elegirJugador(candidatos,ultima,jugadores.length);
-      if (nombre === undefined) throw new Error("Faltan participantes para " + carta.id);
+      if (nombre === undefined) throw new Error(msg.faltanParticipantesPara + carta.id);
       usados.add(nombre);
       valores.set(token,nombre);
       ultima.set(nombre,turno);
@@ -238,15 +239,15 @@ export function crearMotor(DATA, selector, archivo, capturar) {
 
   function asignarVariables(opcion,cantidad,estado) {
     const {carta} = opcion;
-    const maximo = carta.categorias[0] === "castigo_maximo"
-      ? "el castigo máximo" : formatoCastigo(tipo_castigo,nivel.max);
+    const maximo = formatoCastigo(tipo_castigo,nivel.max);
     const valores = new Map([
-      ["{cantidad_castigo}",String(cantidad)],
+      ["{castigo}",formatoCastigo(tipo_castigo,cantidad)],
+      ["{cantidad_castigo}",numero(cantidad)],
       ["{tipo_castigo}",unidadCastigo(tipo_castigo,cantidad)],
       ["{tipo_castigo_plural}",unidadCastigo(tipo_castigo,2)],
       ["{castigo_bajo}",formatoCastigo(tipo_castigo,nivel.min)],
       ["{castigo_medio}",formatoCastigo(tipo_castigo,Math.floor((nivel.min+nivel.max)/2))],
-      ["{tope_numerico}",formatoCastigo(tipo_castigo,nivel.max)],
+      ["{tope_numerico}",maximo],
       ["{castigo_maximo}",maximo]
     ]);
     if (marcadores(carta).has("{manos_grupo}")) valores.set("{manos_grupo}",String(Math.ceil(jugadores.length/2)));
@@ -271,7 +272,7 @@ export function crearMotor(DATA, selector, archivo, capturar) {
       if (parte==="{record_partida}" && Array.isArray(valor)) {
         const lista = [];
         valor.forEach((nombre,i)=>{
-          if (i) lista.push({tipo:"texto",valor:i===valor.length-1 ? " y " : ", "});
+          if (i) lista.push({tipo:"texto",valor:i===valor.length-1 ? msg.y : ", "});
           lista.push({tipo:"jugador",valor:nombre});
         });
         return lista;
@@ -304,8 +305,8 @@ export function crearMotor(DATA, selector, archivo, capturar) {
     }
     if (!duracion) return;
     const etiquetaFin = carta.etiquetaFin || (
-      carta.categorias.includes("virus") ? "FIN DE VIRUS" :
-      carta.categorias.includes("regla_global") ? "FIN DE REGLA" : "GIRO DE GUIÓN"
+      carta.categorias.includes("virus") ? msg.finDeVirus :
+      carta.categorias.includes("regla_global") ? msg.finDeRegla : msg.giroDeGuion
     );
     const finales = [carta.textoFin,...(carta.giros ?? [])];
     const efecto = {
@@ -318,7 +319,7 @@ export function crearMotor(DATA, selector, archivo, capturar) {
       textoFin:finales.length===1 ? finales[0] : finales[entero(0,finales.length-1)], valores:[...nombres]
     };
     if (carta.juego === "mision") {
-      contenido.pista += "\nTienes " + duracion + " rondas contando esta. No vale pedirlo directamente. Si adivinan tu misión, pierdes.";
+      contenido.pista += msg.tienes + duracion + msg.rondasContandoEstaNoValePedirloDirectamente;
     }
     // Conservar solo la parte pública, sin volver a sortear jugadores ni castigos.
     const categoria = carta.categorias[0];
@@ -355,7 +356,7 @@ export function crearMotor(DATA, selector, archivo, capturar) {
       if (e.juego === "mision") {
         // Mostrar al titular sin copiar la pista ni permitir un cierre anticipado.
         const nombre = e.afectados[0];
-        const aviso = " tiene una misión secreta.";
+        const aviso = msg.tieneUnaMisionSecreta;
         visibles.push({categoria:"virus",rondas,texto:nombre + aviso,
           fragmentos:[{tipo:"jugador",valor:nombre},{tipo:"texto",valor:aviso}]});
       } else if (e.publico) {
@@ -369,14 +370,14 @@ export function crearMotor(DATA, selector, archivo, capturar) {
   // El grupo solo puede terminar virus ordinarios y reglas, nunca misiones.
   function elegirFin() {
     const opciones = [...activos.values()].filter(e => e.publico);
-    if (!opciones.length) throw new Error("No hay cartas disponibles para esta ronda.");
+    if (!opciones.length) throw new Error(msg.noHayCartasDisponiblesParaEstaRonda);
     decidir = {efectos:opciones.map(e=>e.id)};
     return {
       tipo:"limite", turno, intensidad:nivel.id, resultados:[],
       categoriaPrincipal:opciones[0].publico.categoria, color:DATA.categorias[opciones[0].publico.categoria].color,
-      texto:"Todos los efectos disponibles están en juego. Elegid uno para terminarlo y seguir jugando.",
-      opciones:["Finalizar efecto",...opciones.map(e => e.publico.categoria === "regla_global"
-        ? reglasPorId.get(e.id)?.titulo ?? "Regla global" : "Virus · " + e.afectados.join(" y "))],
+      texto:msg.todosLosEfectosDisponiblesEstanEnJuego,
+      opciones:[msg.finalizarEfecto,...opciones.map(e => e.publico.categoria === "regla_global"
+        ? reglasPorId.get(e.id)?.titulo ?? msg.reglaGlobal : msg.virus + e.afectados.join(msg.y))],
       efectosVisibles:efectosVisibles()
     };
   }
@@ -404,7 +405,7 @@ export function crearMotor(DATA, selector, archivo, capturar) {
   }
 
   function siguienteCarta(indice,memoria={}) {
-    if (!orden && !mazos.length) throw new Error("No hay partida en curso.");
+    if (!orden && !mazos.length) throw new Error(msg.noHayPartidaEnCurso);
     const anticipado = activos.get(decidir?.efectos?.[indice-1]);
     if (decidir?.id) {
       const elegido = decidir.candidatos[indice-1];
@@ -465,29 +466,22 @@ export function crearMotor(DATA, selector, archivo, capturar) {
     }
     if (carta.memoria) nombres.set("{record_partida}",memoria[carta.memoria]);
     const contenido = sustituirVariables(carta.texto,nombres);
-    if (perfil === "acumulativo" && categoriaPrincipal === "regla_global") {
-      contenido.limiteRegla = formatoCastigo(tipo_castigo,nivel.max);
-    } else if (perfil === "acumulativo") {
-      const limite = " Hasta " + formatoCastigo(tipo_castigo,nivel.max) + " en total por persona.";
-      contenido.texto += limite;
-      contenido.fragmentos.push({tipo:"texto",valor:limite});
-    }
     if (carta.detalle) contenido.detalle = sustituirVariables(carta.detalle,nombres);
     if (categoriaPrincipal === "lectura_labios" || categoriaPrincipal === "quien_soy") {
       const identidad = categoriaPrincipal === "quien_soy";
       contenido.segundos = identidad ? 60 : 30;
       contenido.detalle = sustituirVariables(identidad
-        ? "Si aciertas, reparte {cantidad_castigo} {tipo_castigo}. Si fallas, te toca a ti."
-        : "Quien acierte reparte {cantidad_castigo} {tipo_castigo}. Si nadie acierta, te toca a ti.",nombres);
+        ? msg.siAciertasReparteCastigoSiFallasTe
+        : msg.quienAcierteReparteCastigoSiNadieAcierta,nombres);
     }
     if (categoriaPrincipal === "tabu" || carta.actuacion) {
       const pareja = carta.actuacion === "pareja";
       contenido.segundos = carta.actuacion === "individual" ? 30 : 40;
-      if (carta.actuacion) contenido.modo = carta.soloGestos ? "Solo gestos" : pareja ? "Podéis hablar" : "Puedes hablar";
-      const fallo = carta.actuacion ? "Si nadie acierta" : "Si fallas o se acaba el tiempo";
+      if (carta.actuacion) contenido.modo = carta.soloGestos ? msg.soloGestos : pareja ? msg.podeisHablar : msg.puedesHablar;
+      const fallo = carta.actuacion ? msg.siNadieAcierta : msg.siFallasOSeAcabaElTiempo;
       contenido.detalle = sustituirVariables(
-        "Quien acierte reparte {cantidad_castigo} {tipo_castigo}. " + fallo +
-        (pareja ? ", os toca a los dos." : ", te toca a ti."),nombres);
+        msg.quienAcierteReparteCastigo + fallo +
+        (pareja ? msg.osTocaALosDos : msg.teTocaATi),nombres);
     }
     if (carta.juego) {
       contenido.juego = carta.juego;
@@ -543,10 +537,11 @@ export function crearMotor(DATA, selector, archivo, capturar) {
 
   // Las sesiones anteriores guardaban el límite como último fragmento de la regla.
   function separarLimiteRegla(regla) {
-    const ultimo = regla?.fragmentos?.at(-1);
+    if (!regla) return;
+    delete regla.limiteRegla;
+    const ultimo = regla.fragmentos?.at(-1);
     const coincidencia = ultimo?.valor?.match(/^ Hasta (.+) en total por persona\.$/);
     if (!coincidencia || !regla.texto.endsWith(ultimo.valor)) return;
-    regla.limiteRegla = coincidencia[1];
     regla.texto = regla.texto.slice(0,-ultimo.valor.length);
     regla.fragmentos = regla.fragmentos.slice(0,-1);
   }
@@ -561,12 +556,12 @@ export function crearMotor(DATA, selector, archivo, capturar) {
     for (const [j,t] of estado.ultima) ultima.set(j,t);
     for (const j of estado.curados) recienCurados.add(j);
     for (const [id,e] of estado.activos) {
-      if (e.publico?.categoria==="regla_global") separarLimiteRegla(e.publico);
+      separarLimiteRegla(e.publico);
       activos.set(id,e);
     }
     // Los guardados anteriores no incluían las misiones en la lista visible.
     for (const pantalla of pantallas) {
-      if (pantalla.categoriaPrincipal==="regla_global") separarLimiteRegla(pantalla);
+      separarLimiteRegla(pantalla);
       pantalla.efectosVisibles = efectosVisibles();
     }
     const grupos = new Map(variantes());
@@ -591,7 +586,7 @@ export function crearMotor(DATA, selector, archivo, capturar) {
 
   function cambiarJugadores(config,pantalla,pendientes) {
     const grupo = config.jugadores;
-    if (grupo.length<2 || new Set(grupo).size!==grupo.length) throw Error("Se necesitan dos jugadores distintos.");
+    if (grupo.length<2 || new Set(grupo).size!==grupo.length) throw Error(msg.seNecesitanDosJugadoresDistintos);
     const estado = exportar();
     // Una referencia en un virus no ocupa plaza, pero sin ella la instrucción deja de tener sentido.
     estado.activos = estado.activos.filter(([,e])=>e.valores.every(([k,v])=>!participante.test(k)||grupo.includes(v)));

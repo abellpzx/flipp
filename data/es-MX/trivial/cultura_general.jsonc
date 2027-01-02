@@ -1,0 +1,43 @@
+{
+  "id": "cultura_general",
+  "nombre": "Cultura general",
+  "variables": {
+
+  },
+  "cartas": [
+
+    // ══ CULTURA Y TRIVIAL ══
+
+    // ── 11 · CULTURA GENERAL [cultura_general] ──
+    // En círculo
+    {"id":"cultura_general_001","humor":0,"hot":0,"texto":"Capitales europeas. En círculo desde {J1}. Si fallas, repites o tardas más de 3 s, recibes {castigo}."},
+    {"id":"cultura_general_002","humor":0,"hot":0,"texto":"Países de América. En círculo desde {J1}. Si fallas, repites o tardas más de 3 s, recibes {castigo}."},
+    {"id":"cultura_general_003","humor":0,"hot":0,"texto":"Ciudades españolas sin Madrid ni Barcelona. En círculo desde {J1}. Si fallas, repites o tardas más de 3 s, recibes {castigo}."},
+    {"id":"cultura_general_004","humor":0,"hot":0,"texto":"Animales que pongan huevos. En círculo desde {J1}. Si fallas, repites o tardas más de 3 s, recibes {castigo}."},
+    {"id":"cultura_general_005","humor":1,"hot":0,"texto":"Inventos que echarías de menos en un apocalipsis zombi. En círculo desde {J1}. Si fallas, repites o tardas más de 3 s, recibes {castigo}."},
+    {"id":"cultura_general_006","humor":0,"hot":0,"texto":"Idiomas. En círculo desde {J1}. Si fallas, repites o tardas más de 3 s, recibes {castigo}."},
+    {"id":"cultura_general_007","humor":0,"hot":0,"texto":"Ríos del mundo. En círculo desde {J1}. Si fallas, repites o tardas más de 3 s, recibes {castigo}."},
+    {"id":"cultura_general_008","humor":0,"hot":0,"texto":"Islas. En círculo desde {J1}. Si fallas, repites o tardas más de 3 s, recibes {castigo}."},
+    {"id":"cultura_general_009","humor":0,"hot":0,"texto":"Marcas de coches. En círculo desde {J1}. Si fallas, repites o tardas más de 3 s, recibes {castigo}."},
+    {"id":"cultura_general_010","humor":0,"hot":0,"texto":"Países que no tienen mar. En círculo desde {J1}. Si fallas, repites o tardas más de 3 s, recibes {castigo}."},
+    {"id":"cultura_general_011","humor":0,"hot":0,"texto":"Monumentos famosos. En círculo desde {J1}. Si fallas, repites o tardas más de 3 s, recibes {castigo}."},
+    {"id":"cultura_general_012","humor":1,"hot":0,"texto":"Partes del cuerpo que pueden romperse. En círculo desde {J1}. Si fallas, repites o tardas más de 3 s, recibes {castigo}."},
+    {"id":"cultura_general_013","humor":0,"hot":0,"texto":"Países de África. En círculo desde {J1}. Si fallas, repites o tardas más de 3 s, recibes {castigo}."},
+    {"id":"cultura_general_014","humor":1,"hot":0,"texto":"Cosas que no pasarían el control de un aeropuerto. En círculo desde {J1}. Si fallas, repites o tardas más de 3 s, recibes {castigo}."},
+    {"id":"cultura_general_015","humor":0,"hot":0,"texto":"Animales marinos. En círculo desde {J1}. Si fallas, repites o tardas más de 3 s, recibes {castigo}."},
+
+    // Trivial
+    {"id":"cultura_general_016","humor":0,"hot":0,"texto":"{J1}, ¿cuál es el planeta más grande del sistema solar?","duracion":1,"etiquetaFin":"RESPUESTA","textoFin":"Júpiter.\n{J1}, si no acertaste, recibes {castigo}."},
+    {"id":"cultura_general_017","humor":0,"hot":0,"texto":"{J1}, ¿qué país tiene a Ottawa como capital?","duracion":1,"etiquetaFin":"RESPUESTA","textoFin":"Canadá.\n{J1}, si no acertaste, recibes {castigo}."},
+    {"id":"cultura_general_018","humor":0,"hot":0,"texto":"{J1}, ¿cuál es la capital de Australia?","duracion":1,"etiquetaFin":"RESPUESTA","textoFin":"Canberra.\n{J1}, si no acertaste, recibes {castigo}."},
+    {"id":"cultura_general_019","humor":0,"hot":0,"texto":"{J1}, ¿qué elemento químico tiene el símbolo Au?","duracion":1,"etiquetaFin":"RESPUESTA","textoFin":"El oro.\n{J1}, si no acertaste, recibes {castigo}."},
+    {"id":"cultura_general_020","humor":0,"hot":0,"texto":"{J1}, ¿qué estrecho separa España de Marruecos?","duracion":1,"etiquetaFin":"RESPUESTA","textoFin":"El estrecho de Gibraltar.\n{J1}, si no acertaste, recibes {castigo}."},
+
+    // Pruebas y contrarreloj
+    {"id":"cultura_general_021","humor":0,"hot":0,"texto":"{J1} y {J2}, alternad países cuya bandera tenga rojo. Si fallas, repites o tardas más de 3 s, recibes {castigo}."},
+    {"id":"cultura_general_022","humor":0,"hot":0,"texto":"{J1}, da 3 pistas sobre un personaje histórico sin nombrarlo. Si dices su nombre o nadie acierta con ellas, recibes {castigo}."},
+    {"id":"cultura_general_023","humor":0,"hot":0,"texto":"Empieza {J1}. Encadenad ciudades por la última letra. ¿Repites o tardas más de 5 s? Recibes {castigo}."},
+    {"id":"cultura_general_024","humor":0,"hot":0,"texto":"Países europeos. ¿Cuántos dices seguidos?\nJuega quien prometa más. Si llega sin fallar ni repetir, reparte {castigo}. Si no, recibe {castigo}."},
+    {"id":"cultura_general_025","humor":0,"hot":0,"texto":"Provincias de España. ¿Cuántas dices seguidas?\nJuega quien prometa más. Si llega sin fallar ni repetir, reparte {castigo}. Si no, recibe {castigo}."}
+  ]
+}

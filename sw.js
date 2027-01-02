@@ -22,7 +22,7 @@ async function instalarDatos(cache) {
     const bytes=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(texto));
     return Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,"0")).join("")===hash;
   }
-  await cargarRegion(async (archivo,hash)=>{
+  const leer=async (archivo,hash)=>{
     const url=contenido+archivo;
     let respuesta=hash && previa && await previa.match(url);
     if (!await coincide(respuesta,hash)) {
@@ -32,7 +32,12 @@ async function instalarDatos(cache) {
     }
     await cache.put(url,respuesta.clone());
     return leerJSONC(await respuesta.text());
-  });
+  };
+  const registro=await leer("regiones.json");
+  const datos=(archivo,hash)=>archivo==="regiones.json"?registro:leer(archivo,hash);
+  for (const [codigo,ficha] of Object.entries(registro.regiones)) {
+    if (admin || ficha.publicada) await cargarRegion(datos,codigo);
+  }
 }
 
 self.addEventListener("install", evento => {

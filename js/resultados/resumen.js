@@ -1,3 +1,4 @@
+import { msg, unidades, contar } from "../../locales/index.js";
 import { frases, finales } from "../../locales/index.js";
 
 export function mensajeFinal(rondas) {
@@ -7,23 +8,23 @@ export function mensajeFinal(rondas) {
 
 
 const papeles=[
-  ["actor","El showman","retos de interpretación"],
-  ["romance","El Casanova","situaciones de ligoteo"],
-  ["discurso","El vendehúmos","retos de improvisación"],
-  ["acusado","El sospechoso habitual","acusaciones ficticias"],
-  ["autoridad","El dictador","papeles de autoridad"],
-  ["objetivo","El saco de boxeo","bromas recibidas"],
-  ["hater","El hater","pullas asignadas"]
+  ["actor",msg.elShowman,msg.retosDeInterpretacion],
+  ["romance",msg.elCasanova,msg.situacionesDeLigoteo],
+  ["discurso",msg.elVendehumos,msg.retosDeImprovisacion],
+  ["acusado",msg.elSospechosoHabitual,msg.acusacionesFicticias],
+  ["autoridad",msg.elDictador,msg.papelesDeAutoridad],
+  ["objetivo",msg.elSacoDeBoxeo,msg.bromasRecibidas],
+  ["hater",msg.elHater,msg.pullasAsignadas]
 ];
 const resultados=[
-  ["virus","Paciente cero",2,"virus","virus"],
-  ["logros","El infiltrado",1,"misión cumplida","misiones cumplidas"],
-  ["traiciones","El Judas",1,"traición","traiciones"],
-  ["sacrificios","El kamikaze",1,"sacrificio","sacrificios"],
-  ["traicionado","El cornudo",1,"traición sufrida","traiciones sufridas"],
-  ["derrotas","El gafe",2,"derrota en Casino","derrotas en Casino"],
-  ["elecciones","El enchufado",3,"elección","elecciones"],
-  ["hardcore","El elegido",2,"aparición Hardcore","apariciones Hardcore"]
+  ["virus",msg.pacienteCero,2,unidades.virus.one,unidades.virus.other],
+  ["logros",msg.elInfiltrado,1,msg.misionCumplida2,msg.misionesCumplidas],
+  ["traiciones",msg.elJudas,1,msg.traicion,msg.traiciones2],
+  ["sacrificios",msg.elKamikaze,1,unidades.sacrificio.one,unidades.sacrificio.other],
+  ["traicionado",msg.elCornudo,1,msg.traicionSufrida,msg.traicionesSufridas],
+  ["derrotas",msg.elGafe,2,msg.derrotaEnCasino,msg.derrotasEnCasino],
+  ["elecciones",msg.elEnchufado,3,msg.eleccion,msg.elecciones],
+  ["hardcore",msg.elElegido,2,msg.aparicionHardcore,msg.aparicionesHardcore]
 ];
 
 export function premios(s,humor="basica") {
@@ -46,21 +47,21 @@ export function premios(s,humor="basica") {
   const habituales=grupo.filter(p=>p.rondas>=Math.max(10,s.rondas*.4));
   const tasa=p=>p.apariciones/p.rondas;
   const media=habituales.reduce((n,p)=>n+tasa(p),0)/Math.max(1,habituales.length);
-  const porcentaje=p=>Math.round(100*tasa(p))+" % de las rondas disputadas";
-  proponer("apariciones","El protagonista",habituales,tasa,media*1.25,porcentaje,p=>p.apariciones>=10);
-  proponer("ausencias","El desaparecido",habituales,p=>1-tasa(p),0,porcentaje,p=>p.rondas>=30 && tasa(p)<media*.6);
+  const porcentaje=p=>Math.round(100*tasa(p))+msg.deLasRondasDisputadas;
+  proponer("apariciones",msg.elProtagonista,habituales,tasa,media*1.25,porcentaje,p=>p.apariciones>=10);
+  proponer("ausencias",msg.elDesaparecido,habituales,p=>1-tasa(p),0,porcentaje,p=>p.rondas>=30 && tasa(p)<media*.6);
   for (const [id,titulo,min,singular,plural] of resultados) {
-    proponer(id,titulo,grupo,p=>p[id]??0,min,p=>p[id]+" "+(p[id]===1?singular:plural),
+    proponer(id,titulo,grupo,p=>p[id]??0,min,p=>contar(p[id],singular,plural),
       p=>id!=="derrotas" || p.derrotas>p.casino/2);
   }
-  proponer("inmune","El intocable",grupo,p=>Number(p.rondas>=30 && p.exposiciones>=5 && !p.virus),1,
-    ()=>"Sin virus en 30 rondas o más");
+  proponer("inmune",msg.elIntocable,grupo,p=>Number(p.rondas>=30 && p.exposiciones>=5 && !p.virus),1,
+    ()=>msg.sinVirusEn30RondasOMas);
   for (const [id,titulo,unidad] of papeles) {
     proponer(id,titulo,grupo,p=>p[id]??0,3,p=>p[id]+" "+unidad,undefined,true);
   }
   const parejas=Object.values(s.parejas??{});
-  proponer("tension","La tensión no resuelta",parejas,p=>p.romance??0,3,p=>p.romance+" situaciones románticas",undefined,true);
-  proponer("rivales","Los eternos rivales",parejas,p=>p.rivales??0,3,p=>p.rivales+" enfrentamientos",undefined,true);
+  proponer("tension",msg.laTensionNoResuelta,parejas,p=>p.romance??0,3,p=>p.romance+msg.situacionesRomanticas,undefined,true);
+  proponer("rivales",msg.losEternosRivales,parejas,p=>p.rivales??0,3,p=>p.rivales+msg.enfrentamientos,undefined,true);
 
   const lista=[],reparto=new Map();
   const total=p=>reparto.get(p)??0;

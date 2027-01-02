@@ -62,13 +62,14 @@ html.giroPreparacion dialog[data-vertical][open] {
   #btnBienvenida {min-height:42px}
 }
 @media (max-height:340px),(max-width:340px) {
+  .dadoDuelo {overflow:clip;overflow-clip-margin:var(--lado-dado)}
   #zonaCarta {inset-inline:var(--espacio);scrollbar-gutter:auto}
   #minijuego:has(.tirador):has(.mandos button) {
     grid-template-columns:auto auto;justify-content:center;column-gap:4dvmax
   }
   #minijuego:has(.tirador):has(.mandos button) .escena {grid-row:1/3}
 }
-@media (max-height:310px),(max-width:310px) {
+@media (max-height:320px),(max-width:320px) {
   #partida header{top:6px}#partida footer{bottom:6px}#zonaCarta{top:54px;bottom:54px}#textoCarta{margin-top:9px}
 }
 @media (prefers-reduced-motion:reduce) {*{animation:none!important;transition:none!important}}

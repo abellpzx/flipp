@@ -1,5 +1,9 @@
+import { msg } from "../locales/index.js";
 import { normalizarPicante } from "../js/motor/humor.js";
-export const CLAVE = "flipp_admin_revisiones_v1";
+import { claveRegional } from "../js/region.js";
+export const CLAVE = claveRegional("flipp_admin_revisiones_v1");
+const etiquetas={"Pendiente de revisar":msg.pendienteDeRevisar,"Modificar":msg.modificar,"Eliminar":msg.eliminar,"No tiene gracia":msg.noTieneGracia,"Mal explicada":msg.malExplicada,"Demasiado repetitiva":msg.demasiadoRepetitiva,"Humor incorrecto":msg.humorIncorrecto,"Clasificación picante incorrecta":msg.clasificacionPicanteIncorrecta,"Palabra dinámica":msg.palabraDinamica};
+export const nombreMotivo=id=>etiquetas[id]??id;
 export const motivos = ["Pendiente de revisar","Modificar","Eliminar","No tiene gracia","Mal explicada",
   "Demasiado repetitiva","Humor incorrecto","Clasificación picante incorrecta","Palabra dinámica"];
 
@@ -31,7 +35,7 @@ export function crearCaptura(datos) {
     }
     // La pista no tiene fragmentos. Resolver desde el original sin insertar nombres.
     const pista = original.pista && !original.pista.includes("{") ? pantalla.pista : original.pista?.replace(/\{[^{}]+\}/g,k=>
-      /^\{J[1-4]\}$/.test(k) ? k.slice(1,-1) : k==="{record_partida}" ? "Grupo" : valores.get(k) ?? k);
+      /^\{J[1-4]\}$/.test(k) ? k.slice(1,-1) : k==="{record_partida}" ? msg.grupo : valores.get(k) ?? k);
     return {
       marca:crypto.getRandomValues(new Uint32Array(4)).join("-"),id,version:globalThis.FLIPP_VERSION,revision:globalThis.FLIPP_REVISION,
       categoria:datos.categorias[pantalla.categoriaPrincipal].nombre,
@@ -46,7 +50,7 @@ export function crearCaptura(datos) {
 export function leer() {
   const lista = JSON.parse(localStorage.getItem(CLAVE) ?? "[]");
   if (!Array.isArray(lista) || !lista.every(r=>typeof r?.marca==="string" && typeof r.id==="string" &&
-    Array.isArray(r.palabras) && Array.isArray(r.marcadas))) throw Error("Informe no válido");
+    Array.isArray(r.palabras) && Array.isArray(r.marcadas))) throw Error(msg.informeNoValido);
   for (const r of lista) if (r.motivo==="Hot incorrecto") r.motivo="Clasificación picante incorrecta";
   return lista;
 }
@@ -78,14 +82,14 @@ export function agrupar(lista,orden) {
 
 export function informe(lista) {
   const grupos = agrupar(lista,"cantidad");
-  const cabecera = "flipp Admin · "+grupos.length+" cartas · "+lista.length+" marcas";
+  const cabecera = msg.flippAdmin+grupos.length+msg.cartas5+lista.length+msg.marcas;
   return [cabecera,...grupos.map(grupo=>{
     const {id,categoria} = grupo[0];
     return [id+" · "+categoria+" × "+grupo.length,...grupo.map(r=>[
-      r.fecha.slice(0,10)+" · v"+r.version+" · "+r.motivo+(r.tipo==="cierre" ? " · Cierre" : ""),
-      r.texto,r.detalle,r.pista && "Pista · "+r.pista,
+      r.fecha.slice(0,10)+" · v"+r.version+" · "+nombreMotivo(r.motivo)+(r.tipo==="cierre" ? msg.cierre : ""),
+      r.texto,r.detalle,r.pista && msg.pista2+r.pista,
       ...r.palabras.map(p=>(r.marcadas.includes(p.token) ? "⚑ " : "")+p.token+" = "+p.valor),
-      r.jugadores+" jugadores · Humor "+r.humor+" ("+r.humorElegido+") · Carta picante "+(r.hot?"sí":"no")+" (Modo Picante "+(normalizarPicante(r.hotElegido)?"activado":"desactivado")+")",
+      r.jugadores+msg.jugadoresHumor+r.humor+" ("+r.humorElegido+msg.cartaPicante2+(r.hot?msg.si:msg.no)+msg.modoPicante+(normalizarPicante(r.hotElegido)?msg.activado:msg.desactivado)+")",
       r.comentario
     ].filter(Boolean).join("\n"))].join("\n");
   })].join("\n\n");

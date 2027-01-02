@@ -5,7 +5,7 @@ dialog {
   --disponible-x:calc(var(--ancho) - 2 * var(--espacio));
   --disponible-y:calc(var(--alto) - 20px);
   max-width:var(--disponible-x);max-height:min(calc(var(--alto) * .9),var(--disponible-y));
-  width:min(390px,90dvmax);padding:clamp(18px,5dvmin,30px);border:1px solid var(--borde);border-radius:24px;background:var(--panel);color:var(--texto);text-align:center}
+  width:min(390px,90dvmax);padding:clamp(18px,5dvmin,30px);border:1px solid var(--borde);border-radius:var(--radio-dialogo);background:var(--panel);color:var(--texto);text-align:center}
 /* Con el sistema en vertical solo giran las cartas y sus diálogos. */
 @media (orientation:portrait) {
   #partida {width:100cqh;height:100cqw;transform:rotate(90deg)}
@@ -37,7 +37,7 @@ dialog {
 #dialogoDecision {width:min(560px,90dvmax)}
 #tituloDecision {font-size:clamp(18px,5dvmin,24px)}
 #candidatos {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:16px 0 6px}
-#dialogoDecision button {width:100%;min-height:44px;background:var(--superficie);border-radius:12px;font-weight:700;overflow-wrap:anywhere}
+#dialogoDecision button {width:100%;min-height:44px;background:var(--superficie);border-radius:var(--radio-control);font-weight:700;overflow-wrap:anywhere}
 #candidatos button:only-child {grid-column:1/-1}
 #candidatos.fin-efecto {grid-template-columns:1fr}
 #dialogoDecision #cancelarDecision {background:transparent;color:var(--secundario)}
@@ -47,19 +47,19 @@ dialog::backdrop {background:#0c0a18a8;backdrop-filter:blur(5px)}
 }
 @keyframes abrirDialogo {from {opacity:0;scale:.97}}
 dialog p {margin:10px 0 22px;color:var(--secundario);line-height:1.45}
-.acciones button {flex:1;min-height:46px;border-radius:12px;font-weight:750;background:var(--superficie);font-size:15px}
+.acciones button {flex:1;min-height:var(--alto-control);border-radius:var(--radio-control);font-weight:750;background:var(--superficie);font-size:15px}
 
 .opcionesPausa {display:grid;gap:8px}
-.opcionesPausa button,#finPartida button,#btnBienvenida {min-height:46px;font-size:16px;border-radius:14px;font-weight:750}
+.opcionesPausa button,#finPartida button,#btnBienvenida {min-height:var(--alto-control);font-size:16px;border-radius:var(--radio-control);font-weight:750}
 .opcionesPausa button:not(.principal) {background:var(--superficie)}
-#finalizarPartida,#descartar {background:transparent;color:#ffafbb}
+#finalizarPartida,#descartar {background:transparent;color:var(--peligro)}
 #dialogoPausa {width:min(440px,90dvmax);padding:clamp(14px,4dvmin,25px)}
 #dialogoPausa:has(#gestion:not([hidden])) {width:min(560px,90dvmax)}
 #dialogoPausa h2,.menuModal h2 {font-size:clamp(21px,6dvmin,27px)}
 #formPausa {--lado:44px;margin-top:12px}
-#anadirPausa {height:44px;width:44px;border-radius:14px;font-size:26px}
+#anadirPausa {height:44px;width:44px;border-radius:var(--radio-control);font-size:26px}
 #anadirPausa,#guardarGestion {color:var(--tinta);background:var(--acento);font-weight:800}
-#errorPausa {margin:5px 0;color:#ffafbb;font-size:13px}
+#errorPausa {margin:5px 0;color:var(--peligro);font-size:13px}
 #listaPausa {max-height:clamp(54px,calc(var(--alto) * .9 - 210px),160px);margin:8px 0 14px}
 #guardarGestion:disabled {opacity:.45}
 dialog.menuModal {width:430px;max-height:var(--disponible-y)}

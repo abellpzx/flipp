@@ -1,0 +1,132 @@
+{
+  "id": "tabu",
+  "nombre": "Tabú",
+  "variables": {
+
+  },
+  "cartas": [
+
+    // ── 07 · TABÚ [tabu] ──
+    // Tabú clásico · Pista privada con la solución y cinco palabras prohibidas
+    {"id":"tabu_001","humor":2,"hot":0,"texto":"{J1}, haz que adivinen la palabra.","pista":"Resaca moral\nvergüenza · culpa · ayer · fiesta · arrepentimiento"},
+    {"id":"tabu_002","humor":2,"hot":1,"texto":"{J1}, haz que adivinen la palabra.","pista":"Liarte con tu ex\nvolver · beso · pareja · noche · error"},
+    {"id":"tabu_003","humor":2,"hot":0,"texto":"{J1}, haz que adivinen la palabra.","pista":"Pedo en el ascensor\nolor · gas · culo · piso · cerrado"},
+    {"id":"tabu_004","humor":1,"hot":0,"texto":"{J1}, haz que adivinen la palabra.","pista":"Bizum de céntimos\ndinero · pagar · deuda · móvil · tacaño"},
+    {"id":"tabu_005","humor":1,"hot":0,"texto":"{J1}, haz que adivinen la palabra.","pista":"Colarte en una boda\nnovios · invitación · gratis · banquete · barra"},
+    {"id":"tabu_006","humor":3,"hot":0,"texto":"{J1}, haz que adivinen la palabra.","pista":"Reírte en un funeral\nmuerto · entierro · ataúd · chiste · iglesia"},
+    {"id":"tabu_007","humor":1,"hot":1,"texto":"{J1}, haz que adivinen la palabra.","pista":"La cobra\nbeso · esquivar · cara · serpiente · labios"},
+    {"id":"tabu_008","humor":2,"hot":0,"texto":"{J1}, haz que adivinen la palabra.","pista":"Hacer ghosting\ndesaparecer · mensajes · contestar · fantasma · WhatsApp"},
+    {"id":"tabu_009","humor":1,"hot":0,"texto":"{J1}, haz que adivinen la palabra.","pista":"Audio equivocado\nvoz · WhatsApp · enviar · escuchar · chat"},
+    {"id":"tabu_010","humor":1,"hot":0,"texto":"{J1}, haz que adivinen la palabra.","pista":"Gallo en el karaoke\ncantar · voz · micro · canción · desafinar"},
+    {"id":"tabu_011","humor":2,"hot":0,"texto":"{J1}, haz que adivinen la palabra.","pista":"Tatuaje de tu ex\ntinta · piel · pareja · borrar · arrepentirse"},
+    {"id":"tabu_012","humor":2,"hot":0,"texto":"{J1}, haz que adivinen la palabra.","pista":"Control de alcoholemia\nsoplar · policía · coche · beber · positivo"},
+    {"id":"tabu_013","humor":1,"hot":0,"texto":"{J1}, haz que adivinen la palabra.","pista":"Un gymbro\npesas · proteína · músculo · gimnasio · batido"},
+    {"id":"tabu_014","humor":2,"hot":0,"texto":"{J1}, haz que adivinen la palabra.","pista":"Despertar en un portal\ndormir · calle · puerta · noche · borracho"},
+    {"id":"tabu_015","humor":2,"hot":0,"texto":"{J1}, haz que adivinen la palabra.","pista":"Kebab robado\nhambre · carne · madrugada · dueño · salsa"},
+    {"id":"tabu_016","humor":1,"hot":0,"texto":"{J1}, haz que adivinen la palabra.","pista":"Robar wifi\ninternet · contraseña · casa · red · gratis"},
+    {"id":"tabu_017","humor":1,"hot":0,"texto":"{J1}, haz que adivinen la palabra.","pista":"Copiar en un examen\nchuleta · profesor · mirar · respuesta · suspender"},
+    {"id":"tabu_018","humor":2,"hot":1,"texto":"{J1}, haz que adivinen la palabra.","pista":"Gemidos del vecino\npared · ruido · cama · sexo · techo"},
+    {"id":"tabu_019","humor":2,"hot":0,"texto":"{J1}, haz que adivinen la palabra.","pista":"Captura comprometida\npantalla · chat · WhatsApp · secreto · cotilleo"},
+    {"id":"tabu_020","humor":2,"hot":0,"texto":"{J1}, haz que adivinen la palabra.","pista":"Perder la dignidad\nvergüenza · ridículo · orgullo · borracho · arrastrarse"},
+    {"id":"tabu_021","humor":1,"hot":0,"texto":"{J1}, haz que adivinen la palabra.","pista":"Gorrón\ndinero · invitar · cuenta · cartera · tacaño"},
+    {"id":"tabu_022","humor":1,"hot":0,"texto":"{J1}, haz que adivinen la palabra.","pista":"Dejar en visto\nazul · mensaje · leer · responder · WhatsApp"},
+    {"id":"tabu_023","humor":2,"hot":0,"texto":"{J1}, haz que adivinen la palabra.","pista":"Expulsión de la discoteca\nportero · fiesta · entrar · borracho · calle"},
+    {"id":"tabu_024","humor":2,"hot":0,"texto":"{J1}, haz que adivinen la palabra.","pista":"Vomitar en un taxi\ncoche · conductor · limpiar · mareo · viaje"},
+    {"id":"tabu_025","humor":2,"hot":0,"texto":"{J1}, haz que adivinen la palabra.","pista":"Mear en la piscina\nagua · pis · cloro · baño · nadar"},
+    {"id":"tabu_026","humor":1,"hot":0,"texto":"{J1}, haz que adivinen la palabra.","pista":"Aplaudir al aterrizar\navión · manos · piloto · vuelo · aeropuerto"},
+    {"id":"tabu_027","humor":1,"hot":0,"texto":"{J1}, haz que adivinen la palabra.","pista":"Llamar mamá a tu suegra\nmadre · pareja · familia · nombre · novia"},
+    {"id":"tabu_028","humor":2,"hot":0,"texto":"{J1}, haz que adivinen la palabra.","pista":"Tu jefe en Tinder\ntrabajo · ligar · aplicación · perfil · oficina"},
+    {"id":"tabu_029","humor":1,"hot":0,"texto":"{J1}, haz que adivinen la palabra.","pista":"Regalo horrible\ncumpleaños · sonrisa · gracias · devolver · sorpresa"},
+    {"id":"tabu_030","humor":2,"hot":0,"texto":"{J1}, haz que adivinen la palabra.","pista":"El paseo de la vergüenza\nmañana · ropa · casa · noche · fiesta"},
+
+    // Famosos
+    {"id":"tabu_031","humor":3,"hot":0,"texto":"{J1}, describe al famoso.","pista":"Luis Rubiales\nbeso · fútbol · federación · Mundial · Hermoso"},
+    {"id":"tabu_032","humor":3,"hot":0,"texto":"{J1}, describe al famoso.","pista":"Donald Trump\npresidente · naranja · EEUU · pelo · muro"},
+    {"id":"tabu_033","humor":2,"hot":0,"texto":"{J1}, describe al famoso.","pista":"Isabel Pantoja\nPaquirrín · tonadillera · cárcel · cantante · Cantora"},
+    {"id":"tabu_034","humor":2,"hot":0,"texto":"{J1}, describe al famoso.","pista":"Kanye West\nrapero · Kim · Kardashian · Yeezy · música"},
+    {"id":"tabu_035","humor":3,"hot":0,"texto":"{J1}, describe al famoso.","pista":"Juan Carlos I\nrey · emérito · elefante · corona · España"},
+    {"id":"tabu_036","humor":3,"hot":0,"texto":"{J1}, describe al famoso.","pista":"Elon Musk\nTesla · Twitter · cohete · millonario · Marte"},
+
+    // Imitaciones
+    {"id":"tabu_037","humor":2,"hot":0,"texto":"{J1}, da pistas imitando a {famoso}.","pista":"Suplicar de rodillas\nsuelo · disculpa · perdón · culpa · arrastrarse"},
+    {"id":"tabu_038","humor":3,"hot":0,"texto":"{J1}, da pistas imitando a {famoso}.","pista":"Dimitir en directo\ncargo · político · renunciar · dejar · prensa"},
+    {"id":"tabu_039","humor":1,"hot":0,"texto":"{J1}, da pistas imitando a {famoso}.","pista":"Autogol\nfútbol · equipo · balón · marcar · rival"},
+    {"id":"tabu_040","humor":1,"hot":0,"texto":"{J1}, da pistas imitando a {famoso}.","pista":"Fingir un desmayo\nsuelo · caer · mareo · conciencia · teatro"},
+    {"id":"tabu_041","humor":1,"hot":0,"texto":"{J1}, da pistas imitando a {famoso}.","pista":"Vender agua del grifo\nbotella · beber · fuente · dinero · mineral"},
+    {"id":"tabu_042","humor":1,"hot":0,"texto":"{J1}, da pistas imitando a {famoso}.","pista":"Protestar al árbitro\nroja · tarjeta · fútbol · falta · penalti"},
+    {"id":"tabu_043","humor":2,"hot":0,"texto":"{J1}, da pistas imitando a {famoso}.","pista":"Firmar un calzoncillo\nboli · autógrafo · ropa · interior · famoso"},
+    {"id":"tabu_044","humor":1,"hot":0,"texto":"{J1}, da pistas imitando a {famoso}.","pista":"Cantar en playback\nvoz · labios · micro · directo · canción"},
+    {"id":"tabu_045","humor":2,"hot":0,"texto":"{J1}, da pistas imitando a {famoso}.","pista":"Colarte en el VIP\nentrada · pulsera · discoteca · portero · reservado"},
+    {"id":"tabu_046","humor":3,"hot":0,"texto":"{J1}, da pistas imitando a {famoso}.","pista":"Declararte en un entierro\namor · muerto · funeral · cementerio · pareja"},
+
+    // Emociones
+    {"id":"tabu_047","humor":2,"hot":0,"texto":"{J1}, da pistas con {emocion}.","pista":"Atascar el váter\npapel · baño · mierda · cadena · agua"},
+    {"id":"tabu_048","humor":1,"hot":0,"texto":"{J1}, da pistas con {emocion}.","pista":"Pillado en una mentira\nverdad · engañar · descubrir · excusa · inventar"},
+    {"id":"tabu_049","humor":2,"hot":0,"texto":"{J1}, da pistas con {emocion}.","pista":"Despido por audio\njefe · trabajo · WhatsApp · paro · voz"},
+    {"id":"tabu_050","humor":2,"hot":0,"texto":"{J1}, da pistas con {emocion}.","pista":"Cumpleaños solitario\nfiesta · nadie · tarta · amigos · velas"},
+    {"id":"tabu_051","humor":2,"hot":0,"texto":"{J1}, da pistas con {emocion}.","pista":"Pedirle dinero a tu ex\npréstamo · pareja · volver · Bizum · pagar"},
+    {"id":"tabu_052","humor":2,"hot":0,"texto":"{J1}, da pistas con {emocion}.","pista":"Pantalón roto\nculo · agacharse · ropa · costura · agujero"},
+    {"id":"tabu_053","humor":1,"hot":0,"texto":"{J1}, da pistas con {emocion}.","pista":"Boleto perdido\ndinero · premio · número · décimo · suerte"},
+    {"id":"tabu_054","humor":1,"hot":0,"texto":"{J1}, da pistas con {emocion}.","pista":"Saludo equivocado\nmano · adiós · confusión · calle · vergüenza"},
+
+    // Tabú clásico
+    {"id":"tabu_055","humor":3,"hot":1,"texto":"{J1}, haz que adivinen la palabra.","pista":"Un gatillazo\nerección · cama · duro · sexo · pene"},
+    {"id":"tabu_056","humor":3,"hot":1,"texto":"{J1}, haz que adivinen la palabra.","pista":"Fingir un orgasmo\nplacer · gemir · acabar · sexo · teatro"},
+    {"id":"tabu_057","humor":2,"hot":1,"texto":"{J1}, haz que adivinen la palabra.","pista":"Condón roto\npreservativo · látex · embarazo · sexo · susto"},
+    {"id":"tabu_058","humor":3,"hot":1,"texto":"{J1}, haz que adivinen la palabra.","pista":"Polvo de reconciliación\npelea · sexo · pareja · cama · perdón"},
+    {"id":"tabu_059","humor":2,"hot":1,"texto":"{J1}, haz que adivinen la palabra.","pista":"Tapar un chupetón\ncuello · morado · beso · maquillaje · marca"},
+    {"id":"tabu_060","humor":2,"hot":1,"texto":"{J1}, haz que adivinen la palabra.","pista":"Decir otro nombre en la cama\nex · sexo · pareja · equivocarse · gritar"},
+    {"id":"tabu_061","humor":2,"hot":0,"texto":"{J1}, haz que adivinen la palabra.","pista":"Calvo\npelo · cabeza · brillante · champú · peluquería"},
+    {"id":"tabu_062","humor":2,"hot":0,"texto":"{J1}, haz que adivinen la palabra.","pista":"Cagarrinas\nbaño · diarrea · tripa · papel · retortijón"},
+    {"id":"tabu_063","humor":2,"hot":1,"texto":"{J1}, haz que adivinen la palabra.","pista":"Tanga\nculo · hilo · bragas · ropa · interior"},
+    {"id":"tabu_064","humor":2,"hot":0,"texto":"{J1}, haz que adivinen la palabra.","pista":"Pagafantas\namigo · ligar · pagar · chica · refresco"},
+    {"id":"tabu_065","humor":1,"hot":0,"texto":"{J1}, haz que adivinen la palabra.","pista":"Chivato\nsecreto · contar · profesor · acusar · policía"},
+    {"id":"tabu_066","humor":2,"hot":0,"texto":"{J1}, haz que adivinen la palabra.","pista":"Botellón\nalcohol · calle · parque · beber · amigos"},
+    {"id":"tabu_067","humor":2,"hot":0,"texto":"{J1}, haz que adivinen la palabra.","pista":"Guiri\nturista · playa · inglés · extranjero · rojo"},
+    {"id":"tabu_068","humor":1,"hot":0,"texto":"{J1}, haz que adivinen la palabra.","pista":"Cuñado\nhermana · familia · Navidad · marido · cena"},
+    {"id":"tabu_069","humor":1,"hot":0,"texto":"{J1}, haz que adivinen la palabra.","pista":"Empollón\nestudiar · clase · notas · examen · listo"},
+    {"id":"tabu_070","humor":1,"hot":0,"texto":"{J1}, haz que adivinen la palabra.","pista":"Sablazo\ncaro · dinero · pagar · precio · robo"},
+    {"id":"tabu_071","humor":2,"hot":0,"texto":"{J1}, haz que adivinen la palabra.","pista":"Papada\nbarbilla · cuello · grasa · foto · cara"},
+    {"id":"tabu_072","humor":2,"hot":0,"texto":"{J1}, haz que adivinen la palabra.","pista":"Eructo\nboca · gas · comer · ruido · educación"},
+    {"id":"tabu_073","humor":2,"hot":0,"texto":"{J1}, haz que adivinen la palabra.","pista":"Cuernos\ninfiel · pareja · engañar · toro · amante"},
+    {"id":"tabu_074","humor":2,"hot":0,"texto":"{J1}, haz que adivinen la palabra.","pista":"Hater\nodio · redes · insultar · criticar · internet"},
+    {"id":"tabu_075","humor":2,"hot":0,"texto":"{J1}, haz que adivinen la palabra.","pista":"After\nfiesta · discoteca · noche · salir · música"},
+    {"id":"tabu_076","humor":2,"hot":0,"texto":"{J1}, haz que adivinen la palabra.","pista":"Lengüetazo\nlengua · lamer · saliva · beso · perro"},
+    {"id":"tabu_077","humor":1,"hot":0,"texto":"{J1}, haz que adivinen la palabra.","pista":"Ronquido\ndormir · ruido · nariz · noche · cama"},
+    {"id":"tabu_078","humor":2,"hot":1,"texto":"{J1}, haz que adivinen la palabra.","pista":"Morreo\nbeso · lengua · boca · pareja · ligar"},
+    {"id":"tabu_079","humor":3,"hot":1,"texto":"{J1}, haz que adivinen la palabra.","pista":"Sugar daddy\ndinero · mayor · regalos · rico · joven"},
+    {"id":"tabu_080","humor":1,"hot":0,"texto":"{J1}, haz que adivinen la palabra.","pista":"Bragueta\ncremallera · pantalón · abierta · botón · bajar"},
+    {"id":"tabu_081","humor":2,"hot":0,"texto":"{J1}, haz que adivinen la palabra.","pista":"Sinpa\npagar · restaurante · cuenta · correr · camarero"},
+    {"id":"tabu_082","humor":1,"hot":0,"texto":"{J1}, haz que adivinen la palabra.","pista":"Sujetavelas\npareja · cita · sobrar · tres · amigos"},
+    {"id":"tabu_083","humor":2,"hot":0,"texto":"{J1}, haz que adivinen la palabra.","pista":"Borracho\nalcohol · beber · copas · fiesta · vino"},
+    {"id":"tabu_084","humor":2,"hot":0,"texto":"{J1}, haz que adivinen la palabra.","pista":"Gallumbos\nropa · interior · calzoncillos · bóxer · pantalón"},
+    {"id":"tabu_085","humor":1,"hot":0,"texto":"{J1}, haz que adivinen la palabra.","pista":"Exsuegra\nmadre · pareja · familia · novia · relación"},
+    {"id":"tabu_086","humor":2,"hot":1,"texto":"{J1}, haz que adivinen la palabra.","pista":"Perreo\nbaile · reguetón · culo · discoteca · música"},
+
+    // Famosos
+    {"id":"tabu_087","humor":2,"hot":0,"texto":"{J1}, describe al famoso.","pista":"Belén Esteban\nSálvame · televisión · princesa · pueblo · Jesulín"},
+    {"id":"tabu_088","humor":1,"hot":0,"texto":"{J1}, describe al famoso.","pista":"Pablo Motos\nHormiguero · presentador · Antena · televisión · invitados"},
+    {"id":"tabu_089","humor":1,"hot":0,"texto":"{J1}, describe al famoso.","pista":"Shakira\nPiqué · cantante · Colombia · caderas · canción"},
+    {"id":"tabu_090","humor":3,"hot":0,"texto":"{J1}, describe al famoso.","pista":"Mariano Rajoy\npresidente · España · político · PP · gobierno"},
+    {"id":"tabu_091","humor":2,"hot":0,"texto":"{J1}, describe al famoso.","pista":"Leticia Sabater\nSalchipapa · cantante · Navidad · verano · canción"},
+    {"id":"tabu_092","humor":1,"hot":0,"texto":"{J1}, describe al famoso.","pista":"Cristiano Ronaldo\nfútbol · portugués · Madrid · gol · siete"},
+
+    // Emociones
+    {"id":"tabu_093","humor":1,"hot":0,"texto":"{J1}, da pistas con {emocion}.","pista":"Caspa\npelo · champú · blanco · cabeza · escamas"},
+    {"id":"tabu_094","humor":1,"hot":0,"texto":"{J1}, da pistas con {emocion}.","pista":"Axila\nbrazo · sudor · desodorante · olor · pelo"},
+    {"id":"tabu_095","humor":1,"hot":0,"texto":"{J1}, da pistas con {emocion}.","pista":"Multazo\npolicía · pagar · coche · dinero · velocidad"},
+    {"id":"tabu_096","humor":1,"hot":0,"texto":"{J1}, da pistas con {emocion}.","pista":"Calambre\ndolor · pierna · músculo · deporte · estirar"},
+
+    // Picante · Tabú clásico
+    {"id":"tabu_097","humor":1,"hot":1,"texto":"{J1}, haz que adivinen la palabra.","pista":"Satisfyer\njuguete · vibrador · succionador · placer · clítoris"},
+    {"id":"tabu_098","humor":2,"hot":1,"texto":"{J1}, haz que adivinen la palabra.","pista":"Striptease\nropa · quitar · bailar · desnudo · escenario"},
+    {"id":"tabu_099","humor":3,"hot":1,"texto":"{J1}, haz que adivinen la palabra.","pista":"Beso negro\nculo · boca · lengua · lamer · sexo"},
+    {"id":"tabu_100","humor":1,"hot":1,"texto":"{J1}, haz que adivinen la palabra.","pista":"Esposas\npolicía · muñecas · metal · detener · manos"},
+
+    // Tabú · Sin filtro
+    {"id":"tabu_101","humor":3,"hot":0,"pista":"Herencia envenenada\ntestamento · dinero · muerte · deuda · familia","texto":"{J1}, haz que adivinen la palabra."},
+    {"id":"tabu_102","humor":3,"hot":0,"pista":"Minuto de silencio\nhomenaje · respeto · muerto · callar · reloj","texto":"{J1}, haz que adivinen la palabra."},
+    {"id":"tabu_103","humor":3,"hot":0,"pista":"Ataúd de segunda mano\ncaja · entierro · usado · muerto · madera","texto":"{J1}, haz que adivinen la palabra."},
+    {"id":"tabu_104","humor":3,"hot":0,"pista":"Funeral por Zoom\nentierro · pantalla · muerto · cámara · conexión","texto":"{J1}, haz que adivinen la palabra."}
+  ]
+}

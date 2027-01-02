@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="flipp Admin">
-<title>flipp Admin</title>
+<title data-i18n="flippAdmin">flipp Admin</title>
 <link rel="manifest" href="./manifest.json">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
@@ -16,91 +16,88 @@
 <link rel="stylesheet" href="./admin.css">
 </head>
 <body>
-<p id="cargaAdmin" role="status">Abriendo flipp Admin…</p>
-<button id="abrirAdmin" aria-haspopup="dialog" aria-label="Cartas marcadas">
-  <svg class="icono" aria-hidden="true"><use href="#banderaAdmin"/></svg> Marcadas <span id="cuentaAdmin"></span>
+<p id="cargaAdmin" role="status" data-i18n="abriendoFlippAdmin">Abriendo flipp Admin…</p>
+<button id="abrirAdmin" aria-haspopup="dialog" aria-label="Cartas marcadas" data-i18n="aria-label:cartasMarcadas marcadas">
+  <svg class="icono" aria-hidden="true"><use href="#ui-banderaAdmin"/></svg> Marcadas <span id="cuentaAdmin"></span>
 </button>
 <div id="herramientasAdmin">
-  <button id="reiniciarCartaAdmin" type="button" aria-label="Reiniciar carta actual" title="Reiniciar carta actual"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg></button>
-  <button id="marcarAdmin" title="Marcar carta · Mantén pulsado para añadir un motivo" aria-pressed="false">
-    <svg class="icono" viewBox="0 0 24 24" aria-hidden="true">
-      <symbol id="banderaAdmin" viewBox="0 0 24 24"><path d="M5 21V4m0 1q3-3 7-1t7-1v11q-3 3-7 1t-7 1Z"/></symbol>
-      <use href="#banderaAdmin"/>
-    </svg>
+  <button id="reiniciarCartaAdmin" type="button" aria-label="Reiniciar carta actual" title="Reiniciar carta actual" data-i18n="aria-label:reiniciarCartaActual title:reiniciarCartaActual"><svg class="icono" aria-hidden="true"><use href="#ui-restaurar"/></svg></button>
+  <button id="marcarAdmin" title="Marcar carta · Mantén pulsado para añadir un motivo" aria-pressed="false" data-i18n="title:marcarCartaMantenPulsadoParaAnadirUn">
+    <svg class="icono" aria-hidden="true"><use href="#ui-banderaAdmin"/></svg>
   </button>
   <span id="avisoAdmin" role="status"></span>
 </div>
 <dialog id="panelAdmin" class="admin" aria-labelledby="tituloAdmin">
   <header class="fila">
-    <div><small id="versionAdmin">flipp Admin</small><h2 id="tituloAdmin">Cartas marcadas</h2></div>
-    <button class="cerrar" id="cerrarAdmin" aria-label="Cerrar revisiones" autofocus>×</button>
+    <div><small id="versionAdmin" data-i18n="flippAdmin">flipp Admin</small><h2 id="tituloAdmin" data-i18n="cartasMarcadas">Cartas marcadas</h2></div>
+    <button class="cerrar" id="cerrarAdmin" aria-label="Cerrar revisiones" autofocus data-i18n="aria-label:cerrarRevisiones"><svg class="icono" aria-hidden="true"><use href="#ui-cerrar"/></svg></button>
   </header>
-  <button id="abrirBibliotecaAdmin">Biblioteca de cartas</button>
+  <button id="abrirBibliotecaAdmin" data-i18n="bibliotecaDeCartas">Biblioteca de cartas</button>
   <p id="totalAdmin"></p>
   <div class="filtros">
-    <select id="categoriaAdmin" aria-label="Filtrar por categoría"></select>
-    <select id="filtroAdmin" aria-label="Filtrar por motivo"></select>
-    <select id="ordenAdmin" aria-label="Ordenar cartas">
-      <option value="fecha">Recientes</option><option value="cantidad">Más marcas</option>
+    <select id="categoriaAdmin" aria-label="Filtrar por categoría" data-i18n="aria-label:filtrarPorCategoria"></select>
+    <select id="filtroAdmin" aria-label="Filtrar por motivo" data-i18n="aria-label:filtrarPorMotivo"></select>
+    <select id="ordenAdmin" aria-label="Ordenar cartas" data-i18n="aria-label:ordenarCartas">
+      <option value="fecha" data-i18n="recientes">Recientes</option><option value="cantidad" data-i18n="masMarcas">Más marcas</option>
     </select>
   </div>
   <div class="scroll" id="listaAdmin"></div>
   <footer>
     <p id="estadoAdmin" role="status"></p>
     <div class="fila">
-      <button id="copiarAdmin">Copiar informe</button>
-      <button id="exportarAdmin" class="destacado">Exportar JSON</button>
+      <button id="copiarAdmin" data-i18n="copiarInforme">Copiar informe</button>
+      <button id="exportarAdmin" class="destacado" data-i18n="exportarJson">Exportar JSON</button>
     </div>
-    <button class="peligro" id="vaciarAdmin">Vaciar lista</button>
+    <button class="peligro" id="vaciarAdmin" data-i18n="vaciarLista">Vaciar lista</button>
   </footer>
 </dialog>
 <dialog id="bibliotecaAdmin" class="admin" aria-labelledby="tituloBibliotecaAdmin">
   <header class="fila">
-    <div><small>flipp Admin</small><h2 id="tituloBibliotecaAdmin">Biblioteca</h2></div>
-    <button class="cerrar" id="cerrarBibliotecaAdmin" aria-label="Cerrar biblioteca">×</button>
+    <div><small data-i18n="flippAdmin">flipp Admin</small><h2 id="tituloBibliotecaAdmin" data-i18n="biblioteca">Biblioteca</h2></div>
+    <button class="cerrar" id="cerrarBibliotecaAdmin" aria-label="Cerrar biblioteca" data-i18n="aria-label:cerrarBiblioteca"><svg class="icono" aria-hidden="true"><use href="#ui-cerrar"/></svg></button>
   </header>
-  <button id="verMarcadasAdmin">Cartas marcadas</button>
+  <button id="verMarcadasAdmin" data-i18n="cartasMarcadas">Cartas marcadas</button>
   <p id="avisoBibliotecaAdmin" role="status" hidden></p>
-  <input id="buscarBibliotecaAdmin" type="search" placeholder="Buscar carta, texto o ID" aria-label="Buscar carta">
+  <input id="buscarBibliotecaAdmin" type="search" placeholder="Buscar carta, texto o ID" aria-label="Buscar carta" data-i18n="placeholder:buscarCartaTextoOId aria-label:buscarCarta">
   <div class="filtros">
-    <select id="mazoBibliotecaAdmin" aria-label="Filtrar por mazo"></select>
-    <select id="humorBibliotecaAdmin" aria-label="Filtrar por humor"><option value="">Humor</option><option value="0">0 · Neutro</option><option value="1">1 · Básica</option><option value="2">2 · Gamberra</option><option value="3">3 · Sin filtro</option></select>
-    <select id="hotBibliotecaAdmin" aria-label="Filtrar por picante"><option value="">Picante</option><option value="0">Normal</option><option value="1">Picante</option></select>
+    <select id="mazoBibliotecaAdmin" aria-label="Filtrar por mazo" data-i18n="aria-label:filtrarPorMazo"></select>
+    <select id="humorBibliotecaAdmin" aria-label="Filtrar por humor" data-i18n="aria-label:filtrarPorHumor"><option value="" data-i18n="humor">Humor</option><option value="0" data-i18n="texto0Neutro">0 · Neutro</option><option value="1" data-i18n="texto1Basica">1 · Básica</option><option value="2" data-i18n="texto2Gamberra">2 · Gamberro</option><option value="3" data-i18n="texto3SinFiltro">3 · Sin filtro</option></select>
+    <select id="hotBibliotecaAdmin" aria-label="Filtrar por picante" data-i18n="aria-label:filtrarPorPicante"><option value="" data-i18n="picante">Picante</option><option value="0" data-i18n="normal">Normal</option><option value="1" data-i18n="picante">Picante</option></select>
   </div>
   <p id="totalBibliotecaAdmin" role="status"></p>
   <div id="listaBibliotecaAdmin" class="scroll"></div>
-  <div class="fila"><button id="anteriorBibliotecaAdmin">Anterior</button><button id="siguienteBibliotecaAdmin">Siguiente</button></div>
+  <div class="fila"><button id="anteriorBibliotecaAdmin" data-i18n="anterior">Anterior</button><button id="siguienteBibliotecaAdmin" data-i18n="siguiente">Siguiente</button></div>
 </dialog>
 <dialog id="editarAdmin" class="admin" aria-labelledby="tituloMarca">
   <header class="fila">
-    <div><small id="idAdmin"></small><h2 id="tituloMarca">Revisar carta</h2></div>
-    <button class="cerrar" id="cancelarAdmin" aria-label="Cancelar" autofocus>×</button>
+    <div><small id="idAdmin"></small><h2 id="tituloMarca" data-i18n="revisarCarta">Revisar carta</h2></div>
+    <button class="cerrar" id="cancelarAdmin" aria-label="Cancelar" autofocus data-i18n="aria-label:cancelar"><svg class="icono" aria-hidden="true"><use href="#ui-cerrar"/></svg></button>
   </header>
   <div class="scroll">
     <p id="ejemploAdmin"></p>
     <p id="contextoAdmin"></p>
-    <div id="motivosAdmin" role="group" aria-label="Motivo"></div>
-    <div id="palabrasAdmin" role="group" aria-label="Marcar palabras"></div>
-    <textarea id="notaAdmin" aria-label="Comentario" placeholder="Comentario opcional, sin nombres" rows="2" maxlength="600"></textarea>
+    <div id="motivosAdmin" role="group" aria-label="Motivo" data-i18n="aria-label:motivo"></div>
+    <div id="palabrasAdmin" role="group" aria-label="Marcar palabras" data-i18n="aria-label:marcarPalabras"></div>
+    <textarea id="notaAdmin" aria-label="Comentario" placeholder="Comentario opcional, sin nombres" rows="2" maxlength="600" data-i18n="aria-label:comentario placeholder:comentarioOpcionalSinNombres"></textarea>
   </div>
   <p id="errorAdmin" role="alert"></p>
   <footer class="fila">
-    <button class="peligro" id="quitarAdmin">Desmarcar</button>
-    <button id="guardarAdmin" class="destacado">Guardar marca</button>
+    <button class="peligro" id="quitarAdmin" data-i18n="desmarcar">Desmarcar</button>
+    <button id="guardarAdmin" class="destacado" data-i18n="guardarMarca">Guardar marca</button>
   </footer>
 </dialog>
 <dialog id="confirmarAdmin" class="admin" aria-labelledby="preguntaAdmin">
-  <h2 id="preguntaAdmin">¿Vaciar la lista?</h2>
-  <p>Se borrarán todas las marcas y comentarios, incluidas las cartas ocultas por los filtros. Esta acción es irreversible.</p>
+  <h2 id="preguntaAdmin" data-i18n="vaciarLaLista">¿Vaciar la lista?</h2>
+  <p data-i18n="seBorraranTodasLasMarcasYComentarios">Se borrarán todas las marcas y comentarios, incluidas las cartas ocultas por los filtros. Esta acción es irreversible.</p>
   <div class="fila">
-    <button id="conservarAdmin" autofocus>Cancelar</button>
-    <button class="peligro" id="borrarAdmin">Vaciar todo</button>
+    <button id="conservarAdmin" autofocus data-i18n="cancelar">Cancelar</button>
+    <button class="peligro" id="borrarAdmin" data-i18n="vaciarTodo">Vaciar todo</button>
   </div>
 </dialog>
-<dialog id="textoAdmin" class="admin" aria-label="Informe para copiar">
-  <p>Selecciona y copia el informe.</p>
-  <textarea readonly rows="9" aria-label="Informe"></textarea>
-  <button class="destacado">Cerrar</button>
+<dialog id="textoAdmin" class="admin" aria-label="Informe para copiar" data-i18n="aria-label:informeParaCopiar">
+  <p data-i18n="seleccionaYCopiaElInforme">Selecciona y copia el informe.</p>
+  <textarea readonly rows="9" aria-label="Informe" data-i18n="aria-label:informe"></textarea>
+  <button class="destacado" data-i18n="cerrar">Cerrar</button>
 </dialog>
 <script type="module" src="./inicio.js"></script>
 </body>

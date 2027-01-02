@@ -1,3 +1,4 @@
+import { msg } from "../../locales/index.js";
 import { crear } from "../comun/interfaz.js";
 import { crearSonido } from "./sonido.js";
 import { monedaSencilla, resolverMoneda } from "./casino.js";
@@ -106,7 +107,7 @@ vec3 color(vec3 p){
 
 const apoyo=angulo=>Math.abs(Math.sin(angulo))+grosor*Math.abs(Math.cos(angulo));
 export function monedaQuieta(lado) {
-  const q=lado==="Cara" ? [0,0,0,1] : [1,0,0,0];
+  const q=lado===msg.cara ? [0,0,0,1] : [1,0,0,0];
   return {q,matriz:matriz(q),centro:[0,grosor,0]};
 }
 
@@ -118,7 +119,7 @@ export function monedaQuieta(lado) {
 function componer(sale,final,cual,alto) {
   const paso=1/120, cuadros=[], sentido=cual<2 ? 1 : -1;
   // Ángulo final: con un número par de medias vueltas queda la cara arriba.
-  const meta=((sale==="Cara" ? 8 : 9)+(cual%2 ? 2 : 0))*PI, canto=meta-PI/2;
+  const meta=((sale===msg.cara ? 8 : 9)+(cual%2 ? 2 : 0))*PI, canto=meta-PI/2;
   let angulo=0, rumbo=0, propio=0, x=0, z=0, vuelo=0;
   // rumbo es hacia dónde se inclina; al rodar sobre su borde, la moneda gira al revés.
   function anotar(nuevo,altura,rapidez=0,tension=0) {
@@ -205,7 +206,7 @@ function componer(sale,final,cual,alto) {
     asentar(.55,14);
   }
   // Durante el vuelo gira lo justo sobre su eje para que el dibujo acabe derecho.
-  const [ejeX,,ejeZ]=matriz(cuadros.at(-1).q), torcida=Math.atan2(ejeZ,ejeX)*(sale==="Cara" ? 1 : -1);
+  const [ejeX,,ejeZ]=matriz(cuadros.at(-1).q), torcida=Math.atan2(ejeZ,ejeX)*(sale===msg.cara ? 1 : -1);
   cuadros.forEach((c,n)=>{ c.q=por(c.q,giro(0,1,0,torcida*suave(n/vuelo))); });
   return cuadros;
 }
@@ -224,7 +225,7 @@ export function moneda(ctx) {
   try { visor=crearVisor(pieza); } catch { /* Sin WebGL se usa la moneda sencilla. */ }
   if (!visor) return monedaSencilla(ctx);
   const sonido=crearSonido(ctx), hueco=crear("div","moneda");
-  let actual=monedaQuieta("Cara");
+  let actual=monedaQuieta(msg.cara);
   const pintar=()=>visor.dibujar(actual);
   visor.lienzo.setAttribute("aria-hidden","true");
   hueco.append(visor.lienzo);
@@ -241,8 +242,8 @@ export function moneda(ctx) {
     }
   }
   function lanzar(apuesta) {
-    const sale=azar(2) ? "Cara" : "Cruz";
-    ayuda.textContent=uno+" ha elegido "+apuesta.toLowerCase()+".";
+    const sale=azar(2) ? msg.cara : msg.cruz;
+    ayuda.textContent=uno+msg.haElegido+apuesta.toLowerCase()+".";
     ajustarPanel();
     for (const b of botones.children) b.disabled=true;
     function revelar() {
@@ -257,5 +258,5 @@ export function moneda(ctx) {
     const tirada=prepararMoneda(sale,quizasSuspense(),Math.floor(Math.random()*4),sitioVisible(visor.lienzo));
     lanzarPiezas(ctx,sonido,golpe,[{tirada,mostrar(estado) { actual=estado; pintar(); }}],revelar);
   }
-  opciones(["Cara",()=>lanzar("Cara")],["Cruz",()=>lanzar("Cruz")]);
+  opciones([msg.cara,()=>lanzar(msg.cara)],[msg.cruz,()=>lanzar(msg.cruz)]);
 }

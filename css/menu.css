@@ -71,7 +71,7 @@ html:not(.giroPreparacion) #app:has(> #lobby:not([hidden])) > .fondoMenu {displa
 #versionAcerca {float:right}
 #acerca h3:first-of-type {margin-top:0}
 #borrarDatos,#borrarHistorial {background:transparent;padding:0;min-height:48px;font-size:14px;font-weight:700}
-#borrarDatos,#borrarHistorial,#aceptarHistorial,#confirmarDatos,#errorBorrado {color:#ffafbb}
+#borrarDatos,#borrarHistorial,#aceptarHistorial,#confirmarDatos,#errorBorrado {color:var(--peligro)}
 #actualizacion button:disabled {opacity:.55}
 /* Reservar una fila y, solo al editar, el espacio del formulario. */
 .participantes {
@@ -138,7 +138,7 @@ h2 {font-size:clamp(24px,6.6vmin,30px);letter-spacing:-.045em;font-weight:800}
 .jugador button {flex:none;width:34px;height:36px;border-radius:50%;color:inherit;background:transparent;font-size:17px;font-weight:500;line-height:1;opacity:.72}
 .jugador button:is(:hover,:focus-visible,:active) {opacity:1}
 .jugador button:focus-visible {outline-color:var(--color);outline-offset:-4px}
-#btnPersonalizar,.principal {width:100%;border-radius:18px;letter-spacing:-.025em}
+#btnPersonalizar,.principal {width:100%;border-radius:var(--radio-panel);letter-spacing:-.025em}
 #btnPersonalizar {min-height:62px;background:#272338;border:1px solid #504865;font-size:17px;font-weight:700;gap:12px;padding:11px 15px;text-align:left;justify-content:flex-start}
 #btnPersonalizar svg:first-child {color:#c3a9ff}
 #btnPersonalizar svg:last-child {margin-left:auto;color:var(--secundario)}

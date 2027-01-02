@@ -1,3 +1,4 @@
+import { msg } from "../locales/index.js";
 import { id, prepararCompilador } from "./modelo.js";
 import { maxJugadores } from "../js/comun/jugadores.js";
 
@@ -67,12 +68,12 @@ export function problemasCartas(m,oficiales) {
   for (const c of m.cartas) {
     try {
       if (!Number.isInteger(c.min) || !Number.isInteger(c.max) || c.min<2 || c.max>maxJugadores || c.min>c.max)
-        throw Error("Revisa el número de jugadores.");
+        throw Error(msg.revisaElNumeroDeJugadores);
       convertir(c);
     } catch (e) {problemas.set(c.id,{error:e.message});continue;}
     const firma=JSON.stringify([normalizar(c.texto),normalizar(c.detalle)]);
     if (firmas.has(firma)) {
-      const aviso={aviso:"Hay otra carta con el mismo texto."};
+      const aviso={aviso:msg.hayOtraCartaConElMismoTexto};
       problemas.set(c.id,aviso);problemas.set(firmas.get(firma),aviso);
     } else firmas.set(firma,c.id);
   }

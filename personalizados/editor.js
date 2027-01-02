@@ -1,5 +1,6 @@
+import { msg } from "../locales/index.js";
 import { dialogoVertical } from "../js/comun/orientacion.js";
-import { crear, fondos, rutaSimbolo } from "../js/comun/interfaz.js";
+import { crear, iconoUI, fondos, rutaSimbolo } from "../js/comun/interfaz.js";
 import { nivelEnTurno, formatoCastigo } from "../js/motor/castigos.js";
 import { nivelesHumor } from "../js/motor/humor.js";
 import { crearDestacador } from "../js/partida/destacados.js";
@@ -9,8 +10,15 @@ import { maxJugadores } from "../js/comun/jugadores.js";
 import { compilar, diccionario, frecuencias, nombreLista, oscuro, patron, tipo } from "./modelo.js";
 import { abrirEspacio } from "./espacio.js";
 
+const clases={"Jugador":msg.jugador,"Tiempo":msg.tiempo,"Castigo":msg.castigo,"Palabra":msg.palabra,"Error":msg.error};
+const signos=new Map(Object.entries({"⛶":"ampliar","⟳":"rehacer","×":"cerrar","‹":"izquierda","›":"derecha","↶":"restaurar",
+  "↷":"rehacer","▷":"probar","▦":"vista","⋯":"mas","•••":"mas","⠿":"mover","+":"anadir"}));
+const acciones=new Map(Object.entries({[msg.duplicar]:"duplicar",[msg.importarFlipp]:"importar",[msg.exportarFlipp]:"exportar",[msg.editarMazo]:"editar",[msg.eliminarMazo]:"borrar",[msg.compartirMazo]:"compartir"}));
+
 export function boton(texto,accion,clase="") {
   const b = crear("button",clase,texto);
+  if (signos.has(texto)) b.replaceChildren(iconoUI(signos.get(texto)));
+  if (acciones.has(texto)) b.prepend(iconoUI(acciones.get(texto)));
   b.type = "button";
   b.onclick = accion;
   return b;
@@ -52,7 +60,7 @@ export function modal(titulo,grande=false) {
   d.setAttribute("aria-label",titulo);
   const cerrar = ()=>d.close();
   const atras = boton("×",()=>panel.salir(),"mp-icon");
-  atras.setAttribute("aria-label","Cerrar");
+  atras.setAttribute("aria-label",msg.cerrar);
   const cabecera = bloque(atras,crear("h2","",titulo));
   const cuerpo = crear("div","mp-cuerpo scroll");
   const aviso = crear("small","mp-error");
@@ -81,11 +89,14 @@ export function modal(titulo,grande=false) {
   d.showModal();
   return panel;
 }
-export function confirmar(titulo,accion,alternativa="Cancelar") {
+export function confirmar(titulo,accion,alternativa=msg.cancelar) {
   return new Promise(resolve=>{
     const p = modal(titulo);
     p.salir = ()=>{p.cerrar();resolve(false);};
-    p.cuerpo.append(boton(accion,()=>{p.cerrar();resolve(true);},"principal"),boton(alternativa,p.salir));
+    p.d.classList.add("confirmacion");
+    const cancelar=boton(alternativa,p.salir);
+    p.cuerpo.append(cancelar,boton(accion,()=>{p.cerrar();resolve(true);},"peligro"));
+    cancelar.focus({preventScroll:true});
   });
 }
 
@@ -124,7 +135,7 @@ function muestra(m) {
   function actualizar() {
     caja.style.setProperty("--tema",m.color);
     caja.classList.toggle("mazo-oscuro",oscuro(m.color));
-    marca.textContent = m.logo+" "+(m.nombre.trim()||"Mi mazo");
+    marca.textContent = m.logo+" "+(m.nombre.trim()||msg.miMazo);
     caja.replaceChildren(...m.simbolos.map(simbolo),interior);
   }
   actualizar();
@@ -140,20 +151,20 @@ function desplegable(titulo,...contenido) {
 function apariencia(m,p,cambio) {
   const vista = muestra(m);
   vista.caja.classList.add("mp-portada");
-  const nombre = entrada(m.nombre,"Nombre del mazo");
+  const nombre = entrada(m.nombre,msg.nombreDelMazo);
   nombre.oninput = ()=>{m.nombre=nombre.value;refrescar("nombre");};
-  const autor=entrada(m.autor??"","Nombre o @usuario");
+  const autor=entrada(m.autor??"",msg.nombreOUsuario);
   autor.readOnly=!!m.importado;
-  if (autor.readOnly) autor.placeholder="Sin autor";
+  if (autor.readOnly) autor.placeholder=msg.sinAutor;
   else autor.oninput=()=>{m.autor=autor.value;refrescar("autor");};
   const descripcion=crear("textarea");
   descripcion.rows=2;
   descripcion.maxLength=150;
-  descripcion.placeholder="¿De qué va este mazo?";
+  descripcion.placeholder=msg.deQueVaEsteMazo;
   descripcion.value=m.descripcion??"";
   descripcion.oninput=()=>{m.descripcion=descripcion.value;cambio("descripcion");};
   const logo = boton(m.logo,()=>{
-    const menu = modal("Emoticono del mazo");
+    const menu = modal(msg.emoticonoDelMazo);
     const opciones = crear("div","mp-rejilla");
     function elegir(valor) {
       m.logo = logo.textContent = valor;
@@ -163,26 +174,26 @@ function apariencia(m,p,cambio) {
     for (const emoji of "🪩 🥳 🦄 🎓 🏠 🧃 🐸 💀 🥵 🍕 🎤 🚀 🐒 👑 🎲 🎭 🪐 🌶️ ⚽ ❤️ 🍻 🏝️ 😈 🦆".split(" ")) {
       opciones.append(boton(emoji,()=>elegir(emoji)));
     }
-    const otro = entrada("","Otro emoji",24);
-    menu.cuerpo.append(opciones,bloque(otro,boton("Usar",()=>{
+    const otro = entrada("",msg.otroEmoji,24);
+    menu.cuerpo.append(opciones,bloque(otro,boton(msg.usar,()=>{
       const valor = otro.value.trim();
-      if (!valor || [...new Intl.Segmenter().segment(valor)].length!==1) return menu.error("Elige un único símbolo.");
+      if (!valor || [...new Intl.Segmenter().segment(valor)].length!==1) return menu.error(msg.eligeUnUnicoSimbolo);
       elegir(valor);
     })));
   },"mp-logo");
-  logo.setAttribute("aria-label","Elegir emoticono");
+  logo.setAttribute("aria-label",msg.elegirEmoticono);
   const paleta = crear("div","mp-paleta");
   const colores = ["#C6A7FF","#FF92BD","#FF8066","#FFD567","#D0FA54","#60E4BE","#6FBDFF"];
   const libre = entrada(m.color);
   libre.type="color";
-  libre.setAttribute("aria-label","Color personalizado");
+  libre.setAttribute("aria-label",msg.colorPersonalizado);
   libre.oninput=libre.onchange=()=>{
     if (m.color!==libre.value) {m.color=libre.value;refrescar("color");}
   };
   for (const c of colores) {
     const b = boton("",()=>{libre.value=m.color=c;refrescar();});
     b.style.background = c;
-    b.setAttribute("aria-label","Color "+c);
+    b.setAttribute("aria-label",msg.color+c);
     paleta.append(b);
   }
   const personalizado=crear("label","mp-color");
@@ -190,7 +201,7 @@ function apariencia(m,p,cambio) {
   paleta.append(personalizado);
   const signos = m.simbolos.map((s,i)=>{
     const b = boton("",()=>{
-      const menu = modal("Símbolo "+(i+1));
+      const menu = modal(msg.simbolo+(i+1));
       const rejilla = crear("div","mp-rejilla");
       for (const k of new Set([...Object.values(fondos).flat(),"#spark","emoji:"+m.logo])) {
         const opcion = boton("",()=>{
@@ -202,16 +213,16 @@ function apariencia(m,p,cambio) {
         opcion.append(simbolo(k));
         rejilla.append(opcion);
       }
-      const emoji=entrada("","Otro emoji",24);
-      menu.cuerpo.append(rejilla,bloque(emoji,boton("Usar",()=>{
+      const emoji=entrada("",msg.otroEmoji,24);
+      menu.cuerpo.append(rejilla,bloque(emoji,boton(msg.usar,()=>{
         const valor=emoji.value.trim();
-        if (!valor || [...new Intl.Segmenter().segment(valor)].length!==1) return menu.error("Elige un único símbolo.");
+        if (!valor || [...new Intl.Segmenter().segment(valor)].length!==1) return menu.error(msg.eligeUnUnicoSimbolo);
         m.simbolos[i]="emoji:"+valor;
         refrescar();
         menu.cerrar();
       })));
     });
-    b.setAttribute("aria-label","Cambiar símbolo "+(i+1));
+    b.setAttribute("aria-label",msg.cambiarSimbolo+(i+1));
     return b;
   });
   // Conservar los pesos extremos antiguos hasta que se cambie la selección.
@@ -219,7 +230,7 @@ function apariencia(m,p,cambio) {
   function portada() {
     vista.actualizar();
     const n=m.cartas.length;
-    vista.texto.textContent=[m.autor?.trim(),m.editado?"Modificado":"",n+(n===1?" carta":" cartas")].filter(Boolean).join(" · ");
+    vista.texto.textContent=[m.autor?.trim(),m.editado?msg.modificado:"",n+(n===1?msg.carta2:msg.cartas2)].filter(Boolean).join(" · ");
   }
   function refrescar(grupo,guardar=true) {
     signos.forEach((b,i)=>b.replaceChildren(simbolo(m.simbolos[i])));
@@ -231,36 +242,36 @@ function apariencia(m,p,cambio) {
     if (guardar) cambio(grupo);
   }
   p.cuerpo.append(vista.caja,bloque(logo,nombre),
-    desplegable("Autor y descripción",campo(m.importado?"Autor original":"Autor",autor),campo("Descripción",descripcion)),
-    desplegable("Apariencia",crear("h3","","Color de fondo"),paleta,campo("Símbolos",bloque(...signos))));
+    desplegable(msg.autorYDescripcion,campo(m.importado?msg.autorOriginal:msg.autor,autor),campo(msg.descripcion,descripcion)),
+    desplegable(msg.apariencia,crear("h3","",msg.colorDeFondo),paleta,campo(msg.simbolos,bloque(...signos))));
   refrescar(null,false);
-  return {portada,ajustes:desplegable("Ajustes avanzados",campo("Frecuencia",frecuencia))};
+  return {portada,ajustes:desplegable(msg.ajustesAvanzados,campo(msg.frecuencia,frecuencia))};
 }
 
 function editarLista(m,ctx,lista,hecho) {
-  const p = modal(lista?"Editar lista":"Nueva lista");
-  const nombre = entrada(lista?.nombre??"","Ej. Excusas");
+  const p = modal(lista?msg.editarLista:msg.nuevaLista);
+  const nombre = entrada(lista?.nombre??"",msg.ejExcusas);
   const valores = crear("textarea");
   valores.rows=6;
-  valores.placeholder = "Escribe una opción por línea";
+  valores.placeholder = msg.escribeUnaOpcionPorLinea;
   valores.value = lista?.valores.join("\n")??"";
-  p.cuerpo.append(campo("Nombre",nombre),campo("Opciones",valores),boton("Guardar lista",()=>{
+  p.cuerpo.append(campo(msg.nombre,nombre),campo(msg.opciones,valores),boton(msg.guardarLista,()=>{
     const n = nombre.value.trim();
     const clave = lista?.clave??n.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"_").replace(/^_|_$/g,"");
     if (!/^[a-z]/.test(clave) || /^(j\d+|c|t|todos)$/.test(clave) || (!lista && Object.hasOwn(diccionario(m,ctx.oficiales),clave))) {
-      return p.error("Elige un nombre distinto que empiece por una letra.");
+      return p.error(msg.eligeUnNombreDistintoQueEmpiecePor);
     }
     const opciones = [...new Set(valores.value.split("\n").map(v=>v.trim()).filter(Boolean))];
-    if (!n || !opciones.length) return p.error("Completa el nombre y al menos una opción.");
+    if (!n || !opciones.length) return p.error(msg.completaElNombreYAlMenosUna);
     const datos = {clave,nombre:n,valores:opciones};
     if (lista) Object.assign(lista,datos);
     else m.listas.push(datos);
     p.cerrar();
     hecho(clave);
   },"principal"));
-  if (lista) p.cuerpo.append(boton("Eliminar lista",async ()=>{
-    if (m.cartas.some(c=>(c.texto+c.detalle).toLowerCase().includes("<"+lista.clave+">"))) return p.error("Quita esta palabra de las cartas antes de borrar la lista.");
-    if (!await confirmar("¿Eliminar esta lista?","Eliminar")) return;
+  if (lista) p.cuerpo.append(boton(msg.eliminarLista,async ()=>{
+    if (m.cartas.some(c=>(c.texto+c.detalle).toLowerCase().includes("<"+lista.clave+">"))) return p.error(msg.quitaEstaPalabraDeLasCartasAntes);
+    if (!await confirmar(msg.eliminarEstaLista,msg.eliminar)) return;
     m.listas.splice(m.listas.indexOf(lista),1);
     p.cerrar();
     hecho();
@@ -275,7 +286,7 @@ function elegirVariable(clase,actual,m,ctx,carta,insertar) {
   if (clase==="Jugador" && !actual && !/<j[1-9]\d?>/i.test(carta.texto+" "+carta.detalle)) {
     return insertar("<j1>");
   }
-  const p = modal(clase);
+  const p = modal(clases[clase]);
   function elegir(k) {
     p.cerrar();
     insertar("<"+k+">");
@@ -287,43 +298,43 @@ function elegirVariable(clase,actual,m,ctx,carta,insertar) {
       .filter(n=>n>0 && n<=maxJugadores));
     opciones.classList.add("mp-jugadores");
     for (const n of [...usados].sort((a,b)=>a-b)) {
-      opciones.append(boton("Jugador "+n,()=>elegir("j"+n),actual==="j"+n?"principal":""));
+      opciones.append(boton(msg.jugador2+n,()=>elegir("j"+n),actual==="j"+n?"principal":""));
     }
     let libre=1;
     while (usados.has(libre)) libre++;
-    if (libre<=maxJugadores) p.cuerpo.append(boton("＋ Añadir otro jugador",()=>elegir("j"+libre)));
-    if (usados.size) p.cuerpo.append(crear("small","","Elige el mismo número para repetir el nombre."));
+    if (libre<=maxJugadores) p.cuerpo.append(boton(msg.anadirOtroJugador,()=>elegir("j"+libre)));
+    if (usados.size) p.cuerpo.append(crear("small","",msg.eligeElMismoNumeroParaRepetirEl));
   } else if (clase==="Tiempo") {
     for (const s of [5,10,15,20,30,60]) opciones.append(boton(s+" s",()=>elegir("t:"+s),actual==="t:"+s?"principal":""));
     const segundos = numero(actual?.slice(2)||15,999);
-    p.cuerpo.append(bloque(campo("Segundos",segundos),boton("Aplicar",()=>{
-      if (!valido(segundos)) return p.error("Elige entre 1 y 999 segundos.");
+    p.cuerpo.append(bloque(campo(msg.segundos,segundos),boton(msg.aplicar,()=>{
+      if (!valido(segundos)) return p.error(msg.eligeEntre1Y999Segundos);
       elegir("t:"+Number(segundos.value));
-    })),boton("Solo texto, sin reloj",()=>{
-      if (!valido(segundos)) return p.error("Elige entre 1 y 999 segundos.");
+    })),boton(msg.soloTextoSinReloj,()=>{
+      if (!valido(segundos)) return p.error(msg.eligeEntre1Y999Segundos);
       p.cerrar();
-      insertar(Number(segundos.value)+(Number(segundos.value)===1?" segundo":" segundos"));
+      insertar(Number(segundos.value)+(Number(segundos.value)===1?msg.segundo:msg.segundos2));
     }));
-    if (!actual) p.cuerpo.append(boton("Poner el reloj debajo de la carta",()=>{
-      if (!valido(segundos)) return p.error("Elige entre 1 y 999 segundos.");
+    if (!actual) p.cuerpo.append(boton(msg.ponerElRelojDebajoDeLaCarta,()=>{
+      if (!valido(segundos)) return p.error(msg.eligeEntre1Y999Segundos);
       p.cerrar();
       insertar("<t:"+Number(segundos.value)+">",true);
     }));
   } else if (clase==="Castigo") {
     const [a,b] = actual?.slice(2).split("-")??[];
     const fijo = numero(a||3), min = numero(a||2), max = numero(b||5);
-    const cantidades=desplegable("Cantidad fija o al azar",
-      bloque(campo("Fijo",fijo),boton("Aplicar",()=>valido(fijo)?elegir("c:"+Number(fijo.value)):p.error("Elige entre 1 y 99."))),
-      bloque(campo("Mínimo",min),campo("Máximo",max),boton("Al azar",()=>{
-        if (!valido(min)||!valido(max)||+min.value>+max.value) return p.error("Revisa el intervalo de 1 a 99.");
+    const cantidades=desplegable(msg.cantidadFijaOAlAzar,
+      bloque(campo(msg.fijo,fijo),boton(msg.aplicar,()=>valido(fijo)?elegir("c:"+Number(fijo.value)):p.error(msg.eligeEntre1Y99))),
+      bloque(campo(msg.minimo,min),campo(msg.maximo,max),boton(msg.alAzar,()=>{
+        if (!valido(min)||!valido(max)||+min.value>+max.value) return p.error(msg.revisaElIntervaloDe1A99);
         elegir("c:"+Number(min.value)+"-"+Number(max.value));
       })));
     cantidades.open=!!a;
-    p.cuerpo.append(boton("Automático según partida",()=>elegir("c"),"principal"),cantidades);
+    p.cuerpo.append(boton(msg.automaticoSegunPartida,()=>elegir("c"),"principal"),cantidades);
   } else {
-    const buscar = entrada("","Buscar palabra…",64);
+    const buscar = entrada("",msg.buscarPalabra,64);
     const lista = crear("div","mp-lista");
-    p.cuerpo.append(buscar,boton("＋ Crear lista",()=>editarLista(m,ctx,null,elegir)),lista);
+    p.cuerpo.append(buscar,boton(msg.crearLista,()=>editarLista(m,ctx,null,elegir)),lista);
     const limpio = s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
     function pintar() {
       lista.replaceChildren();
@@ -331,11 +342,11 @@ function elegirVariable(clase,actual,m,ctx,carta,insertar) {
         clave,nombre:nombreLista(clave),valores:Object.values(v).filter(Array.isArray).flat(),hot:v.hot
       }))]) {
         if (!grupo.length) continue;
-        lista.append(crear("h3","",grupo===m.listas?"Mis listas":"flipp"));
+        lista.append(crear("h3","",grupo===m.listas?msg.misListas:"flipp"));
         for (const l of grupo) {
           if (!limpio(l.nombre).includes(limpio(buscar.value))) continue;
           const b = boton("",()=>elegir(l.clave),"mp-opcion");
-          b.append(crear("span","",l.nombre+(l.hot?" · Picante":"")),crear("small","",l.valores.slice(0,3).join(" · ")));
+          b.append(crear("span","",l.nombre+(l.hot?msg.picante:"")),crear("small","",l.valores.slice(0,3).join(" · ")));
           lista.append(b);
         }
       }
@@ -343,7 +354,7 @@ function elegirVariable(clase,actual,m,ctx,carta,insertar) {
     buscar.oninput=pintar;
     pintar();
   }
-  if (actual) p.cabecera.append(boton("Quitar",()=>{p.cerrar();insertar("");},"peligro"));
+  if (actual) p.cabecera.append(boton(msg.quitar,()=>{p.cerrar();insertar("");},"peligro"));
 }
 
 function nombreEtiqueta(s,listas) {
@@ -351,7 +362,7 @@ function nombreEtiqueta(s,listas) {
   switch (tipo(s,listas)) {
     case "Jugador": return k.toUpperCase();
     case "Tiempo": return (k.slice(2)||15)+" s";
-    case "Castigo": return k==="c"?"Castigo":k.slice(2)+" cast.";
+    case "Castigo": return k==="c"?msg.castigo:k.slice(2)+msg.cast;
     case "Palabra": return listas[k].nombre??nombreLista(k);
     default: return s;
   }
@@ -414,8 +425,8 @@ function previsualizar(m,c,ctx,contenedor,ampliable=true) {
       const j=Math.floor(Math.random()*(i+1));
       [nombres[i],nombres[j]]=[nombres[j],nombres[i]];
     }
-    for (const n of ["Abel","Marta","Pablo","Lucía","Dani","Ana"]) if (!nombres.includes(n)) nombres.push(n);
-    while (nombres.length<maxJugadores) nombres.push("Jugador "+(nombres.length+1));
+    for (const n of [msg.abel,msg.marta,msg.pablo,msg.lucia,msg.dani,msg.ana]) if (!nombres.includes(n)) nombres.push(n);
+    while (nombres.length<maxJugadores) nombres.push(msg.jugador2+(nombres.length+1));
     azar.clear();
   }
   repartir();
@@ -429,7 +440,7 @@ function previsualizar(m,c,ctx,contenedor,ampliable=true) {
       if (!(i%2)) return {tipo:"texto",valor:s};
       const k=s.slice(1,-1).toLowerCase();
       switch (tipo(s,listas)) {
-        case "Jugador": return k==="todos"?{tipo:"texto",valor:"Todos"}:{tipo:"jugador",valor:nombres[+k.slice(1)-1]??"J"+k.slice(1)};
+        case "Jugador": return k==="todos"?{tipo:"texto",valor:msg.todos}:{tipo:"jugador",valor:nombres[+k.slice(1)-1]??"J"+k.slice(1)};
         case "Tiempo": return {tipo:"timer",segundos:+k.slice(2)||15};
         case "Castigo": {
           const [a,b=a]=k==="c"?[nivel.min,nivel.max]:k.slice(2).split("-").map(Number);
@@ -461,7 +472,7 @@ function previsualizar(m,c,ctx,contenedor,ampliable=true) {
         destacar(tramo,"",[parte],temporizador);
         if (parte.tipo==="palabra" && parte.total>1) {
           tramo.className="mp-azar";
-          tramo.title="Cambiar esta palabra";
+          tramo.title=msg.cambiarEstaPalabra;
           tramo.onclick=()=>{
             const n=parte.total;
             const siguiente=(sorteo(parte.clave,n)+1+Math.floor(Math.random()*(n-1)))%n;
@@ -472,14 +483,14 @@ function previsualizar(m,c,ctx,contenedor,ampliable=true) {
         } else nodo.append(...tramo.childNodes);
       }
     }
-    if (!c.texto) vista.texto.textContent="Tu carta aparecerá aquí";
+    if (!c.texto) vista.texto.textContent=msg.tuCartaApareceraAqui;
   }
   const renovar=boton("⟳",()=>{repartir();pintar();});
-  renovar.setAttribute("aria-label","Cambiar ejemplos");
+  renovar.setAttribute("aria-label",msg.cambiarEjemplos);
   function abrir() {
     // La misma vista pasa a un diálogo de partida. El editor queda detrás, intacto.
     const grande=crear("dialog","dePartida mp-ampliada");
-    grande.setAttribute("aria-label","Vista ampliada");
+    grande.setAttribute("aria-label",msg.vistaAmpliada);
     const hueco=crear("div","mp-vista");
     const interior=vista.texto.parentElement;
     const posiciones=[...document.querySelectorAll("dialog.mp[open] .mp-cuerpo"),interior]
@@ -488,8 +499,8 @@ function previsualizar(m,c,ctx,contenedor,ampliable=true) {
     vista.caja.replaceWith(hueco);
     grande.append(vista.caja);
     document.body.append(grande);
-    ampliar.textContent="×";
-    ampliar.setAttribute("aria-label","Cerrar vista ampliada");
+    ampliar.replaceChildren(iconoUI("cerrar"));
+    ampliar.setAttribute("aria-label",msg.cerrarVistaAmpliada);
     ampliar.onclick=()=>grande.close();
     grande.onkeydown=e=>e.stopPropagation();
     const ajustar=()=>ajustarCarta(vista.caja,interior);
@@ -499,8 +510,8 @@ function previsualizar(m,c,ctx,contenedor,ampliable=true) {
       interior.style.removeProperty("--escala");
       hueco.replaceWith(vista.caja);
       grande.remove();
-      ampliar.textContent="⛶";
-      ampliar.setAttribute("aria-label","Ampliar vista");
+      ampliar.replaceChildren(iconoUI("ampliar"));
+      ampliar.setAttribute("aria-label",msg.ampliarVista);
       ampliar.onclick=abrir;
       for (const [nodo,y] of posiciones) nodo.scrollTop=y;
       ampliar.focus({preventScroll:true});
@@ -511,7 +522,7 @@ function previsualizar(m,c,ctx,contenedor,ampliable=true) {
     medidas.observe(vista.caja);
   }
   const ampliar=boton("⛶",abrir);
-  ampliar.setAttribute("aria-label","Ampliar vista");
+  ampliar.setAttribute("aria-label",msg.ampliarVista);
   vista.caja.append(bloque(renovar,...(ampliable?[ampliar]:[])));
   contenedor.append(vista.caja);
   pintar();
@@ -520,13 +531,13 @@ function previsualizar(m,c,ctx,contenedor,ampliable=true) {
 
 function probarMazo(m,ctx,seleccion) {
   const cartas=m.cartas.filter(c=>{try {compilar(m,c,ctx.oficiales);return true;} catch {return false;}});
-  if (!cartas.length) {modal("No hay cartas válidas para probar");return;}
+  if (!cartas.length) {modal(msg.noHayCartasValidasParaProbar);return;}
   let i=Math.max(0,cartas.findIndex(c=>c.id===seleccion));
   const d=crear("dialog","dePartida mp-ampliada mp-prueba");
-  d.setAttribute("aria-label","Prueba del mazo");d.onkeydown=e=>e.stopPropagation();
+  d.setAttribute("aria-label",msg.pruebaDelMazo);d.onkeydown=e=>e.stopPropagation();
   const vista=previsualizar(m,cartas[i],ctx,d,false);
   const anterior=boton("‹",()=>mover(-1)),siguiente=boton("›",()=>mover(1)),cerrar=boton("×",()=>d.close());
-  anterior.setAttribute("aria-label","Carta de prueba anterior");siguiente.setAttribute("aria-label","Carta de prueba siguiente");cerrar.setAttribute("aria-label","Cerrar prueba");
+  anterior.setAttribute("aria-label",msg.cartaDePruebaAnterior);siguiente.setAttribute("aria-label",msg.cartaDePruebaSiguiente);cerrar.setAttribute("aria-label",msg.cerrarPrueba);
   const cuenta=crear("span");const controles=bloque(anterior,cuenta,siguiente,cerrar);controles.classList.add("mp-prueba-controles");d.append(controles);
   const interior=vista.caja.querySelector(".mp-interior");
   const ajustar=()=>ajustarCarta(vista.caja,interior);
@@ -542,7 +553,7 @@ function editarCarta(m,c,ctx,p,cambio) {
   let activo="texto",rango=[c.texto.length,c.texto.length];
   const campos={};
   const info=crear("small");
-  const detalle=boton("＋ Añadir detalle",()=>mostrarDetalle(true),"mp-enlace");
+  const detalle=boton(msg.anadirDetalle,()=>mostrarDetalle(true),"mp-enlace");
   function mostrarDetalle(foco=false) {
     detalle.hidden=true;
     campos.detalle.hidden=false;
@@ -559,11 +570,11 @@ function editarCarta(m,c,ctx,p,cambio) {
       const carta=compilar(m,{...c,hot:0},ctx.oficiales);
       if (carta.hot) picante.checked=picante.disabled=true;
       const cfg=ctx.configuracion();
-      const notas=["Desde "+carta.minJugadores+" jugadores"];
+      const notas=[msg.desde+carta.minJugadores+msg.jugadores];
       if (carta.humor) notas.push(nivelesHumor[carta.humor-1].nombre);
-      if (carta.hot) notas.push("Una palabra dinámica requiere Modo Picante");
-      else if (c.hot) notas.push(cfg.hot?"Picante":"Requiere Modo Picante");
-      if (carta.humor>cfg.humor) notas.push("Supera el humor actual");
+      if (carta.hot) notas.push(msg.unaPalabraDinamicaRequiereModoPicante);
+      else if (c.hot) notas.push(cfg.hot?msg.picante2:msg.requiereModoPicante);
+      if (carta.humor>cfg.humor) notas.push(msg.superaElHumorActual);
       info.textContent=notas.join(" · ");
     } catch (e) { info.textContent=c.texto?e.message:""; }
   }
@@ -645,13 +656,13 @@ function editarCarta(m,c,ctx,p,cambio) {
     };
     return nodo;
   }
-  const texto=preparar("texto","Escribe tu carta…");
-  const secundario=preparar("detalle","Detalle o castigo…");
+  const texto=preparar("texto",msg.escribeTuCarta);
+  const secundario=preparar("detalle",msg.detalleOCastigo);
   secundario.hidden=!c.detalle;
   detalle.hidden=!!c.detalle;
   const barra=p.herramientas;
   for (const [clase,signo] of [["Jugador","👤"],["Castigo","🍺"],["Tiempo","⏱"],["Palabra","🎲"]]) {
-    const b=boton(clase,()=>{
+    const b=boton(clases[clase],()=>{
       const pos=indices(campos[activo]);
       if (pos) rango=pos;
       elegir(clase);
@@ -667,21 +678,21 @@ function editarCarta(m,c,ctx,p,cambio) {
   picante.type = "checkbox";
   picante.setAttribute("role","switch");
   picante.onchange = ()=>{c.hot=Number(picante.checked);refrescar();};
-  const requisito = campo("Solo en Modo Picante",picante);
+  const requisito = campo(msg.soloEnModoPicante,picante);
   requisito.classList.add("interruptor");
-  opciones.append(crear("summary","","Opciones avanzadas"),
-    bloque(campo("Humor",selector(["Neutro",...nivelesHumor.map(n=>n.nombre)],c.humor,i=>{c.humor=i;refrescar();})),
+  opciones.append(crear("summary","",msg.opcionesAvanzadas),
+    bloque(campo(msg.humor2,selector([msg.neutro,...nivelesHumor.map(n=>n.nombre)],c.humor,i=>{c.humor=i;refrescar();})),
       requisito),
-    campo("Máximo de jugadores",max));
+    campo(msg.maximoDeJugadores,max));
   // Solo las cartas antiguas pueden tener un mínimo manual.
   if (c.min>2) {
     const min=numero(c.min,maxJugadores,2);
     min.oninput=()=>{c.min=+min.value;refrescar(c.id+"/min");};
-    opciones.append(campo("Mínimo personalizado",min));
+    opciones.append(campo(msg.minimoPersonalizado,min));
   }
-  const ajustes=boton("Ajustes",()=>{opciones.hidden=!opciones.hidden;opciones.open=!opciones.hidden;if (opciones.open) opciones.scrollIntoView({block:"nearest"});},"mp-ajustes");
-  ajustes.prepend(crear("span","","⚙"));barra.append(ajustes);opciones.hidden=true;
-  p.cuerpo.append(crear("h3","","Texto principal"),texto,detalle,secundario,info,opciones);
+  const ajustes=boton(msg.ajustes,()=>{opciones.hidden=!opciones.hidden;opciones.open=!opciones.hidden;if (opciones.open) opciones.scrollIntoView({block:"nearest"});},"mp-ajustes");
+  ajustes.prepend(iconoUI("engranaje"));barra.append(ajustes);opciones.hidden=true;
+  p.cuerpo.append(crear("h3","",msg.textoPrincipal),texto,detalle,secundario,info,opciones);
   barra.onpointerdown=()=>{
     const pos=indices(campos[activo]);
     if (pos) rango=pos;

@@ -5,8 +5,8 @@
     "mas_probable": {
       "nombre": "Más probable",
       "archivo": "clasica/mas_probable.jsonc",
-      "revision": 1,
-      "sha256": "b4fa2a10558c8f7348fa08633379714fc8bebe3b776ea60c62d9bbaa186c55b6",
+      "revision": 2,
+      "sha256": "e0f36d68bac875b7224763d2a77f9b4fd83569eab2ea6a2f8192002a97ed1401",
       "cartas": 5,
       "humorAcido": false,
       "picante": false
@@ -14,8 +14,8 @@
     "accion": {
       "nombre": "Acción",
       "archivo": "retos/accion.jsonc",
-      "revision": 1,
-      "sha256": "e4a086c606849184656aa476f7c6eb2ba7604ff93ea5d1e29c6322e62c0494cf",
+      "revision": 2,
+      "sha256": "a398eabb10c3c64cc32c0a98680c8d327449eaaca8396953de3d4511421373ff",
       "cartas": 70,
       "humorAcido": true,
       "picante": true
@@ -23,8 +23,8 @@
     "mimica": {
       "nombre": "Mímica",
       "archivo": "juegos/mimica.jsonc",
-      "revision": 1,
-      "sha256": "d14ea15a9bb267088fec210a337a2bf219510e59042737066e90585886108139",
+      "revision": 2,
+      "sha256": "6759045b6d918684006d6d394f0a7abb792e5d1345e4fe9fb08b2bcec8064a15",
       "cartas": 26,
       "humorAcido": true,
       "picante": false
@@ -59,8 +59,8 @@
     "redes": {
       "nombre": "Redes sociales",
       "archivo": "retos/redes.jsonc",
-      "revision": 1,
-      "sha256": "0b8e79b078ab46abd122cc33c475d5459107fb02bef668d4a35d62271d8f1407",
+      "revision": 2,
+      "sha256": "19b2b2904e77f455b98e8479895cbb937c112e8040568a8e88c50f827688f8e3",
       "cartas": 258,
       "humorAcido": true,
       "picante": true
@@ -68,8 +68,8 @@
     "dilema": {
       "nombre": "Dilemas",
       "archivo": "clasica/dilema.jsonc",
-      "revision": 1,
-      "sha256": "ed58fc820ffbb0414bc2f99243a640aff097fcb0fc835278c4c6bc2ec13a0108",
+      "revision": 2,
+      "sha256": "eab13cf232b78310278b08cbd2ada70dcf77f4c95f3bf8b34cca9f7df5379805",
       "cartas": 20,
       "humorAcido": false,
       "picante": false
@@ -77,8 +77,8 @@
     "yo_nunca": {
       "nombre": "Yo nunca",
       "archivo": "clasica/yo_nunca.jsonc",
-      "revision": 2,
-      "sha256": "c4d3d77be337041b436836ecd442e0c61fc47e157c1420288bc634bdf1983bd8",
+      "revision": 3,
+      "sha256": "81eeaaa6d2e54fca7cd267145b2819606bc8859367bd0b49d2307c68b68467de",
       "cartas": 266,
       "humorAcido": true,
       "picante": true
@@ -86,8 +86,8 @@
     "duelo": {
       "nombre": "Duelos",
       "archivo": "juegos/duelo.jsonc",
-      "revision": 1,
-      "sha256": "b6a4eda7966e4ced27669d0e2d301319f5aa8b1b2a0d8c902d89c63430c8639c",
+      "revision": 2,
+      "sha256": "7ee5dabdff4a1e48b4705a67142cb73dccbbc7969c6b52e52f3cb8ac7d303fe9",
       "cartas": 32,
       "humorAcido": true,
       "picante": true
@@ -95,8 +95,8 @@
     "virus": {
       "nombre": "Virus",
       "archivo": "efectos/virus.jsonc",
-      "revision": 1,
-      "sha256": "f96f50e121eafc63e1224754290833c988d8c479ab161e4113b4a8fe55e055c5",
+      "revision": 2,
+      "sha256": "48113c4999c3dece669895b701b07e9bad04d0323f7bc3f77046de555047dc56",
       "cartas": 76,
       "humorAcido": true,
       "picante": true
@@ -113,8 +113,8 @@
     "cultura_general": {
       "nombre": "Cultura general",
       "archivo": "trivial/cultura_general.jsonc",
-      "revision": 2,
-      "sha256": "d73de39ec4bce242b00d65a0804c64e861597b0a9b85ec70bfb166e9eb058427",
+      "revision": 3,
+      "sha256": "10a198f3c69bcd9833c505a81e7f91a51b254491a190194c53bc936537ef9c8e",
       "cartas": 25,
       "humorAcido": false,
       "picante": false
@@ -122,8 +122,8 @@
     "cultura_musica": {
       "nombre": "Música",
       "archivo": "trivial/cultura_musica.jsonc",
-      "revision": 2,
-      "sha256": "0a9925435a54906e799f614b9978d25194e60c63e1e9d605a42759a8145d6e4c",
+      "revision": 3,
+      "sha256": "54815d8ab3b25cd7998886a7fecc743abee1f1b953bb863182b1db35eda5a530",
       "cartas": 25,
       "humorAcido": false,
       "picante": false
@@ -131,8 +131,8 @@
     "cultura_cine": {
       "nombre": "Cine y series",
       "archivo": "trivial/cultura_cine.jsonc",
-      "revision": 2,
-      "sha256": "7c0632a809d8318f7eb3d1074b6278b6fed6f4c4d960f3aebd973aca680f9433",
+      "revision": 3,
+      "sha256": "8a3b52a25f331b19c5bb7f69486168b20b1190d07602935ba7f8f7bea6590ef2",
       "cartas": 25,
       "humorAcido": true,
       "picante": false
@@ -140,8 +140,8 @@
     "cultura_deportes": {
       "nombre": "Deportes",
       "archivo": "trivial/cultura_deportes.jsonc",
-      "revision": 2,
-      "sha256": "f502b2d2930eb43424312b7fd1b7666799e47b037b79036be5b426b960729f5c",
+      "revision": 3,
+      "sha256": "78a06629a97641346bd27109b726fcd8923268d4b35dc415634a72a0ad69f9ea",
       "cartas": 256,
       "humorAcido": false,
       "picante": false
@@ -149,8 +149,8 @@
     "caos": {
       "nombre": "Caos",
       "archivo": "retos/caos.jsonc",
-      "revision": 2,
-      "sha256": "17eb1b805880ea43b1b302cb9c8f6438e6461a689559cc9ff3b7fc9b22a6a300",
+      "revision": 3,
+      "sha256": "0e60b1e1a00d0e9274da91fe641312807f75aeaa66b5916431b39b901967e035",
       "cartas": 37,
       "humorAcido": true,
       "picante": false
@@ -158,8 +158,8 @@
     "roast": {
       "nombre": "Roast",
       "archivo": "retos/roast.jsonc",
-      "revision": 1,
-      "sha256": "995af70c6e2882cb7d256265c4ae1e92ea8ba1230f6ada03aedd9c703e08ea64",
+      "revision": 2,
+      "sha256": "301c9484ca6e33cdb0b4c274f0b73b020e06aef3c4251c43bcd238dbcbc4f370",
       "cartas": 50,
       "humorAcido": true,
       "picante": true
@@ -176,8 +176,8 @@
     "casino": {
       "nombre": "Casino",
       "archivo": "packs/casino.jsonc",
-      "revision": 1,
-      "sha256": "c7899352852e32cb041353729fdcbe520c8d42db24062e73133c5c786c70f0ee",
+      "revision": 2,
+      "sha256": "f9ad2c22b862f89db350ba3e2b8a3b9d8005492323b4a63773f54bcf162eda3c",
       "cartas": 6,
       "humorAcido": false,
       "picante": false
@@ -185,8 +185,8 @@
     "traicion": {
       "nombre": "Traición",
       "archivo": "packs/traicion.jsonc",
-      "revision": 1,
-      "sha256": "75d5439d2bba3768992b0da82956f95e919903222a0b41d35958ff18f49eb97b",
+      "revision": 2,
+      "sha256": "d500e81412f0ecf9a449c3e77b18711a9f979393f857724b9df4ca753f5780f0",
       "cartas": 16,
       "humorAcido": true,
       "picante": false

@@ -110,7 +110,8 @@
   font-size:.88em;font-weight:850;line-height:1.04;letter-spacing:-.035em;
 }
 .tiempo-destacado {background:#fff;color:var(--tinta);font-variant-numeric:tabular-nums}
-.castigo-destacado {background:var(--tinta);color:#ffe06a}
+.castigo-destacado {background:var(--tinta);color:#ffe06a;max-width:100%}
+.castigo-destacado > span {min-width:0;overflow-wrap:anywhere;white-space:normal}
 .tiempo-destacado svg,.castigo-destacado svg {width:1em;height:1em;flex:none}
 .cierre .castigo-destacado,#dialogoPista .castigo-destacado {box-shadow:inset 0 0 0 .05em #ffe06a88}
 #partida .temporizador {

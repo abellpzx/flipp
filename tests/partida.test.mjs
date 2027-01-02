@@ -4,24 +4,19 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import "../js/motor/mazo.js";
 import {crearEscenario} from "./escenarios.mjs";
-import {castigoPersonalizado, formatoCastigo, sugerirPlural} from "../js/motor/castigos.js";
+import {castigoPersonalizado, formatoCastigo} from "../js/motor/castigos.js";
 
 const datos = leerCartas(fuente);
 const jugadores = ["Ana","Pablo","Leo","Eva"];
 
-test("el castigo personalizado acepta letras y limita ambas formas",() => {
-  for (const valor of ["","a","123","{J1}","dos cosas","hola!","😈","a\nb","a\u200bb"]) {
-    assert.equal(castigoPersonalizado({singular:valor,plural:"besos"}),null);
-    assert.equal(castigoPersonalizado({singular:"beso",plural:valor}),null);
+test("el castigo personalizado acepta un plural internacional de hasta 18 caracteres",()=>{
+  for (const plural of ["","a","123","{J1}","hola!","😈","a\nb","a\u200bb","a".repeat(19)]) {
+    assert.equal(castigoPersonalizado({plural}),null);
   }
-  assert.equal(castigoPersonalizado({singular:"a".repeat(11),plural:"besos"}),null);
-  assert.equal(castigoPersonalizado({singular:"beso",plural:"a".repeat(13)}),null);
-  assert.equal(sugerirPlural("flexión"),"flexiones");
-  assert.equal(sugerirPlural("luz"),"luces");
-  assert.equal(sugerirPlural("beso"),"besos");
-  const tipo = castigoPersonalizado({singular:"  LÁPIZ ",plural:"lápices"});
-  assert.equal(formatoCastigo(tipo,1),"1 lápiz");
-  assert.equal(formatoCastigo(tipo,3),"3 lápices");
+  assert.deepEqual(castigoPersonalizado({singular:"salto",plural:"  saltos   de tijera  "}),{plural:"saltos de tijera"});
+  for(const plural of ["a".repeat(18),"腹筋","прыжки","jumping jacks","flexiones"]) {
+    assert.equal(formatoCastigo(castigoPersonalizado({plural}),3),"3 "+plural);
+  }
 });
 
 test("las cartas, los efectos y Casino comparten el castigo personalizado",() => {
@@ -41,11 +36,11 @@ test("las cartas, los efectos y Casino comparten el castigo personalizado",() =>
   assert.match(regla.texto,/toquen flexiones.*\d flexiones/);
   const casino = motor.siguienteCarta();
   assert.equal(casino.efectosVisibles[0].texto,regla.texto);
-  assert.equal(formatoCastigo(casino.tipo_castigo,1),"1 flexión");
+  assert.equal(formatoCastigo(casino.tipo_castigo,1),"1 × flexiones");
   assert.match(motor.siguienteCarta().detalle.texto,/\d flexiones/);
   const cuarta = motor.siguienteCarta();
   assert.equal(cuarta.turno,4);
-  assert.match(cuarta.texto,/castigo máximo/);
+  assert.match(cuarta.texto,/7 flexiones/);
   assert.equal(motor.siguienteCarta().etiqueta,"FIN DE REGLA");
 });
 

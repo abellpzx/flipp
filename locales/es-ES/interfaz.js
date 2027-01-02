@@ -31,7 +31,7 @@ export const descripcion = {
   casino:"Ruleta, dados, monedas y naipes. La suerte decide.",
   traicion:"Decisiones secretas, pactos y giros inesperados.",
   arcade:"Pon a prueba tus reflejos, puntería y sentido del tiempo.",
-  castigo_maximo:"El grupo decide qué es el castigo máximo. Se aplica en todas las cartas de este mazo, con cualquier intensidad."
+  castigo_maximo:"Cada carta aplica el máximo de la intensidad actual. Son 4 castigos en Suave, 7 en Normal y 10 en Fuerte."
 };
 
 export const ejemplos = {
@@ -57,11 +57,66 @@ export const ejemplos = {
   casino:"Elige un color y gira la ruleta.",
   arcade:"Intenta parar el cronómetro a los 10 segundos sin mirarlo.",
   traicion:"Elegid en secreto si cooperáis o traicionáis al otro.",
-  castigo_maximo:"Quien haya llegado más tarde a la quedada recibe el castigo máximo."
+  castigo_maximo:"Quien haya llegado más tarde a la quedada recibe 7 castigos (intensidad Normal)."
 };
 
 export const humor = {
   basica:"Bromas ligeras para romper el hielo.",
   gamberra:"Bromas más atrevidas y alguna que otra polémica.",
   sin_filtro:"Humor negro y bromas sobre temas sensibles."
+};
+
+export const avances = {
+  fiestas_pueblo:{
+    nombre:"Fiestas de Pueblo",color:"#FFCF59",iconos:["trompeta","coheteFiesta"],
+    descripcion:"Pregones, charangas y piques entre peñas.",
+    estilos:["Verbena","La plaza","Charanga"],prefijo:"F",
+    jugador:"Ana",texto:"da el pregón sin decir «viva»."
+  },
+  tentacion:{
+    nombre:"Tentación",color:"#FF77AC",iconos:["cerezas","labios"],
+    descripcion:"Confesiones, citas y secretos del grupo.",
+    estilos:["Cereza","Neón","Terciopelo"],prefijo:"T",
+    jugador:"Álex",texto:"¿qué mensaje borrarías antes de una cita?"
+  }
+};
+
+export const etiquetas = {
+  "ajustes": "Ajustes",
+  "general": "General",
+  "idioma": "Idioma y región",
+  "sonido": "Efectos de sonido",
+  "vibracion": "Vibración",
+  "pantalla": "Mantener pantalla activa",
+  "suscripcion": "Suscripción",
+  "plus": "flipp+",
+  "pronto": "Próximamente",
+  "restaurar": "Restaurar compras",
+  "comunidad": "Comunidad y soporte",
+  "compartir": "Compartir flipp",
+  "valorar": "Valorar flipp",
+  "sugerencias": "Enviar sugerencias",
+  "problema": "Reportar un problema",
+  "privacidad": "Datos y privacidad",
+  "historial": "Borrar historial de cartas",
+  "politica": "Política de privacidad",
+  "terminos": "Términos y condiciones",
+  "restablecer": "Restablecer aplicación",
+  "informacion": "Información",
+  "acerca": "Acerca de flipp",
+  "novedades": "Novedades",
+  "cerrar": "Cerrar",
+  "pruebas": "En pruebas",
+  "preparando": "Preparando contenido…",
+  "errorRegion": "No se pudo cambiar de región. Se conserva la anterior.",
+  "conPlus": " con flipp"
+};
+export const contarCartas=n=>n+(n===1?" carta":" cartas");
+
+export const unidades={
+  castigo:{one:"castigo",other:"castigos"},
+  trago:{one:"trago",other:"tragos"},
+  virus:{one:"virus",other:"virus"},
+  sacrificio:{one:"sacrificio",other:"sacrificios"},
+  ronda:{one:"ronda.",other:"rondas."}
 };

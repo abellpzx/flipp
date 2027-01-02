@@ -1,13 +1,14 @@
+import { msg } from "../../locales/index.js";
 // Pesos de Básica a Sin filtro. Las cartas neutras se sortean por separado.
 export const nivelesHumor = [
-  {id:"basica", nombre:"Básica", icono:"😇", pesos:[100]},
-  {id:"gamberra", nombre:"Gamberra", icono:"😏", pesos:[30,70]},
-  {id:"sin_filtro", nombre:"Sin filtro", icono:"😈", pesos:[10,20,70]}
+  {id:"basica", nombre:msg.basica, icono:"😇", pesos:[100]},
+  {id:"gamberra", nombre:msg.gamberra, icono:"😏", pesos:[30,70]},
+  {id:"sin_filtro", nombre:msg.sinFiltro, icono:"😈", pesos:[10,20,70]}
 ];
 
 export const nivelesHot = [
-  {id:0, nombre:"Normal", pesos:[100]},
-  {id:1, nombre:"Picante", pesos:[60,40]}
+  {id:0, nombre:msg.normal, pesos:[100]},
+  {id:1, nombre:msg.picante2, pesos:[60,40]}
 ];
 
 // Preferencias antiguas usaban cadenas y las cartas de Muy Hot guardaban un 2.

@@ -161,7 +161,7 @@ test("cada misión conserva su dueño y penalización, incluso si varias termina
   for(let i=1;i<9;i++)m.siguienteCarta();
   const misiones=[m.siguienteCarta(),m.siguienteCarta(),m.siguienteCarta()];
   assert.equal(new Set(misiones.map(c=>nombres(c)[0])).size,3);
-  assert.deepEqual(misiones.map(c=>c.penalizacion),["3 castigos","3 castigos","5 castigos"]);
+  assert.deepEqual(misiones.map(c=>c.penalizacion),["4 castigos","4 castigos","7 castigos"]);
   for(const [i,c] of misiones.entries()) {
     assert.equal(c.efectosVisibles.length,i+1);
     for(const [j,efecto] of c.efectosVisibles.entries()) {
@@ -328,15 +328,15 @@ test("El traidor muestra las cuatro resoluciones con la misma unidad y tres impo
   const m=partida([carta],{categorias:["traicion"],cantidad_castigo:"fuerte",
     tipo_castigo:"personalizado",personalizado:{singular:"reto",plural:"retos"}});
   const c=m.siguienteCarta(),[uno,dos]=c.protagonistas;
-  assert.deepEqual([c.pacto,c.doble,c.penalizacion],["2 retos","5 retos","7 retos"]);
-  assert.match(resultadoTraidor(c,false,false),/2 retos/);
-  assert.match(resultadoTraidor(c,true,true),/5 retos/);
-  assert.equal(resultadoTraidor(c,true,false),uno+" se salva. "+dos+" recibe 7 retos.");
-  assert.equal(resultadoTraidor(c,false,true),dos+" se salva. "+uno+" recibe 7 retos.");
+  assert.deepEqual([c.pacto,c.doble,c.penalizacion],["3 retos","7 retos","10 retos"]);
+  assert.match(resultadoTraidor(c,false,false),/3 retos/);
+  assert.match(resultadoTraidor(c,true,true),/7 retos/);
+  assert.equal(resultadoTraidor(c,true,false),uno+" se salva. "+dos+" recibe 10 retos.");
+  assert.equal(resultadoTraidor(c,false,true),dos+" se salva. "+uno+" recibe 10 retos.");
   assert(reglasTraidor(c).every(s=>s.includes("retos")));
   m.iniciar({...config,categorias:["traicion"],cantidad_castigo:"suave"});
   const suave=m.siguienteCarta();
-  assert.deepEqual([suave.pacto,suave.doble,suave.penalizacion],["1 castigo","2 castigos","3 castigos"]);
+  assert.deepEqual([suave.pacto,suave.doble,suave.penalizacion],["1 castigo","3 castigos","4 castigos"]);
 });
 
 test("la espera depende de la pantalla que se deja",()=>{
@@ -384,7 +384,7 @@ test("Caos adapta parejas, susurros, teléfono y manos al tamaño del grupo",()=
       assert.equal(c.id,id);
       assert.doesNotMatch(c.texto,/[{}]/);
       if(id==="caos_043") assert.ok(c.texto.includes("exactamente "+Math.ceil(n/2)+" manos"));
-      if(id==="caos_052") assert.ok(c.detalle.texto.includes("5 castigos"));
+      if(id==="caos_052") assert.ok(c.detalle.texto.includes("7 castigos"));
     }
   }
 });

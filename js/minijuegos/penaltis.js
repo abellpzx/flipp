@@ -1,3 +1,4 @@
+import { msg } from "../../locales/index.js";
 import { crear } from "../comun/interfaz.js";
 import { crearSonido } from "./sonido.js";
 
@@ -66,7 +67,7 @@ const ilustracionPenaltis=`
 export function partidaPenaltis(ctx) {
   const {datos,texto,escena,ayuda,liberarAudio,vibrar,terminar,penalizacion,vida,ahora,azar,opciones,reducido,escribirDestacados,uno,dos} = ctx;
   const {prepararAudio,tono,ruido} = crearSonido(ctx);
-  const huecos=[["Izquierda",290],["Centro",422],["Derecha",554]];
+  const huecos=[[msg.izquierda,290],[msg.centro,422],[msg.derecha,554]];
   const cancha=crear("span","cancha");
   cancha.innerHTML=ilustracionPenaltis;
   escena.append(cancha);
@@ -120,23 +121,23 @@ export function partidaPenaltis(ctx) {
   }
   function pasar(tiro) {
     cancha.className="cancha pase";
-    escribir(texto,"Pasa el móvil a ",dos,".");
-    escribir(ayuda,"El tiro ya está elegido.");
-    opciones(["Soy "+dos,()=>{
+    escribir(texto,msg.pasaElMovilA,dos,".");
+    escribir(ayuda,msg.elTiroYaEstaElegido);
+    opciones([msg.soy+dos,()=>{
       toque();
-      escribir(texto,dos,", ¿hacia dónde te lanzas?");
-      escribirDestacados(ayuda,"Si es gol, recibes "+penalizacion+". Si lo paras, "+uno+" recibe "+datos.parada+".");
+      escribir(texto,dos,msg.haciaDondeTeLanzas);
+      escribirDestacados(ayuda,msg.siEsGolRecibes+penalizacion+msg.siLoParas+uno+msg.recibe+datos.parada+".");
       elegir(lado=>lanzar(tiro,lado));
     }]);
   }
   function acabar(gol) {
     cancha.className="cancha "+(gol ? "gol" : "parada");
     if (!vida.reproduciendo && !reducido) confeti();
-    const paga=gol ? dos : uno, castigo=" recibe "+(gol ? penalizacion : datos.parada)+".";
-    terminar(gol ? "¡GOOOL!" : "¡PARADÓN!",paga+castigo);
+    const paga=gol ? dos : uno, castigo=msg.recibe+(gol ? penalizacion : datos.parada)+".";
+    terminar(gol ? msg.goool : msg.paradon,paga+castigo);
     escribir(ayuda,paga,castigo);
     // Sin tramos sueltos, para que el brillo de una letra no pise a la anterior.
-    texto.textContent=gol ? "¡GOOOL!" : "¡PARADÓN!";
+    texto.textContent=gol ? msg.goool : msg.paradon;
   }
   function confeti() {
     const colores=[neon,cian,"#fff","#a65bff"];
@@ -171,7 +172,7 @@ export function partidaPenaltis(ctx) {
       }
     }
     cancha.className="cancha tiro";
-    texto.textContent="¡Que mire todo el mundo!";
+    texto.textContent=msg.queMireTodoElMundo;
     ayuda.textContent="";
     opciones();
     if (vida.reproduciendo || reducido) {
@@ -239,7 +240,7 @@ export function partidaPenaltis(ctx) {
     });
   }
   reposo();
-  escribir(texto,uno,", ¿dónde tiras?");
-  escribirDestacados(ayuda,"Que no lo vea "+dos+".");
+  escribir(texto,uno,msg.dondeTiras);
+  escribirDestacados(ayuda,msg.queNoLoVea+dos+".");
   elegir(pasar);
 }

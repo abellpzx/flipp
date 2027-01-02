@@ -1,0 +1,60 @@
+{
+  "id": "duelo",
+  "nombre": "Duelos",
+  "variables": {
+    "situacion": {
+      "1": ["te quedas sin papel en un baño público","se te queda el pelo enganchado en el ventilador de mano","te llaman por el nombre del perro","descubres que llevas el precio colgando del bañador","te despides por tercera vez y seguís andando en la misma dirección"],
+      "2": ["te despiertas junto a tu ex","tu madre encuentra tu historial de búsqueda","te cagas encima en una primera cita","tienes una cita con un therian","el Bluetooth del coche de tus padres empieza a reproducir tus audios"],
+      "3": ["descubres que tu ligue es tu primo","descubres que tu psicólogo tiene una cuenta de memes sobre ti","tu pareja te pide abrir la relación y ya tiene una lista de espera","tu padre y tú hacéis match en Tinder","descubres que tu madre gana el triple que tú en OnlyFans","tu ex te manda una ecografía nueve meses después de vuestra ruptura","tu vuelo a Nueva York cambia de destino el 11 de septiembre de 2001","el médico te pregunta si has pensado en ponerle tu nombre a la enfermedad"]
+    }
+  },
+  "cartas": [
+
+    // ── 08 · DUELOS [duelo] ──
+    // Representantes y juegos de palabras
+    {"id":"duelo_001","humor":1,"hot":0,"minJugadores":4,"texto":"{J1} y {J2}, elegid a un representante cada uno. No vale repetir.","duracion":1,"cierrePrioritario":true,"textoFin":"Representantes, alternad respuestas. Tema: {categoria_palabras}. Empieza el de {J1}.\nSi repites o tardas más de 3 s, {castigo} para ti y para quien te eligió.","etiquetaFin":"GIRO DE GUIÓN"},
+    {"id":"duelo_002","papeles":{"rivales":"12"},"categorias":["duelo","cultura_musica"],"humor":1,"hot":0,"texto":"{J1} y {J2}, alternad nombres de cantantes. Quien repita o tarde más de 3 s recibe {castigo}."},
+    {"id":"duelo_003","papeles":{"rivales":"12"},"humor":1,"hot":0,"texto":"{J1} contra {J2}. Encadenad palabras por la última sílaba. Casa → sapo → pollo. Quien falle o tarde más de 3 s recibe {castigo}."},
+    {"id":"duelo_004","papeles":{"rivales":"12","discurso":"12"},"humor":3,"hot":0,"texto":"{J1} y {J2}, seguid «Érase una vez un cadáver…». Tres palabras por turno. Quien falle o tarde más de 3 s recibe {castigo}."},
+
+    // Rapidez mental
+    {"id":"duelo_005","papeles":{"rivales":"12","romance":"12"},"humor":2,"hot":0,"texto":"{J1} y {J2} estáis ligando y {situacion}. Seguid ligando con una frase por turno. Quien repita o tarde más de 5 s recibe {castigo}."},
+    {"id":"duelo_006","papeles":{"rivales":"12"},"humor":1,"hot":0,"texto":"{J1} contra {J2}. ¿Qué podríais encontrar en {lugar}? Una cosa por turno. Quien repita o tarde más de 3 s recibe {castigo}."},
+
+    // Piques con jurado
+    {"id":"duelo_008","papeles":{"rivales":"12","discurso":"12"},"humor":2,"hot":0,"minJugadores":3,"texto":"{J1} defiende legalizar {accion}. {J2} pide prohibirlo. Tenéis {timer:15} cada uno. El grupo vota. Quien pierda recibe {castigo}."},
+    {"id":"duelo_009","papeles":{"rivales":"12","romance":"123","autoridad":"3"},"humor":2,"hot":0,"minJugadores":3,"texto":"{J1} y {J2}, ligad con {J3} con vuestro peor piropo. {J3} elige la cita. El otro recibe {castigo}."},
+    {"id":"duelo_010","papeles":{"rivales":"12","discurso":"12","objetivo":"3","hater":"12"},"humor":2,"hot":0,"minJugadores":3,"texto":"{J1} y {J2}, inventad un titular falso sobre {J3}. El resto vota el más creíble. Quien pierda recibe {castigo}."},
+    {"id":"duelo_011","papeles":{"rivales":"12","discurso":"12"},"humor":3,"hot":0,"minJugadores":3,"texto":"{J1} y {J2}, prometed una burrada para ganar la alcaldía de {ciudad}. El grupo vota. Quien pierda recibe {castigo}."},
+
+    // Picante · Por turnos
+    {"id":"duelo_012","papeles":{"rivales":"12"},"humor":3,"hot":1,"texto":"{J1} contra {J2}. Por turnos, sinónimos de pene. Quien repita o tarde más de 3 s recibe {castigo}."},
+    {"id":"duelo_013","papeles":{"rivales":"12"},"humor":1,"hot":1,"texto":"{J1} contra {J2}. Por turnos, cosas que jamás diríais durante el sexo. Quien repita o tarde más de 3 s recibe {castigo}."},
+    {"id":"duelo_014","papeles":{"rivales":"12"},"humor":3,"hot":1,"texto":"{J1} contra {J2}. Por turnos, sitios donde echar un polvo. Quien repita o tarde más de 3 s recibe {castigo}."},
+    {"id":"duelo_015","papeles":{"rivales":"12"},"humor":3,"hot":1,"texto":"{J1} contra {J2}. Por turnos, inventad títulos porno para una parodia de {famoso}. Quien repita o tarde más de 6 s recibe {castigo}."},
+    {"id":"duelo_016","papeles":{"rivales":"12"},"humor":3,"hot":1,"texto":"{J1} contra {J2}. Por turnos, motivos para fingir un orgasmo. Quien repita o tarde más de 3 s recibe {castigo}."},
+
+    // La peor excusa
+    {"id":"duelo_017","papeles":{"rivales":"12","acusado":"12","discurso":"12"},"humor":2,"hot":0,"texto":"Pillan a {J1} y {J2} en {lugar} con {objeto}. Tenéis {timer:10} cada uno para culpar al otro. {J3} decide quién recibe {castigo} por la peor excusa.","minJugadores":3},
+
+    // Sincronizados
+    {"id":"duelo_018","humor":1,"hot":0,"minJugadores":2,"texto":"{J1} y {J2}, a la de tres.\n¿Qué os compraríais primero si os tocara la lotería?","familia":"sincronizados","detalle":"Si coincidís, repartid {castigo}. Si no, os toca a los dos."},
+    {"id":"duelo_019","humor":2,"hot":0,"minJugadores":2,"texto":"{J1} y {J2}, a la de tres.\n¿Qué animal soltaríais en la boda de vuestro ex?","familia":"sincronizados","detalle":"Si coincidís, repartid {castigo}. Si no, os toca a los dos."},
+    {"id":"duelo_020","humor":3,"hot":0,"minJugadores":2,"texto":"{J1} y {J2}, a la de tres.\n¿Qué canción pondríais al bajar un ataúd?","familia":"sincronizados","detalle":"Si coincidís, repartid {castigo}. Si no, os toca a los dos."},
+    {"id":"duelo_021","humor":1,"hot":0,"minJugadores":2,"texto":"{J1} y {J2}, a la de tres.\n¿A qué famoso no le dejaríais ni un euro?","familia":"sincronizados","detalle":"Si coincidís, repartid {castigo}. Si no, os toca a los dos."},
+    {"id":"duelo_022","humor":1,"hot":0,"minJugadores":2,"texto":"{J1} y {J2}, a la de tres.\n¿Qué parte del cuerpo os tatuaríais por 50 €?","familia":"sincronizados","detalle":"Si coincidís, repartid {castigo}. Si no, os toca a los dos."},
+    {"id":"duelo_023","humor":2,"hot":0,"minJugadores":2,"texto":"{J1} y {J2}, a la de tres.\n¿Qué canción pondríais para desalojar una discoteca?","familia":"sincronizados","detalle":"Si coincidís, repartid {castigo}. Si no, os toca a los dos."},
+    {"id":"duelo_024","humor":1,"hot":0,"minJugadores":2,"texto":"{J1} y {J2}, a la de tres.\n¿Qué objeto del baño usaríais contra un zombi?","familia":"sincronizados","detalle":"Si coincidís, repartid {castigo}. Si no, os toca a los dos."},
+    {"id":"duelo_025","humor":3,"hot":0,"minJugadores":2,"texto":"{J1} y {J2}, a la de tres.\n¿Qué político se colaría en un bufé libre?","familia":"sincronizados","detalle":"Si coincidís, repartid {castigo}. Si no, os toca a los dos."},
+    {"id":"duelo_026","humor":2,"hot":0,"minJugadores":2,"texto":"{J1} y {J2}, a la de tres.\n¿Qué emoji mandaríais para dejar a vuestra pareja?","familia":"sincronizados","detalle":"Si coincidís, repartid {castigo}. Si no, os toca a los dos."},
+    {"id":"duelo_027","humor":2,"hot":0,"minJugadores":2,"texto":"{J1} y {J2}, a la de tres.\n¿Qué profesión jamás pondríais en Tinder?","familia":"sincronizados","detalle":"Si coincidís, repartid {castigo}. Si no, os toca a los dos."},
+    {"id":"duelo_028","humor":1,"hot":0,"minJugadores":2,"texto":"{J1} y {J2}, a la de tres.\n¿Qué salsa le echaríais a una cucaracha frita?","familia":"sincronizados","detalle":"Si coincidís, repartid {castigo}. Si no, os toca a los dos."},
+    {"id":"duelo_029","humor":3,"hot":0,"minJugadores":2,"texto":"{J1} y {J2}, a la de tres.\n¿Qué objeto de un hotel robaríais si os cupiera en la maleta?","familia":"sincronizados","detalle":"Si coincidís, repartid {castigo}. Si no, os toca a los dos."},
+
+    // Picante · Retos en pareja
+    {"id":"duelo_030","humor":2,"hot":1,"texto":"{J1} y {J2}, soltad a la vez vuestro mejor nombre artístico de stripper. Quien se ría recibe {castigo}."},
+    {"id":"duelo_031","humor":1,"hot":1,"texto":"{J1} y {J2}, ¿qué emoji usa {J2} para pedir sexo? Decidlo a la vez. Si coincidís, cada uno elige quién recibe {castigo}."},
+    {"id":"duelo_032","papeles":{"romance":"12","actor":"12"},"humor":1,"hot":1,"texto":"{J1}, rompe con {J2} porque te has enamorado de {objeto}. {J2}, intenta recuperarle. Quien se ría antes recibe {castigo}."},
+    {"id":"duelo_033","papeles":{"actor":"12"},"humor":2,"hot":1,"texto":"{J1} y {J2}, discutid en susurros durante {timer:10}. ¿Quién rompió la cama? Quien suba la voz recibe {castigo}."}
+  ]
+}

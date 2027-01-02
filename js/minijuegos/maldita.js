@@ -1,3 +1,4 @@
+import { msg } from "../../locales/index.js";
 import { rutaSimbolo } from "../comun/interfaz.js";
 import { efectoCasino } from "./casino.js";
 
@@ -38,12 +39,12 @@ export function maldita(ctx) {
   }
   botones.classList.add("mazoMaldito");
   ayuda.setAttribute("aria-live","polite");
-  ayuda.textContent="Elige una carta. Si te salvas, pasa el móvil a quien quieras.";
+  ayuda.textContent=msg.eligeUnaCartaSiTeSalvasPasa;
   opciones(...Array.from({length:6},(_,i)=>["",()=>revelar(i)]));
   const cartas = Array.from(botones.children);
   cartas.forEach((b,i)=>{
     ilustrar(b);
-    b.setAttribute("aria-label","Elegir carta "+(i+1));
+    b.setAttribute("aria-label",msg.elegirCarta+(i+1));
   });
   ajustarPanel();
   function revelar(i) {
@@ -62,7 +63,7 @@ export function maldita(ctx) {
         const estadoCarta=i===mal?"maldita":"segura";
         carta.classList.add(estadoCarta);
         ilustrar(carta,estadoCarta);
-        carta.setAttribute("aria-label",i===mal?"Carta maldita":"Carta segura");
+        carta.setAttribute("aria-label",i===mal?msg.cartaMaldita:msg.cartaSegura);
         if (i===mal) efectoCasino(ctx,true);
         animar(carta,[{transform:pose(-90,-6,1.05)},
           {transform:pose(7,-3,1.04),offset:.66},reposo],420,()=>{
@@ -71,11 +72,11 @@ export function maldita(ctx) {
             escena.classList.add("mazoMaldito");
             escena.append(...cartas);
             botones.classList.remove("mazoMaldito");
-            return terminar("¡Carta maldita!","Recibes "+penalizacion+".");
+            return terminar(msg.cartaMaldita2,msg.recibes+penalizacion+".");
           }
           quedan--;
-          texto.textContent="¡Te salvas! Pasa el móvil a quien quieras.";
-          ayuda.textContent=(quedan===1?"Solo queda una carta.":"Quedan "+quedan+" cartas.")+" La maldita vale "+penalizacion+".";
+          texto.textContent=msg.teSalvasPasaElMovilAQuien;
+          ayuda.textContent=(quedan===1?msg.soloQuedaUnaCarta:msg.quedan+quedan+msg.cartas)+msg.laMalditaVale+penalizacion+".";
           for (const b of cartas) b.disabled=b.classList.contains("segura");
           ajustarPanel();
         });

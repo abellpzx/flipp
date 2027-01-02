@@ -21,7 +21,7 @@ globalThis.leerCartas = function leerCartas(fuente, inspeccionar) {
     (Array.isArray(d) && d.length === 2 && d.every(rondas) && d[0] <= d[1]);
   const juegos = new Set(["reflejos","precision","cronometro","penaltis","bomba","mision","ruleta","dados","moneda","naipes","maldita",
     "dadoGrupo","egoista","sacrificio","traidor"]);
-  const reservados = new Set(["record_partida","manos_grupo","cantidad_castigo","tipo_castigo","tipo_castigo_plural","castigo_bajo","castigo_medio","tope_numerico","castigo_maximo"]);
+  const reservados = new Set(["record_partida","manos_grupo","castigo","cantidad_castigo","tipo_castigo","tipo_castigo_plural","castigo_bajo","castigo_medio","tope_numerico","castigo_maximo"]);
   const perfilValido = perfil => perfil === undefined || ["acumulativo","bajo","normal","alto"].includes(perfil);
   for (const [id,categoria] of Object.entries(datos.categorias)) {
     if (!categoria || typeof categoria !== "object") throw new Error("Categoría incorrecta: " + id);
@@ -168,6 +168,14 @@ globalThis.leerCartas = function leerCartas(fuente, inspeccionar) {
   return datos;
 };
 
+// Cada mercado tiene todas las variantes principales y solo sus packs autorizados.
+globalThis.catalogoRegional = function(catalogo,ficha) {
+  const ids=ficha.extensiones;
+  if (!Array.isArray(ids) || new Set(ids).size!==ids.length ||
+      ids.some(id=>catalogo[id]?.grupo!=="packs")) throw Error("Extensiones regionales incorrectas");
+  return Object.entries(catalogo).filter(([id,m])=>m.grupo!=="packs" || ids.includes(id));
+};
+
 // La aplicación, Admin, el instalador offline y los scripts comparten el ensamblado.
 globalThis.cargarRegion = async function(leer,region,inspeccionar) {
   const regiones=await leer("regiones.json");
@@ -178,21 +186,42 @@ globalThis.cargarRegion = async function(leer,region,inspeccionar) {
     leer("catalogo.json"),local("manifest.json")
   ]);
   if (indice.region!==region) throw new Error("Manifiesto regional incorrecto");
-  const cargarMazo=async ([id,{archivo,sha256}])=>{
+  const ficha=regiones.regiones[region];
+  const activos=catalogoRegional(catalogo,ficha);
+  if (activos.length!==Object.keys(indice.mazos).length || activos.some(([id])=>!Object.hasOwn(indice.mazos,id)))
+    throw Error("Catálogo incompleto o extensión no autorizada en "+region);
+  const cargarMazo=async ([id])=>{
+    const {archivo,sha256,comun}=indice.mazos[id];
     if (!Object.hasOwn(catalogo,id) || archivo!==catalogo[id].grupo+"/"+id+".jsonc")
       throw new Error("Ruta de mazo incorrecta "+id);
     const mazo=await local(archivo,sha256);
+    if (comun) {
+      const base=await leer("comun/"+ficha.idioma+"/"+archivo,comun);
+      if (base.id!==id || !Array.isArray(base.cartas)) throw Error("Base común incorrecta "+id);
+      const excluir=new Set(mazo.excluir??[]);
+      const propias=new Set(mazo.cartas.map(c=>c.id));
+      const ids=new Set(base.cartas.map(c=>c.id));
+      if (ids.size!==base.cartas.length || [...excluir].some(k=>!ids.has(k) || propias.has(k)))
+        throw Error("Revisa identificadores comunes y exclusiones de "+id);
+      const comunes=base.cartas.filter(c=>!propias.has(c.id) && !excluir.has(c.id));
+      mazo.cartas=[...comunes,...mazo.cartas];
+      mazo.variables={...base.variables,...mazo.variables};
+      mazo.comunes=comunes.length;
+    } else if (mazo.excluir?.length) throw Error("Falta base común para "+id);
     if (mazo.id!==id || !mazo.cartas?.length) throw new Error("Mazo incorrecto "+archivo);
     return mazo;
   };
   const [{variables},mazos]=await Promise.all([
     local("variables.jsonc",indice.variables),
-    Promise.all(Object.entries(indice.mazos).map(cargarMazo))
+    Promise.all(activos.map(cargarMazo))
   ]);
   const categorias={},cartas=[];
   for (const {id,...mazo} of mazos) {
     const {grupo,orden,posicion,iconos,...config}=catalogo[id];
-    categorias[id]={...config,nombre:mazo.nombre};
+    categorias[id]={...config,nombre:mazo.nombre,
+      ...(mazo.descripcion && {descripcion:mazo.descripcion}),
+      ...(mazo.ejemplo && {ejemplo:mazo.ejemplo}),
+      ...(mazo.comunes===undefined?{}:{comunes:mazo.comunes})};
     for (const [clave,valores] of Object.entries(mazo.variables??{})) {
       if (Object.hasOwn(variables,clave)) throw new Error("Lista repetida "+clave+" en "+id);
       variables[clave]=valores;

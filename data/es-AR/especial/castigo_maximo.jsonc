@@ -1,0 +1,25 @@
+{
+  "id": "castigo_maximo",
+  "nombre": "Hardcore",
+  "variables": {
+
+  },
+  "cartas": [
+
+    // ── 21 · HARDCORE [castigo_maximo] ──
+    // Elecciones y castigos directos
+    {"id":"castigo_maximo_001","papeles":{"autoridad":"1"},"humor":0,"hot":0,"texto":"{J1}, elige quién recibe {castigo_maximo}."},
+    {"id":"castigo_maximo_002","humor":0,"hot":0,"texto":"Empieza {J1}. En círculo deletread el nombre de la persona de la derecha. Quien falle o pare más de 3 s recibe {castigo_maximo}."},
+    {"id":"castigo_maximo_003","humor":0,"hot":0,"texto":"Quien esté leyendo esto en voz alta recibe {castigo_maximo}. Gracias por ofrecerte."},
+    {"id":"castigo_maximo_004","humor":0,"hot":0,"texto":"Quien haya llegado más tarde a la quedada recibe {castigo_maximo}."},
+
+    // Pruebas de supervivencia
+    {"id":"castigo_maximo_005","humor":0,"hot":0,"texto":"{J1}, recita los 12 meses de diciembre a enero en menos de {timer:10} o recibes {castigo_maximo}."},
+    {"id":"castigo_maximo_006","humor":1,"hot":0,"texto":"{J1}, tienes {timer:10} para hacer reír a {J2} sin tocarle.","detalle":"Si {J2} se ríe, recibe {castigo_maximo}. Si aguanta, lo recibe {J1}."},
+
+    // Traiciones y decisiones
+    {"id":"castigo_maximo_007","papeles":{"discurso":"1"},"humor":1,"hot":0,"minJugadores":3,"texto":"{J1}, convence a dos personas para que canten juntas una canción de amor. Si no cantan, recibes {castigo_maximo}."},
+    {"id":"castigo_maximo_008","humor":2,"hot":0,"texto":"¿Quién se cree que liga más de lo que liga? Señalad a la de tres. El más votado recibe {castigo_maximo}."},
+    {"id":"castigo_maximo_009","papeles":{"discurso":"1"},"humor":1,"hot":0,"texto":"{J1}, tienes {timer:10} para encontrar a alguien que reciba {castigo_maximo} por ti. Si nadie se ofrece, te toca a ti."}
+  ]
+}

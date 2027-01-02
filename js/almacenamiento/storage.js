@@ -1,16 +1,17 @@
+import { msg, unidades } from "../../locales/index.js";
 import { nivelCastigo, castigoPersonalizado } from "../motor/castigos.js";
 import { nivelHumor, normalizarPicante } from "../motor/humor.js";
 import { modosDisponibles, modoGuardado } from "../menu/modos.js";
 import { maxJugadores, limpiarNombre as limpiar } from "../comun/jugadores.js";
 
 import { claveLocal } from "../entorno.js";
+import { region } from "../region.js";
 export const CLAVE_STORAGE = claveLocal("flipp_fase1_configuracion_v1");
 export const CLAVE_AVISO_IOS = claveLocal("flipp_aviso_ios_v1");
 
 export const tiposCastigo = [
-  {id:"castigo", nombre:"Castigos"},
-  {id:"trago", nombre:"Tragos"},
-  {id:"personalizado", nombre:"Personalizado"}
+  {id:"castigo", nombre:msg.castigos},
+  {id:"personalizado", nombre:msg.personalizado}
 ];
 
 // Antes de la separación, activar Caos incluía también los roasts.
@@ -52,7 +53,7 @@ export function migrarCategorias(config,sesion,datos) {
 
 export function crearPreferencias(DATA) {
   const jugadores = [];
-  const clave = s => s.normalize("NFC").toLocaleLowerCase("es");
+  const clave = s => s.normalize("NFC").toLocaleLowerCase(region);
   const existe = (s,grupo=jugadores) => grupo.some(n => clave(n) === clave(s));
 
   let datos = {};
@@ -70,14 +71,17 @@ export function crearPreferencias(DATA) {
   migrarCategorias(datos);
   const previas = Array.isArray(datos.categorias) ? datos.categorias : null;
   const opciones = modosDisponibles(disponibles,DATA.categorias);
-  const categorias = previas ? disponibles.filter(id=>previas.includes(id)) : [...(opciones[0]?.mazos ?? disponibles)];
+  const preajuste=(datos.region??"es-ES")!==region && opciones.find(m=>m.id===datos.modo);
+  const categorias = preajuste ? [...preajuste.mazos] : previas ? disponibles.filter(id=>previas.includes(id)) : [...(opciones[0]?.mazos ?? disponibles)];
   // El preajuste Flipp anterior dejaba Hardcore fuera. Respetar las mezclas manuales.
   if (datos.modo==="flipp" && disponibles.includes("castigo_maximo") && !categorias.includes("castigo_maximo")) {
     categorias.push("castigo_maximo");
   }
   // Antes Hot era una categoría y podía ser la única seleccionada.
   if (!categorias.length) categorias.push("mas_probable");
-  const personalizado = castigoPersonalizado(datos.personalizado);
+  // Tragos deja de ser un preajuste, sin cambiar la elección guardada.
+  const personalizado = castigoPersonalizado(datos.tipo_castigo==="trago"
+    ? {plural:unidades.trago.other} : datos.personalizado);
   const intensidad = nivelCastigo(datos.cantidad_castigo).id;
   const hot = normalizarPicante(datos.hot ?? (previas?.includes("hot") ? 1 : 0));
   const ajustes = {
@@ -86,8 +90,8 @@ export function crearPreferencias(DATA) {
     cantidad_castigo:intensidad,
     progresivo:intensidad !== "suave" && datos.progresivo === true,
     personalizado,
-    tipo_castigo:datos.tipo_castigo === "personalizado" && personalizado
-      ? "personalizado" : datos.tipo_castigo === "trago" ? "trago" : "castigo",
+    tipo_castigo:["personalizado","trago"].includes(datos.tipo_castigo) && personalizado
+      ? "personalizado" : "castigo",
     humor:nivelHumor(datos.humor).id,
     hot,
     modo:modoGuardado(datos.modo,hot,new Set(categorias),opciones)
@@ -95,7 +99,7 @@ export function crearPreferencias(DATA) {
 
   function guardar() {
     try {
-      localStorage.setItem(CLAVE_STORAGE,JSON.stringify({jugadores,...ajustes}));
+      localStorage.setItem(CLAVE_STORAGE,JSON.stringify({jugadores,...ajustes,region}));
     } catch {
       // La partida sigue funcionando aun sin almacenamiento local.
     }

@@ -1,4 +1,5 @@
-import { $, crear, notificar, animar, pulso, abrirDialogo } from "../comun/interfaz.js";
+import { msg } from "../../locales/index.js";
+import { iconoUI, $, crear, notificar, animar, pulso, abrirDialogo } from "../comun/interfaz.js";
 import { actualizarEntrada, maxJugadores, maxNombre } from "../comun/jugadores.js";
 import { esIOS } from "../entorno.js";
 import { CLAVE_AVISO_IOS } from "../almacenamiento/storage.js";
@@ -37,8 +38,9 @@ export function pintarJugadores(lista,grupo,quitar) {
     const item = crear("li","jugador");
     item.classList.toggle("largo",nombre.length===maxNombre);
     item.style.setProperty("--color",colores[i % colores.length]);
-    const eliminar = crear("button","","×");
-    eliminar.setAttribute("aria-label","Eliminar a " + nombre);
+    const eliminar = crear("button");
+    eliminar.append(iconoUI("cerrar"));
+    eliminar.setAttribute("aria-label",msg.eliminarA + nombre);
     eliminar.type="button";
     eliminar.onclick = () => quitar(i);
     item.append(crear("span","",nombre),eliminar);
@@ -216,7 +218,7 @@ export function prepararMenu({jugadores,limpiar,existe,guardar},empezar,botonOrd
   function mostrarJugadores(cambio) {
     const n=jugadores.length;
     actualizarEntrada(campo,jugadores);
-    if (!campo.disabled) campo.placeholder="Escribe un nombre";
+    if (!campo.disabled) campo.placeholder=msg.escribeUnNombre;
     const altura=lista.scrollTop;
     pintarJugadores(lista,jugadores,i=>{
       jugadores.splice(i,1);
@@ -224,7 +226,7 @@ export function prepararMenu({jugadores,limpiar,existe,guardar},empezar,botonOrd
       guardar();
     });
     const ultimo=lista.lastElementChild;
-    abrir.replaceChildren(boton.querySelector("svg").cloneNode(true),n?"Añadir":"Añadir jugadores");
+    abrir.replaceChildren(boton.querySelector("svg").cloneNode(true),n?msg.anadir:msg.anadirJugadores);
     entrada.hidden=campo.disabled || !formulario.hidden;
     lista.append(entrada);
     encajarLista();
@@ -235,7 +237,7 @@ export function prepararMenu({jugadores,limpiar,existe,guardar},empezar,botonOrd
     contador.textContent=n;
     contador.classList.toggle("valido",n>=2);
     empezarPartida.disabled=n<2;
-    empezarPartida.querySelector("span").textContent=n>=2?"Empezar partida":n?"Añade 1 jugador":"Añade 2 jugadores";
+    empezarPartida.querySelector("span").textContent=n>=2?msg.empezarPartida:n?msg.anade1Jugador:msg.anade2Jugadores;
     if (botonOrden) botonOrden.disabled=n<2;
     mensaje();
     if (cambio==="añadir") animar(ultimo,[{opacity:0,scale:.94},{opacity:1,scale:1}],160);
@@ -255,7 +257,7 @@ export function prepararMenu({jugadores,limpiar,existe,guardar},empezar,botonOrd
       return;
     }
     if (!nombre || existe(nombre)) {
-      mensaje(nombre ? "Ese nombre ya está en la lista." : "Escribe un nombre antes de añadirlo.");
+      mensaje(nombre ? msg.eseNombreYaEstaEnLaLista : msg.escribeUnNombreAntesDeAnadirlo);
       campo.focus({preventScroll:true});
       campo.select();
       return;

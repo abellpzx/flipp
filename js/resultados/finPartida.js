@@ -1,3 +1,4 @@
+import { msg } from "../../locales/index.js";
 import { premios, mensajeFinal } from "./resumen.js";
 import { prepararCompartir } from "./compartir.js";
 import { crearHistorias, logrosGrupo } from "./historias.js";
@@ -20,11 +21,11 @@ export function mostrarResumen(DATA,stats,humor,ms,categoriasActivas) {
     const {svg,tono}=iconoPremio(id);
     tarjeta.style.setProperty("--tono",tono);
     const compartir=$("compartirFin").querySelector("svg").cloneNode(true);
-    const etiqueta=nombres ? titulo : "Logro del grupo";
+    const etiqueta=nombres ? titulo : msg.logroDelGrupo;
     const nombre=nombres ? nombres.join(", ") : titulo;
     tarjeta.append(svg,crear("span","tituloPremio",etiqueta),compartir,crear("strong","",nombre),
       crear("small","",detalle??dato),crear("span","frasePremio",frase));
-    tarjeta.setAttribute("aria-label",[etiqueta,nombre,detalle??dato,frase,"Compartir"].join(". "));
+    tarjeta.setAttribute("aria-label",[etiqueta,nombre,detalle??dato,frase,msg.compartir].join(". "));
     tarjeta.onclick=()=>compartirPremio(id,tarjeta);
     return tarjeta;
   }
@@ -49,20 +50,20 @@ export function mostrarResumen(DATA,stats,humor,ms,categoriasActivas) {
     item.append(etiqueta,crear("strong","",String(valor)));
     filas.append(item);
   }
-  fila("Tiempo de juego",duracion(ms));
-  fila("Intensidad alcanzada",nivelNombre(stats.intensidad));
-  for (const [titulo,valor,icono] of [["Virus activados",stats.virus],
-    ["Misiones completadas",stats.misiones && stats.logros+" de "+stats.misiones],
-      ["Cartas picantes",stats.hot],["Sacrificios aceptados",stats.personas.reduce((n,p)=>n+(p.sacrificios??0),0)],
-      ["Bombas explotadas",stats.bombas,"bomba"],["Traiciones",stats.traiciones],["Juegos de casino",stats.casino]]) {
+  fila(msg.tiempoDeJuego,duracion(ms));
+  fila(msg.intensidadAlcanzada,nivelNombre(stats.intensidad));
+  for (const [titulo,valor,icono] of [[msg.virusActivados,stats.virus],
+    [msg.misionesCompletadas,stats.misiones && stats.logros+msg.de+stats.misiones],
+      [msg.cartasPicantes,stats.hot],[msg.sacrificiosAceptados,stats.personas.reduce((n,p)=>n+(p.sacrificios??0),0)],
+      [msg.bombasExplotadas,stats.bombas,"bomba"],[msg.traiciones,stats.traiciones],[msg.juegosDeCasino,stats.casino]]) {
     if (valor) fila(titulo,valor,icono);
   }
-  filas.append(crear("h4","","Cartas por categoría"));
+  filas.append(crear("h4","",msg.cartasPorCategoria));
   let pendientes=stats.rondas;
   const categorias=Object.entries(stats.porCategoria ?? {}).sort((a,b)=>b[1]-a[1]);
   for (const [id,total] of categorias) {
     // Una partida reanudada puede tener rondas anteriores al cambio de mazo.
-    const categoria=id==="basica" ? {nombre:"Básica",color:"#D0FA54"} : DATA.categorias[id];
+    const categoria=id==="basica" ? {nombre:msg.basica,color:"#D0FA54"} : DATA.categorias[id];
     if (!categoria) continue;
     const item=crear("div","fila repartoCategoria");
     item.style.setProperty("--color",categoria.colorMenu ?? categoria.color);
@@ -72,7 +73,7 @@ export function mostrarResumen(DATA,stats,humor,ms,categoriasActivas) {
   }
   // Las partidas guardadas antes de incluir el desglose no conservan el historial.
   if (pendientes>0) {
-    fila("Rondas anteriores sin desglose",pendientes);
+    fila(msg.rondasAnterioresSinDesglose,pendientes);
   }
   abrirDialogo($("finPartida"));
   detalle.scrollTop=0;

@@ -1,0 +1,229 @@
+{
+  // 1. LISTAS DINÁMICAS. Agrupa los valores por su nivel de humor.
+  // Cada clave de 0 a 3 indica el humor mínimo de sus valores. El nivel 0 es neutro.
+  // Ejemplo de lista con niveles de humor: "lugar": {"1":["la playa"],"2":["un after"]}
+  // Las listas con "hot": 1 requieren el Modo Picante.
+  // Puedes añadir otras claves en minúsculas con guion bajo.
+  // Las cartas que necesitan una lista vacía se saltan.
+  // {J1} a {J4} son participantes. Repetir {lugar} conserva el valor incluso en textoFin.
+  // Las listas se sortean por separado. No vinculan países y capitales, por ejemplo.
+  // {objeto1} y {objeto2} sortean valores distintos. Cada índice se conserva en textoFin.
+  "variables": {
+    "dinero": {
+      "0": ["1 euro","20 euros","100 euros","1.000 euros","10.000 euros","un millón de euros","un kebab y una Coca-Cola"],
+      "1": ["el presupuesto de una película española"],
+      "2": ["un sobre de Bárcenas","la pensión de tu abuela","dos cabras y la mano de la hija del alcalde","una bolsa del Mercadona llena de billetes sin marcar"],
+      "3": ["la herencia de una anciana a la que acabas de conocer"]
+    },
+    "delito": {
+      "1": ["robar el niño Jesús del belén municipal","vender parcelas en la Luna a tus vecinos","hacerte pasar por el alcalde para inaugurar una rotonda","pasar jamones de contrabando por la frontera de Gibraltar","colarte en casa de un desconocido para usar su airfryer"],
+      "2": ["organizar peleas clandestinas de jubilados","dibujar una polla en las líneas de Nazca","blanquear dinero con una tienda de fundas de móviles","empadronarte en Andorra por ganar 14 euros en Twitch"],
+      "3": ["vender las cenizas de tu abuelo como proteína en polvo","fingir una discapacidad para aparcar en primera fila","montar una estafa piramidal en una residencia","revender marcapasos de segunda mano","cobrar la pensión de tu abuelo durante quince años después de muerto","hacer un Erasmus con el dinero de una ONG","dopar a tu hijo para ganar la carrera del colegio","organizar apuestas sobre quién será el próximo en morir en una residencia"]
+    },
+    "defecto": {
+      "1": ["pedir un Bizum de 17 céntimos","empezar todas tus frases con «esto no se lo digas a nadie»","decir «estoy llegando» mientras sigues en la ducha","tener demasiado ego","no saber guardar secretos","dar los buenos días en el grupo de la universidad","explicar tus propios chistes después de contarlos","no saber ligar","ser un hipócrita","tener un podcast sin que nadie te lo haya pedido","considerar el pádel una personalidad","creerte empresario por revender zapatillas en Vinted"],
+      "2": ["ser un borracho","ser de los que dicen «yo controlo»","llamar inversiones a tus apuestas del Bet365","intentar ligar en un tanatorio","tener más antecedentes que estudios","llevar una pulsera de España y suspender Geografía","ser comunista hasta que toca compartir las patatas","ser liberal hasta que sale la convocatoria de becas del Ministerio","ser feminista únicamente cuando estás intentando ligar","decir «yo no soy racista» con demasiada frecuencia","tener más banderas de España que contratos laborales"],
+      "3": ["preguntar por el piso de tu abuela mientras la reaniman","ser racista hasta que toca pedir un kebab","creer que con Franco se vivía mejor","pensar que el Holocausto fue un grupo de heavy metal"]
+    },
+    "premio": {
+      "0": ["un millón de euros"],
+      "1": ["un kebab gratis de por vida","un aprobado general","una conversación con Dios","una freidora de aire firmada por Chicote","un piso en el centro de Madrid con ventana al exterior","una plaza de funcionario sin hacer oposiciones","una foto con Messi en la que sales bien tú"],
+      "2": ["una noche con su crush","un año sin resaca","alcohol gratis de por vida","una noche de fiesta con Froilán","la nacionalidad andorrana","una segunda oportunidad en el control de alcoholemia"],
+      "3": ["un trasplante de hígado con barra libre incluida","una cena romántica con Hannibal Lecter a menú cerrado","un paseo en el descapotable de Kennedy","un viaje de ida y vuelta en el Titanic","una clase de pintura con Hitler","un curso de conducción con la princesa Diana","una excursión en submarino organizada por OceanGate"]
+    },
+    "acontecimiento": {
+      "1": ["la llegada de los extraterrestres a un polígono industrial de Albacete","una caída mundial de internet","un apagón en la final de Eurovisión","la primera boda entre dos concursantes de First Dates","un apocalipsis zombi","el fin del mundo","la independencia de Murcia","la reconciliación de Shakira y Piqué"],
+      "2": ["un golpe de Estado","el regreso del confinamiento justo antes de los exámenes finales","el hundimiento de un crucero de solteros","la aparición de tu padre después de ir a por tabaco","la detención de todos los concursantes de La isla de las tentaciones","la primera declaración de la renta de un influencer en España"],
+      "3": ["una tercera guerra mundial","la salida del armario del Papa","el primer positivo por dopaje en los Juegos Paralímpicos de ajedrez","el despegue de Carrero Blanco","la resurrección de Franco en pleno Orgullo","la exhumación de Franco narrada por Ibai","la explosión de Chernóbil","el rechazo de Hitler en Bellas Artes","la entrada de Tejero al Congreso con música de la Champions","el estreno de Oppenheimer en Hiroshima"]
+    },
+    "duracion_tiempo": {
+      "0": ["una hora","un día","una semana","un mes","un año","el resto de tu vida"],
+      "1": ["lo que tarda un vegano en decirte que es vegano","lo que tarda un estudiante de Medicina en decirte qué estudia","lo que tarda un madrileño en llamar pueblo a una capital de provincia"],
+      "2": ["lo que duró la República catalana","lo que tarda un influencer en mudarse a Andorra","lo que dura la heterosexualidad de un grupo de amigos en el vestuario","lo que tarda una familia en pelearse por la herencia"],
+      "3": ["lo que duró el vuelo de Carrero Blanco","lo que duró la carrera artística de Hitler"]
+    },
+
+    // Escenas y retos
+    "lugar": {
+      "1": ["la mesa infantil de la boda de tu ex","la UVa","un gimnasio el 2 de enero","el ala de un Ryanair","la cola del kebab","una verbena de pueblo","un karaoke vacío","un atasco en la rotonda","la biblioteca en época de exámenes","la grada del Valladolid","el pasillo de congelados del Mercadona","una iglesia","la cola de devoluciones del Lidl después de Reyes","el Mercadona a las 19:00"],
+      "2": ["la casa de los gemelos","una residencia de ancianos","el Bronx","los baños de Coocon","un after a las 9 de la mañana","el asiento trasero de un taxi","el balcón de un guiri en Benidorm","el baño del Congreso","el confesionario de una iglesia","el funeral de tu abuela","un tanatorio con barra libre","un Airbnb con cámaras"],
+      "3": ["el bar de Alcohólicos Anónimos","el bingo de Ludópatas Anónimos","el búnker de Hitler","las Torres Gemelas durante el 11S","la isla de Epstein","la cubierta del Titanic"]
+    },
+    "objeto": {
+      "1": ["un jamón hinchable de feria","una freidora de aire","una chancla del 47","un kebab a medio comer","un trofeo de petanca","una capa de torero","una impresora atascada","un táper de lentejas","un fachaleco","una baliza V16 de Temu"],
+      "2": ["unas esposas","una escobilla del váter","una foto de tu ex","un retrato de tu suegra","una urna electoral con doble fondo","un sobre de dinero sin declarar","las cenizas de tu abuela","una esquela con faltas de ortografía","un ataúd de segunda mano","un test de embarazo con una tercera raya"],
+      "3": ["un marcapasos con el 1 % de batería","un chaleco antibalas de Shein"]
+    },
+    "accion": {
+      "1": ["convencer a un profesor de que te apruebe","parir trillizos","robar el ramo de la novia","pedir un aumento de sueldo el primer día de prácticas","sacarte una aceituna de la nariz","devolver un kebab mordido","hacer una entrada triunfal sin que nadie te mire","defender tu TFG sin haberlo leído","pedir perdón con un baile","hacer una paella sin arroz","partir una tabla de kárate y disimular que te has roto la mano","imitar la alarma de un coche","colarte en una foto de familia","declarar tu amor por megafonía","atarte los cordones con guantes de boxeo","explicar una multa a tus padres","enseñar a bailar a un maniquí","pedir un autógrafo a tu reflejo"],
+      "2": ["intentar ligar sin dientes","esquivar a tu ex en una pista de coches de choque","hacer twerking sin que se caiga el cubata de tu espalda","vomitar discretamente","intentar parecer sobrio delante de tus padres","disimular un pedo","huir de una avispa sin soltar el cubata","ganar un concurso de eructos","quitarte unos vaqueros mojados","cagar después de un kebab","esconder una infidelidad","limpiarte el culo sin papel","cobrar comisiones por cada milagro","abrir un casino en la sacristía","pedir el tique regalo de una urna funeraria"],
+      "3": ["colar publicidad en un minuto de silencio","esnifar una raya de proteína en el vestuario del gimnasio","intentar ligar en una reunión de Alcohólicos Anónimos","vender jamón ibérico en una mezquita","fingir una discapacidad para saltarte la cola de PortAventura","organizar una pelea de enanos en una despedida de soltero","convencer a un ludópata de que la siguiente es la buena","montar un puesto de perritos calientes en una manifestación vegana","robar una silla de ruedas y huir corriendo","colar una botella de Ron Barceló en un centro de desintoxicación","hacer un unboxing de un niño adoptado","montar una empresa de mudanzas en la Franja de Gaza","vender chalecos salvavidas a plazos en el Mediterráneo","abrir una escuela de conducción en Las Ramblas"]
+    },
+    "animal": {
+      "1": ["una jirafa con tortícolis","un chihuahua con complejo de superioridad","un pingüino con hipo","un perro que intenta andar con botas de agua","un caballo con vértigo","una gallina poseída","un buitre con ansiedad por separación","una cabra que se desmaya al oír tu nombre","un poni que se cree portero de discoteca","un pez que se ahoga cuando se pone nervioso","una mofeta que vende perfumes en el Primor","un loro que repite tus audios borrados"],
+      "2": ["una foca con resaca","un canguro borracho","una paloma atropellada","un hámster que predice muertes","un galgo que se apuesta a sí mismo","un pulpo que roba móviles en el metro de Barcelona","un perro antidroga que se ha hecho amigo de tu grupo"],
+      "3": ["un loro que se sabe el Cara al Sol","un perro guía con menos vista que su dueño","un pastor alemán que se cuadra al oír «Mein Führer»"]
+    },
+    "profesion": {
+      "1": ["técnico del wifi de Renfe","árbitro de petanca","catador de croquetas","doblador de dibujos animados","cura","concejal de rotondas","cobrador de deudas de Duolingo"],
+      "2": ["portero de discoteca","ginecólogo","desatascador de váteres","organizador de funerales sorpresa","asesor fiscal de youtubers en Andorra","becario de Desokupa"],
+      "3": ["relaciones públicas de una secta","doble de riesgo de un exorcista","cirujano con tutoriales de YouTube","catador de té de Putin","socorrista del Titanic","controlador aéreo de Carrero Blanco","asesor de imagen del Ku Klux Klan"]
+    },
+    "emocion": {
+      "1": ["pánico absoluto","vergüenza ajena","desesperación amorosa","euforia descontrolada","rabia contenida","asco extremo","orgullo de padre que ha encontrado aparcamiento en la puerta"],
+      "2": ["celos enfermizos","remordimiento de quien acaba de escuchar sus audios de anoche"]
+    },
+    "transporte": {
+      "1": ["una ambulancia con un copiloto que hace de sirena","un carrito del Mercadona","un burro","un AVE inaugurado a dos días de las elecciones y a tres meses de que pongan las vías","un tractor sin frenos","un trenecito turístico en plena persecución policial"],
+      "2": ["un patinete robado","una limusina de despedida de soltera","el Falcon del presidente para ir a por el pan","un coche fúnebre","un Seat Ibiza con más altavoces que caballos"],
+      "3": ["una silla de ruedas trucada","un autobús lleno de venezolanos","el submarino de OceanGate con el mando sin pilas"]
+    },
+
+    // Música
+    "cantante": {
+      "0": ["Aitana","Bad Bunny","Anuel AA","Julio Iglesias","El Fary","Rosalía","Quevedo","David Bisbal","Melendi","Métrica","Karol G","Shakira","Rauw Alejandro","Sabrina Carpenter","Dua Lipa","C. Tangana","Lola Índigo","Dani Martín","Ana Mena","Bruno Mars","Taylor Swift","Daddy Yankee","Enrique Iglesias","Chayanne"],
+      "2": ["Morad","Leticia Sabater","Omar Montes","Kiko Rivera"]
+    },
+    "cancion": {
+      "0": ["La Salchipapa","El Baile del Gorila","La Macarena","El Taxi","La Gozadera","Aserejé","El Pollito Pío","El Tractor Amarillo","Soy una Taza","Despacito","Waka Waka","Danza Kuduro","Mi gran noche","Zapatillas","Rosas","Antes muerta que sencilla","La camisa negra","La flaca","La bicicleta"],
+      "2": ["Dame Tu Cosita","Gasolina","La raja de tu falda"]
+    },
+    "genero_musical": {"0": ["reguetón","pop","rock","rap","flamenco","techno","bachata","salsa","trap","jazz","heavy metal","música clásica"]},
+
+    // Cine, series y libros
+    "actor": {"0": ["Leonardo DiCaprio","Brad Pitt","Johnny Depp","Tom Holland","Margot Robbie","Dwayne Johnson","Penélope Cruz","Mario Casas","Will Smith","Tom Cruise","Scarlett Johansson","Adam Sandler","Santiago Segura","Jim Carrey","Sydney Sweeney"]},
+    "director": {"0": ["Steven Spielberg","Quentin Tarantino","Christopher Nolan","Pedro Almodóvar","Martin Scorsese","Tim Burton","Guillermo del Toro","Alfred Hitchcock","James Cameron","Ridley Scott","Greta Gerwig","Álex de la Iglesia"]},
+    "personaje": {
+      "0": ["Enrique Pastor","Shrek","Burro de Shrek","Bob Esponja","Patricio Estrella","Homer Simpson","Mr. Bean","Dora la Exploradora","Gollum"],
+      "2": ["Antonio Recio","Amador Rivas","Estela Reynolds","Fermín Trujillo","Mauricio Colmenero","Luisma"],
+      "3": ["Torrente"]
+    },
+    "pelicula": {
+      "0": ["Titanic","Shrek","Avatar","El rey león","Ocho apellidos vascos","Barbie","Frozen","Jurassic Park","Interstellar","Gladiator","El padrino","Forrest Gump","Toy Story","Matrix","El show de Truman","Regreso al futuro","Los juegos del hambre"],
+      "2": ["El lobo de Wall Street","Resacón en Las Vegas"],
+      "3": ["Torrente"]
+    },
+    "serie": {
+      "0": ["Aquí no hay quien viva","La casa de papel","Stranger Things","Juego de tronos","Los Simpson","Breaking Bad","Friends","El juego del calamar","Aída","Los Serrano","Peaky Blinders","Los hombres de Paco","The Walking Dead","Bob Esponja","Doraemon","Pokémon","Dragon Ball"],
+      "2": ["La que se avecina","Élite","Padre de familia"]
+    },
+    "deportista": {"0": ["Cristiano Ronaldo","Leo Messi","Kylian Mbappé","Lamine Yamal","Neymar","Ronaldinho","Sergio Ramos","Rafa Nadal","Carlos Alcaraz","Fernando Alonso","Marc Márquez","Usain Bolt","Michael Jordan","LeBron James","Pau Gasol","Ilia Topuria","Mike Tyson","Michael Phelps"]},
+    "deporte": {"0": ["fútbol","baloncesto","tenis","pádel","natación","boxeo","golf","voleibol","atletismo","ciclismo","balonmano","rugby","béisbol","waterpolo","hockey sobre hielo"]},
+
+    // Cultura y geografía
+    "famoso": {
+      "0": ["David Broncano","El Fary","Alberto Chicote","Karlos Arguiñano","Cristiano Ronaldo","Messi"],
+      "2": ["Kiko Rivera","Belén Esteban","Fernando Simón","Pablo Motos","Leticia Sabater","El Xokas","La falete"],
+      "3": ["Elon Musk","Mariano Rajoy","Pedro Sánchez","Donald Trump","Hitler","Franco","Diddy","Jeffrey Epstein"]
+    },
+    "pais": {"0": ["España","Francia","Italia","Alemania","Portugal","Japón","Brasil","Argentina","México","Australia","Canadá","China","Estados Unidos","Marruecos","Egipto","Grecia","Turquía","India","Noruega","Suiza"]},
+    "capital": {"0": ["Madrid","París","Roma","Berlín","Lisboa","Tokio","Londres","Buenos Aires","Pekín","Canberra","Ottawa","Brasilia","Washington D. C.","Rabat","El Cairo","Atenas","Ankara","Nueva Delhi","Oslo","Viena"]},
+    "ciudad": {"0": ["Valladolid","Madrid","Barcelona","Sevilla","Salamanca","Valencia","Málaga","Bilbao","Granada","Zaragoza","Nueva York","Londres","París","Ámsterdam","Los Ángeles","Venecia","Dubái","Las Vegas","Río de Janeiro","Estambul"]},
+    "monumento": {"0": ["la Torre Eiffel","el Coliseo de Roma","la Sagrada Familia","el Big Ben","la Estatua de la Libertad","la Alhambra","el Taj Mahal","la Torre de Pisa","la Gran Muralla China","el Cristo Redentor","la Puerta de Alcalá","el Acueducto de Segovia","la Giralda","el Arco del Triunfo de París","la Gran Pirámide de Guiza"]},
+    "idioma": {"0": ["inglés","francés","italiano","alemán","portugués","chino mandarín","japonés","ruso","árabe","coreano","catalán","gallego","euskera"]},
+
+    // Internet y ocio
+    "influencer": {
+      "0": ["Lola Lolita","Ibai","ElRubius","AuronPlay","IlloJuan","TheGrefg","Xokas","la Falete"]
+    },
+    "marca": {"0": ["Nike","Adidas","Zara","Apple","Samsung","Mercadona","Coca-Cola","Pepsi","IKEA","Amazon","Netflix","Spotify","Ferrari","BMW","Toyota","Red Bull","McDonald's","Burger King","Louis Vuitton","Google"]},
+
+    // Listas picantes (hot: 1).
+    "objeto_hot": {
+      "2": ["un Satisfyer","un tanga de leopardo","un lubricante de fresa"],
+      "3": ["un consolador de 40 centímetros","un preservativo usado","una muñeca de silicona sexual tamaño real"],
+      "hot": 1
+    },
+    "accion_hot": {
+      "2": ["fingir un orgasmo","hacer un striptease","ponerte un preservativo con prisas"],
+      "3": ["depilarte los huevos","disimular una erección","sacarte un tanga del culo"],
+      "hot": 1
+    },
+    "animal_hot": {
+      "3": ["un pingüino cachondo","un mono pajillero","un perro en celo","un caballo excitado"],
+      "hot": 1
+    },
+    "emocion_hot": {
+      "1": ["excitación sexual","placer indescriptible"],
+      "hot": 1
+    },
+    "superpoder_hot": {
+      "2": ["leer los pensamientos sexuales de los demás","teletransportarte pero aparecer desnudo","saber cuándo alguien está fingiendo un orgasmo"],
+      "3": ["saber cuántas personas se han masturbado pensando en ti","hablar con los genitales de la gente"],
+      "hot": 1
+    },
+    "insulto_hot": {
+      "3": ["condón reciclado","cabeza de testículo"],
+      "hot": 1
+    },
+    "palabra_hot": {
+      "3": ["polla","coño","prepucio","satisfyer","testículo","eyaculación","fimosis"],
+      "hot": 1
+    },
+    "categoria_palabras_hot": {
+      "3": ["sinónimos de pene","sinónimos de vagina","posturas sexuales","excusas para no follar","sitios donde echar un polvo","cosas que no debes decir durante el sexo","cosas que puedes meterte por el culo","cosas que encontrarías en un puticlub","cosas que no deberías decir en un funeral","últimas palabras antes de una muerte absurda"],
+      "hot": 1
+    },
+
+    // Yo nunca
+    "rasgo_grupo": {
+      "1": ["competitivo","dramático","celoso","valiente por WhatsApp"],
+      "2": ["cotilla","mandón","rencoroso","exigente con sus ligues","dependiente de su pareja","sensible a las bromas que hace a los demás"]
+    },
+    "frase_ligue": {
+      "1": ["no suelo hacer esto","acabo de ver tu mensaje","no busco nada serio","ya lo tengo superado"],
+      "2": ["no me importa que hables con tu ex","no me acuerdo de anoche","solo voy a subir cinco minutos","no me gusta nadie del grupo"],
+      "hot": 1
+    },
+
+    // Picante
+    "postura": {
+      "1": ["el misionero","el perrito","la vaquera","la cucharita"],
+      "2": ["el 69","la vaquera invertida","la carretilla","el helicóptero"],
+      "hot": 1
+    },
+    "juguete": {
+      "1": ["unas esposas de peluche","un antifaz"],
+      "2": ["un vibrador","un Satisfyer","un anillo vibrador"],
+      "3": ["un látigo","un plug anal","un consolador de doble punta","una muñeca hinchable","unas pinzas para pezones"],
+      "hot": 1
+    },
+    "problema_hot": {
+      "1": ["que se rompa la cama","que te dé un calambre","que empieces a llorar","que te quedes dormido","que te dé un ataque de risa"],
+      "2": ["que se te escape un pedo","que te llamen por el nombre de su ex","que entre tu madre"],
+      "3": ["que suene el himno de España","que aparezca tu perro y se quede mirando","que se caiga la urna de tu abuelo","que el reloj te pregunte si debe llamar a emergencias"],
+      "hot": 1
+    },
+    "superpoder": {
+      "1": ["volverte invisible solo cuando nadie te mira","borrar los recuerdos de las últimas 24 horas"],
+      "2": ["hacer que cualquiera se tire un pedo","cambiar el tamaño de cualquier parte de tu cuerpo","hacer que tu ex te eche de menos cuando quieras"],
+      "3": ["resucitar muertos durante cinco segundos","saber quién será el próximo en morir pero solo poder comunicarlo mediante mímica"]
+    },
+    "insulto": {
+      "1": ["croqueta de alcantarilla","cara de Excel sin guardar","hijo de una impresora sin tinta","pedazo de alcornoque"],
+      "2": ["pedazo de escombro","pringao de competición","sobaco de camionero"],
+      "3": ["error de fábrica","desperdicio de oxígeno","aborto de nutria"]
+    },
+    "palabra": {
+      "1": ["sobaco","croqueta","salchichón","berenjena","chancleta","ornitorrinco"],
+      "2": ["hemorroides","calimocho","flatulencia","menstruación","cubata"]
+    },
+    "sonido": {
+      "1": ["una moto que no arranca","una persona con diarrea"],
+      "2": ["un pedo húmedo","una cabra pariendo","un borracho vomitando","un váter atascado"],
+      "3": ["una muñeca hinchable desinflándose"]
+    },
+    "olor": {
+      "2": ["a kebab de madrugada","a baño de discoteca","a sobaco de gimnasio","a pies después de una ruta de montaña","a queso podrido","a vómito de garrafón","a pescado pasado"],
+      "3": ["a culo sudado","a habitación cerrada de universitario"]
+    },
+      
+    // Duelos y minijuegos
+    "categoria_palabras": {
+      "1": ["excusas para llegar tarde","frases para ligar","marcas de coches","capitales europeas","equipos de fútbol","cantantes españoles","personajes de dibujos animados","sabores de helado","cosas que encuentras en un bolso","cosas que pierdes de fiesta","nombres de perro","comidas de madrugada","regalos horribles de amigo invisible","objetos que no pasarían el control del aeropuerto","títulos de películas","series españolas","cosas que grita un entrenador","nombres de grupos de WhatsApp","excusas para no ir al gimnasio","apodos de pueblo","cosas que dan miedo a las tres de la mañana","frases de madre","inventos inútiles","profesiones que requieren uniforme","cosas que hay en un piso de estudiantes"],
+      "2": ["marcas de alcohol","insultos originales","motivos para dejar a tu pareja","formas de decir que estás borracho","red flags de una pareja","cosas que nunca le dirías a tu suegra","cosas que huelen fatal","mentiras del currículum","cosas que no debes decir en una boda","motivos para echar a un compañero de piso"]
+    },
+    "letra": {"0": ["A","B","C","D","E","F","G","L","M","P","R","S","T"]},
+    "tiempo": {"0": ["5 segundos","10 segundos","15 segundos","20 segundos","30 segundos"]}
+  }
+}

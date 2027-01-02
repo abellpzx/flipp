@@ -1,3 +1,4 @@
+import { msg } from "../../locales/index.js";
 import { crear, pulso, animar } from "../comun/interfaz.js";
 
 // El plazo usa el tiempo de partida, que se detiene al pausar u ocultar la app.
@@ -9,7 +10,7 @@ export function crearReloj(segundos,{ahora,guardado,abrirPista,barra,alMostrar,a
   const boton = crear("button","tiempo-destacado temporizador");
   boton.type = "button";
   boton.setAttribute("aria-live","off");
-  boton.title = "Mantén pulsado para volver a "+segundos+" s";
+  boton.title = msg.mantenPulsadoParaVolverA+segundos+" s";
   boton.innerHTML = `<svg viewBox="0 0 32 32" aria-hidden="true">
     <circle cx="16" cy="16" r="14" opacity=".22"/>
     <circle cx="16" cy="16" r="14" pathLength="1" stroke-dasharray="1" transform="rotate(-90 16 16)"/>
@@ -41,8 +42,8 @@ export function crearReloj(segundos,{ahora,guardado,abrirPista,barra,alMostrar,a
       fin = null;
       restante = 0;
     }
-    const accion = !queda ? "Repetir" : fin!==null ? "Pausar" :
-      !inicial ? "Reanudar" : abrirPista ? "Ver pista en privado" : "Iniciar";
+    const accion = !queda ? msg.repetir : fin!==null ? msg.pausar :
+      !inicial ? msg.reanudar : abrirPista ? msg.verPistaEnPrivado : msg.iniciar;
     const etiqueta = accion+" · "+(queda || segundos)+" s";
     if (boton.getAttribute("aria-label")===etiqueta) return;
     boton.setAttribute("aria-label",etiqueta);

@@ -13,6 +13,16 @@ export function pulso() {
 }
 export const nivelNombre = id => nivelesCastigo.find(n=>n.id===id)?.nombre ?? "";
 
+export function iconoUI(id) {
+  const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
+  const uso=document.createElementNS(svg.namespaceURI,"use");
+  uso.setAttribute("href","#ui-"+id);
+  svg.setAttribute("aria-hidden","true");
+  svg.classList.add("icono");
+  svg.append(uso);
+  return svg;
+}
+
 export function crear(tipo,clase="",texto="") {
   const nodo = document.createElement(tipo);
   nodo.className = clase;

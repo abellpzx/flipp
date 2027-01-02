@@ -1,3 +1,4 @@
+import { msg } from "../../locales/index.js";
 import { $, crear } from "../comun/interfaz.js";
 import { reglasTraidor } from "../minijuegos/traicion.js";
 import { instrucciones, subcategorias } from "../../locales/index.js";
@@ -30,23 +31,22 @@ export function prepararAyuda(datos,jugadores) {
   const clave = datos.categoriaPrincipal==="regla_global" && datos.tipo==="normal" ? "regla_global" : datos.subcategoria;
   let pasos = instrucciones[clave === "casino" ? datos.juego : clave];
   if (clave==="regla_global") {
-    if (datos.soloReglas) pasos = ["Cada nueva regla sustituye a la anterior.",pasos.at(-1)];
-    if (datos.limiteRegla) pasos = [...pasos,"Cada persona puede recibir como máximo " + datos.limiteRegla + " mientras dure esta regla."];
+    if (datos.soloReglas) pasos = [msg.cadaNuevaReglaSustituyeALaAnterior,pasos.at(-1)];
   }
   if (clave === "roast" && jugadores.length===2) {
-    pasos = ["Improvisa una pulla sobre la otra persona. Si no consigues que se ría, te toca a ti."];
+    pasos = [msg.improvisaUnaPullaSobreLaOtraPersona];
   }
   if (clave === "traidor") {
-    pasos = ["Decidid por separado y en privado. Revelad ambas decisiones al grupo al final.",...reglasTraidor(datos)];
+    pasos = [msg.decididPorSeparadoYEnPrivadoRevelad,...reglasTraidor(datos)];
   }
   if (clave === "mimica" && !datos.pista) {
-    pasos = ["Interpretad la escena de la carta. En este reto no hay pista secreta.",
-      "Seguid la condición indicada para decidir quién recibe la penalización."];
+    pasos = [msg.interpretadLaEscenaDeLaCartaEn,
+      msg.seguidLaCondicionIndicadaParaDecidirQuien];
   }
   $("btnInfo").hidden = !pasos;
   if (!pasos) return;
-  const titulo = clave==="regla_global" ? "Regla global" : subcategorias[clave];
-  $("btnInfo").setAttribute("aria-label","Cómo se juega a " + titulo);
+  const titulo = clave==="regla_global" ? msg.reglaGlobal : subcategorias[clave];
+  $("btnInfo").setAttribute("aria-label",msg.comoSeJuegaA + titulo);
   $("tituloInfo").textContent = titulo;
   $("reglasInfo").replaceChildren(...pasos.map(p => crear("li","",p)));
 }

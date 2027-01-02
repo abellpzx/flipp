@@ -1,0 +1,158 @@
+{
+  "id": "accion",
+  "nombre": "Acción",
+  "variables": {
+    "comida": {
+      "1": ["una morcilla de Burgos","un plátano de mochila escolar","unas almejas de gasolinera","un par de huevos fritos","una croqueta congelada"],
+      "2": ["un kebab de madrugada","un pepino de 30 centímetros"],
+      "3": ["un Happy Meal de Jeffrey Dahmer"]
+    },
+    "bebida": {
+      "1": ["un mosto con complejo de gin-tonic","leche caducada"],
+      "2": ["un kuikazo","calimocho de garrafón","Jägermeister caliente","vodka de 5 euros","una cerveza abierta desde Nochevieja","licor de hierbas de tu abuelo","un cubata con rencor"],
+      "3": ["agua bendita de garrafón","un cóctel de bienvenida a rehabilitación"]
+    },
+    "equipo": {"0": ["Real Madrid","FC Barcelona","Atlético de Madrid","Real Valladolid","Sevilla FC","Real Betis","Athletic Club","Manchester City","Manchester United","Liverpool","Arsenal","PSG","Bayern de Múnich","Juventus","AC Milan","Inter de Milán","Borussia Dortmund","Chelsea","Valencia CF","Real Sociedad","Atlético Tordesillas"]},
+    "profesion_hot": {
+      "2": ["stripper","influencer de OnlyFans"],
+      "3": ["actor porno","prostituto de lujo","catador de preservativos","inspector de culos","vendedor de juguetes sexuales"],
+      "hot": 1
+    },
+    "situacion_hot": {
+      "2": ["te quedas encerrado desnudo en el balcón","se rompe el preservativo","te llaman por otro nombre durante el sexo"],
+      "3": ["te pillan masturbándote","te equivocas de agujero","te tiras un pedo durante el sexo","mandas un nude al grupo familiar"],
+      "hot": 1
+    },
+    "apodo_hot": {
+      "2": ["La Rompecamas","El Último Virgen"],
+      "3": ["El Destructor de Bragas","El Empotrador","El Capitán Gatillazo","El Rompevelatorios","La Viuda de Tinder"],
+      "hot": 1
+    },
+    "sonido_hot": {
+      "2": ["una cama chirriando"],
+      "3": ["un orgasmo exagerado","un cerdo en celo","una marcha fúnebre a todo volumen","un monitor cardíaco que deja de pitar"],
+      "hot": 1
+    },
+    "olor_hot": {
+      "2": ["a lubricante de fresa","a látex de preservativo"],
+      "3": ["a semen"],
+      "hot": 1
+    },
+    "lugar_hot": {
+      "1": ["un coche aparcado","una playa de madrugada","un ascensor","una tienda de campaña","un portal","una piscina pública"],
+      "2": ["los baños de una discoteca","la cocina de tus padres","un probador del Zara","los vestuarios del gimnasio","la mesa del comedor","el baño de un avión","una playa nudista"],
+      "3": ["la cama de tus padres","el aparcamiento de un tanatorio","un refugio nuclear durante el fin del mundo","la suite de un dictador en el exilio"],
+      "hot": 1
+    },
+    "frase_hot": {
+      "1": ["¿Estudias o trabajas?","¿Te ha dolido caer del cielo?","Mi madre te va a adorar","¿Somos algo?","¿Te importa si pongo el fútbol?","¿Quieres ver mi colección de Pokémon?"],
+      "2": ["Tengo la casa sola","Esto no me había pasado nunca","Te juro que normalmente duro más","Mi ex lo hacía diferente"],
+      "3": ["¿Esto cuenta como pecado si es domingo?","¿Podemos hacerlo sin hablar de política?","Mi difunto marido también hacía eso","¿Tú también oyes la marcha fúnebre?","¿Tienes hecho el testamento?"],
+      "hot": 1
+    },
+
+    // Fiesta y caos
+    "excusa": {
+      "1": ["me obligaron mis amigos","estaba comprobando si funcionaba","era para un trabajo de la universidad","me han hackeado el móvil","técnicamente no cuenta","estaba haciendo una apuesta","estaba ensayando para un musical","me lo recomendó el GPS"],
+      "2": ["iba muy borracho","se me cayó el pantalón solo","no sabía que estabas mirando"],
+      "3": ["pensaba que era mi prima"]
+    }
+  },
+  "cartas": [
+
+    // ══ RETOS Y JUEGOS ══
+
+    // ── 05 · ACCIÓN [accion] ──
+    // Giros de guion
+    {"id":"accion_001","papeles":{"discurso":"1"},"humor":3,"hot":0,"texto":"{J1}, pon nombre a tu partido y haz una promesa electoral.","duracion":1,"textoFin":"¡Audio filtrado! {J1}, te gastaste el presupuesto en {lugar}. Repite tu promesa entre lágrimas o recibes {castigo}.","etiquetaFin":"GIRO DE GUIÓN"},
+    {"id":"accion_002","papeles":{"autoridad":"1"},"humor":1,"hot":0,"minJugadores":3,"texto":"{J1}, elige a quien mejor baila. Que te enseñe su paso estrella.","duracion":1,"textoFin":"¡Eurovisión! {J1} y {J2}, repetid el paso al ritmo de {genero_musical} entre abucheos. Quien pare antes de {timer:15} recibe {castigo}.","etiquetaFin":"GIRO DE GUIÓN","eleccion":"Elige a quien mejor baila"},
+    {"id":"accion_003","papeles":{"discurso":"2"},"humor":2,"hot":0,"texto":"{J1}, di dos palabras que jamás querrías oír en una boda. {J2}, recuérdalas.","duracion":1,"textoFin":"¡{J2} se casa con su ex! {J1}, oficia la boda. Usa las dos palabras o recibes {castigo_maximo}.","etiquetaFin":"GIRO DE GUIÓN"},
+    {"id":"accion_004","papeles":{"autoridad":"1"},"humor":1,"hot":0,"texto":"{J1}, elige representante. Que anuncie tu fichaje por el {equipo}. Precio: {dinero}.","duracion":1,"textoFin":"¡Despedido a los 8 minutos! {J1}, culpa a {J2} ante la prensa. Acaba con «{excusa}» o recibes {castigo}.","etiquetaFin":"GIRO DE GUIÓN","eleccion":"Elige a tu representante"},
+    {"id":"accion_005","papeles":{"discurso":"2"},"humor":3,"hot":0,"texto":"{J1}, pon nombre a un restaurante de lujo. {J2}, inventa el plato estrella.","duracion":1,"textoFin":"¡Intoxicación! {J2}, defiende tu plato mientras {J1} agoniza. Quien se ría o pase recibe {castigo}.","etiquetaFin":"GIRO DE GUIÓN"},
+    {"id":"accion_006","papeles":{"objetivo":"1"},"humor":2,"hot":0,"texto":"Resumid la vida amorosa de {J1} en una palabra. {J1}, repítela con orgullo.","duracion":1,"textoFin":"¡Estrenas musical! {J1}, canta {timer:10} con {emocion}. Usa solo esa palabra o recibes {castigo}.","etiquetaFin":"GIRO DE GUIÓN"},
+    {"id":"accion_007","papeles":{"discurso":"1","romance":"1"},"humor":3,"hot":0,"texto":"{J1}, inventa un final feliz para tu cita con {famoso}.","duracion":1,"textoFin":"¡Era Hacienda! {J1}, explica por qué cobraste {dinero} por la cita. Si tartamudeas, recibes {castigo}.","etiquetaFin":"GIRO DE GUIÓN"},
+
+    // Escenas de grupo y desafíos
+    {"id":"accion_008","papeles":{"discurso":"1","objetivo":"2"},"humor":2,"hot":0,"texto":"{J1}, vende a {J2} como coche de segunda mano. En {timer:15} convierte dos defectos en extras de lujo o recibes {castigo}."},
+    {"id":"accion_009","papeles":{"discurso":"1"},"humor":1,"hot":1,"texto":"{J2} no deja entrar a {J1} en la discoteca por ser demasiado sexy. {J1}, convence al portero bailando o recibes {castigo}."},
+    {"id":"accion_010","papeles":{"actor":"1"},"humor":2,"hot":0,"texto":"{J1}, anuncia tu divorcio. Con cada aplauso alterna entre «te odio» y «vuelve». Aguanta {timer:15} o recibes {castigo}."},
+    {"id":"accion_011","papeles":{"discurso":"1","objetivo":"1","acusado":"1"},"humor":3,"hot":0,"texto":"{J1}, eres de la realeza. El grupo inventa 3 escándalos. Responde a todos sin perder la sonrisa o recibes {castigo}."},
+    {"id":"accion_012","papeles":{"actor":"12"},"humor":1,"hot":0,"minJugadores":3,"texto":"{J1} y {J2}, montad una bronca de vecinos a gritos mudos. El resto pone las voces. Quien se ría o pase recibe {castigo}."},
+    {"id":"accion_013","papeles":{"actor":"1"},"humor":1,"hot":0,"texto":"{J1}, posa para una primera cita, un juicio y la ficha policial. Si repites pose o pasas, recibes {castigo}."},
+    {"id":"accion_014","papeles":{"discurso":"1","actor":"1"},"humor":1,"hot":0,"texto":"{J1}, vende el curso «Cómo {accion} en 24 horas». Imita a un alumno al que le fue fatal o recibes {castigo}."},
+    {"id":"accion_015","papeles":{"objetivo":"1"},"humor":2,"hot":0,"texto":"{J1}, pide {timer:15} de silencio por tu dignidad. El resto intenta hacerte reír sin tocarte. Si te ríes, recibes {castigo}."},
+    {"id":"accion_016","papeles":{"actor":"1","romance":"12"},"humor":1,"hot":0,"minJugadores":3,"texto":"{J1}, declárate a {J2} con voz de subastador. Acelera cada vez que griten «¡Más!». Aguanta {timer:10} o recibes {castigo}."},
+    {"id":"accion_017","papeles":{"discurso":"1"},"humor":2,"hot":0,"texto":"{J1}, tu equipo pierde 8-0 contra un geriátrico. Motívalos en {timer:15} o recibes {castigo}."},
+
+    // Picante · Retos
+    {"id":"accion_018","papeles":{"actor":"12"},"humor":1,"hot":1,"texto":"{J1}, baila sexy sin mover los brazos. {J2} lo narra como una final olímpica. Quien pare antes de {timer:10} recibe {castigo}."},
+    {"id":"accion_019","papeles":{"actor":"1"},"humor":2,"hot":1,"texto":"{J1}, haz un striptease sin quitarte nada. Termina en pose de funcionario en huelga o recibes {castigo}."},
+    {"id":"accion_020","papeles":{"actor":"1"},"humor":1,"hot":1,"texto":"{J1}, da una clase de perreo con la seriedad de un notario. El grupo te sigue. Si te ríes en {timer:10} o pasas, recibes {castigo}."},
+    {"id":"accion_021","papeles":{"romance":"1"},"humor":1,"hot":1,"texto":"{J1}, liga con un cajero automático. Pídele matrimonio y un préstamo o recibes {castigo}."},
+
+    // Picante · Giros de guion
+    {"id":"accion_022","humor":2,"hot":1,"texto":"{J1}, inventa tu nombre de stripper. {J2}, presenta a la estrella a gritos.","duracion":1,"textoFin":"¡Era una junta de vecinos! {J1}, pide que arreglen el ascensor con tu baile más sexy o recibes {castigo}.","etiquetaFin":"GIRO DE GUIÓN"},
+    {"id":"accion_023","humor":1,"hot":1,"texto":"{J1}, pon tu mirada más sexy. {J2}, bautízala.","duracion":1,"textoFin":"{J1}, ponle esa mirada a {J2} para que te devuelva la fianza. Si te ríes o pasas, recibes {castigo}.","etiquetaFin":"GIRO DE GUIÓN"},
+    {"id":"accion_024","papeles":{"romance":"1"},"humor":1,"hot":1,"texto":"{J1}, suelta tu mejor frase para ligar. {J2}, nombra una parte del cuerpo.","duracion":1,"textoFin":"{J1}, repite tu frase mientras bailas {timer:10}. Mueve solo la parte que dijo {J2} o recibes {castigo}.","etiquetaFin":"GIRO DE GUIÓN"},
+    {"id":"accion_025","papeles":{"discurso":"1"},"humor":3,"hot":1,"texto":"{J1}, anuncia tus masajes en {timer:5}. Acaba con un susurro.","duracion":1,"textoFin":"¡Has llamado a una funeraria! {J1}, vende «el descanso eterno» con voz sexy o recibes {castigo}.","etiquetaFin":"GIRO DE GUIÓN"},
+
+    // Discurso
+    {"id":"accion_026","papeles":{"discurso":"1","actor":"1"},"humor":1,"hot":0,"texto":"{J1}, has ganado el premio al drama. Da las gracias entre sollozos o recibes {castigo}."},
+
+    // El juicio
+    {"id":"accion_027","humor":2,"hot":0,"minJugadores":3,"texto":"Se acusa a {J1} de robarle la dentadura a su abuela para abrir una cerveza.","familia":"juicio","papeles":{"acusado":"1","discurso":"2","autoridad":"3"},"detalle":"{J2} defiende en {timer:15}. {J3} juzga. Condena de {castigo}."},
+    {"id":"accion_028","humor":3,"hot":0,"minJugadores":3,"texto":"Se acusa a {J1} de cobrar entrada en el funeral de su abuelo.","familia":"juicio","papeles":{"acusado":"1","discurso":"2","autoridad":"3"},"detalle":"{J2} defiende en {timer:15}. {J3} juzga. Condena de {castigo}."},
+    {"id":"accion_029","humor":3,"hot":0,"minJugadores":3,"texto":"Se acusa a {J1} de vender agua del váter como agua bendita.","familia":"juicio","papeles":{"acusado":"1","discurso":"2","autoridad":"3"},"detalle":"{J2} defiende en {timer:15}. {J3} juzga. Condena de {castigo}."},
+    {"id":"accion_030","humor":3,"hot":0,"minJugadores":3,"texto":"Se acusa a {J1} de fingir su muerte para salir del grupo de WhatsApp.","familia":"juicio","papeles":{"acusado":"1","discurso":"2","autoridad":"3"},"detalle":"{J2} defiende en {timer:15}. {J3} juzga. Condena de {castigo}."},
+    {"id":"accion_031","humor":3,"hot":0,"minJugadores":3,"texto":"Se acusa a {J1} de pedir un minuto de silencio y colar un anuncio.","familia":"juicio","papeles":{"acusado":"1","discurso":"2","autoridad":"3"},"detalle":"{J2} defiende en {timer:15}. {J3} juzga. Condena de {castigo}."},
+    {"id":"accion_032","humor":3,"hot":0,"minJugadores":3,"texto":"Se acusa a {J1} de robar el cobre de una residencia de ancianos.","familia":"juicio","papeles":{"acusado":"1","discurso":"2","autoridad":"3"},"detalle":"{J2} defiende en {timer:15}. {J3} juzga. Condena de {castigo}."},
+    {"id":"accion_033","humor":3,"hot":0,"minJugadores":3,"texto":"Se acusa a {J1} de usar las cenizas de su tío para marcar el campo de fútbol.","familia":"juicio","papeles":{"acusado":"1","discurso":"2","autoridad":"3"},"detalle":"{J2} defiende en {timer:15}. {J3} juzga. Condena de {castigo}."},
+    {"id":"accion_034","humor":3,"hot":0,"minJugadores":3,"texto":"Se acusa a {J1} de alquilar un ataúd como «estudio acogedor».","familia":"juicio","papeles":{"acusado":"1","discurso":"2","autoridad":"3"},"detalle":"{J2} defiende en {timer:15}. {J3} juzga. Condena de {castigo}."},
+    {"id":"accion_035","humor":2,"hot":0,"minJugadores":3,"texto":"Se acusa a {J1} de hacer un calvo en la foto del DNI.","familia":"juicio","papeles":{"acusado":"1","discurso":"2","autoridad":"3"},"detalle":"{J2} defiende en {timer:15}. {J3} juzga. Condena de {castigo}."},
+    {"id":"accion_036","humor":3,"hot":0,"minJugadores":3,"texto":"Se acusa a {J1} de cambiar el vino de misa por calimocho.","familia":"juicio","papeles":{"acusado":"1","discurso":"2","autoridad":"3"},"detalle":"{J2} defiende en {timer:15}. {J3} juzga. Condena de {castigo}."},
+
+    // Picante · Improvisación y actuación
+    {"id":"accion_037","humor":2,"hot":1,"texto":"{J1}, ¿qué canción te daría más vergüenza que sonara en pleno polvo? Tararea el estribillo. Quien la reconozca reparte {castigo}."},
+    {"id":"accion_038","papeles":{"actor":"1"},"humor":1,"hot":1,"texto":"{J1}, ¿qué es lo más ridículo que has hecho para parecer sexy? Recrea la pose. Si nadie se ríe, reparte {castigo}."},
+    {"id":"accion_039","papeles":{"discurso":"1"},"humor":3,"hot":1,"texto":"{J1}, ¿qué mentira piadosa soltarías si {situacion_hot}? Improvisa sin reírte en {timer:5} o recibes {castigo}."},
+    {"id":"accion_040","papeles":{"romance":"12"},"humor":1,"hot":1,"texto":"{J1}, di 3 cosas atractivas de {J2} en {timer:10}. Si le sacas una sonrisa, reparte {castigo}."},
+    {"id":"accion_041","papeles":{"discurso":"1"},"humor":2,"hot":1,"texto":"{J1}, inventa la biografía de Tinder de {J2} en 7 palabras. Si {J2} la usaría, reparte {castigo}."},
+    {"id":"accion_042","papeles":{"discurso":"1","romance":"12"},"humor":2,"hot":1,"texto":"{J1}, vende a {J2} una noche de pasión en {lugar_hot} como si fueras agente inmobiliario. Si cuela, reparte {castigo}."},
+    {"id":"accion_043","papeles":{"actor":"1","romance":"12"},"humor":1,"hot":1,"texto":"{J1}, dile «{frase_hot}» a {J2} con {emocion}. Si se ríe, recibe {castigo}. Si aguanta, te toca a ti."},
+    {"id":"accion_044","humor":3,"hot":1,"texto":"{J1}, presenta a {J2} como estrella de un espectáculo para adultos. Incluye «{apodo_hot}» o recibes {castigo_maximo}."},
+    {"id":"accion_045","papeles":{"discurso":"1"},"humor":2,"hot":1,"texto":"{J1}, inventa una excusa para justificar que llevas {juguete} a la oficina. {J2} hace de jefe. Si se ríe, reparte {castigo}."},
+    {"id":"accion_046","papeles":{"discurso":"1"},"humor":2,"hot":1,"texto":"{J1}, di qué profesión te pone más. Véndenos sus ventajas en la cama en {timer:5} o recibes {castigo}."},
+    {"id":"accion_047","papeles":{"actor":"1"},"humor":2,"hot":1,"texto":"{J1}, lee la lista de la compra con voz de línea erótica. Incluye {comida} y {bebida} sin reírte o recibes {castigo}."},
+    {"id":"accion_048","papeles":{"discurso":"1"},"humor":3,"hot":1,"texto":"{J1}, anuncia {juguete} como el regalo estrella del Día de la Madre. Si te ríes antes de decir el precio, recibes {castigo}."},
+    {"id":"accion_049","papeles":{"actor":"1"},"humor":1,"hot":1,"texto":"{J1}, narra {postura} como un partido. Sin gestos. Si cantas gol sin reírte, reparte {castigo}."},
+    {"id":"accion_050","papeles":{"discurso":"1","actor":"1"},"humor":3,"hot":1,"texto":"{J1}, eres {profesion_hot}. Improvisa tu buzón de voz. Di «{palabra}» en {timer:10} o recibes {castigo_maximo}."},
+    {"id":"accion_051","papeles":{"romance":"1"},"humor":2,"hot":1,"texto":"{J1}, seduce a {objeto} como si fuera el amor de tu vida. Si nadie se ríe en {timer:10}, recibes {castigo}."},
+    {"id":"accion_052","papeles":{"discurso":"1","actor":"1"},"humor":3,"hot":1,"texto":"{J1}, eres un cura que nunca ha visto {juguete}. Da {timer:10} de educación sexual. Si sales del papel, recibes {castigo}."},
+    {"id":"accion_053","papeles":{"actor":"1","romance":"1"},"humor":1,"hot":1,"texto":"{J1}, canta «{cancion}» para ligar sin despertar a tus padres. Si dejas de susurrar antes de {timer:10}, recibes {castigo_maximo}."},
+    {"id":"accion_054","papeles":{"actor":"1"},"humor":2,"hot":1,"texto":"{J1}, pide una pizza imaginaria como si fuera una proposición indecente. Cuela «extra de salsa» sin reírte y reparte {castigo}."},
+
+    // Picante · Giros de guion
+    {"id":"accion_055","papeles":{"discurso":"1"},"perfilCastigo":"bajo","humor":2,"hot":1,"texto":"{J1}, inventa un perfume y un eslogan sexy en {timer:10} o recibes {castigo}.","duracion":1,"textoFin":"¡Tu perfume huele {olor_hot}! {J1}, repite el eslogan con cara de placer. Si haces una mueca, recibes {castigo}.","etiquetaFin":"GIRO DE GUIÓN"},
+    {"id":"accion_056","perfilCastigo":"bajo","humor":2,"hot":1,"texto":"{J1}, tienes {timer:5} para elegir una canción de cama o recibes {castigo}.","duracion":1,"textoFin":"¡Se quejan los vecinos! {J1}, canta {timer:5} de tu canción imitando {sonido_hot} o recibes {castigo}.","etiquetaFin":"GIRO DE GUIÓN"},
+    {"id":"accion_057","papeles":{"discurso":"1"},"perfilCastigo":"bajo","humor":1,"hot":1,"texto":"{J1}, inventa un récord mundial en {postura} en {timer:5} o recibes {castigo}.","duracion":1,"textoFin":"¡Positivo en dopaje! {J1}, defiende tu récord en rueda de prensa. Si te ríes, recibes {castigo}.","etiquetaFin":"GIRO DE GUIÓN"},
+    {"id":"accion_058","perfilCastigo":"bajo","humor":2,"hot":1,"texto":"{J1} y {J2}, bautizad vuestro hotel del amor en {timer:10} o recibís {castigo} cada uno.","duracion":1,"textoFin":"Primera reseña. {J1}, quéjate de {sonido_hot}. {J2}, véndelo como extra de lujo. Quien se ría recibe {castigo}.","etiquetaFin":"GIRO DE GUIÓN"},
+
+    // Picante · Reto individual
+    {"id":"accion_059","humor":3,"hot":1,"texto":"{J1}, quítate una prenda sin enseñar la ropa interior. Si pasas, recibes {castigo}."},
+
+    // El juicio
+    {"id":"accion_060","humor":1,"hot":0,"familia":"juicio","papeles":{"acusado":"1","discurso":"2","autoridad":"3"},"minJugadores":3,"texto":"Se acusa a {J1} de colarse en la cola del súper con un carro lleno de sandías.","detalle":"{J2} defiende en {timer:15}. {J3} juzga. Condena de {castigo}."},
+    {"id":"accion_061","humor":1,"hot":0,"familia":"juicio","papeles":{"acusado":"1","discurso":"2","autoridad":"3"},"minJugadores":3,"texto":"Se acusa a {J1} de vender el WiFi del vecino por suscripción.","detalle":"{J2} defiende en {timer:15}. {J3} juzga. Condena de {castigo}."},
+    {"id":"accion_062","humor":1,"hot":0,"familia":"juicio","papeles":{"acusado":"1","discurso":"2","autoridad":"3"},"minJugadores":3,"texto":"Se acusa a {J1} de aplaudir al aterrizar y pedirle un bis al piloto.","detalle":"{J2} defiende en {timer:15}. {J3} juzga. Condena de {castigo}."},
+    {"id":"accion_063","humor":2,"hot":0,"familia":"juicio","papeles":{"acusado":"1","discurso":"2","autoridad":"3"},"minJugadores":3,"texto":"Se acusa a {J1} de llevarse un cono de tráfico a casa para que no durmiera solo.","detalle":"{J2} defiende en {timer:15}. {J3} juzga. Condena de {castigo}."},
+    {"id":"accion_064","humor":2,"hot":0,"familia":"juicio","papeles":{"acusado":"1","discurso":"2","autoridad":"3"},"minJugadores":3,"texto":"Se acusa a {J1} de pedir un Bizum de tres céntimos en la primera cita.","detalle":"{J2} defiende en {timer:15}. {J3} juzga. Condena de {castigo}."},
+                                        
+    // Improvisaciones macabras
+    {"id":"accion_065","papeles":{"discurso":"1","acusado":"1"},"humor":3,"hot":0,"texto":"{J1}, te han despedido de la morgue. Explica en {timer:10} por qué había un cadáver fichando horas extra o recibes {castigo}."},
+    {"id":"accion_066","papeles":{"discurso":"1"},"humor":3,"hot":0,"texto":"{J1}, vende un seguro de vida a un fantasma. Cierra la venta en {timer:15} sin reírte o recibes {castigo}."},
+    {"id":"accion_069","papeles":{"autoridad":"1"},"humor":3,"hot":0,"texto":"{J1}, elige abogado. Que invente un lema para su bufete.","duracion":1,"textoFin":"¡Cambio de bando! {J2}, pide cadena perpetua para {J1} por {accion}. Usa tu lema o recibes {castigo}.","etiquetaFin":"GIRO DE GUIÓN","eleccion":"Elige a tu abogado"},
+    {"id":"accion_070","papeles":{"actor":"123"},"humor":1,"hot":0,"minJugadores":3,"texto":"{J1} y {J2}, discutid en idioma inventado. {J3} os dobla en directo. Quien se ría en {timer:10} recibe {castigo}."},
+    {"id":"accion_071","papeles":{"discurso":"1"},"humor":3,"hot":0,"texto":"{J1}, eres el mesías. Predica sobre {objeto} durante {timer:15}. Los demás te adoran. Quien se ría recibe {castigo}."},
+    {"id":"accion_072","papeles":{"discurso":"1"},"humor":3,"hot":0,"texto":"¡Comisión de investigación! {J1}, acusa al grupo de corrupción. Los demás solo podéis decir «No me consta». Quien se ría en {timer:10} recibe {castigo}."}
+  ]
+}

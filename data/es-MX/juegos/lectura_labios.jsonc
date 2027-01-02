@@ -1,0 +1,14 @@
+{
+  "id": "lectura_labios",
+  "nombre": "Lectura de labios",
+  "variables": {
+
+  },
+  "cartas": [
+
+    // Lectura de labios
+    {"id":"lectura_labios_001","papeles":{"actor":"1"},"humor":0,"hot":0,"texto":"{J1}, lee la frase en privado y vocalízala sin voz ni gestos. El resto te lee los labios.","pista":"Me voy a {ciudad}"},
+    {"id":"lectura_labios_002","papeles":{"actor":"1"},"humor":0,"hot":0,"texto":"{J1}, lee la frase en privado y vocalízala sin voz ni gestos. El resto te lee los labios.","pista":"He soñado con {cantante}"},
+    {"id":"lectura_labios_003","papeles":{"actor":"1"},"humor":0,"hot":0,"texto":"{J1}, lee la frase en privado y vocalízala sin voz ni gestos. El resto te lee los labios.","pista":"Mi vecino es {personaje}"}
+  ]
+}

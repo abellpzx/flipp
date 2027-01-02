@@ -28,7 +28,7 @@ test("Admin muestra los dilemas con dos alternativas, detalle y sin votación en
       assert.doesNotMatch(p.revision.texto+p.revision.detalle,/Persona/);
       if (p.familia==="precio") assert.match(p.texto,/ €\?\nSí\nNo$/);
       if (p.familia==="mente_colectiva") {
-        assert.equal(p.detalle.texto,"Coincidid sin hablar o recibid 1 trago cada uno.");
+        assert.equal(p.detalle.texto,"Coincidid sin hablar o recibid 2 tragos cada uno.");
       } else if (p.familia==="conoces") {
         assert.match(p.revision.detalle,/^Votad qué elegiría J1\. Quien falle recibe/);
         assert.match(p.revision.texto,/J1/);

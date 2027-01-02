@@ -1,3 +1,4 @@
+import { msg, decimal } from "../../locales/index.js";
 import { crear } from "../comun/interfaz.js";
 
 // La posición va de 0 a 100 y vuelve al origen sin saltos.
@@ -7,13 +8,13 @@ export function evaluarArcade(juego,ms,objetivo) {
   if (juego==="reflejos") {
     const reaccion = ms-objetivo;
     return {acierto:reaccion>=0 && reaccion<=500,
-      marca:reaccion<0 ? "¡Te has adelantado!" : Math.round(reaccion)+" ms"};
+      marca:reaccion<0 ? msg.teHasAdelantado : Math.round(reaccion)+" ms"};
   }
   if (juego==="precision") {
     const acierto=Math.abs(agujaArcade(ms)-objetivo)<=10;
-    return {acierto,marca:acierto?"¡En el blanco!":"¡Fuera de la zona!"};
+    return {acierto,marca:acierto?msg.enElBlanco:msg.fueraDeLaZona};
   }
-  return {acierto:Math.abs(ms-10000)<=500,marca:(ms/1000).toFixed(2).replace(".",",")+" s"};
+  return {acierto:Math.abs(ms-10000)<=500,marca:decimal(ms/1000)+" s"};
 }
 
 export function arcade(ctx) {
@@ -25,15 +26,15 @@ export function arcade(ctx) {
   if (precision) {
     visor.style.setProperty("--centro",objetivo+"%");
     visor.append(aguja);
-  } else visor.textContent=reflejos?"¿Listo?":"10,00 s";
+  } else visor.textContent=reflejos?msg.listo:decimal(10)+" s";
   escena.append(visor);
-  const regla=reflejos?"Tienes medio segundo. Si te adelantas, pierdes.":
-    precision?"Pulsa cuando la aguja esté dentro de la franja.":"Detén la cuenta entre 9,5 y 10,5 segundos.";
-  escribirDestacados(ayuda,regla+" Si fallas, recibes "+penalizacion+".");
+  const regla=reflejos?msg.tienesMedioSegundoSiTeAdelantasPierdes:
+    precision?msg.pulsaCuandoLaAgujaEsteDentroDe:msg.detenLaCuentaEntre95Y;
+  escribirDestacados(ayuda,regla+msg.siFallasRecibes+penalizacion+".");
   function pintar(ms) {
     if (precision) aguja.style.left=agujaArcade(ms)+"%";
     else if (reflejos) {
-      visor.textContent=ms>=objetivo?"¡YA!":"Espera…";
+      visor.textContent=ms>=objetivo?msg.ya:msg.espera;
       if (ms>=objetivo) clearInterval(vida.pulso);
       visor.classList.toggle("senal",ms>=objetivo);
     } else visor.textContent="• • •";
@@ -44,15 +45,15 @@ export function arcade(ctx) {
     const {marca,acierto}=evaluarArcade(juego,estado.marca,objetivo);
     if (precision) pintar(estado.marca);
     else visor.textContent=marca;
-    terminar(precision?marca:acierto?"¡Lo has conseguido!":"¡Has fallado!",
-      uno+(acierto?" reparte ":" recibe ")+penalizacion+".");
+    terminar(precision?marca:acierto?msg.loHasConseguido:msg.hasFallado,
+      uno+(acierto?msg.reparte:msg.recibe)+penalizacion+".");
   }
-  opciones(["Empezar",()=>{
+  opciones([msg.empezar,()=>{
     estado.inicioArcade ??= ahora();
-    if (reflejos) texto.textContent="Pulsa al ver la señal.";
+    if (reflejos) texto.textContent=msg.pulsaAlVerLaSenal;
     const avanzar=()=>{if (!vida.pausado) pintar(ahora()-estado.inicioArcade);};
     avanzar();
     if (!estado.resuelto && juego!=="cronometro") vida.pulso=setInterval(avanzar,16);
-    opciones([reflejos?"Pulsar":"Parar",parar]);
+    opciones([reflejos?msg.pulsar:msg.parar,parar]);
   }]);
 }

@@ -1,3 +1,4 @@
+import { msg } from "../../locales/index.js";
 import { memoriaCaos, crearEstadisticas, registrarCarta, registrarResultado, registrarEleccion, registrarSalto, crearBloqueo,
   leerSesion, guardarSesion, borrarSesion } from "../almacenamiento/sesion.js";
 import { crearPreferencias, separarRoast, migrarCategorias } from "../almacenamiento/storage.js";
@@ -95,13 +96,13 @@ export function iniciarInterfaz(DATA, motor, revision) {
   function mostrarTiempoPista(queda,inicial) {
     const {titulo,objeto} = privada;
     const nombre = pantallaActual.etiqueta;
-    $("tituloPista").textContent = inicial ? titulo : nombre+" · "+(queda ? queda+" s" : "¡Tiempo!");
-    const ocultar = inicial ? "Empezar" : "Ocultar "+objeto;
+    $("tituloPista").textContent = inicial ? titulo : nombre+" · "+(queda ? queda+" s" : msg.tiempo2);
+    const ocultar = inicial ? msg.empezar : msg.ocultar+objeto;
     if ($("ocultarPista").textContent!==ocultar) $("ocultarPista").textContent = ocultar;
     if (resultadoTiempo.hidden===!!queda) return;
-    btnPista.textContent = (queda ? "Ver " : "Revisar ")+objeto;
+    btnPista.textContent = (queda ? msg.ver : msg.revisar)+objeto;
     resultadoTiempo.hidden = !!queda;
-    resultadoTiempo.textContent = queda ? "" : "¡Tiempo!"+(objeto==="pista" ? "" : " · "+pista.split("\n")[0]);
+    resultadoTiempo.textContent = queda ? "" : msg.tiempo2+(objeto==="pista" ? "" : " · "+pista.split("\n")[0]);
   }
 
   let enPartida = false, pantallaActual = null;
@@ -170,7 +171,7 @@ export function iniciarInterfaz(DATA, motor, revision) {
       if (DATA.editor) DATA.editor.ponerSimbolo(uso.parentNode,id);
       else uso.setAttribute("href",rutaSimbolo(id));
     });
-    $("numeroTurno").textContent = "Ronda " + String(datos.turno).padStart(2,"0");
+    $("numeroTurno").textContent = msg.ronda + String(datos.turno).padStart(2,"0");
     if (ajustes.progresivo && nivelActual.dataset.nivel !== datos.intensidad) {
       const nivel = nivelesCastigo.find(n => n.id === datos.intensidad);
       nivelActual.textContent = " · " + nivel.nombre;
@@ -197,12 +198,12 @@ export function iniciarInterfaz(DATA, motor, revision) {
       const tabu=categoriaPrincipal==="tabu";
       copia.querySelector("#reloj").hidden=true;
       boton.disabled=false;
-      boton.textContent="Ver "+pistasPrivadas[categoriaPrincipal].objeto;
+      boton.textContent=msg.ver+pistasPrivadas[categoriaPrincipal].objeto;
       boton.onclick=()=>{
         if (espera || entrada || !distancia) return;
         dialogoPista.classList.toggle("tabu",tabu);
-        $("tituloPista").textContent=nombre+" · Carta anterior";
-        $("ocultarPista").textContent="Ocultar";
+        $("tituloPista").textContent=nombre+msg.cartaAnterior;
+        $("ocultarPista").textContent=msg.ocultar2;
         escribirDestacados($("textoPista"),original);
         abrirDialogo(dialogoPista);
       };
@@ -269,16 +270,16 @@ export function iniciarInterfaz(DATA, motor, revision) {
     const segundosPista = datos.segundos;
     $("modoPista").hidden = !datos.modo;
     $("modoPista").textContent = datos.modo || "";
-    btnPista.textContent = segundosPista ? "Ver "+privada.objeto : "Ver pista en privado";
+    btnPista.textContent = segundosPista ? msg.ver+privada.objeto : msg.verPistaEnPrivado;
     dialogoPista.classList.toggle("tabu",privada===pistasPrivadas.tabu);
-    $("tituloPista").textContent = privada?.titulo ?? "Solo para quien actúa";
-    $("ocultarPista").textContent = segundosPista ? "Empezar" : "Ocultar y jugar";
+    $("tituloPista").textContent = privada?.titulo ?? msg.soloParaQuienActua;
+    $("ocultarPista").textContent = segundosPista ? msg.empezar : msg.ocultarYJugar;
     pista = datos.pista || "";
     $("controlesPista").hidden = !pista;
     if (misionPendiente) {
-      btnPista.textContent = "Ver misión en privado";
-      $("tituloPista").textContent = "Misión secreta · Solo para ti";
-      $("ocultarPista").textContent = "Ocultar misión";
+      btnPista.textContent = msg.verMisionEnPrivado;
+      $("tituloPista").textContent = msg.misionSecretaSoloParaTi;
+      $("ocultarPista").textContent = msg.ocultarMision;
     }
     function montarReloj(segundos) {
       cuenta = crearReloj(segundos,{
@@ -342,8 +343,8 @@ export function iniciarInterfaz(DATA, motor, revision) {
     btnEfectos.disabled = bloqueado;
     btnPista.disabled = bloqueado;
     siguiente.hidden = !enPartida;
-    $("textoSiguiente").textContent = distancia ? "Siguiente" : requiereAccion() ? "Saltar" :
-      pantallaActual?.soloReglas ? "Siguiente regla" : "Siguiente";
+    $("textoSiguiente").textContent = distancia ? msg.siguiente2 : requiereAccion() ? msg.saltar :
+      pantallaActual?.soloReglas ? msg.siguienteRegla : msg.siguiente2;
     decision.disabled = bloqueado;
     const ocupado = bloqueado || !!entrada;
     revision?.bloquearReinicio?.(ocupado || !!distancia || !pantallaActual);
@@ -371,7 +372,7 @@ export function iniciarInterfaz(DATA, motor, revision) {
       guardarPartida();
     } catch (error) {
       volverAlLobby();
-      mensaje(error.message || "No se pudo cargar la carta.");
+      mensaje(error.message || msg.noSePudoCargarLaCarta);
     }
   }
 
@@ -422,7 +423,7 @@ export function iniciarInterfaz(DATA, motor, revision) {
 
   function empezar(sesion,enOrden=false,carta) {
     if (enPartida || jugadores.length < 2) {
-      if (carta) throw Error("Añade al menos dos jugadores antes de empezar.");
+      if (carta) throw Error(msg.anadeAlMenosDosJugadoresAntesDe);
       return;
     }
     configPartida=ajustes;
@@ -529,7 +530,7 @@ export function iniciarInterfaz(DATA, motor, revision) {
       delete actual.juego;
       delete actual.subcategoria;
       delete actual.pista;
-      actual.detalle={texto:"El grupo ha cambiado. Podéis continuar sin penalización."};
+      actual.detalle={texto:msg.elGrupoHaCambiadoPodeisContinuarSin};
       mostrarCarta(actual);
     }
     continuar();
@@ -547,7 +548,7 @@ export function iniciarInterfaz(DATA, motor, revision) {
     const sesion=leerSesion();
     if (!sesion || sesion.config.jugadores.length > maxJugadores) return;
     const aviso=$("recuperacion");
-    $("datosRecuperar").textContent=sesion.config.jugadores.length+" jugadores · Ronda "+
+    $("datosRecuperar").textContent=sesion.config.jugadores.length+msg.jugadoresRonda+
       sesion.motor.turno+" · "+nivelNombre(sesion.stats.intensidad);
     aviso.oncancel=e=>e.preventDefault();
     $("descartar").onclick=()=>{ borrarSesion(); aviso.close(); };
@@ -564,7 +565,7 @@ export function iniciarInterfaz(DATA, motor, revision) {
         empezar(sesion);
       } catch {
         volverAlLobby();
-        mensaje("No se pudo recuperar esta partida.");
+        mensaje(msg.noSePudoRecuperarEstaPartida);
       }
     };
     abrirDialogo(aviso);

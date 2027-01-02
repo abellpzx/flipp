@@ -1,3 +1,4 @@
+import { msg } from "../../locales/index.js";
 import { crear } from "../comun/interfaz.js";
 import { crearSonido } from "./sonido.js";
 
@@ -155,7 +156,7 @@ export function partidaBomba(ctx) {
     });
   }
   function presentar() {
-    const instrucciones="Di una, pasa el móvil y que no te explote.";
+    const instrucciones=msg.diUnaPasaElMovilYQue;
     escribirDestacados(texto,tema);
     // La segunda línea de la carta dice quién empieza. Se conserva su nombre destacado.
     const lineas=[[]];
@@ -176,7 +177,7 @@ export function partidaBomba(ctx) {
       try { estallido(); } catch { liberarAudio(); }
       vibrar([320,60,140,60,70]);
     }
-    terminar("¡BOOM!","Quien tenga el móvil recibe "+penalizacion+".");
+    terminar(msg.boom,msg.quienTengaElMovilRecibe+penalizacion+".");
   }
   // Cerilla al encender y siseo continuo mientras arde la mecha.
   function encender() {
@@ -247,7 +248,7 @@ export function partidaBomba(ctx) {
       } catch { liberarAudio(); }
     }
     texto.textContent = tema;
-    ayuda.textContent = "Responde y pasa el móvil.";
+    ayuda.textContent = msg.respondeYPasaElMovil;
     bomba.classList.add("encendida");
     opciones();
     let proximo=inicio+(vida.reproduciendo?0:700);
@@ -291,5 +292,5 @@ export function partidaBomba(ctx) {
     },40);
   }
   presentar();
-  opciones(["Encender la mecha",empezar]);
+  opciones([msg.encenderLaMecha,empezar]);
 }

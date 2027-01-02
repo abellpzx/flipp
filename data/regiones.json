@@ -2,8 +2,35 @@
   "predeterminada": "es-ES",
   "regiones": {
     "es-ES": {
-      "nombre": "España",
-      "idioma": "es"
+      "nombre": "Español (España)",
+      "idioma": "es",
+      "interfaz": "es-ES",
+      "publicada": true,
+      "extensiones": [
+        "casino",
+        "traicion",
+        "arcade"
+      ],
+      "avances": [
+        "fiestas_pueblo",
+        "tentacion"
+      ]
+    },
+    "es-MX": {
+      "nombre": "Español (México)",
+      "idioma": "es",
+      "interfaz": "es-ES",
+      "publicada": false,
+      "extensiones": [],
+      "avances": []
+    },
+    "es-AR": {
+      "nombre": "Español (Argentina)",
+      "idioma": "es",
+      "interfaz": "es-ES",
+      "publicada": false,
+      "extensiones": [],
+      "avances": []
     }
   }
 }

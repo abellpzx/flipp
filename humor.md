@@ -21,7 +21,7 @@ La risa sale de reconocer una situación o de imaginar una tontería muy concret
 - **Memes compartidos.** Aquí no hay quien viva, Los Simpson, el «¿pero tú quién eres?», tutoriales de YouTube y narraciones de fútbol para hazañas ridículas.
 - **Costumbres españolas.** La tortilla con cebolla, las rotondas, el cuñado con la barbacoa, el menú del día y la guerra por el aire acondicionado.
 
-### 😏 2 · Gamberra
+### 😏 2 · Gamberro
 
 Aquí ya puedes dejar en evidencia a un colega. La gracia suele estar en que todos saben quién lo haría y esa persona intenta defenderse.
 
@@ -185,7 +185,7 @@ En un reto de rapidez, una regla o una pregunta de cultura general, la gracia pu
 
 Elige el nivel mínimo al que encaja la carta completa, incluidas las pistas y el giro final. El nivel que el grupo selecciona es el máximo permitido. Una partida en Sin filtro también puede sacar cartas de niveles inferiores.
 
-Reserva el valor 0 para contenido neutro. Para los niveles 1 a 3 usa los criterios anteriores. Los tacos por sí solos no convierten una carta Gamberra en Sin filtro.
+Reserva el valor 0 para contenido neutro. Para los niveles 1 a 3 usa los criterios anteriores. Los tacos por sí solos no convierten una carta de nivel Gamberro en Sin filtro.
 
 **Modo Picante se decide por separado.** Usa `hot: 0` para contenido normal y `hot: 1` para contenido picante, desde insinuaciones hasta contenido sexual explícito. Un funeral puede ser humor 3 y hot 0. Una insinuación ligera puede ser humor 1 y hot 1. Comprueba los dos ejes aunque solo estés revisando uno.
 

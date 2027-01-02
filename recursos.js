@@ -3,6 +3,7 @@ self.recursos = {
   "publicos": [
     "index.html",
     "manifest.json",
+    "icons/licencias.txt",
     "js/almacenamiento/actualizaciones.js",
     "js/almacenamiento/generales.js",
     "js/almacenamiento/memoria.js",
@@ -22,6 +23,7 @@ self.recursos = {
     "js/menu/generales.js",
     "js/menu/menu.js",
     "js/menu/modos.js",
+    "js/menu/region.js",
     "js/minijuegos/arcade.js",
     "js/minijuegos/bomba.js",
     "js/minijuegos/casino.js",
@@ -49,6 +51,7 @@ self.recursos = {
     "js/partida/partida.js",
     "js/partida/pausa.js",
     "js/partida/reloj.js",
+    "js/region.js",
     "js/resultados/compartir.js",
     "js/resultados/finPartida.js",
     "js/resultados/historias.js",
@@ -71,6 +74,10 @@ self.recursos = {
     "icons/icon-192.png",
     "icons/icon-512.png",
     "icons/modos.svg",
+    "icons/regiones/en-US.svg",
+    "icons/regiones/es-AR.svg",
+    "icons/regiones/es-ES.svg",
+    "icons/regiones/es-MX.svg",
     "personalizados/archivo.js",
     "personalizados/edicion.js",
     "personalizados/editor.js",
@@ -79,10 +86,13 @@ self.recursos = {
     "personalizados/index.js",
     "personalizados/modelo.js",
     "locales/es-ES/interfaz.js",
+    "locales/es-ES/mensajes.js",
     "locales/es-ES/minijuegos.js",
     "locales/es-ES/modos.js",
+    "locales/es-ES/plantilla.js",
     "locales/es-ES/resultados.js",
-    "locales/index.js"
+    "locales/index.js",
+    "locales/registro.js"
   ],
   "admin": [
     "admin/admin.css",
@@ -96,5 +106,5 @@ self.recursos = {
     "admin/manifest.json",
     "admin/revisiones.js"
   ],
-  "firma": "ebd56ea0c959c689299fb9b6d8babb170e558957eb2aecc84e0a49058779c044"
+  "firma": "f971c357808705b0762d931b0ae471df4a330576b4d005e9dac4f6d1885cdbad"
 };

@@ -35,10 +35,10 @@
     {"id":"mimica_021","papeles":{"actor":"12"},"humor":2,"hot":0,"minJugadores":3,"texto":"{J1} y {J2}, representad el lugar.","pista":"Estáis en {lugar}. {J1} hace de guía turístico y {J2} intenta robar todo lo que señala.","actuacion":"pareja"},
 
     // Espejos y duelos
-    {"id":"mimica_022","papeles":{"actor":"1"},"humor":2,"hot":0,"texto":"{J1}, imita a {J2} dejando un audio a su ex. Si le haces reír en {timer:10}, reparte {cantidad_castigo} {tipo_castigo}. Si no, recibes {cantidad_castigo} {tipo_castigo}."},
-    {"id":"mimica_023","papeles":{"actor":"12"},"humor":1,"hot":0,"texto":"{J1}, imita a {J2} ganando la lotería. {J2}, imita a {J1} perdiendo el boleto. Quien se ría primero recibe {cantidad_castigo} {tipo_castigo}."},
+    {"id":"mimica_022","papeles":{"actor":"1"},"humor":2,"hot":0,"texto":"{J1}, imita a {J2} dejando un audio a su ex. Si le haces reír en {timer:10}, reparte {castigo}. Si no, recibes {castigo}."},
+    {"id":"mimica_023","papeles":{"actor":"12"},"humor":1,"hot":0,"texto":"{J1}, imita a {J2} ganando la lotería. {J2}, imita a {J1} perdiendo el boleto. Quien se ría primero recibe {castigo}."},
     {"id":"mimica_024","papeles":{"actor":"12"},"humor":1,"hot":0,"texto":"{J1}, imita a {animal}. {J2} copia sus gestos 2 s después. Aguantad {timer:15}. Quien se ría o pierda el ritmo recibe {castigo_maximo}."},
-    {"id":"mimica_025","papeles":{"actor":"12"},"humor":1,"hot":0,"texto":"{J1} y {J2}, imitad cómo baila el otro en {lugar}. A los {timer:10}, cambiad a cámara lenta. Quien se ría primero recibe {cantidad_castigo} {tipo_castigo}."},
-    {"id":"mimica_026","papeles":{"actor":"12"},"categorias":["mimica","accion"],"humor":1,"hot":0,"texto":"{J1}, huye de {animal} a cámara lenta. {J2} pone los efectos de sonido. Quien se ría en {timer:15} recibe {cantidad_castigo} {tipo_castigo}."}
+    {"id":"mimica_025","papeles":{"actor":"12"},"humor":1,"hot":0,"texto":"{J1} y {J2}, imitad cómo baila el otro en {lugar}. A los {timer:10}, cambiad a cámara lenta. Quien se ría primero recibe {castigo}."},
+    {"id":"mimica_026","papeles":{"actor":"12"},"categorias":["mimica","accion"],"humor":1,"hot":0,"texto":"{J1}, huye de {animal} a cámara lenta. {J2} pone los efectos de sonido. Quien se ría en {timer:15} recibe {castigo}."}
   ]
 }

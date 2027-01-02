@@ -9,7 +9,7 @@
     // ── 18 · CASINO [casino] ──
     {"id":"especial_016","humor":0,"hot":0,"texto":"Mostrad a la vez de 1 a 6 dedos. Quien coincida con el dado recibe {castigo_maximo}.","juego":"dadoGrupo"},
     {"id":"especial_017","humor":0,"hot":0,"juego":"ruleta","texto":"{J1}, elige un color por todo el grupo."},
-    {"id":"especial_018","humor":0,"hot":0,"juego":"dados","texto":"{J1} contra {J2}. Quien saque menos recibe {cantidad_castigo} {tipo_castigo}."},
+    {"id":"especial_018","humor":0,"hot":0,"juego":"dados","texto":"{J1} contra {J2}. Quien saque menos recibe {castigo}."},
     {"id":"especial_019","humor":0,"hot":0,"juego":"moneda","texto":"{J1}, ¿cara o cruz? Si fallas, recibes {castigo_maximo}. Si aciertas, eliges a quién le toca."},
     {"id":"especial_064","humor":0,"hot":0,"juego":"maldita","texto":"Empieza {J1}. Quien saque la carta maldita recibe {castigo_maximo}."},
     {"id":"especial_020","humor":0,"hot":0,"juego":"naipes","texto":"Empieza {J1}. ¿Mayor o menor?"}

@@ -1,3 +1,4 @@
+import { msg } from "../../locales/index.js";
 import { preferenciasGenerales } from "../almacenamiento/generales.js";
 import { crear } from "../comun/interfaz.js";
 import { formatoCastigo } from "../motor/castigos.js";
@@ -34,10 +35,10 @@ export function efectoCasino({vida,vibrar,juego,liberarAudio},final=false) {
 // El enunciado no cambia en toda la carta: el resultado sale debajo de la moneda.
 export function resolverMoneda({texto,uno,ajustarPanel,terminar,penalizacion},hueco,sale,apuesta) {
   const enunciado=[...texto.childNodes];
-  terminar("",uno+(apuesta===sale ? " decide quién recibe " : " recibe ")+penalizacion+".",
+  terminar("",uno+(apuesta===sale ? msg.decideQuienRecibe : msg.recibe)+penalizacion+".",
     {perdedor:apuesta===sale ? null : uno});
   texto.replaceChildren(...enunciado);
-  const salida=crear("p","salidaMoneda","Ha salido ");
+  const salida=crear("p","salidaMoneda",msg.haSalido);
   salida.append(crear("b","",sale.toLowerCase()));
   hueco.append(salida);
   ajustarPanel();
@@ -48,7 +49,7 @@ export function monedaSencilla(ctx) {
   const {escena,azar,ayuda,uno,ajustarPanel,animar,reducido,opciones} = ctx;
   const hueco = crear("div","moneda"), ficha = crear("div","fichaMoneda");
   ficha.setAttribute("aria-hidden","true");
-  for (const [simbolo,lado] of [["f.","Cara"],["✕","Cruz"]]) {
+  for (const [simbolo,lado] of [["f.",msg.cara],["✕",msg.cruz]]) {
     const cara=crear("span","ladoMoneda");
     cara.append(crear("b","",simbolo),crear("small","",lado));
     ficha.append(cara);
@@ -56,10 +57,10 @@ export function monedaSencilla(ctx) {
   hueco.append(ficha);
   escena.append(hueco);
   function lanzar(apuesta) {
-    const sale = azar(2) ? "Cara" : "Cruz";
-    const vuelta=sale==="Cara"?1440:1620;
+    const sale = azar(2) ? msg.cara : msg.cruz;
+    const vuelta=sale===msg.cara?1440:1620;
     efectoCasino(ctx);
-    ayuda.textContent = uno+" ha elegido "+apuesta.toLowerCase()+".";
+    ayuda.textContent = uno+msg.haElegido+apuesta.toLowerCase()+".";
     ajustarPanel();
     const pose=(y,angulo,escala)=>"translateY("+y+"%) rotateX("+angulo+"deg) scale("+escala+")";
     animar(ficha, reducido ? [{opacity:.6},{opacity:1}] : [
@@ -74,7 +75,7 @@ export function monedaSencilla(ctx) {
       resolverMoneda(ctx,hueco,sale,apuesta);
     });
   }
-  opciones(["Cara",()=>lanzar("Cara")],["Cruz",()=>lanzar("Cruz")]);
+  opciones([msg.cara,()=>lanzar(msg.cara)],[msg.cruz,()=>lanzar(msg.cruz)]);
 }
 
 export function juegoDados(ctx) {
@@ -114,7 +115,7 @@ export function juegoDados(ctx) {
   });
   function tirar() {
     const valores=cubos.map(()=>azar(6)+1);
-    ayuda.textContent=duelo?"":"¡Sin cambiar de número!";
+    ayuda.textContent=duelo?"":msg.sinCambiarDeNumero;
     if (!duelo) ajustarPanel();
     efectoCasino(ctx);
     let pendientes=cubos.length;
@@ -148,24 +149,24 @@ export function juegoDados(ctx) {
         cubo.style.transform=pose(-x,-y);
         cubo.setAttribute("aria-hidden","false");
         cubo.setAttribute("role","img");
-        cubo.setAttribute("aria-label","Dado de "+valores[i]+" puntos");
+        cubo.setAttribute("aria-label",msg.dadoDe+valores[i]+msg.puntos);
         efectoCasino(ctx,true);
         if (--pendientes) return;
         const [a,b]=valores;
-        if (!duelo) return terminar("Número maldito: "+a,"Quien haya elegido el "+a+" recibe "+penalizacion+".");
+        if (!duelo) return terminar(msg.numeroMaldito+a,msg.quienHayaElegidoEl+a+msg.recibe+penalizacion+".");
         if (a===b) {
-          ayuda.textContent="¡Empate a "+a+"!";
-          opciones(["Repetir tirada",tirar]);
+          ayuda.textContent=msg.empateA+a+"!";
+          opciones([msg.repetirTirada,tirar]);
           return;
         }
         const ganador=a>b?uno:dos, perdedor=a>b?dos:uno;
         escena.children[a>b?0:1].classList.add("ganador");
         escena.children[a>b?1:0].classList.add("perdedor");
-        terminar("¡Gana "+ganador+"!",perdedor+" recibe "+penalizacion+".",{perdedor});
+        terminar(msg.gana+ganador+"!",perdedor+msg.recibe+penalizacion+".",{perdedor});
       },"linear");
     });
   }
-  opciones([duelo?"Lanzar dados":"Lanzar dado",tirar]);
+  opciones([duelo?msg.lanzarDados:msg.lanzarDado,tirar]);
 }
 
 export function naipes(ctx) {
@@ -194,8 +195,8 @@ export function naipes(ctx) {
     return formatoCastigo(datos.tipo_castigo,bote);
   }
   function mostrarBote() {
-    escribirDestacados(ayuda,"Bote · " + importe() + " de " + datos.limiteBote);
-    ayuda.append(crear("small","valoresNaipes","A = 1   ·   J = 11   ·   Q = 12   ·   K = 13"));
+    escribirDestacados(ayuda,msg.bote + importe() + msg.de + datos.limiteBote);
+    ayuda.append(crear("small","valoresNaipes",msg.a1J11Q12K));
   }
   mostrarBote();
   function elegir(mayor) {
@@ -212,18 +213,18 @@ export function naipes(ctx) {
     ],680,()=>{
       efectoCasino(ctx,true);
       if (actual.valor === anterior.valor) {
-        texto.textContent = "Empate. Repites tú. ¿Mayor o menor?";
+        texto.textContent = msg.empateRepitesTuMayorOMenor;
       } else if ((actual.valor > anterior.valor) === mayor) {
         bote = Math.min(datos.limiteBote,bote+1);
         mostrarBote();
-        texto.textContent = "¡Acierto! ¿Mayor o menor?";
+        texto.textContent = msg.aciertoMayorOMenor;
       } else {
-        terminar("¡Has fallado!","Recibes " + importe() + ".");
+        terminar(msg.hasFallado,msg.recibes + importe() + ".");
         return;
       }
       botones.querySelectorAll("button").forEach(b => b.disabled = false);
       ajustarPanel();
     });
   }
-  opciones(["↑ Mayor",()=>elegir(true)],["↓ Menor",()=>elegir(false)]);
+  opciones([msg.mayor,()=>elegir(true)],[msg.menor,()=>elegir(false)]);
 }

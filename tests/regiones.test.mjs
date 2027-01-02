@@ -60,3 +60,55 @@ for (const admin of [false,true]) test("instalación offline y reutilización de
   });
   assert.deepEqual(datos,await cargarRegion(leer));
 });
+
+import { elegirRegion, claveRegional } from "../js/region.js";
+import { modosDisponibles } from "../js/menu/modos.js";
+
+test("selección manual, dispositivos y regiones de prueba",()=>{
+  const registro={predeterminada:"es-ES",regiones:{
+    "es-ES":{idioma:"es",publicada:true},"es-MX":{idioma:"es",publicada:true},"es-AR":{idioma:"es",publicada:true},
+    "en-US":{idioma:"en",publicada:false}
+  }};
+  assert.equal(elegirRegion(registro,false,null,["es-MX"]),"es-MX");
+  assert.equal(elegirRegion(registro,false,null,["es-AR"]),"es-AR");
+  assert.equal(elegirRegion(registro,false,"es-ES",["es-AR"]),"es-ES");
+  assert.equal(elegirRegion(registro,false,"en-US",["en-US"]),"es-ES");
+  assert.equal(elegirRegion(registro,true,"en-US",["es-ES"]),"en-US");
+  assert.equal(claveRegional("historial","es-ES"),"historial");
+  assert.notEqual(claveRegional("historial","es-MX"),"historial");
+});
+
+test("variantes independientes, exclusión y sustitución de cartas compartidas",async()=>{
+  const indice=leer("es-ES/manifest.json");
+  indice.region="es-MX";
+  const ficha={idioma:"es",extensiones:["casino"]};
+  const activos=catalogoRegional(leer("catalogo.json"),ficha);
+  indice.mazos=Object.fromEntries(activos.map(([id])=>[id,indice.mazos[id]]));
+  const rutaMazo=indice.mazos.mas_probable.archivo;
+  indice.mazos.mas_probable.comun="base";
+  const base=leer("es-ES/"+rutaMazo);
+  const [compartida,adaptada,omitida]=base.cartas;
+  const lecturas=[];
+  function cargar(p) {
+    lecturas.push(p);
+    if (p==="regiones.json") return {regiones:{"es-MX":ficha}};
+    if (p==="es-MX/manifest.json") return indice;
+    if (p==="comun/es/"+rutaMazo) return structuredClone(base);
+    if (p==="es-MX/"+rutaMazo) return {id:base.id,nombre:"Variante",
+      cartas:[{...adaptada,peso:2}],excluir:[omitida.id]};
+    return leer(p.replace("es-MX/","es-ES/"));
+  }
+  const datos=await cargarRegion(cargar,"es-MX");
+  assert.equal(datos.categorias.mas_probable.nombre,"Variante");
+  assert.equal(datos.categorias.mas_probable.comunes,base.cartas.length-2);
+  assert.ok(datos.cartas.some(c=>c.id===compartida.id));
+  assert.equal(datos.cartas.find(c=>c.id===adaptada.id).peso,2);
+  assert.ok(!datos.cartas.some(c=>c.id===omitida.id));
+  assert.ok(!lecturas.some(p=>/packs\/(arcade|traicion)/.test(p)));
+  const modos=modosDisponibles(Object.keys(datos.categorias),datos.categorias);
+  assert.ok(modos.every(m=>!m.mazos.includes("arcade")));
+  assert.ok(modos[0].mazos.includes("casino"));
+  indice.mazos.arcade=leer("es-ES/manifest.json").mazos.arcade;
+  await assert.rejects(cargarRegion(cargar,"es-MX"),/no autorizada/);
+  assert.throws(()=>catalogoRegional(leer("catalogo.json"),{extensiones:["yo_nunca"]}),/Extensiones/);
+});

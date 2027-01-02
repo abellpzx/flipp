@@ -1,3 +1,5 @@
+import { region } from "../js/region.js";
+import { msg } from "../locales/index.js";
 import { $, crear } from "../js/comun/interfaz.js";
 import { guardarArchivo, guardarNativo, puedeCompartir } from "../js/comun/archivos.js";
 import { claveLocal } from "../js/entorno.js";
@@ -42,7 +44,7 @@ export async function instalar(datos) {
 
   function montar(ctx) {
     // El borrado general enumera los datos que elimina. Los mazos se gestionan aparte.
-    if (db) $("confirmarBorrado").querySelector("p").append(" Los mazos personalizados y sus borradores se conservan.");
+    if (db) $("confirmarBorrado").querySelector("p").append(msg.losMazosPersonalizadosYSusBorradoresSe);
     const {seleccion,disponibles,actualizarCategorias,ajustes,guardar} = ctx;
     const grupo = ctx.panel;
     const predefinidas = disponibles.filter(k=>!datos.categorias[k].personalizada);
@@ -72,10 +74,10 @@ export async function instalar(datos) {
       abrirEditor(structuredClone(m),{...ctx,datos,oficiales,cambiar,existe:mazos.some(x=>x.id===m.id)});
     }
     function ficha(panel,m) {
-      const fecha=n=>new Date(n).toLocaleDateString("es-ES");
-      panel.cuerpo.append(crear("small","",[m.autor || (m.importado?"Sin autor":""),m.editado?"Modificado":"",m.cartas.length+(m.cartas.length===1?" carta":" cartas")].filter(Boolean).join(" · ")));
+      const fecha=n=>new Date(n).toLocaleDateString(region);
+      panel.cuerpo.append(crear("small","",[m.autor || (m.importado?msg.sinAutor:""),m.editado?msg.modificado:"",m.cartas.length+(m.cartas.length===1?msg.carta2:msg.cartas2)].filter(Boolean).join(" · ")));
       if (m.descripcion) panel.cuerpo.append(crear("p","mp-descripcion",m.descripcion));
-      if (m.fecha) panel.cuerpo.append(crear("small","","Creado el "+fecha(m.fecha)+(m.modificado?" · Editado el "+fecha(m.modificado):"")));
+      if (m.fecha) panel.cuerpo.append(crear("small","",msg.creadoEl+fecha(m.fecha)+(m.modificado?msg.editadoEl+fecha(m.modificado):"")));
     }
     function importarArchivo() {
       const input=crear("input");
@@ -84,10 +86,10 @@ export async function instalar(datos) {
       input.onchange=async ()=>{
         const archivo=input.files[0];
         if (!archivo) return;
-        const panel=modal("Importar mazo");
+        const panel=modal(msg.importarMazo);
         try {
-          if (!/\.flipp$/i.test(archivo.name)) throw Error("Selecciona un archivo .flipp.");
-          if (archivo.size>limite) throw Error("El archivo supera los 5 MB.");
+          if (!/\.flipp$/i.test(archivo.name)) throw Error(msg.seleccionaUnArchivoFlipp);
+          if (archivo.size>limite) throw Error(msg.elArchivoSuperaLos5Mb);
           const m=importar(await archivo.text(),oficiales);
           if (!panel.d.open) return;
           const original=m.nombre;
@@ -97,12 +99,12 @@ export async function instalar(datos) {
           }
           panel.cuerpo.append(crear("h3","",m.logo+" "+m.nombre));
           ficha(panel,m);
-          const aceptar=boton("Importar",async ()=>{
+          const aceptar=boton(msg.importar,async ()=>{
             aceptar.disabled=true;
             try { await cambiar(m);panel.cerrar(); }
-            catch { aceptar.disabled=false;panel.error("No se pudo guardar el mazo."); }
+            catch { aceptar.disabled=false;panel.error(msg.noSePudoGuardarElMazo); }
           },"principal");
-          panel.cuerpo.append(aceptar,boton("Cancelar",panel.cerrar));
+          panel.cuerpo.append(aceptar,boton(msg.cancelar,panel.cerrar));
         } catch(e) { panel.error(e.message); }
       };
       input.click();
@@ -110,36 +112,36 @@ export async function instalar(datos) {
     function opciones(m) {
       const panel = modal(m.logo+" "+m.nombre);
       ficha(panel,m);
-      const nombre=(m.nombre.replace(/[^\p{L}\p{N} _-]/gu,"").trim()||"Mazo")+".flipp";
+      const nombre=(m.nombre.replace(/[^\p{L}\p{N} _-]/gu,"").trim()||msg.mazo)+".flipp";
       const archivo=()=>new File([exportar(m)],nombre,{type:"application/octet-stream"});
       panel.cuerpo.append(
-        boton("Editar mazo",()=>{panel.cerrar();editar(m);},"principal"),
-        boton("Exportar .flipp",async ()=>{
+        boton(msg.editarMazo,()=>{panel.cerrar();editar(m);},"principal"),
+        boton(msg.exportarFlipp,async ()=>{
           try { await guardarArchivo(archivo(),nombre,panel.cuerpo); }
           catch(e) { if (e.name!=="AbortError") panel.error(e.message); }
         }),
       );
       if (!guardarNativo() && puedeCompartir(new File([],nombre,{type:"application/octet-stream"}))) {
-        panel.cuerpo.append(boton("Compartir mazo",async ()=>{
+        panel.cuerpo.append(boton(msg.compartirMazo,async ()=>{
           try { await navigator.share({files:[archivo()],title:m.nombre}); }
-          catch(e) { if (e.name!=="AbortError") panel.error("No se pudo compartir. Usa Exportar .flipp."); }
+          catch(e) { if (e.name!=="AbortError") panel.error(msg.noSePudoCompartirUsaExportarFlipp); }
         }));
       }
       panel.cuerpo.append(
-        boton("Eliminar mazo",async ()=>{
-          if (!await confirmar("¿Eliminar «"+m.nombre+"» y sus "+m.cartas.length+" cartas?","Eliminar")) return;
+        boton(msg.eliminarMazo,async ()=>{
+          if (!await confirmar(msg.eliminar3+m.nombre+msg.ySus+m.cartas.length+msg.cartas4,msg.eliminar)) return;
           try {
             await cambiar(m,true);
             try { localStorage.removeItem(claveLocal("borrador_"+m.id)); } catch {}
             panel.cerrar();
-          } catch { panel.error("No se pudo completar la eliminación."); }
+          } catch { panel.error(msg.noSePudoCompletarLaEliminacion); }
         },"peligro")
       );
     }
     function pintar() {
       grupo.replaceChildren();
       if (!db) {
-        grupo.append(crear("small","","No se pudo abrir el almacenamiento de mazos en este dispositivo."));
+        grupo.append(crear("small","",msg.noSePudoAbrirElAlmacenamientoDe));
         return;
       }
       if (!mazos.length) {
@@ -151,11 +153,11 @@ export async function instalar(datos) {
           carta.append(simbolo(signo));
           cartas.append(carta);
         }
-        vacio.append(cartas,crear("strong","","Crea tu primer mazo"),
-          crear("p","explicacion","Escribe tus cartas, elige un color y añade los símbolos de tu grupo."));
+        vacio.append(cartas,crear("strong","",msg.creaTuPrimerMazo),
+          crear("p","explicacion",msg.escribeTusCartasEligeUnColorY));
         grupo.append(vacio);
       }
-      grupo.append(boton("＋ Crear mazo",()=>editar(nuevoMazo()),"mp-nuevo"),boton("Importar .flipp",importarArchivo,"mp-importar"));
+      grupo.append(boton(msg.crearMazo2,()=>editar(nuevoMazo()),"mp-nuevo"),boton(msg.importarFlipp,importarArchivo,"mp-importar"));
       for (const m of mazos) {
         const fila = crear("div","mp-fila");
         const activar = boton("",()=>{
@@ -165,7 +167,7 @@ export async function instalar(datos) {
         },"categoria");
         const n = m.cartas.length;
         const nombre = crear("span","",m.nombre);
-        nombre.append(crear("small","",[n ? n+(n===1?" carta":" cartas") : "Añadir cartas",m.autor,m.editado?"Modificado":""].filter(Boolean).join(" · ")));
+        nombre.append(crear("small","",[n ? n+(n===1?msg.carta2:msg.cartas2) : msg.anadirCartas,m.autor,m.editado?msg.modificado:""].filter(Boolean).join(" · ")));
         activar.style.setProperty("--color",m.color);
         activar.append(crear("b","",m.logo),nombre);
         for (const signo of m.simbolos) {
@@ -179,7 +181,7 @@ export async function instalar(datos) {
           activar.append(ctx.marcaSeleccion());
         }
         const mas = boton("•••",()=>opciones(m),"mp-mas");
-        mas.setAttribute("aria-label","Opciones de "+m.nombre);
+        mas.setAttribute("aria-label",msg.opcionesDe+m.nombre);
         fila.append(activar,mas);
         grupo.append(fila);
       }

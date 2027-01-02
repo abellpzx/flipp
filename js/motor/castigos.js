@@ -1,7 +1,8 @@
+import { msg, unidades, forma, numero } from "../../locales/index.js";
 export const nivelesCastigo = [
-  {id:"suave", nombre:"Suave", min:1, max:3, maxPorFallo:1},
-  {id:"normal", nombre:"Normal", min:2, max:5, maxPorFallo:1},
-  {id:"fuerte", nombre:"Fuerte", min:3, max:7, maxPorFallo:2}
+  {id:"suave", nombre:msg.suave, min:2, max:4},
+  {id:"normal", nombre:msg.normal, min:3, max:7},
+  {id:"fuerte", nombre:msg.fuerte, min:4, max:10}
 ];
 
 export const turnosPorNivel = 10;
@@ -20,43 +21,30 @@ export function nivelEnTurno(objetivo, progresivo, turno) {
 export function rangoCastigo(nivel, perfil) {
   const {min,max} = nivel;
   switch (perfil) {
-    case "acumulativo": return [1,nivel.maxPorFallo];
+    case "acumulativo": return [min,min];
     case "bajo": return [min,min + 1];
     case "alto": return [max - 1,max];
     default: return [min,max];
   }
 }
 
-export const limitesCastigo = {singular:10, plural:12};
-
-export function palabraCastigo(valor,forma) {
-  if (typeof valor !== "string") return "";
-  const palabra = valor.normalize("NFC").trim().toLowerCase();
-  return palabra.length <= limitesCastigo[forma] && /^[a-záéíóúüñ]{2,}$/.test(palabra) ? palabra : "";
-}
+export const limiteCastigo = 18;
 
 export function castigoPersonalizado(datos) {
-  const singular = palabraCastigo(datos?.singular,"singular");
-  const plural = palabraCastigo(datos?.plural,"plural");
-  return singular && plural ? {singular,plural} : null;
-}
-
-// Propuesta editable para que también se puedan usar plurales irregulares.
-export function sugerirPlural(valor) {
-  const palabra = palabraCastigo(valor,"singular");
-  if (!palabra) return "";
-  if (palabra.endsWith("z")) return palabra.slice(0,-1) + "ces";
-  if (/[áéíóú][ns]$/.test(palabra)) return palabra.normalize("NFD").replace(/\u0301/g,"").normalize("NFC") + "es";
-  if (/[aeiouáéó]$/.test(palabra)) return palabra + "s";
-  if (/[aeiou].*[aeiou][sx]$/.test(palabra)) return palabra;
-  return palabra + "es";
+  if (typeof datos?.plural !== "string") return null;
+  const plural=datos.plural.normalize("NFC").replace(/\p{Zs}+/gu," ").replace(/^ | $/g,"");
+  const longitud=Array.from(plural).length;
+  if (longitud<2 || longitud>limiteCastigo || !/^\p{L}[\p{L}\p{M}]*(?: \p{L}[\p{L}\p{M}]*)*$/u.test(plural)) return null;
+  return {plural};
 }
 
 export function unidadCastigo(tipo, cantidad) {
-  if (typeof tipo === "object") return cantidad === 1 ? tipo.singular : tipo.plural;
-  return cantidad === 1 ? tipo : tipo + "s";
+  if (typeof tipo==="object") return tipo.plural;
+  return forma(cantidad,unidades[tipo]??unidades.castigo);
 }
 
 export function formatoCastigo(tipo, cantidad) {
-  return cantidad + " " + unidadCastigo(tipo, cantidad);
+  // Las cartas importadas y algunos minijuegos pueden asignar una unidad.
+  const separador=typeof tipo==="object" && cantidad===1 ? " × " : " ";
+  return numero(cantidad)+separador+unidadCastigo(tipo,cantidad);
 }

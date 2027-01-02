@@ -1,29 +1,33 @@
-import { CLAVE_HISTORIAL } from "../almacenamiento/memoria.js";
+import { msg } from "../../locales/index.js";
 import { $, abrirDialogo, notificar } from "../comun/interfaz.js";
 import { CLAVE_STORAGE, CLAVE_AVISO_IOS } from "../almacenamiento/storage.js";
-import { CLAVE_PARTIDA } from "../almacenamiento/sesion.js";
 
 import { CLAVE_GENERALES } from "../almacenamiento/generales.js";
 import { claveLocal } from "../entorno.js";
+import { claveRegion, claveRegional } from "../region.js";
+import { mercados } from "../../locales/registro.js";
 const CLAVE_BIENVENIDA = claveLocal("flipp_bienvenida_v1");
 
 function prepararAcerca() {
   const version = "v"+globalThis.FLIPP_VERSION;
   $("versionAcerca").textContent = version + " · r" + globalThis.FLIPP_REVISION;
   if (document.documentElement.classList.contains("instalada")) {
-    $("instalacion").textContent = "Estás usando flipp desde la pantalla de inicio.";
+    $("instalacion").textContent = msg.estasUsandoFlippDesdeLaPantallaDe;
   }
   const borrar = $("confirmarBorrado");
   $("btnBorrarDatosGeneral").onclick = () => abrirDialogo(borrar);
   $("cancelarBorrado").onclick = () => borrar.close();
   $("confirmarDatos").onclick = () => {
     try {
-      for (const clave of [CLAVE_HISTORIAL,CLAVE_STORAGE,CLAVE_PARTIDA,CLAVE_BIENVENIDA,CLAVE_AVISO_IOS,CLAVE_GENERALES]) localStorage.removeItem(clave);
+      for (const codigo of Object.keys(mercados.regiones)) {
+        for (const clave of ["flipp_historial_v1","flipp_partida_v1"]) localStorage.removeItem(claveRegional(claveLocal(clave),codigo));
+      }
+      for (const clave of [claveRegion,CLAVE_STORAGE,CLAVE_BIENVENIDA,CLAVE_AVISO_IOS,CLAVE_GENERALES]) localStorage.removeItem(clave);
       sessionStorage.removeItem(CLAVE_BIENVENIDA);
       location.reload();
     } catch {
       $("errorBorrado").hidden = false;
-      notificar($("errorBorrado"),"No se han podido borrar todos los datos. Revisa los permisos del navegador.",true);
+      notificar($("errorBorrado"),msg.noSeHanPodidoBorrarTodosLos,true);
     }
   };
 }
@@ -42,7 +46,7 @@ export function prepararBienvenida() {
 
   function abrir(evento) {
     dialogo.setAttribute("closedby",aceptado ? "closerequest" : "none");
-    if (aceptado) accion.textContent = "Cerrar";
+    if (aceptado) accion.textContent = msg.cerrar;
     $("acerca").hidden = !aceptado;
     $("acerca").open = evento?.currentTarget === $("btnAcerca");
     abrirDialogo(dialogo);
@@ -51,7 +55,7 @@ export function prepararBienvenida() {
 
   function esperarLectura() {
     accion.disabled = true;
-    accion.textContent = "Baja hasta el final";
+    accion.textContent = msg.bajaHastaElFinal;
     function comprobarFinal() {
       // Admite el redondeo de scrollTop y el caso en que todo el aviso cabe en pantalla.
       if (!dialogo.open || !contenido.getClientRects().length || contenido.scrollHeight - contenido.clientHeight - contenido.scrollTop > 1) return;
@@ -59,10 +63,10 @@ export function prepararBienvenida() {
       window.removeEventListener("resize",comprobarFinal);
       function contar(segundos) {
         if (segundos > 0) {
-          accion.textContent = "Aceptar en " + segundos + " s";
+          accion.textContent = msg.aceptarEn + segundos + " s";
           setTimeout(() => contar(segundos - 1),1000);
         } else {
-          accion.textContent = "Aceptar y continuar";
+          accion.textContent = msg.aceptarYContinuar;
           accion.disabled = false;
         }
       }

@@ -1,3 +1,5 @@
+import { msg } from "../../locales/index.js";
+import { contarCartas, etiquetas } from "../../locales/index.js";
 import { $, crear, pulso } from "../comun/interfaz.js";
 import { coincide, modoGuardado, modosDisponibles, personalizado } from "./modos.js";
 
@@ -82,8 +84,8 @@ export function prepararModos({datos,disponibles,seleccion,picante,alElegir,verM
     pista.classList.toggle("sinTransicion",!animar);
     tarjetas.forEach(({modo,portada,punto,gratis,flippPlus},i)=>{
       const totalCartas=datos.cartas.filter(c=>c.categorias.every(id=>modo.mazos.includes(id))).length;
-      gratis.textContent=totalCartas+(totalCartas===1 ? " carta" : " cartas");
-      flippPlus.replaceChildren(gratis.textContent+" con flipp",crear("i","simboloPlus","+"));
+      gratis.textContent=contarCartas(totalCartas);
+      flippPlus.replaceChildren(gratis.textContent+etiquetas.conPlus,crear("i","simboloPlus","+"));
       punto.hidden=portada.hidden=i>=n;
       const activo=modo===actual;
       let lado=i-centro;
@@ -95,12 +97,12 @@ export function prepararModos({datos,disponibles,seleccion,picante,alElegir,verM
       portada.tabIndex=activo ? 0 : -1;
       portada.setAttribute("aria-hidden",String(!activo));
       punto.setAttribute("aria-pressed",String(activo));
-      portada.setAttribute("aria-label",modo.nombre+". "+modo.texto+" "+gratis.textContent+". "+(mostrarPlus?flippPlus.textContent+". ":"")+"Ver mazos.");
+      portada.setAttribute("aria-label",modo.nombre+". "+modo.texto+" "+gratis.textContent+". "+(mostrarPlus?flippPlus.textContent+". ":"")+msg.verMazos);
       if (activo) $("estadoModo").textContent=modo.nombre;
     });
     $("ayudaPicante").textContent=actual.id==="picante"
-      ? "El modo Picante da prioridad a las cartas picantes. Si lo desactivas, conservas los mazos."
-      : "Incluye preguntas íntimas y retos de contenido sexual.";
+      ? msg.elModoPicanteDaPrioridadALas
+      : msg.incluyePreguntasIntimasYRetosDeContenido;
   }
 
   function elegir(modo) {

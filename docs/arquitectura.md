@@ -1,4 +1,4 @@
-# Arquitectura de Flipp 1.14.0
+# Arquitectura de Flipp 1.15.0
 
 ## Del arranque a la primera carta
 
@@ -17,7 +17,8 @@
 | Color, peso, iconos, carpeta, posición y orden de recorrido | data/catalogo.json |
 | Orden de grupos y huecos de avances | data/grupos.json |
 | Combinaciones del carrusel | js/menu/modos.js |
-| Etiquetas y explicaciones regionalizadas | locales/es-ES/ |
+| Mercados y extensiones | data/regiones.json y js/region.js |
+| Etiquetas y explicaciones regionalizadas | locales/<interfaz>/ y locales/registro.js generado |
 | Controles compartidos y nombres de jugadores | js/comun/ |
 | Archivo de interfaz para el editor y menú | js/comun/catalogo.js, generado |
 | Recursos cacheados | scripts/recursos.mjs, que genera recursos.js mediante scripts/manifest.mjs |

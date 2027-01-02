@@ -13,6 +13,12 @@ async function prueba(){
   const data=leerCartas(window.mazo);
   const $=id=>document.getElementById(id);
   const check=(v,msg)=>{if(!v) throw Error(msg)};
+  const {localizarDocumento}=await import("flipp/locales/index.js");
+  localizarDocumento(document);
+  const {crearDestacador}=await import("flipp/js/partida/destacados.js");
+  const ejemplo=document.createElement("div");
+  crearDestacador({plural:"saltos de tijera"})(ejemplo,"3 saltos de tijera.");
+  check(ejemplo.querySelector(".castigo-destacado")?.textContent==="3 saltos de tijera","castigo de varias palabras");
   const espera=ms=>new Promise(r=>setTimeout(r,ms));
   localStorage.setItem("flipp_fase1_configuracion_v1",JSON.stringify({
     jugadores:["Alejandrisimo","Maximiliano"],progresivo:true,intensidad:"fuerte"
@@ -60,6 +66,10 @@ async function prueba(){
   $("btnAjustesGenerales").click();
   comprobarDegradado(document.querySelector(".ajustesGeneralesContenido"));
   check(!$("ajustesGenerales").hidden && $("lobby").hidden,"abrir ajustes generales");
+  const {region}=await import("flipp/js/region.js");
+  $("elegirRegion").click();
+  check($("dialogoRegion").open && $("listaRegiones").querySelector('[aria-pressed="true"]').lang===region,"selector regional");
+  $("dialogoRegion").close();
   for (const id of ["sugerencias","problema"]) {
     $(id).click();
     check($("dialogoSoporte").open && !!$("datosSoporte").textContent===(id==="problema"),"soporte "+id);
@@ -133,6 +143,7 @@ async function prueba(){
     "edición sin modos ni acciones de partida");
   window.frameElement.style.height="490px";
   await espera(60);
+  window.visualViewport.dispatchEvent(new Event("resize"));
   check(Math.abs(campo.getBoundingClientRect().bottom-478)<2 && campo.getBoundingClientRect().top>=0,
     "campo visible al reducir la altura");
   function gestoDesplazamiento(destino) {
@@ -154,6 +165,7 @@ async function prueba(){
   }
   check(lista.querySelectorAll(".jugador").length===4 && document.activeElement===campo,"alta consecutiva sin duplicados");
   window.frameElement.style.height="844px";
+  window.visualViewport.dispatchEvent(new Event("resize"));
   await espera(100);
   check($("formJugador").hidden && $("lobby").scrollTop===scrollPrevio,"restaurar tras cerrar el teclado "+[$("formJugador").hidden,$("lobby").scrollTop,scrollPrevio]);
   check($("modos").offsetHeight && $("btnEmpezar").offsetHeight && modo()==="flipp","volver al modo elegido");

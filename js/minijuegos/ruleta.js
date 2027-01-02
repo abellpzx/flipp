@@ -1,3 +1,4 @@
+import { msg } from "../../locales/index.js";
 import { crear } from "../comun/interfaz.js";
 import { crearSonido } from "./sonido.js";
 
@@ -47,7 +48,7 @@ export function ruleta(ctx) {
   const {escena,panel,penalizacion,uno,escribirDestacados,ayuda,vida,liberarAudio,azar,botones,vibrar,terminar,texto,ajustarPanel,reducido,opciones} = ctx;
   const {prepararAudio,tono,ruido} = crearSonido(ctx);
   const rueda=crear("div","rueda"), plato=crear("div","platoRuleta"), orbita=crear("div","orbitaRuleta");
-  const bola=crear("i","bolaRuleta"), colores=["Rojo","Negro","Verde"], tintes=["rojo","negro","verde"];
+  const bola=crear("i","bolaRuleta"), colores=[msg.rojo,msg.negro,msg.verde], tintes=["rojo","negro","verde"];
   const colocar=radio=>"translate(-50%,-50%) translateY(calc(var(--diametro) * -"+radio.toFixed(4)+"))";
   const duracion=6200;
   rueda.setAttribute("aria-hidden","true");
@@ -62,7 +63,7 @@ export function ruleta(ctx) {
   rueda.insertAdjacentHTML("beforeend",premioRuleta);
   escena.append(rueda);
   panel.classList.add("casinoRuleta");
-  escribirDestacados(ayuda,"Si fallas, todos reciben "+penalizacion+" cada uno.");
+  escribirDestacados(ayuda,msg.siFallasTodosReciben+penalizacion+msg.cadaUno);
 
   function ficha(color,rotulo) {
     return crear("span","fichaRuleta "+tintes[color],rotulo);
@@ -97,9 +98,9 @@ export function ruleta(ctx) {
       orbita.style.transform="none";
       bola.style.transform=colocar(.245);
       // Las partidas antiguas usaban apuestas individuales en voz alta.
-      terminar("¡"+nombre+"!",!uno ? "Quienes fallen reciben "+penalizacion+"." :
-        acierto ? uno+" acierta. ¡Os salváis todos!" :
-        uno+" eligió "+apuesta.toLowerCase()+". Todos reciben "+penalizacion+" cada uno.");
+      terminar("¡"+nombre+"!",!uno ? msg.quienesFallenReciben+penalizacion+"." :
+        acierto ? uno+msg.aciertaOsSalvaisTodos :
+        uno+msg.eligio+apuesta.toLowerCase()+msg.todosReciben+penalizacion+msg.cadaUno);
       botones.append(ficha(color,casillasRuleta[casilla]));
       panel.classList.add("saleRuleta",acierto || !uno ? "aciertoRuleta" : "falloRuleta");
       if (!vida.reproduciendo) {
@@ -110,7 +111,7 @@ export function ruleta(ctx) {
     }
     if (vida.reproduciendo) return revelar();
     try { prepararAudio(); } catch { /* El giro funciona también sin sonido. */ }
-    texto.textContent=uno ? uno+" apuesta al "+apuesta.toLowerCase()+"." : "¡Gira la ruleta!";
+    texto.textContent=uno ? uno+msg.apuestaAl+apuesta.toLowerCase()+"." : msg.giraLaRuleta;
     botones.replaceChildren(...(uno ? [ficha(colores.indexOf(apuesta),apuesta)] : []));
     ajustarPanel();
 
@@ -178,8 +179,8 @@ export function ruleta(ctx) {
     },16);
   }
   if (!uno) {
-    escribirDestacados(ayuda,"Quienes fallen reciben "+penalizacion+".");
-    opciones(["Girar ruleta",()=>girar(null)]);
+    escribirDestacados(ayuda,msg.quienesFallenReciben+penalizacion+".");
+    opciones([msg.girarRuleta,()=>girar(null)]);
   } else {
     opciones(...colores.map(color=>[color,()=>girar(color)]));
     Array.from(botones.children,(b,i)=>b.classList.add("fichaRuleta",tintes[i]));

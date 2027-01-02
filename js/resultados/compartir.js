@@ -1,5 +1,7 @@
+import { msg } from "../../locales/index.js";
 import { $, crear, animar } from "../comun/interfaz.js";
 import { guardarArchivo, guardarNativo, puedeCompartir } from "../comun/archivos.js";
+const tonos={"Noche":msg.noche,"Rosa":msg.rosa,"Lima":msg.lima,"Naranja":msg.naranja,"Azul":msg.azul,"Hardcore":msg.hardcore,"Oro":msg.oro,"Menta":msg.menta};
 import { colores } from "./historias.js";
 import { imagenHistoria } from "./imagen.js";
 
@@ -34,14 +36,14 @@ export function prepararCompartir(historias) {
     const color=elegidos[indice];
     $("tituloGaleria").textContent=historia.nombre;
     $("posicionGaleria").textContent=(indice+1)+" / "+historias.length;
-    for (const boton of paleta.children) boton.setAttribute("aria-pressed",String(boton.title===color));
+    for (const boton of paleta.children) boton.setAttribute("aria-pressed",String(boton.dataset.tono===color));
     const nombre="flipp-"+(historia.id ?? historia.tipo)+".png";
     try {
       const blob=await imagenHistoria(historia,color,privacidad.checked);
       if (revision!==actual) return;
       url=URL.createObjectURL(blob);
       vista.src=url;
-      vista.alt=historia.nombre+" · "+color;
+      vista.alt=historia.nombre+" · "+tonos[color];
       await vista.decode();
       if (revision!==actual) return;
       animar(vista,[{opacity:.3,scale:.98},{opacity:1,scale:1}],160);
@@ -59,10 +61,10 @@ export function prepararCompartir(historias) {
         if (puedeCompartir(png)) archivo=png;
       } catch { /* En algunos navegadores solo se pueden compartir enlaces. */ }
       const copiar=!archivo && navigator.clipboard?.write && window.ClipboardItem;
-      guardar.textContent=guardarNativo() && archivo ? "Guardar o compartir" : "Guardar imagen";
+      guardar.textContent=guardarNativo() && archivo ? msg.guardarOCompartir : msg.guardarImagen;
       enviar.hidden=(guardarNativo() && !!archivo) || (!archivo && !copiar);
       guardar.classList.toggle("principal",enviar.hidden);
-      enviar.textContent=archivo?"Compartir":"Copiar imagen";
+      enviar.textContent=archivo?msg.compartir:msg.copiarImagen;
       enviar.disabled=false;
       enviar.onclick=async()=>{
         enviar.disabled=true;
@@ -70,25 +72,26 @@ export function prepararCompartir(historias) {
           if (archivo) await navigator.share({files:[archivo]});
           else {
             await navigator.clipboard.write([new ClipboardItem({"image/png":blob})]);
-            if (revision===actual) informar("Imagen copiada.");
+            if (revision===actual) informar(msg.imagenCopiada);
           }
         } catch (error) {
-          if (revision===actual && error.name!=="AbortError") informar("No se pudo enviar la imagen. Puedes guardarla en el dispositivo.");
+          if (revision===actual && error.name!=="AbortError") informar(msg.noSePudoEnviarLaImagenPuedes);
         } finally {
           if (revision===actual) enviar.disabled=false;
         }
       };
     } catch {
       if (revision!==actual) return;
-      informar("No se pudo preparar la imagen.");
+      informar(msg.noSePudoPrepararLaImagen);
       reintentar.hidden=false;
     }
   }
 
   paleta.replaceChildren(...Object.entries(colores).map(([nombre,hex])=>{
     const boton=crear("button");
-    boton.title=nombre;
-    boton.setAttribute("aria-label",nombre);
+    boton.dataset.tono=nombre;
+    boton.title=tonos[nombre];
+    boton.setAttribute("aria-label",tonos[nombre]);
     boton.style.setProperty("--color",hex);
     boton.onclick=()=>{
       if (elegidos[indice]===nombre) return;

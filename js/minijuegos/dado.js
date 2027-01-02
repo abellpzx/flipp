@@ -1,3 +1,4 @@
+import { msg } from "../../locales/index.js";
 import { crear } from "../comun/interfaz.js";
 import { crearSonido } from "./sonido.js";
 import { juegoDados } from "./casino.js";
@@ -148,17 +149,17 @@ export function dadosDuelo(ctx) {
         if (vida.reproduciendo || reducido) mesa.mostrar(dadoQuieto(valores[i]));
         mesa.hueco.setAttribute("aria-hidden","false");
         mesa.hueco.setAttribute("role","img");
-        mesa.hueco.setAttribute("aria-label","Dado de "+valores[i]+" puntos");
+        mesa.hueco.setAttribute("aria-label",msg.dadoDe+valores[i]+msg.puntos);
       });
       if (a===b) {
-        ayuda.textContent="¡Empate a "+a+"!";
-        opciones(["Repetir tirada",tirar]);
+        ayuda.textContent=msg.empateA+a+"!";
+        opciones([msg.repetirTirada,tirar]);
         return;
       }
       const ganador=a>b?uno:dos, perdedor=a>b?dos:uno;
       mesas[a>b?0:1].caja.classList.add("ganador");
       mesas[a>b?1:0].caja.classList.add("perdedor");
-      terminar("¡Gana "+ganador+"!",perdedor+" recibe "+penalizacion+".",{perdedor});
+      terminar(msg.gana+ganador+"!",perdedor+msg.recibe+penalizacion+".",{perdedor});
     }
     if (vida.reproduciendo) return revelar();
     for (const {hueco} of mesas) hueco.setAttribute("aria-hidden","true");
@@ -166,7 +167,7 @@ export function dadosDuelo(ctx) {
     if (reducido) return setTimeout(()=>{ if (!vida.cerrado) revelar(); },500);
     lanzarPiezas(ctx,sonido,golpeDado(sonido,vibrar),mesas.map((mesa,i)=>preparar(mesa,i,valores[i])),revelar);
   }
-  opciones(["Lanzar dados",tirar]);
+  opciones([msg.lanzarDados,tirar]);
 }
 
 export function dadoGrupo(ctx) {
@@ -197,7 +198,7 @@ export function dadoGrupo(ctx) {
       terminar("");
       texto.replaceChildren(...enunciado);
       botones.append(hueco);
-      const salida=crear("p","salidaDado","Ha salido el ");
+      const salida=crear("p","salidaDado",msg.haSalidoEl);
       salida.append(crear("b","",String(valor)));
       mesa.append(salida);
       ajustarPanel();
@@ -210,5 +211,5 @@ export function dadoGrupo(ctx) {
     const tirada=prepararLanzamiento(valor,final,cual,sitioVisible(visor.lienzo));
     lanzarPiezas(ctx,sonido,golpeDado(sonido,vibrar),[{tirada,mostrar(estado) { actual=estado; pintar(); }}],revelar);
   }
-  opciones(["Lanzar dado",tirar]);
+  opciones([msg.lanzarDado,tirar]);
 }

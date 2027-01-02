@@ -12,7 +12,7 @@ function listar(dir) {
 }
 
 export function recursos() {
-  const publicos=["index.html","manifest.json",
+  const publicos=["index.html","manifest.json","icons/licencias.txt",
     ...["js","css","icons","personalizados","locales"].flatMap(listar)];
   const admin=listar("admin").filter(p=>p!=="admin/sw.js");
   const hash=createHash("sha256");
@@ -28,11 +28,14 @@ export function archivosWeb() {
   const {publicos,admin}=recursos();
   const archivos=[...publicos,...admin,"sw.js","admin/sw.js","recursos.js",
     "data/revision.js","data/regiones.json","data/catalogo.json"];
-  for (const region of Object.keys(leer("regiones.json").regiones)) {
+  for (const [region,{idioma}] of Object.entries(leer("regiones.json").regiones)) {
     const base="data/"+region+"/";
     const {mazos}=leer(region+"/manifest.json");
     archivos.push(base+"manifest.json",base+"variables.jsonc");
-    for (const {archivo} of Object.values(mazos)) archivos.push(base+archivo);
+    for (const {archivo,comun} of Object.values(mazos)) {
+      archivos.push(base+archivo);
+      if (comun) archivos.push("data/comun/"+idioma+"/"+archivo);
+    }
   }
-  return archivos;
+  return [...new Set(archivos)];
 }

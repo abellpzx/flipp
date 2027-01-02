@@ -1,3 +1,4 @@
+import { msg } from "../../locales/index.js";
 import { $, abrirDialogo, notificar } from "../comun/interfaz.js";
 
 export function menuLibre() {
@@ -43,7 +44,7 @@ export function vigilarActualizaciones(registro) {
     clearTimeout(limite);
     instalando = null;
     bloquear(false);
-    notificar(estado,"No se pudo actualizar flipp. Puedes volver a intentarlo o continuar jugando.",true);
+    notificar(estado,msg.noSePudoActualizarFlippPuedesVolver,true);
   }
   function activar() {
     if (!instalando) return mostrar();
@@ -63,7 +64,7 @@ export function vigilarActualizaciones(registro) {
     instalando = registro.waiting;
     if (!instalando) return aviso.close();
     bloquear(true);
-    notificar(estado,"Actualizando flipp…");
+    notificar(estado,msg.actualizandoFlipp);
     limite = setTimeout(fallo,15000);
     try { instalando.postMessage({tipo:"ACTUALIZAR"}); }
     catch { fallo(); }

@@ -1,3 +1,4 @@
+import { msg } from "../locales/index.js";
 import { crear } from "../js/comun/interfaz.js";
 import { claveLocal } from "../js/entorno.js";
 import { normalizarHumor, normalizarPicante } from "../js/motor/humor.js";
@@ -19,7 +20,7 @@ export function abrirEspacio(m,ctx,ui) {
     if (recuperado) {m=recuperado.m;normalizar(m);seleccion=recuperado.seleccion??m.cartas[0]?.id;}
   } catch {}
   const historial=historialEdicion(m,seleccion);
-  const p=modal(ctx.existe?"Editar mazo":"Crear mazo",true);
+  const p=modal(ctx.existe?msg.editarMazo:msg.crearMazo,true);
   p.d.classList.add("mp-estudio");
   let pestana="cartas",general=false,multiple=false,guardando=false,editor,temporizador,consulta="";
   let problemas=new Map();
@@ -27,16 +28,16 @@ export function abrirEspacio(m,ctx,ui) {
   const estado=crear("small","mp-estado");estado.setAttribute("role","status");
   const titulo=p.cabecera.querySelector("h2"),meta=crear("div","mp-meta");
   titulo.replaceWith(meta);meta.append(titulo,estado);
-  const guardar=boton("Guardar",guardarMazo,"principal");p.cabecera.append(guardar);
+  const guardar=boton(msg.guardar,guardarMazo,"principal");p.cabecera.append(guardar);
   const tabs=crear("div","mp-tabs");
-  const cartasTab=boton("Cartas",()=>cambiarPestana("cartas")),mazoTab=boton("Mazo",()=>cambiarPestana("mazo"));
+  const cartasTab=boton(msg.cartas3,()=>cambiarPestana("cartas")),mazoTab=boton(msg.mazo,()=>cambiarPestana("mazo"));
   tabs.append(cartasTab,mazoTab);
   const escena=crear("div","mp-escena"),navegacion=crear("div","mp-navegador"),acciones=crear("div","mp-acciones");
-  const deshacer=icono("↶","Deshacer",()=>volver(false)),rehacer=icono("↷","Rehacer",()=>volver(true));
+  const deshacer=icono("↶",msg.deshacer,()=>volver(false)),rehacer=icono("↷",msg.rehacer,()=>volver(true));
   const contador=crear("span","mp-contador");
-  const probar=icono("▷","Probar mazo",()=>probarMazo(m,ctx,seleccion));
-  const vistaGeneral=icono("▦","Vista general",()=>{general=!general;multiple=false;marcadas.clear();pintar();});
-  const mas=icono("⋯","Acciones de carta",()=>menuCarta(seleccion));
+  const probar=icono("▷",msg.probarMazo,()=>probarMazo(m,ctx,seleccion));
+  const vistaGeneral=icono("▦",msg.vistaGeneral,()=>{general=!general;multiple=false;marcadas.clear();pintar();});
+  const mas=icono("⋯",msg.accionesDeCarta,()=>menuCarta(seleccion));
   acciones.append(deshacer,rehacer,contador,probar,vistaGeneral,mas);
   const tira=crear("div","mp-tira"),gestion=crear("div","mp-gestion");
   navegacion.append(acciones,tira,gestion);p.cabecera.after(tabs,escena,navegacion);
@@ -52,13 +53,13 @@ export function abrirEspacio(m,ctx,ui) {
       const cambiado=JSON.stringify(m)!==inicial;
       if (cambiado) localStorage.setItem(clave,JSON.stringify({m,seleccion}));
       else localStorage.removeItem(clave);
-      avisar(cambiado?"Borrador guardado":"Sin cambios");return true;
-    } catch {avisar("Borrador no guardado");return false;}
+      avisar(cambiado?msg.borradorGuardado:msg.sinCambios);return true;
+    } catch {avisar(msg.borradorNoGuardado);return false;}
   }
   function actualizarControles() {
     deshacer.disabled=!historial.puedeDeshacer();rehacer.disabled=!historial.puedeRehacer();
     probar.disabled=!m.cartas.some(c=>c.texto.trim());mas.disabled=!actual();
-    contador.textContent=general?m.cartas.length+" cartas":actual()?(m.cartas.indexOf(actual())+1)+" / "+m.cartas.length:"0 cartas";
+    contador.textContent=general?m.cartas.length+msg.cartas2:actual()?(m.cartas.indexOf(actual())+1)+" / "+m.cartas.length:msg.texto0Cartas;
   }
   function cambio(grupo) {
     historial.registrar(m,seleccion,grupo);persistir();actualizarControles();p.error("");
@@ -95,20 +96,20 @@ export function abrirEspacio(m,ctx,ui) {
   }
   async function eliminar(ids) {
     const elegidas=new Set(ids);
-    if (!elegidas.size || !await confirmar(elegidas.size===1?"¿Eliminar carta?":"¿Eliminar "+elegidas.size+" cartas?","Eliminar")) return;
+    if (!elegidas.size || !await confirmar(elegidas.size===1?msg.eliminarCarta:msg.eliminar2+elegidas.size+msg.cartas4,msg.eliminar)) return;
     const i=m.cartas.indexOf(actual());m.cartas=m.cartas.filter(c=>!elegidas.has(c.id));
     if (!actual()) seleccion=m.cartas[Math.max(0,Math.min(i,m.cartas.length-1))]?.id;
     multiple=false;marcadas.clear();cambio();pintar();
   }
   function menuCarta(id) {
     const i=m.cartas.findIndex(c=>c.id===id);if (i<0) return;
-    const menu=modal("Carta "+(i+1));
+    const menu=modal(msg.carta+(i+1));
     const accion=(nombre,fn,clase)=>boton(nombre,()=>{menu.cerrar();fn();},clase);
-    const anterior=accion("Mover a la izquierda",()=>mover(id,i-1));anterior.disabled=i===0;
-    const siguiente=accion("Mover a la derecha",()=>mover(id,i+1));siguiente.disabled=i===m.cartas.length-1;
-    menu.cuerpo.append(accion("Duplicar",()=>duplicar([id])),anterior,siguiente,
-      accion("Seleccionar varias",()=>{general=multiple=true;marcadas.clear();marcadas.add(id);pintar();}),
-      accion("Eliminar",()=>eliminar([id]),"peligro"));
+    const anterior=accion(msg.moverALaIzquierda,()=>mover(id,i-1));anterior.disabled=i===0;
+    const siguiente=accion(msg.moverALaDerecha,()=>mover(id,i+1));siguiente.disabled=i===m.cartas.length-1;
+    menu.cuerpo.append(accion(msg.duplicar,()=>duplicar([id])),anterior,siguiente,
+      accion(msg.seleccionarVarias,()=>{general=multiple=true;marcadas.clear();marcadas.add(id);pintar();}),
+      accion(msg.eliminar,()=>eliminar([id]),"peligro"));
   }
   function miniatura(c,i,listas) {
     const b=boton("",()=>{
@@ -133,12 +134,12 @@ export function abrirEspacio(m,ctx,ui) {
     const problema=problemas.get(c.id),activada=multiple?marcadas.has(c.id):c.id===seleccion;
     b.style.setProperty("--tema",m.color);b.classList.toggle("mazo-oscuro",oscuro(m.color));
     b.setAttribute("aria-pressed",activada);
-    const etiqueta="Carta "+(i+1)+(problema?". "+(problema.error??problema.aviso):"");
+    const etiqueta=msg.carta+(i+1)+(problema?". "+(problema.error??problema.aviso):"");
     if (b.getAttribute("aria-label")!==etiqueta) {
       b.setAttribute("aria-label",etiqueta);const cabecera=b.firstElementChild;cabecera.textContent=String(i+1);
       if (problema) cabecera.append(crear("span",problema.error?"mp-indicador mp-invalida":"mp-indicador","!"));
     }
-    const resumen=c.texto.replace(patron,s=>nombreEtiqueta(s,listas))||"Sin texto";
+    const resumen=c.texto.replace(patron,s=>nombreEtiqueta(s,listas))||msg.sinTexto;
     if (b.lastElementChild.textContent!==resumen) b.lastElementChild.textContent=resumen;
   }
   function actualizarMiniaturas(contenedor,filas,listas) {
@@ -155,8 +156,8 @@ export function abrirEspacio(m,ctx,ui) {
       const rejilla=p.cuerpo.querySelector(".mp-general");if (!rejilla) return;
       const busqueda=texto(consulta),filas=m.cartas.map((c,i)=>[c,i]).filter(([c])=>texto((c.texto+" "+c.detalle).replace(patron,s=>nombreEtiqueta(s,listas))).includes(busqueda));
       actualizarMiniaturas(rejilla,filas,listas);
-      if (!rejilla.children.length) rejilla.append(crear("p","mp-sin-resultados","No hay cartas."));
-      const resumen=gestion.querySelector(".mp-marcadas");if (resumen) resumen.textContent=marcadas.size+" seleccionadas";
+      if (!rejilla.children.length) rejilla.append(crear("p","mp-sin-resultados",msg.noHayCartas));
+      const resumen=gestion.querySelector(".mp-marcadas");if (resumen) resumen.textContent=marcadas.size+msg.seleccionadas;
       for (const b of gestion.querySelectorAll("[data-multiple]")) b.disabled=!marcadas.size;
     } else {
       const posicion=tira.scrollLeft;
@@ -197,54 +198,54 @@ export function abrirEspacio(m,ctx,ui) {
     navegacion.hidden=pestana!=="cartas";escena.hidden=pestana!=="cartas"||general;
     herramientas.hidden=pestana!=="cartas"||general||!actual();
     p.d.classList.toggle("mp-en-carta",pestana==="cartas"&&!general&&!!actual());
-    vistaGeneral.textContent=general?"▤":"▦";vistaGeneral.setAttribute("aria-label",general?"Carrusel":"Vista general");vistaGeneral.title=vistaGeneral.getAttribute("aria-label");
+    vistaGeneral.textContent=general?"▤":"▦";vistaGeneral.setAttribute("aria-label",general?msg.carrusel:msg.vistaGeneral);vistaGeneral.title=vistaGeneral.getAttribute("aria-label");
     tira.hidden=general||!m.cartas.length;
     if (pestana==="mazo") {
-      const fila=bloque(icono("↶","Deshacer cambios del mazo",()=>volver(false)),icono("↷","Rehacer cambios del mazo",()=>volver(true)));
+      const fila=bloque(icono("↶",msg.deshacerCambiosDelMazo,()=>volver(false)),icono("↷",msg.rehacerCambiosDelMazo,()=>volver(true)));
       function actualizarHistorial() {fila.children[0].disabled=!historial.puedeDeshacer();fila.children[1].disabled=!historial.puedeRehacer();}
       p.cuerpo.append(fila);actualizarHistorial();
       const actualizar=grupo=>{cambio(grupo);actualizarHistorial();};
       const a=apariencia(m,p,actualizar),lista=crear("div","mp-lista");
       function pintarListas() {lista.replaceChildren(...m.listas.map(l=>boton(l.nombre+" · "+l.valores.length,()=>editarLista(m,ctx,l,()=>{actualizar();pintarListas();}))));}
-      p.cuerpo.append(desplegable("Listas dinámicas",boton("+ Nueva lista",()=>editarLista(m,ctx,null,()=>{actualizar();pintarListas();})),lista),a.ajustes,
-        boton("Descartar borrador",async()=>{
-          if (!await confirmar("¿Descartar los cambios sin guardar?","Descartar")) return;
-          try {localStorage.removeItem(clave);} catch {return p.error("No se pudo eliminar el borrador.");}
+      p.cuerpo.append(desplegable(msg.listasDinamicas,boton(msg.nuevaLista2,()=>editarLista(m,ctx,null,()=>{actualizar();pintarListas();})),lista),a.ajustes,
+        boton(msg.descartarBorrador,async()=>{
+          if (!await confirmar(msg.descartarLosCambiosSinGuardar,msg.descartar)) return;
+          try {localStorage.removeItem(clave);} catch {return p.error(msg.noSePudoEliminarElBorrador);}
           p.cerrar();
         },"peligro"));pintarListas();return;
     }
     if (general) {
-      const buscar=entrada(consulta,"Buscar cartas…",100);buscar.type="search";buscar.setAttribute("aria-label","Buscar cartas");
+      const buscar=entrada(consulta,msg.buscarCartas,100);buscar.type="search";buscar.setAttribute("aria-label",msg.buscarCartas2);
       buscar.oninput=()=>{consulta=buscar.value;pintarCartas();};p.cuerpo.append(buscar,crear("div","mp-general"));
       if (multiple) {
-        const copiar=boton("Duplicar",()=>duplicar([...marcadas]));copiar.dataset.multiple="";
-        const borrar=boton("Eliminar",()=>eliminar([...marcadas]),"peligro");borrar.dataset.multiple="";
-        gestion.append(crear("span","mp-marcadas"),copiar,borrar,icono("×","Terminar selección",()=>{multiple=false;marcadas.clear();pintar();}));
-      } else gestion.append(boton("Seleccionar",()=>{multiple=true;pintar();}),boton("+ Añadir carta",nueva,"principal"));
+        const copiar=boton(msg.duplicar,()=>duplicar([...marcadas]));copiar.dataset.multiple="";
+        const borrar=boton(msg.eliminar,()=>eliminar([...marcadas]),"peligro");borrar.dataset.multiple="";
+        gestion.append(crear("span","mp-marcadas"),copiar,borrar,icono("×",msg.terminarSeleccion,()=>{multiple=false;marcadas.clear();pintar();}));
+      } else gestion.append(boton(msg.seleccionar,()=>{multiple=true;pintar();}),boton(msg.anadirCarta,nueva,"principal"));
     } else if (actual()) {
-      const asa=icono("⠿","Arrastrar para reordenar",()=>menuCarta(seleccion));asa.classList.add("mp-arrastre");prepararArrastre(asa);gestion.append(icono("+","Añadir carta",nueva),asa);
+      const asa=icono("⠿",msg.arrastrarParaReordenar,()=>menuCarta(seleccion));asa.classList.add("mp-arrastre");prepararArrastre(asa);gestion.append(icono("+",msg.anadirCarta2,nueva),asa);
       editor=editarCarta(m,actual(),ctx,{...p,escena,herramientas},cambio);
     } else {
       escena.hidden=true;
-      const vacio=crear("div","mp-editor-vacio");vacio.append(crear("h3","","Tu mazo empieza aquí"),boton("+ Añadir carta",nueva,"principal"));p.cuerpo.append(vacio);
+      const vacio=crear("div","mp-editor-vacio");vacio.append(crear("h3","",msg.tuMazoEmpiezaAqui),boton(msg.anadirCarta,nueva,"principal"));p.cuerpo.append(vacio);
     }
     pintarCartas();
   }
   async function guardarMazo() {
     if (guardando) return;document.activeElement?.blur();
-    if (!m.nombre.trim()) {pestana="mazo";pintar();p.error("Ponle un nombre al mazo.");return;}
+    if (!m.nombre.trim()) {pestana="mazo";pintar();p.error(msg.ponleUnNombreAlMazo);return;}
     validar();const invalida=m.cartas.find(c=>problemas.get(c.id)?.error);
     if (invalida) {elegirCarta(invalida.id);p.error(problemas.get(invalida.id).error);return;}
     guardando=true;guardar.disabled=true;p.d.inert=true;
     try {
       await ctx.cambiar({...structuredClone(m),nombre:m.nombre.trim(),autor:m.autor?.trim()??"",descripcion:m.descripcion?.trim()??""});
       try {localStorage.removeItem(clave);} catch {}p.cerrar();
-    } catch {p.error("No se pudo guardar. Comprueba el espacio disponible.");}
+    } catch {p.error(msg.noSePudoGuardarCompruebaElEspacio);}
     finally {guardando=false;guardar.disabled=false;p.d.inert=false;}
   }
   p.salir=async()=>{
     if (guardando) return;
-    if (!persistir()&&!await confirmar("No se pudo guardar el borrador. ¿Salir sin guardar?","Salir")) return;
+    if (!persistir()&&!await confirmar(msg.noSePudoGuardarElBorradorSalir,msg.salir)) return;
     p.cerrar();
   };
   p.d.onkeydown=e=>{

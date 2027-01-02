@@ -63,7 +63,7 @@ test("los cambios de catálogo se aplican sin recargar ni duplicar cartas",()=>{
   assert.equal(jugadores[0],jugadores[2]);
   assert.notEqual(jugadores[0],jugadores[1]);
   assert.match(pantalla.texto,/1 trago [234] tragos un sofá el piso/);
-  assert.match(pantalla.detalle.texto,/12 s [2-5] tragos/);
+  assert.match(pantalla.detalle.texto,/12 s [3-7] tragos/);
   assert.equal(pantalla.detalle.fragmentos[0].tipo,"timer");
   editor.aplicar([]);
   assert.equal(base.cartas.length,0);
