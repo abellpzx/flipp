@@ -1,6 +1,8 @@
+import { prepararPreajustes, modosGuardadosActivos } from "./preajustes.js";
+import { mismaMezcla } from "../almacenamiento/preajustes.js";
 import { msg } from "../../locales/index.js";
 import { $, crear, fondos, rutaSimbolo, iconoUI, abrirDialogo, animar, pulso } from "../comun/interfaz.js";
-import { tiposCastigo } from "../almacenamiento/storage.js";
+import { tiposCastigo, opcionesRondas, normalizarMaxRondas } from "../almacenamiento/storage.js";
 import { nivelesHumor } from "../motor/humor.js";
 import { prepararModos } from "./carrusel.js";
 import { nivelesCastigo, turnosPorNivel, limiteCastigo, castigoPersonalizado, formatoCastigo } from "../motor/castigos.js";
@@ -9,7 +11,7 @@ import { avances, descripcion, ejemplos, humor, titulosGrupo } from "../../local
 import { mercado } from "../region.js";
 import { gruposMenu } from "../comun/catalogo.js";
 
-export function prepararAjustes(DATA,{ajustes,disponibles,guardar,jugadores},mensaje) {
+export function prepararAjustes(DATA,{ajustes,disponibles,guardar,jugadores,preajustes},mensaje) {
   const personalizado = $("personalizado");
   const progresivo = $("progresivo");
   const picante = $("modoPicante");
@@ -28,6 +30,20 @@ export function prepararAjustes(DATA,{ajustes,disponibles,guardar,jugadores},men
     $("valorCastigo").textContent=formatoCastigo(valor ?? {plural:msg.ejemploCastigoPersonalizado},3)+".";
     $("btnGuardar").disabled = !seleccion.size || (activo && !valor);
     return activo ? valor : ajustes.personalizado;
+  }
+
+  function selectorDuracion() {
+    const contenedor=$("duracionPartida");
+    for (const rondas of opcionesRondas) {
+      const etiqueta=crear("label");
+      const opcion=crear("input");
+      opcion.type="radio";
+      opcion.name="max_rondas";
+      opcion.value=String(rondas);
+      etiqueta.append(opcion,crear("span","",rondas ? rondas+msg.rondas : msg.sinLimiteRondas));
+      contenedor.append(etiqueta);
+    }
+    contenedor.onchange=pulso;
   }
 
   function selectorTipo() {
@@ -127,6 +143,7 @@ export function prepararAjustes(DATA,{ajustes,disponibles,guardar,jugadores},men
   const gruposVisibles = [];
   const esPropio = id => !!DATA.categorias[id]?.personalizada;
   const carrusel = prepararModos({datos:DATA,disponibles,seleccion,picante,
+    nombreMezcla:mezcla=>modosGuardadosActivos && preajustes.listar("modos").find(m=>mismaMezcla(m,mezcla))?.nombre,
     alElegir() {
       ajustes.modo=carrusel.id;
       ajustes.hot=Number(picante.checked);
@@ -360,7 +377,8 @@ export function prepararAjustes(DATA,{ajustes,disponibles,guardar,jugadores},men
     progresivo.checked = ajustes.progresivo;
     escalas.forEach(e => e.cargar());
     for (const opcion of formulario.querySelectorAll("input[type=radio]")) {
-      opcion.checked = ajustes[opcion.name] === opcion.value;
+      const valor=opcion.name==="max_rondas" ? normalizarMaxRondas(ajustes.max_rondas) : ajustes[opcion.name];
+      opcion.checked = String(valor) === opcion.value;
     }
     plural.value = ajustes.personalizado?.plural ?? "";
     cambiarPestana(pestanas[0]);
@@ -396,7 +414,8 @@ export function prepararAjustes(DATA,{ajustes,disponibles,guardar,jugadores},men
     ajustes.progresivo = progresivo.checked && !progresivo.disabled;
     ajustes.hot = Number(picante.checked);
     ajustes.modo = carrusel.id;
-    Object.assign(ajustes,Object.fromEntries(new FormData(formulario)),{personalizado,categorias:[...seleccion]});
+    const valores=Object.fromEntries(new FormData(formulario));
+    Object.assign(ajustes,valores,{personalizado,categorias:[...seleccion],max_rondas:normalizarMaxRondas(valores.max_rondas)});
     guardar();
     mensaje();
     cerrarAjustes();
@@ -404,9 +423,31 @@ export function prepararAjustes(DATA,{ajustes,disponibles,guardar,jugadores},men
 
   escala("cantidadCastigo","cantidad_castigo",intensidades,$("ayudaProgresivo"),actualizarProgresivo);
   selectorTipo();
+  selectorDuracion();
   escala("humor","humor",nivelesHumor,$("ayudaHumor"),nivel=>humor[nivel.id]);
   mostrarCategorias();
   restaurarModo();
+  prepararPreajustes({
+    tipo:"modos",almacen:preajustes,
+    actual:()=>({mazos:[...ajustes.categorias],hot:Number(!!ajustes.hot)}),
+    valido:modo=>modo.mazos.length>0,
+    disponible:modo=>modo.mazos.every(id=>disponibles.includes(id)),
+    describir:modo=>{
+      const faltan=modo.mazos.filter(id=>!disponibles.includes(id)).length;
+      return modo.mazos.length+" "+(modo.mazos.length===1 ? msg.mazoGuardado : msg.mazosGuardados)+
+        (modo.hot?msg.picante:"")+" · "+modo.mazos.map(id=>DATA.categorias[id]?.nombre ?? id).join(", ")+
+        (faltan?" · "+msg.mazosNoDisponibles:"");
+    },
+    aplicar:modo=>{
+      ajustes.categorias=[...modo.mazos];
+      ajustes.hot=modo.hot;
+      ajustes.modo="personalizado";
+      restaurarModo();
+      guardar();
+      mensaje();
+    },
+    alCambiar:()=>carrusel.refrescar()
+  });
   $("btnPersonalizar").onclick = ()=>abrirAjustes();
   $("btnAtras").onclick = cerrarAjustes;
   formulario.onsubmit = guardarAjustes;

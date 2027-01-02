@@ -167,8 +167,8 @@
     "bomba": {
       "nombre": "Bomba",
       "archivo": "especial/bomba.jsonc",
-      "revision": 1,
-      "sha256": "038618bf01604faedc925e6ed53904b7e7412494a4c3018bddc91da69d810124",
+      "revision": 2,
+      "sha256": "d04699e542d3e067a09b74fd4e280fe2b2c48fba3d7b9dadacd2aadc1a44470d",
       "cartas": 40,
       "humorAcido": true,
       "picante": true

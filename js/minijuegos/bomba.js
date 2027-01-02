@@ -156,7 +156,6 @@ export function partidaBomba(ctx) {
     });
   }
   function presentar() {
-    const instrucciones=msg.diUnaPasaElMovilYQue;
     escribirDestacados(texto,tema);
     // La segunda línea de la carta dice quién empieza. Se conserva su nombre destacado.
     const lineas=[[]];
@@ -168,8 +167,7 @@ export function partidaBomba(ctx) {
       });
     }
     const inicio=lineas[1]?.length ? lineas[1] : turno ? [{tipo:"texto",valor:turno}] : [];
-    escribirDestacados(ayuda,instrucciones,
-      [...inicio,{tipo:"texto",valor:(inicio.length ? "\n" : "")+instrucciones}]);
+    escribirDestacados(ayuda,turno ?? "",inicio);
   }
   function explotar(enDirecto) {
     bomba.className = enDirecto ? "mecha explosion estalla" : "mecha explosion";
@@ -292,5 +290,5 @@ export function partidaBomba(ctx) {
     },40);
   }
   presentar();
-  opciones([msg.encenderLaMecha,empezar]);
+  opciones([msg.empezar,empezar]);
 }

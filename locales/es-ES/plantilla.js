@@ -19,6 +19,8 @@ export const plantilla = {
   "volver": "Volver",
   "enlaceDeFlippParaCopiar": "Enlace de flipp para copiar",
   "volverSinGuardar": "Volver sin guardar",
+  "duracionPartida": "Duración de la partida",
+  "limiteRondasPendiente": "El límite de rondas todavía no se aplica durante la partida.",
   "intensidad": "Intensidad",
   "eligeCuantosCastigosSuelenAparecerPorCarta": "Elige cuántos castigos suelen aparecer por carta.",
   "modoProgresivo": "Modo progresivo",

@@ -29,7 +29,7 @@ export function iniciarInterfaz(DATA, motor, revision) {
   let escribirDestacados = crearDestacador();
   const simbolos = document.querySelectorAll("#partida .simbolo-fondo use");
   const nivelActual = $("nivelActual");
-  const {mensaje,mostrarJugadores}=prepararMenu(preferencias,empezar,revision?.botonOrden);
+  const {mensaje,mostrarJugadores,restaurarGrupo}=prepararMenu(preferencias,empezar,revision?.botonOrden);
   const resumen=prepararAjustes(DATA,preferencias,mensaje);
   const {dialogo,abrir,continuar}=prepararPausa(preferencias,{
     alPausar(){ actualizarTiempo(); actualizarControles(); guardarPartida(); },
@@ -494,6 +494,7 @@ export function iniciarInterfaz(DATA, motor, revision) {
     $("partida").hidden = true;
     document.documentElement.style.removeProperty("--tema");
     $("lobby").hidden = false;
+    restaurarGrupo();
     actualizarControles();
     mensaje();
     guardar();

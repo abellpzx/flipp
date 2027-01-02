@@ -118,9 +118,6 @@ export function crearMotor(DATA, selector, archivo, capturar) {
     // Solo comparten el peso si ambas categorías tienen cartas jugables.
     const separadas = mazos.filter(m => m.id==="caos" || m.id==="roast");
     if (separadas.length===2) for (const m of separadas) m.peso /= 2;
-    if (activas.length===1 && activas[0]==="bomba" && jugadores.length<3) {
-      throw new Error(msg.bombaNecesitaAlMenos3JugadoresAnade);
-    }
     if (!(orden?.size ?? mazos.length)) throw new Error(msg.seleccionaAlMenosUnaCategoriaConCartas);
   }
 

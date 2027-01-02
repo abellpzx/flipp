@@ -69,3 +69,112 @@ dialog.menuModal {width:430px;max-height:var(--disponible-y)}
 .aviso-ios-acciones button {flex:none;width:100%}
 #entendidoIOS {background:var(--acento);color:var(--tinta)}
 #ocultarIOS {background:transparent;color:var(--secundario);font-size:13px;font-weight:650}
+
+/* Gestor de modos y grupos guardados. */
+.preajustes {text-align:left}
+.preajustes header {gap:8px;margin-bottom:16px}
+.cerrarPreajustes,.editarPreajuste {
+  width:44px;height:44px;flex:none;border-radius:12px;background:var(--superficie)
+}
+.listaPreajustes {display:grid;gap:8px;list-style:none}
+.filaPreajuste {
+  display:flex;align-items:center;gap:8px;min-width:0;padding:10px;
+  background:var(--superficie);border:1px solid var(--borde);border-radius:16px
+}
+.filaPreajuste>span {flex:1;min-width:0;overflow-wrap:anywhere}
+.filaPreajuste strong {display:block;font-size:16px;line-height:1.2}
+.filaPreajuste small {display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;color:var(--secundario);font-size:12px;line-height:1.35;margin-top:4px}
+.filaPreajuste .preajusteNoDisponible {color:var(--peligro)}
+.usarPreajuste,.nuevoPreajuste,.guardarPreajuste {color:var(--tinta);background:var(--acento);font-weight:800;border-radius:12px}
+.usarPreajuste {min-height:44px;padding:0 12px;font-size:14px}
+.usarPreajuste:disabled,.nuevoPreajuste:disabled {opacity:.45}
+.nuevoPreajuste {width:100%;min-height:48px;margin:0 0 14px;padding:8px;gap:8px}
+.preajustes .editarPreajuste {background:#ffffff0e}
+.preajustes .vacioPreajustes,.preajustes .resumenPreajuste {margin:0 0 16px;font-size:14px;color:var(--secundario)}
+.ayudaPreajustes {display:block;color:var(--secundario);margin-top:8px}
+.formPreajuste {display:grid;gap:12px}
+.formPreajuste label {display:grid;gap:8px;font-weight:700;font-size:14px}
+.formPreajuste input:not([type=checkbox]) {
+  width:100%;min-height:48px;padding:10px 12px;background:var(--superficie);
+  border:1px solid var(--borde);border-radius:12px;font-size:17px;user-select:text
+}
+.formPreajuste .reemplazarPreajuste {display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.reemplazarPreajuste input {width:20px;height:20px;accent-color:var(--acento)}
+.preajustes .acciones .guardarPreajuste {background:var(--acento);color:var(--tinta)}
+.eliminarPreajuste {min-height:44px;background:transparent;color:var(--peligro);font-weight:700;gap:8px}
+.preajustes .estadoPreajustes {color:var(--peligro);font-size:13px;margin:12px 0 0}
+.estadoPreajustes:empty {display:none}
+
+/* Selector de grupos: panel inferior con una identidad cromática por grupo. */
+dialog.gruposSheet {
+  inset:auto 0 var(--desfase-grupos,0px) 0;margin:0 auto;width:min(100%,520px);
+  max-width:100%;max-height:min(86dvh,calc(var(--alto-grupos,100dvh) - 12px));
+  border-radius:28px 28px 0 0;border-bottom:0;
+  padding:12px clamp(16px,5.4vw,25px) max(20px,env(safe-area-inset-bottom));
+  background:#242031;text-align:left;overflow:hidden;box-shadow:0 -12px 45px #09071150
+}
+.gruposSheet[open] {display:flex;flex-direction:column;animation:subirGrupos .24s cubic-bezier(.22,.7,.25,1)}
+.gruposSheet::before {
+  content:"";width:36px;height:4px;border-radius:4px;background:#645e70;
+  margin:0 auto 13px;flex:none
+}
+.gruposSheet header {margin-bottom:14px;gap:8px;flex:none}
+.gruposSheet .cerrarPreajustes {background:transparent}
+.gruposSheet .descripcionGrupos {margin:0 0 15px;font-size:14px;line-height:1.55;color:#c9c1d3}
+.descripcionGrupos .flippPlusModo {
+  color:white;background:var(--tinta);font-weight:800;border-radius:20px;
+  padding:4px 8px;white-space:nowrap;display:inline-block;font-size:13px;line-height:1.1
+}
+.gruposSheet.tecladoGrupo {padding-block:8px 10px}
+.gruposSheet.tecladoGrupo::before {margin-bottom:5px}
+.gruposSheet.tecladoGrupo header {margin-bottom:6px}
+.gruposSheet.tecladoGrupo .cerrarPreajustes {height:36px;width:36px}
+.contenidoGrupos {
+  min-height:0;overflow-y:auto;overscroll-behavior:contain;
+  scrollbar-width:thin;padding:2px 3px 4px
+}
+.listaGrupos {display:grid;gap:9px;list-style:none}
+.filaGrupo {
+  display:flex;align-items:center;gap:3px;min-width:0;border-radius:17px;
+  background:color-mix(in srgb,var(--color-grupo) 13%,#242031);
+  border:1px solid color-mix(in srgb,var(--color-grupo) 19%,#242031);
+  padding:4px;color:var(--color-grupo)
+}
+.filaGrupo.activo {border-color:var(--color-grupo);box-shadow:inset 0 0 0 1px var(--color-grupo)}
+.usarGrupo {
+  flex:1;min-width:0;justify-content:space-between;gap:10px;text-align:left;
+  min-height:70px;padding:10px 8px 10px 12px;background:transparent;
+  color:inherit;border-radius:12px
+}
+.detalleGrupo {min-width:0;flex:1}
+.detalleGrupo strong {display:block;font-size:17px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.detalleGrupo small {display:block;color:#ddd5e5;font-size:13px;font-weight:550;margin-top:3px}
+.detalleGrupo .nombresGrupo {white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#c0b9cc;font-size:12px}
+.editarGrupo {
+  width:44px;height:44px;flex:none;background:transparent;color:inherit;border-radius:12px
+}
+.grupoMarca {
+  width:26px;height:26px;border-radius:50%;display:grid;place-items:center;
+  color:#242031;background:var(--color-grupo);flex:none
+}
+.grupoMarca .icono {width:15px;height:15px}
+.nuevoGrupo {
+  margin-top:12px;width:100%;min-height:54px;border:1px dashed #716a80;
+  border-radius:16px;background:transparent;color:#e5dfed;font-weight:750;gap:8px
+}
+.formGrupo {padding:2px}
+.formGrupo input:not([type=checkbox]) {border-color:color-mix(in srgb,var(--color-grupo) 65%,#302b40)}
+.coloresGrupo {min-width:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;border:0;margin:0;padding:0}
+.coloresGrupo legend {font-size:14px;font-weight:700;margin-bottom:8px}
+.muestraGrupo {
+  width:100%;max-width:45px;aspect-ratio:1;border:3px solid transparent;
+  background:var(--color-grupo);color:#242031;border-radius:50%;
+  justify-self:center;padding:0
+}
+.muestraGrupo[aria-pressed=true] {border-color:#242031;outline:2px solid var(--color-grupo)}
+.muestraGrupo .icono {visibility:hidden;width:17px;height:17px}
+.muestraGrupo[aria-pressed=true] .icono {visibility:visible}
+.gruposSheet .acciones .guardarPreajuste {background:#e5dfed;color:#242031}
+.gruposSheet .estadoPreajustes {color:var(--peligro);font-size:13px;margin:10px 0 0;flex:none}
+@keyframes subirGrupos {from {transform:translateY(100%);opacity:.5}}
+@media (prefers-reduced-motion:reduce) {.gruposSheet[open] {animation:none}}

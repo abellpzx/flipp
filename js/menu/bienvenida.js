@@ -2,6 +2,7 @@ import { msg } from "../../locales/index.js";
 import { $, abrirDialogo, notificar } from "../comun/interfaz.js";
 import { CLAVE_STORAGE, CLAVE_AVISO_IOS } from "../almacenamiento/storage.js";
 
+import { CLAVE_PREAJUSTES } from "../almacenamiento/preajustes.js";
 import { CLAVE_GENERALES } from "../almacenamiento/generales.js";
 import { claveLocal } from "../entorno.js";
 import { claveRegion, claveRegional } from "../region.js";
@@ -22,7 +23,7 @@ function prepararAcerca() {
       for (const codigo of Object.keys(mercados.regiones)) {
         for (const clave of ["flipp_historial_v1","flipp_partida_v1"]) localStorage.removeItem(claveRegional(claveLocal(clave),codigo));
       }
-      for (const clave of [claveRegion,CLAVE_STORAGE,CLAVE_BIENVENIDA,CLAVE_AVISO_IOS,CLAVE_GENERALES]) localStorage.removeItem(clave);
+      for (const clave of [claveRegion,CLAVE_STORAGE,CLAVE_BIENVENIDA,CLAVE_AVISO_IOS,CLAVE_GENERALES,CLAVE_PREAJUSTES]) localStorage.removeItem(clave);
       sessionStorage.removeItem(CLAVE_BIENVENIDA);
       location.reload();
     } catch {

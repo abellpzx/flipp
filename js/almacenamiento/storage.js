@@ -1,3 +1,4 @@
+import { crearPreajustes } from "./preajustes.js";
 import { msg, unidades } from "../../locales/index.js";
 import { nivelCastigo, castigoPersonalizado } from "../motor/castigos.js";
 import { nivelHumor, normalizarPicante } from "../motor/humor.js";
@@ -8,6 +9,10 @@ import { claveLocal } from "../entorno.js";
 import { region } from "../region.js";
 export const CLAVE_STORAGE = claveLocal("flipp_fase1_configuracion_v1");
 export const CLAVE_AVISO_IOS = claveLocal("flipp_aviso_ios_v1");
+
+// Preferencia reservada para la futura duración de partida. 0 significa sin límite.
+export const opcionesRondas = Object.freeze([30,60,100,0]);
+export const normalizarMaxRondas = valor => opcionesRondas.find(n=>n===valor || String(n)===valor) ?? 60;
 
 export const tiposCastigo = [
   {id:"castigo", nombre:msg.castigos},
@@ -65,6 +70,8 @@ export function crearPreferencias(DATA) {
       if (jugadores.length === maxJugadores) break;
     }
   }
+  const preajustes=crearPreajustes(undefined,jugadores);
+  jugadores.splice(0,jugadores.length,...preajustes.grupoActivo().jugadores);
   const jugables = new Set(DATA.cartas.map(c => c.categorias[0]));
   const disponibles = Object.keys(DATA.categorias).filter(id => jugables.has(id));
   if (Array.isArray(datos.categorias) && disponibles.includes("roast")) separarRoast(datos);
@@ -88,6 +95,7 @@ export function crearPreferencias(DATA) {
     roastSeparado:true,
     categorias,
     cantidad_castigo:intensidad,
+    max_rondas:normalizarMaxRondas(datos.max_rondas),
     progresivo:intensidad !== "suave" && datos.progresivo === true,
     personalizado,
     tipo_castigo:["personalizado","trago"].includes(datos.tipo_castigo) && personalizado
@@ -104,5 +112,5 @@ export function crearPreferencias(DATA) {
       // La partida sigue funcionando aun sin almacenamiento local.
     }
   }
-  return {jugadores,ajustes,disponibles,limpiar,existe,guardar};
+  return {jugadores,ajustes,disponibles,limpiar,existe,guardar,preajustes};
 }

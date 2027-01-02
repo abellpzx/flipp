@@ -3,6 +3,7 @@ const fuente=await fuenteRegional();
 import test from "node:test";
 import assert from "node:assert/strict";
 import "../js/motor/mazo.js";
+import {crearMotor} from "../js/motor/motor.js";
 import {migrarCategorias} from "../js/almacenamiento/storage.js";
 import {evaluarArcade,agujaArcade} from "../js/minijuegos/index.js";
 
@@ -15,6 +16,23 @@ test("cada modalidad se selecciona por separado sin duplicar la antigua Especial
     assert.equal(cartas.length,n);
     if (id==="bomba") assert(cartas.every(c=>c.juego==="bomba"));
     if (id==="arcade") assert.deepEqual(cartas.map(c=>c.juego),["reflejos","precision","cronometro","penaltis"]);
+  }
+});
+
+test("Bomba permite jugar desde dos personas en todas las regiones",async()=>{
+  for (const region of ["es-ES","es-MX","es-AR"]) {
+    const data=leerCartas(await fuenteRegional(region));
+    const cartas=data.cartas.filter(c=>c.categorias[0]==="bomba");
+    assert.equal(cartas.length,40);
+    assert.ok(cartas.every(c=>(c.minJugadores??2)===2));
+    const motor=crearMotor(data);
+    motor.iniciar({jugadores:["Ana","Pablo"],categorias:["bomba"],humor:"sin_filtro",hot:1});
+    for(let i=0;i<45;i++) {
+      const carta=motor.siguienteCarta();
+      assert.equal(carta.juego,"bomba");
+      assert.match(carta.texto,/Empieza (Ana|Pablo)\./);
+    }
+    motor.finalizar();
   }
 });
 

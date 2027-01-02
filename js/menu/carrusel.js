@@ -48,12 +48,12 @@ function permitirArrastre(pista,mover) {
   },true);
 }
 
-export function prepararModos({datos,disponibles,seleccion,picante,alElegir,verMazos}) {
+export function prepararModos({datos,disponibles,seleccion,picante,alElegir,verMazos,nombreMezcla=()=>null}) {
   const mostrarPlus=!/^1\.0(?:\.|$)/.test(globalThis.FLIPP_VERSION);
   const opciones=modosDisponibles(disponibles,datos.categorias);
   const mezcla={...personalizado,mazos:[]};
   const pista=$("portadasModo"), puntos=$("puntosModo");
-  let actual,manual,picanteManual;
+  let actual,manual,picanteManual,picanteMezcla;
 
   const tarjetas=[...opciones,mezcla].map(modo=>{
     const portada=crear("button","portadaModo");
@@ -74,7 +74,7 @@ export function prepararModos({datos,disponibles,seleccion,picante,alElegir,verM
     portada.onclick=()=>modo===actual ? verMazos() : elegir(modo);
     pista.append(portada);
     puntos.append(punto);
-    return {modo,portada,punto,gratis,flippPlus};
+    return {modo,portada,punto,gratis,flippPlus,nombre};
   });
 
   const total=()=>opciones.length+Number(manual);
@@ -82,7 +82,10 @@ export function prepararModos({datos,disponibles,seleccion,picante,alElegir,verM
   function mostrar(animar) {
     const n=total(), centro=indice();
     pista.classList.toggle("sinTransicion",!animar);
-    tarjetas.forEach(({modo,portada,punto,gratis,flippPlus},i)=>{
+    tarjetas.forEach(({modo,portada,punto,gratis,flippPlus,nombre},i)=>{
+      const titulo=modo===mezcla ? nombreMezcla({mazos:mezcla.mazos,hot:Number(!!picanteMezcla)}) || modo.nombre : modo.nombre;
+      nombre.textContent=modo.id==="flipp" ? "flipp." : titulo;
+      punto.setAttribute("aria-label",titulo);
       const totalCartas=datos.cartas.filter(c=>c.categorias.every(id=>modo.mazos.includes(id))).length;
       gratis.textContent=contarCartas(totalCartas);
       flippPlus.replaceChildren(gratis.textContent+etiquetas.conPlus,crear("i","simboloPlus","+"));
@@ -97,8 +100,8 @@ export function prepararModos({datos,disponibles,seleccion,picante,alElegir,verM
       portada.tabIndex=activo ? 0 : -1;
       portada.setAttribute("aria-hidden",String(!activo));
       punto.setAttribute("aria-pressed",String(activo));
-      portada.setAttribute("aria-label",modo.nombre+". "+modo.texto+" "+gratis.textContent+". "+(mostrarPlus?flippPlus.textContent+". ":"")+msg.verMazos);
-      if (activo) $("estadoModo").textContent=modo.nombre;
+      portada.setAttribute("aria-label",titulo+". "+modo.texto+" "+gratis.textContent+". "+(mostrarPlus?flippPlus.textContent+". ":"")+msg.verMazos);
+      if (activo) $("estadoModo").textContent=titulo;
     });
     $("ayudaPicante").textContent=actual.id==="picante"
       ? msg.elModoPicanteDaPrioridadALas
@@ -111,7 +114,7 @@ export function prepararModos({datos,disponibles,seleccion,picante,alElegir,verM
     actual=modo;
     seleccion.clear();
     for (const id of modo.mazos) if (disponibles.includes(id)) seleccion.add(id);
-    picante.checked=modo.id==="picante" || picanteManual;
+    picante.checked=modo===mezcla ? picanteMezcla : modo.id==="picante" || picanteManual;
     mostrar(true);
     alElegir();
   }
@@ -120,6 +123,7 @@ export function prepararModos({datos,disponibles,seleccion,picante,alElegir,verM
   }
   permitirArrastre(pista,mover);
   $("modos").onkeydown=e=>{
+    if (!pista.contains(e.target) && !puntos.contains(e.target)) return;
     if (!["ArrowLeft","ArrowRight","Home","End"].includes(e.key)) return;
     e.preventDefault();
     if (e.key==="Home" || e.key==="End") elegir(tarjetas[e.key==="Home" ? 0 : total()-1].modo);
@@ -134,13 +138,14 @@ export function prepararModos({datos,disponibles,seleccion,picante,alElegir,verM
     actual=mezcla;
     manual=true;
     mezcla.mazos=[...seleccion];
+    picanteMezcla=picante.checked;
     picanteManual=picante.checked;
     mostrar(false);
   }
   picante.onchange=()=>{
     pulso();
     picanteManual=picante.checked;
-    if (actual.id==="picante" && !picante.checked) personalizar();
+    if (actual===mezcla || (actual.id==="picante" && !picante.checked)) personalizar();
   };
   return {
     cargar(ajustes) {
@@ -154,6 +159,7 @@ export function prepararModos({datos,disponibles,seleccion,picante,alElegir,verM
     comprobar() {
       if (actual && !coincide(actual,seleccion)) personalizar();
     },
+    refrescar() { mostrar(false); },
     get id() { return actual.id; }
   };
 }

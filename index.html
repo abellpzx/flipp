@@ -118,7 +118,7 @@
       <button id="btnAjustesGenerales" type="button" aria-label="Ajustes generales" aria-controls="ajustesGenerales" data-i18n="aria-label:ajustesGenerales"><svg class="icono" aria-hidden="true"><use href="#ui-engranaje"/></svg></button>
     </header>
     <section id="modos" aria-labelledby="tituloModos" aria-roledescription="carrusel">
-      <h2 id="tituloModos" data-i18n="aQueJugamos">¿A qué jugamos?</h2>
+      <div class="fila cabeceraPreajustes"><h2 id="tituloModos" data-i18n="aQueJugamos">¿A qué jugamos?</h2><button type="button" class="accesoPreajustes" id="misModos" aria-haspopup="dialog" hidden><span></span><svg class="icono flechaPreajustes" aria-hidden="true"><use href="#ui-derecha"/></svg></button></div>
       <div id="portadasModo"></div>
       <div id="puntosModo"></div>
       <span id="estadoModo" role="status" aria-atomic="true"></span>
@@ -126,7 +126,7 @@
     <section class="participantes" aria-labelledby="tituloJugadores">
       <div class="fila">
         <h2 id="tituloJugadores" data-i18n="quienJuega">¿Quién juega?</h2>
-        <span id="contadorJugadores" class="contador" hidden></span>
+        <div class="accesosJugadores"><span id="contadorJugadores" class="contador" hidden></span><button type="button" class="accesoPreajustes" id="misGrupos" aria-haspopup="dialog" hidden><span></span><svg class="icono flechaPreajustes" aria-hidden="true"><use href="#ui-derecha"/></svg></button></div>
       </div>
       <div class="zonaJugadores">
         <ul id="listaJugadores" aria-label="Jugadores añadidos" data-i18n="aria-label:jugadoresAnadidos"></ul>
@@ -202,6 +202,11 @@
       <h2 id="tituloAjustes" data-i18n="personalizarPartida">Personalizar partida</h2>
     </header>
     <div class="scroll" id="opciones">
+      <fieldset aria-describedby="ayudaDuracion">
+        <legend data-i18n="duracionPartida">Duración de la partida</legend>
+        <div class="selector" id="duracionPartida"></div>
+        <p id="ayudaDuracion" class="detalleNivel" data-i18n="limiteRondasPendiente">El límite de rondas todavía no se aplica durante la partida.</p>
+      </fieldset>
       <fieldset>
         <legend data-i18n="intensidad">Intensidad</legend>
         <p class="explicacion" data-i18n="eligeCuantosCastigosSuelenAparecerPorCarta">Elige cuántos castigos suelen aparecer por carta.</p>

@@ -23,6 +23,7 @@ async function prueba(){
   localStorage.setItem("flipp_fase1_configuracion_v1",JSON.stringify({
     jugadores:["Alejandrisimo","Maximiliano"],progresivo:true,intensidad:"fuerte"
   }));
+  localStorage.setItem("flipp_preajustes_v1",JSON.stringify({modos:[{nombre:"Solo trivia",mazos:["cultura_general"],hot:0}]}));
   let n=0;
   function generar(){
     const turno=++n;
@@ -90,6 +91,24 @@ async function prueba(){
   $("volverGenerales").click();
   check(!$("lobby").hidden && $("ajustesGenerales").hidden,"regresar desde ajustes generales");
   $("btnPersonalizar").click();
+  const rondas=()=>document.querySelector('#duracionPartida input:checked')?.value;
+  const elegirRondas=n=>document.querySelector('#duracionPartida input[value="'+n+'"]').click();
+  const rondasGuardadas=()=>JSON.parse(localStorage.getItem("flipp_fase1_configuracion_v1")).max_rondas;
+  check(rondas()==="60" && document.querySelectorAll("#duracionPartida input").length===4,"duración predeterminada");
+  elegirRondas(30);
+  $("btnAtras").click();
+  $("btnPersonalizar").click();
+  check(rondas()==="60","descartar duración sin guardar");
+  elegirRondas(100);
+  $("personalizar").requestSubmit();
+  check(rondasGuardadas()===100,"guardar duración");
+  $("btnPersonalizar").click();
+  check(rondas()==="100","restaurar duración guardada");
+  elegirRondas(0);
+  $("personalizar").requestSubmit();
+  check(rondasGuardadas()===0,"guardar sin límite");
+  $("btnPersonalizar").click();
+  check(rondas()==="0","recuperar sin límite");
   comprobarDegradado($("opciones"));
   raiz.classList.add("giroPreparacion");
   check(!visible("personalizar") && visible("girarMenu"),"giro personalización");
@@ -124,6 +143,54 @@ async function prueba(){
   $("personalizar").requestSubmit();
   check(modo()==="personalizado","mezcla personalizada");
   comprobarCantidad(data.cartas.filter(c=>c.categorias.length===1 && c.categorias[0]==="cultura_general").length);
+  // Mis modos está oculto y conserva los datos y la mezcla manual.
+  const preajustes=tipo=>$("preajustes-"+tipo);
+  check($("misModos").hidden && !preajustes("modos") && modo()==="personalizado" &&
+    document.querySelector(".central strong").textContent==="Personalizado","ocultar modos guardados");
+  check(JSON.parse(localStorage.getItem("flipp_preajustes_v1")).modos[0].nombre==="Solo trivia","conservar modos guardados");
+  const dGrupos=preajustes("grupos");
+  const datosGrupos=()=>JSON.parse(localStorage.getItem("flipp_preajustes_v1"));
+  const grupoActivo=()=>datosGrupos().grupos.find(g=>g.id===datosGrupos().grupoActivo);
+  $("misGrupos").click();
+  check(dGrupos.open && dGrupos.querySelector("h2").textContent==="Mis grupos" &&
+    grupoActivo().jugadores.length===2,"migrar grupo del menú");
+  check(dGrupos.querySelector(".descripcionGrupos .simboloPlus")?.textContent==="+","marca flipp+ en grupos");
+  const fuera=dGrupos.getBoundingClientRect().top-5;
+  dGrupos.dispatchEvent(new PointerEvent("pointerdown",{clientX:10,clientY:fuera,isPrimary:true,bubbles:true}));
+  dGrupos.dispatchEvent(new MouseEvent("click",{clientX:10,clientY:fuera,bubbles:true}));
+  check(!dGrupos.open,"cerrar tocando fuera");
+  $("misGrupos").click();
+  dGrupos.querySelector(".nuevoGrupo").click();
+  const nombreGrupo=dGrupos.querySelector(".formGrupo input");
+  nombreGrupo.value="Amigos";
+  window.frameElement.style.height="300px";
+  await espera(60);
+  check(document.activeElement===nombreGrupo && dGrupos.getBoundingClientRect().bottom<=301 &&
+    nombreGrupo.getBoundingClientRect().bottom<=300,"campo del grupo visible con teclado reducido "+[document.activeElement===nombreGrupo,dGrupos.getBoundingClientRect().bottom,nombreGrupo.getBoundingClientRect().bottom,document.documentElement.classList.contains("giroPreparacion"),window.innerHeight,window.visualViewport.height,screen.orientation?.type]);
+  window.frameElement.style.height="844px";
+  await espera(60);
+  check(nombreGrupo.value==="Amigos" && dGrupos.open,"recuperar formulario tras teclado");
+  dGrupos.querySelectorAll(".muestraGrupo")[2].click();
+  dGrupos.querySelector(".formGrupo input[type=checkbox]").click();
+  dGrupos.querySelector("form").requestSubmit();
+  check(!dGrupos.open && grupoActivo().nombre==="Amigos" && grupoActivo().color==="#FFCB73","crear grupo copiando jugadores");
+  $("listaJugadores").querySelector(".jugador button").click();
+  check($("btnEmpezar").disabled && grupoActivo().jugadores.length===1,"grupo reducido y guardado");
+  $("misGrupos").click();
+  dGrupos.querySelector(".usarGrupo").click();
+  check($("listaJugadores").querySelectorAll(".jugador").length===2 && !$("btnEmpezar").disabled,"recuperar grupo");
+  $("misGrupos").click();
+  dGrupos.querySelectorAll(".editarGrupo")[1].click();
+  dGrupos.querySelector(".formGrupo input").value="Casa";
+  dGrupos.querySelector("form").requestSubmit();
+  check(datosGrupos().grupos[1].nombre==="Casa" && grupoActivo().nombre==="Mi grupo","editar grupo no activo");
+  dGrupos.querySelectorAll(".editarGrupo")[1].click();
+  dGrupos.querySelector(".eliminarPreajuste").click();
+  dGrupos.querySelector(".eliminarPreajuste").click();
+  check(datosGrupos().grupos.length===1,"eliminar grupo");
+  dGrupos.querySelector(".editarGrupo").click();
+  check(!dGrupos.querySelector(".eliminarPreajuste"),"proteger último grupo");
+  dGrupos.close();
   elegir("flipp");
   comprobarCantidad(data.cartas.length);
   window.frameElement.style.cssText="width:320px;height:568px";

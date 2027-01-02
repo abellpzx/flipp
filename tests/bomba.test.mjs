@@ -55,10 +55,13 @@ test("la bomba vibra, respeta la pausa, registra una sola explosión y no la rep
   }
   t.mock.method(Math,"random",()=>.5);
   const estado={azar:[0],pasos:[]};
-  const datos={juego:"bomba",texto:"Animales.",penalizacion:"2 castigos"};
+  const datos={juego:"bomba",texto:"Animales.\nEmpieza Ana.",penalizacion:"2 castigos"};
   const montar=()=>montarJuego(datos,estado,()=>{},()=>{},(n,txt)=>{n.textContent=txt;},()=>reloj,()=>{},()=>cuentas++);
   const juego=montar();
+  assert.equal(nodos.minijuego.children[1].textContent,"Empieza Ana.");
+  assert.equal(nodos.minijuego.children[2].children[0].textContent,"Empezar");
   nodos.minijuego.children[2].children[0].click();
+  assert.equal(nodos.minijuego.children[1].textContent,"Responde y pasa el móvil al siguiente.");
   assert.equal(vibraciones.at(-1),20);
   const escena=nodos.minijuego.children[0];
   assert.match(escena.children[0].innerHTML,/<svg /);

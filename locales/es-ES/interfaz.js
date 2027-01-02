@@ -27,7 +27,7 @@ export const descripcion = {
   cultura_deportes:"Preguntas sobre deportes, competiciones y deportistas.",
   caos:"Juegos colectivos de reflejos, coordinación y confusión.",
   roast:"Pullas y verdades que nadie te ha pedido. Aquí pilláis todos.",
-  bomba:"Pasad el móvil y responded por turnos antes de que explote. Mínimo 3 jugadores.",
+  bomba:"Responded por turnos y pasad el móvil al siguiente antes de que explote.",
   casino:"Ruleta, dados, monedas y naipes. La suerte decide.",
   traicion:"Decisiones secretas, pactos y giros inesperados.",
   arcade:"Pon a prueba tus reflejos, puntería y sentido del tiempo.",

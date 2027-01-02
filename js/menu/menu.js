@@ -1,3 +1,4 @@
+import { prepararGrupos } from "./grupos.js";
 import { msg } from "../../locales/index.js";
 import { iconoUI, $, crear, notificar, animar, pulso, abrirDialogo } from "../comun/interfaz.js";
 import { actualizarEntrada, maxJugadores, maxNombre } from "../comun/jugadores.js";
@@ -85,7 +86,7 @@ function recolocarDocumento(ventana) {
   if (window.scrollX || window.scrollY) window.scrollTo(0,0);
 }
 
-export function prepararMenu({jugadores,limpiar,existe,guardar},empezar,botonOrden) {
+export function prepararMenu({jugadores,limpiar,existe,guardar,preajustes},empezar,botonOrden) {
   const campo = $("nombreJugador");
   const lista=$("listaJugadores"), formulario=$("formJugador");
   const boton=$("btnAnadir"), empezarPartida=$("btnEmpezar");
@@ -223,7 +224,7 @@ export function prepararMenu({jugadores,limpiar,existe,guardar},empezar,botonOrd
     pintarJugadores(lista,jugadores,i=>{
       jugadores.splice(i,1);
       mostrarJugadores("quitar");
-      guardar();
+      guardarGrupoMenu();
     });
     const ultimo=lista.lastElementChild;
     abrir.replaceChildren(boton.querySelector("svg").cloneNode(true),n?msg.anadir:msg.anadirJugadores);
@@ -266,7 +267,7 @@ export function prepararMenu({jugadores,limpiar,existe,guardar},empezar,botonOrd
     campo.value = "";
     mostrarJugadores("añadir");
     pulso();
-    guardar();
+    guardarGrupoMenu();
     if (!campo.disabled) {
       campo.focus({preventScroll:true});
       ajustarTeclado();
@@ -281,5 +282,17 @@ export function prepararMenu({jugadores,limpiar,existe,guardar},empezar,botonOrd
   $("btnEmpezar").onclick = prepararAvisoIOS(empezar);
   if (botonOrden) botonOrden.onclick = $("btnEmpezar").onclick;
   mostrarJugadores();
-  return {mostrarJugadores,mensaje};
+  function restaurarGrupo() {
+    jugadores.splice(0,jugadores.length,...preajustes.grupoActivo().jugadores);
+    campo.value="";
+    mostrarJugadores();
+    guardar();
+  }
+  function guardarGrupoMenu() {
+    const ok=preajustes.guardarJugadores(jugadores);
+    guardar();
+    if (!ok) mensaje(msg.errorGuardarPreajuste);
+  }
+  prepararGrupos({almacen:preajustes,jugadores,aplicar:restaurarGrupo});
+  return {mostrarJugadores,mensaje,restaurarGrupo};
 }

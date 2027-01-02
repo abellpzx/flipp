@@ -114,6 +114,9 @@ h3 {display:flex;gap:9px;align-items:center;margin:0}
 .via input::-webkit-slider-thumb {-webkit-appearance:none;width:20px;height:32px}
 .via input::-moz-range-thumb {width:20px;height:32px;border:none}
 .via:has(input:focus-visible) .linea::after {outline:2px solid white;outline-offset:4px}
+#duracionPartida {grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:row;margin-top:8px}
+#duracionPartida span {min-height:44px;font-size:clamp(13px,3.8cqw,15px)}
+#ayudaDuracion {text-align:left}
 #tipoCastigo {grid-template-columns:repeat(2,minmax(0,1fr));margin-top:8px}
 #tipoCastigo span {flex-direction:row;gap:7px;min-height:46px;font-size:clamp(12px,3.8cqw,15px)}
 #tipoCastigo .icono {width:18px;height:18px}

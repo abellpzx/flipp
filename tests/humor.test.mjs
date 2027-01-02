@@ -116,10 +116,6 @@ test("las ocho combinaciones permiten jugar cada categoría con dos y seis perso
   const motor = crearMotor(datos);
   for (const [i,h] of nivelesHumor.entries()) for (const [j,z] of nivelesHot.entries()) {
     for (const categoria of categorias) for (const n of [2,6]) {
-      if (categoria==="bomba" && n===2) {
-        assert.throws(()=>motor.iniciar({jugadores:jugadores.slice(0,n),categorias:[categoria],humor:h.id,hot:z.id}),/3 jugadores/);
-        continue;
-      }
       motor.iniciar({jugadores:jugadores.slice(0,n),categorias:[categoria],humor:h.id,hot:z.id});
       let ronda=0;
       for (let paso=1; ronda<100; paso++) {

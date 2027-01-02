@@ -29,9 +29,9 @@ export const instrucciones = {
     "Quien acierte reparte. Si dices una prohibida, revelas la solución o se acaba el tiempo, te toca a ti."
   ],
   bomba:[
-    "Pulsad «Encender la mecha». Empieza la persona de la carta.",
-    "Dad una respuesta nueva y pasad el móvil en círculo.",
-    "El tiempo es secreto. Pierde quien tenga el móvil cuando explote."
+    "La persona indicada en la carta pulsa «Empezar».",
+    "Da una respuesta válida, sin repetir, y pasa el móvil al siguiente.",
+    "El tiempo es secreto. Quien tenga el móvil al explotar recibe el castigo."
   ],
   penaltis:[
     "Quien tira elige un lado en secreto y pasa el móvil.",

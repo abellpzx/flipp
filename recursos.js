@@ -7,6 +7,7 @@ self.recursos = {
     "js/almacenamiento/actualizaciones.js",
     "js/almacenamiento/generales.js",
     "js/almacenamiento/memoria.js",
+    "js/almacenamiento/preajustes.js",
     "js/almacenamiento/sesion.js",
     "js/almacenamiento/storage.js",
     "js/app.js",
@@ -21,8 +22,10 @@ self.recursos = {
     "js/menu/bienvenida.js",
     "js/menu/carrusel.js",
     "js/menu/generales.js",
+    "js/menu/grupos.js",
     "js/menu/menu.js",
     "js/menu/modos.js",
+    "js/menu/preajustes.js",
     "js/menu/region.js",
     "js/minijuegos/arcade.js",
     "js/minijuegos/bomba.js",
@@ -106,5 +109,5 @@ self.recursos = {
     "admin/manifest.json",
     "admin/revisiones.js"
   ],
-  "firma": "f971c357808705b0762d931b0ae471df4a330576b4d005e9dac4f6d1885cdbad"
+  "firma": "4ab25366e2f222c6005bccfac8f677122a09da78d2ade7b2e7de2ade4f8330f5"
 };
