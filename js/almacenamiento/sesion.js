@@ -1,6 +1,7 @@
 import { region } from "../region.js";
 import { msg } from "../../locales/index.js";
 import { nivelHumor, normalizarPicante } from "../motor/humor.js";
+import { normalizarMaxRondas } from "./storage.js";
 import { claveLocal } from "../entorno.js";
 import { claveRegional } from "../region.js";
 export const CLAVE_PARTIDA = claveRegional(claveLocal("flipp_partida_v1"));
@@ -38,6 +39,13 @@ export function leerSesion() {
       }
       s.config.humor = nivelHumor(s.config.humor).id;
       s.config.hot = normalizarPicante(s.config.hot);
+      // Mantener sin límite las partidas anteriores al selector y las que
+      // ya habían superado su duración cuando todavía no se aplicaba.
+      s.config.max_rondas = s.config.max_rondas===undefined ? 0 : normalizarMaxRondas(s.config.max_rondas);
+      if (s.config.max_rondas>0 && s.motor.turno>s.config.max_rondas) s.estadoLimite="continuado";
+      else if (s.estadoLimite!=="continuado" && (s.estadoLimite!=="pendiente" ||
+          !s.config.max_rondas || s.motor.turno!==s.config.max_rondas || s.resultados.length ||
+          Number.isInteger(s.motor.posicion))) s.estadoLimite=null;
       // Conservar los importes ya repartidos al recuperar una partida antigua.
       if (s.config.cantidad_castigo==="hardcore") s.config.cantidad_castigo="fuerte";
       for (const vista of [s.stats,s.pantalla,...s.resultados]) {

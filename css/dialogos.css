@@ -53,9 +53,9 @@ dialog p {margin:10px 0 22px;color:var(--secundario);line-height:1.45}
 .opcionesPausa button,#finPartida button,#btnBienvenida {min-height:var(--alto-control);font-size:16px;border-radius:var(--radio-control);font-weight:750}
 .opcionesPausa button:not(.principal) {background:var(--superficie)}
 #finalizarPartida,#descartar {background:transparent;color:var(--peligro)}
-#dialogoPausa {width:min(440px,90dvmax);padding:clamp(14px,4dvmin,25px)}
+#dialogoPausa,#dialogoLimite {width:min(440px,90dvmax);padding:clamp(14px,4dvmin,25px)}
 #dialogoPausa:has(#gestion:not([hidden])) {width:min(560px,90dvmax)}
-#dialogoPausa h2,.menuModal h2 {font-size:clamp(21px,6dvmin,27px)}
+#dialogoPausa h2,#dialogoLimite h2,.menuModal h2 {font-size:clamp(21px,6dvmin,27px)}
 #formPausa {--lado:44px;margin-top:12px}
 #anadirPausa {height:44px;width:44px;border-radius:var(--radio-control);font-size:26px}
 #anadirPausa,#guardarGestion {color:var(--tinta);background:var(--acento);font-weight:800}

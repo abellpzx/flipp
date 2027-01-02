@@ -109,5 +109,5 @@ self.recursos = {
     "admin/manifest.json",
     "admin/revisiones.js"
   ],
-  "firma": "4ab25366e2f222c6005bccfac8f677122a09da78d2ade7b2e7de2ade4f8330f5"
+  "firma": "d8b6743e122265d58e0cf7da2132c66d9a0386270e38277a4504fdcb157d4a51"
 };

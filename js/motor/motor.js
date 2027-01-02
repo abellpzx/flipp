@@ -393,15 +393,15 @@ export function crearMotor(DATA, selector, archivo, capturar) {
     return pantalla;
   }
 
-  function saltarCarta(pantalla) {
+  function saltarCarta(pantalla,maxRondas=0) {
     if (pantalla.tipo==="normal" && pantalla.turno===turno) {
       activos.delete(pantalla.id);
       decidir=null;
     }
-    return siguienteCarta();
+    return siguienteCarta(undefined,{},maxRondas);
   }
 
-  function siguienteCarta(indice,memoria={}) {
+  function siguienteCarta(indice,memoria={},maxRondas=0) {
     if (!orden && !mazos.length) throw new Error(msg.noHayPartidaEnCurso);
     const anticipado = activos.get(decidir?.efectos?.[indice-1]);
     if (decidir?.id) {
@@ -414,6 +414,9 @@ export function crearMotor(DATA, selector, archivo, capturar) {
     decidir = null;
     const [primero,...resultados] = cerrarEfectos(anticipado);
     if (primero) return {...primero,resultados};
+    // Consultar el límite después de resolver los cierres de esta ronda.
+    // El recorrido de revisión de Admin conserva su final natural.
+    if (!orden && maxRondas>0 && turno>=maxRondas) return {tipo:"fin_rondas",turno};
     // Solo consumir una ronda cuando ya haya una nueva carta que mostrar.
     const estado = disponibilidad(memoria);
     const proximo = nivelEnTurno(objetivo,progresivo,turno + 1);

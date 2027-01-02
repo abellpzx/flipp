@@ -10,7 +10,7 @@ import { region } from "../region.js";
 export const CLAVE_STORAGE = claveLocal("flipp_fase1_configuracion_v1");
 export const CLAVE_AVISO_IOS = claveLocal("flipp_aviso_ios_v1");
 
-// Preferencia reservada para la futura duración de partida. 0 significa sin límite.
+// Duración elegida para las partidas. 0 significa sin límite.
 export const opcionesRondas = Object.freeze([30,60,100,0]);
 export const normalizarMaxRondas = valor => opcionesRondas.find(n=>n===valor || String(n)===valor) ?? 60;
 

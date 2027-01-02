@@ -205,7 +205,7 @@
       <fieldset aria-describedby="ayudaDuracion">
         <legend data-i18n="duracionPartida">Duración de la partida</legend>
         <div class="selector" id="duracionPartida"></div>
-        <p id="ayudaDuracion" class="detalleNivel" data-i18n="limiteRondasPendiente">El límite de rondas todavía no se aplica durante la partida.</p>
+        <p id="ayudaDuracion" class="detalleNivel" data-i18n="ayudaDuracion">Al llegar al límite, podréis finalizar la partida o seguir jugando.</p>
       </fieldset>
       <fieldset>
         <legend data-i18n="intensidad">Intensidad</legend>
@@ -472,6 +472,14 @@
     <button id="confirmarFinalizacion" data-i18n="finalizarPartida">Finalizar partida</button>
   </div>
   </section>
+</dialog>
+<dialog id="dialogoLimite" class="dePartida" aria-labelledby="tituloLimite" aria-describedby="ayudaLimite" closedby="none">
+  <h2 id="tituloLimite"></h2>
+  <p id="ayudaLimite" data-i18n="seguirSinLimite">Si seguís jugando, esta partida ya no tendrá límite de rondas.</p>
+  <div class="opcionesPausa">
+    <button id="finalizarLimite" class="principal" autofocus data-i18n="finalizarPartida">Finalizar partida</button>
+    <button id="seguirLimite" data-i18n="seguirJugando">Seguir jugando</button>
+  </div>
 </dialog>
 <dialog id="recuperacion" class="menuModal" aria-labelledby="tituloRecuperar" closedby="none">
   <h2 id="tituloRecuperar" data-i18n="partidaSinTerminar">Partida sin terminar</h2>

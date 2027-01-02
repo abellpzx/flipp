@@ -304,6 +304,7 @@ export const msg = {
   "ultimaRonda": "Última ronda",
   "rondas": " rondas",
   "sinLimiteRondas": "Sin límite",
+  "rondasCompletadas": "{rondas} rondas completadas",
   "tiempo2": "¡Tiempo!",
   "ocultar": "Ocultar ",
   "revisar": "Revisar ",

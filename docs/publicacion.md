@@ -28,6 +28,8 @@ En PowerShell, con Edge instalado, ejecuta ambas líneas en la misma sesión. El
     $dir = node tests/historial.mjs
     & 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe' --headless=new --window-size=390,844 --blink-settings=availablePointerTypes=4,primaryPointerType=4 --disable-gpu --no-first-run "--user-data-dir=$dir/profile" --dump-dom --virtual-time-budget=30000 --mute-audio "$dir/test.html" | Select-Object -First 1
 
+Para verificar la duración, repite el comando de Edge con `$dir = node tests/duracion-navegador.mjs`. Comprueba un minijuego y el cierre de un efecto en la última ronda, la recuperación del aviso, seguir sin límite y finalizar con el resumen exacto.
+
 Para verificar específicamente el editor, repite el comando de Edge con `$dir = node tests/editor-navegador.mjs`. El título debe ser OK. Prueba la edición continua, el guardado, el autor protegido, la recuperación, la selección múltiple, el historial y distintas dimensiones de pantalla. El teclado real y el arrastre táctil requieren además una comprobación en dispositivo.
 
 Para verificar el fondo del menú, repite el comando con `$dir = node tests/fondo-navegador.mjs`. Comprueba seis tamaños de ventana, la independencia del tamaño del lobby y la visibilidad al cambiar de pantalla.
